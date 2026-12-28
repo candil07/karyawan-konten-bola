@@ -402,7 +402,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-9</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-10</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -668,7 +668,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
             <button class="btn" id="btnStopPreview" type="button">Berhenti</button>
           </div>
           <p class="logo-status onlight" id="logoStatusPreview" aria-live="polite"></p>
-          <p class="hint">Subtitle tampil di bagian bawah video mengikuti suara, tanpa menutupi scoreboard. Logo tim dan kompetisi dicari otomatis saat pertandingan dipilih: dari CDN pertandingan dan database logo olahraga publik secara bersamaan, yang berhasil dipakai di pratinjau dan file video. Badge inisial hanya tampil bila logo asli benar-benar tidak ketemu.</p>
+          <p class="hint">Subtitle tampil di bagian bawah video mengikuti suara, tanpa menutupi scoreboard. Logo tim dan kompetisi dicari otomatis saat pertandingan dipilih: jalur utama CDN pertandingan yang terbukti terbuka dari domain ini, cadangan CDN kedua lalu database logo olahraga publik; yang berhasil dipakai di pratinjau dan file video. Badge inisial hanya tampil bila logo asli benar-benar tidak ketemu.</p>
         </div>
       </div>
 
@@ -871,7 +871,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
   </div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-9</span> — konten preview, jadwal, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-10</span> — konten preview, jadwal, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -1470,7 +1470,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-9";
+var APP_VERSION="v28-10";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Suara utama pria English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Suara utama wanita English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."}
@@ -2412,67 +2412,72 @@ function copyText(text,label){
 }
 
 /* ---------- output video (canvas + MediaRecorder) ---------- */
-/* ---------- logo: CDN API + TheSportsDB paralel -> badge inisial / upload ----------
-   Rantai logo asli (v28-7):
-   Perbaikan v28-7: sebelumnya logo pertandingan terpilih antre di belakang
-   ratusan pencarian logo daftar pertandingan dan render hanya menunggu 5
-   detik, sehingga logo asli sering belum sampai dan badge inisial yang
-   tampil. Sekarang pencarian pertandingan terpilih selalu melompati antrean
-   daftar, CDN dan database logo dicoba bersamaan, cache negatif lama
-   (kcb-logo-v1) dibuang, dan render menunggu logo lebih lama.
-   1) Logo CDN API pertandingan lewat fixLogoUrl versi Jalur (CDN baru
-      cfcdn.dimg85fkj.cfd; host tim zq.win007.com dan host kompetisi
-      zq.titan007.com sama-sama ditangani). CDN ini hanya mengizinkan domain
-      tertentu (tigoals/score808 Jalur) — dari domain lain (mis. GitHub Pages)
-      gambarnya ditolak 403, jadi rantai cadangan di bawah wajib tetap jalan
-      dan logo tidak pernah kosong. Bila Jalur update domain ke domain yang
-      diizinkan, jalur pertama ini langsung menampilkan logo asli API.
-   2) TheSportsDB (API publik gratis, CORS terbuka): searchteams untuk tim,
-      lookupleague/search_all_leagues untuk kompetisi. Hasil di-cache per nama
-      (memori + localStorage) dan pencarian dibatasi antrean + timeout singkat
-      supaya tidak memperlambat render.
-   3) Badge inisial profesional bila keduanya tidak ketemu — tidak pernah kosong.
-   Catatan canvas: file badge r2.thesportsdb.com tidak mengirim header CORS,
-   jadi untuk digambar ke canvas video dipakai salinan lewat proxy gambar
-   images.weserv.nl yang mengirim Access-Control-Allow-Origin: * — tanpa itu
-   canvas menjadi "tainted" dan MediaRecorder gagal merekam. Di HTML biasa
-   badge aslinya tampil langsung tanpa proxy. */
+/* ---------- logo: CDN lama -> CDN baru -> TheSportsDB -> badge inisial ----------
+   Rantai logo asli (v28-10):
+   Uji 2026-12-28 dari Referer https://karyawan.score808.eu.org/ :
+   - CDN lama cfcdn.aifvfjuf56juh.cfd/zqwin007/... : 200 image/png +
+     Access-Control-Allow-Origin: * (logo Arema 164941038260.png dan logo
+     kompetisi Liga 1 league_match/1k2xdqpwxv2x.png sama-sama termuat,
+     termasuk digambar ke canvas video). Ini jalur PERTAMA sekarang.
+   - Segmen zqtitan007 di CDN lama hanya membalas teks "halo svimg-proxy"
+     (bukan gambar), jadi path kompetisi dari host zq.titan007.com pun
+     diarahkan ke segmen zqwin007 lebih dulu; zqtitan007 tetap dicoba
+     berikutnya untuk berjaga-jaga.
+   - CDN baru cfcdn.dimg85fkj.cfd dari domain karyawan: 403 Forbidden,
+     jadi turun jadi cadangan kedua (mungkin jalan dari domain lain Jalur).
+   Urutan lengkap: 1) CDN lama, 2) CDN baru, 3) TheSportsDB lewat weserv
+   untuk canvas (badge r2 tanpa CORS), 4) badge inisial — tidak pernah kosong.
+   Cache logo naik ke kcb-logo-v3 dan cache v1/v2 (termasuk negatifnya)
+   dibuang supaya percobaan ulang benar-benar jalan di browser Jalur.
+   Logo pertandingan terpilih tetap melompati antrean daftar. */
 var TSDB_API="https://www.thesportsdb.com/api/v1/json/123/";
+var LOGO_CDN_MAIN="https://cfcdn.aifvfjuf56juh.cfd";  /* terbukti 200 + CORS * */
+var LOGO_CDN_ALT="https://cfcdn.dimg85fkj.cfd";       /* 403 dari domain karyawan */
+function logoPathParts(url){
+  if(!url)return null;
+  var u=String(url).trim();
+  /* Lepas prefix CDN yang terduplikasi/tertempel di depan URL host logo. */
+  u=u.replace(/^https?:\/\/cfcdn\.(?:dimg85fkj|aifvfjuf56juh)\.cfd(?=https?:\/\/|http\/\/|\/\/zq\.)/,"");
+  u=u.replace(/^cfcdn\.(?:dimg85fkj|aifvfjuf56juh)\.cfd(?=https?:\/\/|http\/\/)/,"");
+  var m=/^https?:\/\/cfcdn\.(?:dimg85fkj|aifvfjuf56juh)\.cfd\/?(zqwin007|zqtitan007)(\/.*)$/.exec(u);
+  if(m)return{path:m[2],titan:m[1]==="zqtitan007"};
+  m=/^(?:https?:)?\/\/zq\.(win007|titan007)\.com(\/.*)$/.exec(u);
+  if(m)return{path:m[2],titan:m[1]==="titan007"};
+  m=/^http\/\/zq\.(win007|titan007)\.com(\/.*)$/.exec(u);
+  if(m)return{path:m[2],titan:m[1]==="titan007"};
+  if(/^\/?Image\//.test(u))return{path:"/"+u.replace(/^\//,""),titan:false};
+  return null;
+}
 function fixLogoUrl(url) {
   if (!url) return '';
   var u = String(url).trim();
-  /* Sudah URL CDN baru yang benar: jangan ditempel prefix lagi. */
-  if (/^https:\/\/cfcdn\.dimg85fkj\.cfd\//.test(u)) return u;
+  var parts = logoPathParts(u);
+  /* Jalur utama: CDN lama segmen zqwin007 untuk tim DAN kompetisi
+     (zqtitan007 di CDN lama hanya membalas teks, bukan gambar). */
+  if (parts) return LOGO_CDN_MAIN + '/zqwin007' + parts.path;
   /* URL https asing (bukan host logo API) dibiarkan apa adanya. */
-  if (/^https?:\/\//.test(u) && !/zq\.(win007|titan007)\.com/.test(u) && u.indexOf('cfcdn.dimg85fkj.cfd') < 0) {
-    return u.replace(/^http:/, 'https:');
-  }
-  /* Bersihkan prefix CDN yang terduplikasi di depan URL host logo. */
-  u = u.replace(/^https?:\/\/cfcdn\.dimg85fkj\.cfd(?=https?:\/\/)/, '');
-  return u
-    .replace('http//zq.win007.com', 'zqwin007')
-    .replace('http://zq.win007.com', 'zqwin007')
-    .replace('https://zq.win007.com', 'zqwin007')
-    .replace('//zq.win007.com', 'zqwin007')
-    .replace('http//zq.titan007.com', 'zqtitan007')
-    .replace('http://zq.titan007.com', 'zqtitan007')
-    .replace('https://zq.titan007.com', 'zqtitan007')
-    .replace('//zq.titan007.com', 'zqtitan007')
-    .replace('cfcdn.dimg85fkj.cfdhttp', 'cfcdn.dimg85fkj.cfd')
-    .replace(/^\/?/, 'https://cfcdn.dimg85fkj.cfd/');
+  if (/^https?:\/\//.test(u)) return u.replace(/^http:/, 'https:');
+  return LOGO_CDN_MAIN + '/zqwin007/' + u.replace(/^\//, '');
 }
 function logoUrlChain(raw){
   if(!raw)return [];
   var u=String(raw).trim();
-  /* Jalur pertama: CDN baru Jalur (fixLogoUrl di atas). */
-  var list=[fixLogoUrl(u)];
-  /* Logo kompetisi (titan007): coba juga segmen zqwin007 di CDN yang sama. */
-  if(/zq\.titan007\.com/.test(u))list.push(list[0].replace("/zqtitan007/","/zqwin007/"));
-  /* CDN lama sebagai cadangan berikutnya, lalu URL asli host logo. */
-  list.push(list[0].replace("cfcdn.dimg85fkj.cfd","cfcdn.aifvfjuf56juh.cfd"));
-  if(/zq\.titan007\.com/.test(u))list.push(list[0].replace("cfcdn.dimg85fkj.cfd","cfcdn.aifvfjuf56juh.cfd").replace("/zqtitan007/","/zqwin007/"));
-  var orig=/^\/\//.test(u)?"https:"+u:u.replace(/^http:/,"https:");
-  if(/^https?:\/\//.test(orig))list.push(orig);
+  var parts=logoPathParts(u);
+  if(!parts){
+    if(/^https?:\/\//.test(u))return [u.replace(/^http:/,"https:")];
+    var rel="/"+u.replace(/^\//,"");
+    return [LOGO_CDN_MAIN+"/zqwin007"+rel,LOGO_CDN_ALT+"/zqwin007"+rel];
+  }
+  var list=[
+    /* 1) CDN lama — terbukti termuat dari karyawan.score808.eu.org */
+    LOGO_CDN_MAIN+"/zqwin007"+parts.path
+  ];
+  if(parts.titan)list.push(LOGO_CDN_MAIN+"/zqtitan007"+parts.path);
+  /* 2) CDN baru Jalur — cadangan berikutnya */
+  list.push(LOGO_CDN_ALT+"/zqwin007"+parts.path);
+  if(parts.titan)list.push(LOGO_CDN_ALT+"/zqtitan007"+parts.path);
+  /* 3) host logo asli sebagai upaya terakhir sebelum database logo */
+  list.push("https://zq."+(parts.titan?"titan007":"win007")+".com"+parts.path);
   return list.filter(function(x,i){return x&&list.indexOf(x)===i});
 }
 function weservUrl(url,w){
@@ -2530,7 +2535,7 @@ try{
   var _oldKeys=[];
   for(var _ki=0;_ki<localStorage.length;_ki++){
     var _k=localStorage.key(_ki);
-    if(_k&&_k.indexOf("kcb-logo-v1:")===0)_oldKeys.push(_k);
+    if(_k&&(_k.indexOf("kcb-logo-v1:")===0||_k.indexOf("kcb-logo-v2:")===0))_oldKeys.push(_k);
   }
   _oldKeys.forEach(function(k){localStorage.removeItem(k)});
 }catch(e){}
@@ -2545,10 +2550,10 @@ function logoCacheGet(kind,name){
   var key=logoCacheKey(kind,name);
   if(key in logoMemCache)return logoMemCache[key];
   try{
-    var raw=localStorage.getItem("kcb-logo-v2:"+key);
+    var raw=localStorage.getItem("kcb-logo-v3:"+key);
     if(raw){
       var o=JSON.parse(raw),age=Date.now()-(o.t||0);
-      var ttl=o.u?30*24*3600*1000:30*60*1000;
+      var ttl=o.u?30*24*3600*1000:10*60*1000;
       if(age<ttl){logoMemCache[key]=o.u||"";return logoMemCache[key]}
     }
   }catch(e){}
@@ -2557,7 +2562,7 @@ function logoCacheGet(kind,name){
 function logoCacheSet(kind,name,url){
   var key=logoCacheKey(kind,name);
   logoMemCache[key]=url||"";
-  try{localStorage.setItem("kcb-logo-v2:"+key,JSON.stringify({u:url||"",t:Date.now()}))}catch(e){}
+  try{localStorage.setItem("kcb-logo-v3:"+key,JSON.stringify({u:url||"",t:Date.now()}))}catch(e){}
 }
 
 /* ----- fetch TheSportsDB: timeout singkat + antrean terbatas ----- */
@@ -2789,7 +2794,8 @@ function resolveLogo(kind,name,priority){
     return Promise.resolve("");
   }
   var cached=logoCacheGet(kind,name);
-  if(cached!==null)return Promise.resolve(cached);
+  /* Cache negatif tidak mengunci pertandingan terpilih: selalu coba lagi. */
+  if(cached!==null&&!(priority&&cached===""))return Promise.resolve(cached);
   var key=logoCacheKey(kind,name);
   if(logoInflight[key]){
     /* Pencarian yang sama sudah jalan dari daftar pertandingan: naikkan
@@ -2819,17 +2825,11 @@ function logoBadgeHTML(name,rawUrl,cls,uploaded,kind){
   var chain,rest=[];
   if(uploaded&&uploaded.dataUrl){chain=[uploaded.dataUrl]}
   else{
-    var cdn=logoUrlChain(rawUrl);
+    /* CDN lama jadi jalur pertama untuk semua badge; database logo
+       (termasuk yang sudah ter-cache) baru dicoba sesudahnya. */
+    chain=logoUrlChain(rawUrl);
     var cached=logoCacheGet(kind,name);
-    if(cached){
-      /* Logo asli yang sudah pernah ketemu: tampilkan langsung, jangan
-         menunggu CDN yang ditolak domain ini lebih dulu. */
-      chain=[cached,weservUrl(cached,256)];
-      rest=cdn;
-    }else{
-      chain=cdn.slice(0,1);
-      rest=cdn.slice(1);
-    }
+    if(cached)rest=[cached,weservUrl(cached,256)];
   }
   var img='<img alt="" loading="lazy" decoding="async" referrerpolicy="origin" data-chain="'+esc(JSON.stringify(chain))+
     '" data-rest="'+esc(JSON.stringify(rest))+
@@ -2858,7 +2858,7 @@ function attachLogoImgs(root,immediate){
         if(i<chain.length){
           img.src=chain[i++];
           /* CDN yang menggantung tidak boleh menghalangi logo database. */
-          timer=setTimeout(next,2600);
+          timer=setTimeout(next,2200);
           return;
         }
         if(!tsdbTried&&!img.dataset.uploaded){
@@ -2958,8 +2958,12 @@ function loadVideoLogos(){
     /* CDN utama dan database logo dicoba BERSAMAAN: di domain yang ditolak
        CDN, logo database tidak lagi menunggu semua varian CDN gagal dulu. */
     var cdnP=cdnChain.length
-      ?loadLogoImageP([cdnChain[0]],2600).then(function(img){
-         return img?{img:img,source:"logo asli CDN pertandingan"}:null})
+      ?loadLogoImageP(cdnChain.slice(0,2),2600).then(function(img){
+         if(!img)return null;
+         var src=String(img.src||"");
+         return{img:img,source:src.indexOf("aifvfjuf56juh")>-1
+           ?"logo asli CDN pertandingan (jalur utama)"
+           :"logo asli CDN pertandingan (jalur cadangan)"}})
       :Promise.resolve(null);
     var dbP=resolveLogo(kind,name,true).then(function(url){
       if(!url)return null;
@@ -2973,9 +2977,9 @@ function loadVideoLogos(){
       if(found)return found;
       return dbP.then(function(found2){
         if(found2)return found2;
-        if(cdnChain.length<2)return null;
-        return loadLogoImageP(cdnChain.slice(1),3000).then(function(img){
-          return img?{img:img,source:"logo asli CDN pertandingan"}:null;
+        if(cdnChain.length<3)return null;
+        return loadLogoImageP(cdnChain.slice(2),3000).then(function(img){
+          return img?{img:img,source:"logo asli CDN pertandingan (jalur cadangan)"}:null;
         });
       });
     }).then(function(found){
