@@ -172,6 +172,36 @@ details.advanced summary,details.fallback summary{font-weight:800;cursor:pointer
 .gallery-item .btn-row{margin-top:10px}
 .gallery-item .btn{min-height:40px;padding:8px 12px;font-size:13px;flex:1}
 .btn.danger{border-color:#f3b8ba;color:#c81e1e}
+/* multi video: centang pertandingan + antrean */
+.match-item{padding:6px 10px 6px 12px}
+.match-check{display:flex;align-items:center;flex:0 0 auto;cursor:pointer;padding:10px 2px}
+.match-check input{width:24px;height:24px;accent-color:var(--blue);cursor:pointer;margin:0}
+.match-main{display:flex;align-items:center;gap:12px;flex:1;min-width:0;background:none;border:0;padding:8px 4px;text-align:left;color:var(--ink);min-height:56px}
+.match-item.checked{border-color:var(--blue);background:var(--blue-soft);box-shadow:0 6px 16px rgba(22,119,255,.14)}
+.multi-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 4px;background:var(--blue-soft);border:1.5px solid #c3dbff;border-radius:16px;padding:12px 14px}
+.multi-bar b{font-size:14px;color:var(--navy)}
+.multi-bar .btn{min-height:42px;padding:8px 14px;font-size:13px}
+.multi-bar .spacer{flex:1}
+.queue-card{border:2px solid var(--blue);background:linear-gradient(180deg,#f4f9ff,#fff);border-radius:18px;padding:18px}
+.queue-list{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.queue-list span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;color:var(--navy)}
+.queue-list span.now{border-color:var(--yellow);background:#fff6d6}
+.queue-list span.done{border-color:#a7e8c5;background:#e6f6ee;color:#065f46}
+.queue-list span.fail{border-color:#f3b8ba;background:#ffe3e3;color:#c81e1e}
+.queue-summary{margin-top:12px}
+.queue-summary:empty{display:none}
+/* paket upload di kartu galeri */
+details.gpkg{margin-top:12px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+details.gpkg summary{font-weight:800;cursor:pointer;color:var(--navy);min-height:32px;font-size:13.5px}
+.gpkg-field{margin-top:12px}
+.gpkg-field .pkg-head label{font-size:12px}
+.gpkg-field textarea,.gpkg-field input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:#fbfdff;color:var(--ink);line-height:1.5;resize:vertical;font-size:13px}
+.gpkg-upload{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:linear-gradient(120deg,#0a2a5e,#0b57c9);color:#fff;border-radius:12px;padding:11px 14px;margin-top:12px}
+.gpkg-upload .clock{font-family:Sora,sans-serif;font-size:24px;font-weight:800;line-height:1}
+.gpkg-upload small{display:block;color:#bcd7ff;font-weight:700;font-size:11px}
+.gpkg-upload .spacer{flex:1}
+.voice-main-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.voice-main-grid{grid-template-columns:1fr}}
 .btn.danger.confirm{background:var(--red);border-color:var(--red);color:#fff}
 @media(max-width:760px){.logo-sm{width:30px;height:30px;font-size:9.5px}.match-item{gap:8px;padding:12px 10px}}
 
@@ -270,7 +300,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-3</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-4</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
     </div>
     <button class="tool-btn" id="btnHistory" type="button" aria-label="Riwayat proyek">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5M12 7v5l3 2"/></svg><span class="lbl">Riwayat</span>
@@ -293,15 +323,15 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
 <main class="wrap">
   <section class="hero">
     <h1>Bikin video bola sepuasnya — <span class="hl">Tanpa API Key</span></h1>
-    <p>Pilih pertandingan, naskahnya dituliskan dengan hook di awal dan prediksi ditahan sampai akhir, dengarkan narasinya, render videonya, lalu ambil paket upload siap copy. Semua dari satu halaman ini.</p>
-    <div class="hero-tags"><span>Ide → Naskah → Narasi → Paket Upload → Video</span><span>Video bersuara + subtitle sekali klik</span><span>8 gaya scoreboard, background &amp; musik pilihan</span><span>Bahasa Indonesia &amp; English</span><span>Jadwal upload otomatis</span><span>Versi v28-3 — logo tim &amp; kompetisi otomatis, suara cadangan bila suara utama gagal</span></div>
+    <p>Centang banyak pertandingan sekaligus, tekan satu tombol, dan semua video dibuat berurutan otomatis: naskah English, suara pria atau wanita, subtitle, lalu tersimpan di galeri lengkap dengan paket uploadnya. Semua dari satu halaman ini.</p>
+    <div class="hero-tags"><span>Multi video: centang banyak laga, satu tombol</span><span>English untuk target global (Indonesia tetap ada)</span><span>Suara utama pria &amp; wanita, langsung jalan</span><span>Paket upload tersimpan di galeri video</span><span>8 gaya scoreboard, background &amp; musik pilihan</span><span>Versi v28-4 — multi video + paket upload di galeri</span></div>
   </section>
 
   <nav class="stepper" aria-label="Langkah pembuatan konten">
     <button class="step-btn active" type="button" data-step="1"><span class="num">1</span><span><b>Ide</b><small>Pilih pertandingan</small></span></button>
     <button class="step-btn" type="button" data-step="2"><span class="num">2</span><span><b>Naskah</b><small>Tulis &amp; edit</small></span></button>
     <button class="step-btn" type="button" data-step="3"><span class="num">3</span><span><b>Narasi</b><small>Dengarkan suara</small></span></button>
-    <button class="step-btn" type="button" data-step="4"><span class="num">4</span><span><b>Paket Upload</b><small>Judul &amp; caption</small></span></button>
+    <button class="step-btn" type="button" data-step="4"><span class="num">4</span><span><b>Paket Upload</b><small>Opsional — juga di galeri</small></span></button>
     <button class="step-btn" type="button" data-step="5"><span class="num">5</span><span><b>Video</b><small>Bersuara &amp; unduh</small></span></button>
   </nav>
 
@@ -309,13 +339,22 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
   <section class="panel active" id="panel1">
     <div class="card">
       <h2>Pilih pertandingan</h2>
-      <p class="sub">Data jadwal diambil dari API pertandingan yang biasa dipakai. Pertandingan Indonesia Liga 1 selalu tampil paling atas. Kalau API sedang tidak bisa diakses, isi manual di bawahnya.</p>
+      <p class="sub">Centang banyak pertandingan untuk dibuatkan video sekaligus (multi video), atau klik satu pertandingan untuk pratinjau tunggal. Pertandingan Indonesia Liga 1 selalu tampil paling atas. Kalau API sedang tidak bisa diakses, isi manual di bawahnya.</p>
       <div class="match-tools">
         <div class="field"><label for="matchDate">Tanggal pertandingan</label><input type="date" id="matchDate"></div>
         <div class="field"><label for="matchSearch">Cari nama tim / liga</label><input type="search" id="matchSearch" placeholder="Contoh: Persib, Liga 1, Premier League…" autocomplete="off"></div>
         <button class="btn blue" id="btnLoad" type="button">Muat pertandingan</button>
       </div>
       <p class="status-line" id="apiStatus">Menyiapkan daftar pertandingan…</p>
+      <div class="multi-bar" id="multiBar">
+        <b id="checkedCount">0 pertandingan dicentang</b>
+        <button class="btn" id="btnCheckAll" type="button">Pilih semua hari ini</button>
+        <button class="btn" id="btnCheckLeague" type="button">Pilih liga terpilih</button>
+        <button class="btn" id="btnClearChecked" type="button">Hapus pilihan</button>
+        <span class="spacer"></span>
+        <button class="btn yellow" id="btnGoQueue" type="button" disabled>Buat video dari pilihan →</button>
+      </div>
+      <p class="hint">Tips: cari nama liga dulu (mis. “Premier League”), lalu “Pilih semua hari ini” hanya mencentang hasil pencarian itu. Gaya scoreboard, format, background, musik, dan subtitle yang dipilih di langkah Video berlaku untuk semua video dalam antrean.</p>
       <div class="match-list" id="matchList" role="listbox" aria-label="Daftar pertandingan"></div>
       <div class="selected-box" id="selectedBox">
         <div class="sel-logos" id="selLogos"></div>
@@ -363,8 +402,8 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
       <p class="sub">Hook fakta dan angka dibuka di awal, prediksi ditahan sampai akhir. Hari, tanggal lengkap, dan jam kick-off selalu disebut supaya aman dijadwalkan kapan pun.</p>
       <h3>Bahasa naskah</h3>
       <div class="chips" id="langChips">
-        <button class="chip" type="button" data-lang="id" aria-pressed="true">Bahasa Indonesia</button>
-        <button class="chip" type="button" data-lang="en" aria-pressed="false">English</button>
+        <button class="chip" type="button" data-lang="en" aria-pressed="true">English (target global)</button>
+        <button class="chip" type="button" data-lang="id" aria-pressed="false">Bahasa Indonesia</button>
       </div>
       <h3>Gaya penyampaian</h3>
       <div class="type-grid" id="styleGrid">
@@ -420,10 +459,15 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
   <section class="panel" id="panel3">
     <div class="card">
       <h2>Dengarkan narasi</h2>
-      <p class="sub">Suara neural human dibuat otomatis, tanpa API key dan tanpa upload apa pun. Suara yang sama ini yang masuk ke dalam file video di langkah 5. Bila suara utama gagal dibuat di jaringan Anda, website otomatis memakai suara cadangan online dengan gender yang sama (pria tetap pria, wanita tetap wanita) — video tetap jadi bersuara, tidak berhenti bisu. Langkah ini pilihan saja — video bisa langsung dibuat dari langkah 5.</p>
-      <h3>Pilihan suara</h3>
-      <div class="voice-grid" id="edgeVoiceGrid"></div>
-      <p class="status-line" id="voiceNow">Suara terpilih: Ardi — Pria Indonesia (id-ID-ArdiNeural).</p>
+      <p class="sub">Suara utama di bawah ini yang terbukti jalan dan langsung dipakai, tanpa menunggu layanan lain gagal dulu: cukup pilih Pria atau Wanita (English, target global). Suara yang sama ini yang masuk ke dalam file video di langkah 5. Langkah ini pilihan saja — video bisa langsung dibuat dari langkah 5.</p>
+      <h3>Suara utama (disarankan)</h3>
+      <div class="voice-main-grid" id="mainVoiceGrid"></div>
+      <details class="fallback" id="edgeVoiceBox">
+        <summary>Suara tambahan (Edge TTS: Ardi, Gadis, Guy, Jenny, Ryan, Sonia)</summary>
+        <p class="hint" style="margin-top:8px">Pilihan tambahan saja. Layanan ini kadang menolak koneksi browser; bila gagal, website otomatis kembali ke suara utama dengan gender yang sama agar video tetap bersuara.</p>
+        <div class="voice-grid" id="edgeVoiceGrid" style="margin-top:10px"></div>
+      </details>
+      <p class="status-line" id="voiceNow">Suara terpilih: Pria — English (suara utama).</p>
       <h3>Kecepatan suara</h3>
       <div class="range-row">
         <span style="font-weight:700;font-size:13px">Lambat</span>
@@ -438,7 +482,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
         <span style="font-weight:700;font-size:13px">Tinggi</span>
         <span class="meta" id="pitchLabel">1.00× natural</span>
       </div>
-      <p class="hint">Biarkan kecepatan 0,95× dan nada 1,00× agar terdengar natural seperti presenter. Jam, angka, dan singkatan seperti WIB dibacakan wajar secara otomatis.</p>
+      <p class="hint">Slider kecepatan dan nada berlaku untuk suara tambahan Edge TTS; suara utama Pria/Wanita sudah natural apa adanya. Jam, angka, dan singkatan seperti WIB dibacakan wajar secara otomatis.</p>
       <div class="btn-row">
         <button class="btn" id="btnTestVoice" type="button">Tes suara</button>
         <button class="btn blue grow" id="btnPlay" type="button" style="min-height:56px;font-size:16px">▶ Putar narasi</button>
@@ -471,7 +515,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
   <section class="panel" id="panel4">
     <div class="card">
       <h2>Paket upload siap copy</h2>
-      <p class="sub">Judul SEO, deskripsi, tags, hashtag, dan caption tiap platform. Semua bisa diedit dulu sebelum dicopy. Wording aman: tanpa janji siaran, fokus jadwal dan preview.</p>
+      <p class="sub">Langkah ini opsional: paket upload yang sama otomatis tersimpan di kartu tiap video di galeri Video Jadi (langkah Video), lengkap dengan tombol salinnya. Di sini paketnya bisa diedit dulu sebelum dicopy. Wording aman: tanpa janji siaran, fokus jadwal dan preview.</p>
       <div class="upload-time">
         <div><small>JADWAL UPLOAD — 20 MENIT SEBELUM KICK-OFF</small><span class="clock" id="uploadClock">--:--</span></div>
         <div style="font-size:13.5px;color:#d6e6ff" id="uploadDate">Pilih pertandingan dulu di langkah Ide.</div>
@@ -534,7 +578,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
       <div class="v-opt1">
         <div class="card">
           <h2>Buat video bersuara</h2>
-          <p class="sub">Satu tombol saja di bawah: naskah dibuat otomatis, suara human dibuatkan (bila suara utama gagal, otomatis diganti suara cadangan online segender), lalu digabung masuk ke dalam satu file video lengkap dengan subtitle yang mengikuti suara. Gaya scoreboard, background, dan musik di sini semuanya pilihan — tanpa mengubah apa pun pun video tetap jadi.</p>
+          <p class="sub">Satu tombol saja: naskah English dibuat otomatis, suara utama pria/wanita dibuatkan, lalu digabung masuk ke dalam satu file video lengkap dengan subtitle yang mengikuti suara. Untuk banyak pertandingan sekaligus, centang di langkah Ide lalu tekan “Buat Semua Video” di kartu antrean bawah. Gaya scoreboard, background, dan musik di sini berlaku untuk semua video dan semuanya pilihan — tanpa mengubah apa pun pun video tetap jadi.</p>
           <h3>Format video</h3>
           <div class="type-grid" id="videoFormatGrid">
             <button class="type-card" type="button" data-vformat="vertical" aria-pressed="true"><b>Vertikal 1080 × 1920</b><span>Shorts, Reels, TikTok.</span></button>
@@ -605,15 +649,27 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
             </div>
           </div>
           <div class="meta-row" id="videoMeta"></div>
+          <div class="queue-card" id="queueCard" style="margin:16px 0 0">
+            <h3 style="margin-top:0">Multi video — antrean pertandingan</h3>
+            <p class="hint" style="margin:0" id="queueHint">Belum ada pertandingan dicentang. Centang beberapa pertandingan di langkah Ide, lalu kembali ke sini dan tekan Buat Semua Video. Video dibuat satu per satu otomatis: naskah → suara → render → simpan ke galeri beserta paket uploadnya.</p>
+            <div class="queue-list" id="queueList"></div>
+            <div class="btn-row">
+              <button class="btn blue big grow" id="btnMakeAll" type="button" disabled>▶ Buat Semua Video</button>
+              <button class="btn danger" id="btnStopQueue" type="button" hidden>Berhenti</button>
+            </div>
+            <div class="render-progress" aria-hidden="true"><i id="queueBar"></i></div>
+            <p class="status-line" id="queueStatus">Antrean kosong.</p>
+            <div class="note queue-summary" id="queueSummary"></div>
+          </div>
           <div class="btn-row">
-            <button class="btn yellow big big-make grow" id="btnMakeVideo" type="button">▶ Buat Video Bersuara</button>
+            <button class="btn yellow big big-make grow" id="btnMakeVideo" type="button">▶ Buat Video Bersuara (1 pertandingan)</button>
             <button class="btn" id="btnCancelRender" type="button" hidden>Batalkan</button>
           </div>
           <div class="render-progress" aria-hidden="true"><i id="renderBar"></i></div>
           <p class="status-line" id="videoStatus">Siap. Pilih pertandingan, lalu tekan Buat Video Bersuara.</p>
           <p class="tech-detail" id="voiceTechDetail" hidden></p>
           <div class="note" id="voiceFallbackRow" hidden>
-            <b>Suara utama dan suara cadangan online sama-sama gagal dibuat.</b> <span id="voiceFallbackDetail"></span> Video belum dibuat agar tidak bisu diam-diam. Coba lagi, atau dengarkan pratinjau memakai suara perangkat cadangan (bukan suara pilihan, jadi bisa terdengar sama untuk semua pilihan), atau render tanpa suara bila memang mau.
+            <b>Suara online gagal dibuat.</b> <span id="voiceFallbackDetail"></span> Video belum dibuat agar tidak bisu diam-diam. Coba lagi, atau dengarkan pratinjau memakai suara perangkat cadangan (bukan suara pilihan, jadi bisa terdengar sama untuk semua pilihan), atau render tanpa suara bila memang mau.
             <div class="btn-row">
               <button class="btn" id="btnRetryVoice" type="button">Coba buat suara lagi</button>
               <button class="btn" id="btnPreviewDevice" type="button">Pratinjau suara perangkat</button>
@@ -668,19 +724,19 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
       <div class="btn-row">
         <a class="btn blue big grow" id="btnDownloadVideo" href="#" download>Unduh video bersuara</a>
       </div>
-      <p class="hint" id="resultHint">Satu file ini sudah berisi gambar, teks, dan suara. Siap diupload bersama paket di langkah 4.</p>
+      <p class="hint" id="resultHint">Satu file ini sudah berisi gambar, teks, dan suara. Paket uploadnya tersimpan di kartu video ini di galeri Video Jadi di bawah.</p>
     </div>
 
     <div class="card" id="galleryCard">
       <h3 style="margin-top:0">Video Jadi</h3>
-      <p class="sub">Semua video yang selesai dibuat terkumpul di sini, tersimpan di browser ini. Putar, unduh lagi, atau hapus kapan pun Anda mau.</p>
+      <p class="sub">Semua video yang selesai dibuat terkumpul di sini, tersimpan di browser ini, lengkap dengan paket uploadnya (judul SEO, deskripsi, tags, hashtag, caption, dan jam upload) di dalam kartu tiap video. Putar, unduh lagi, salin paketnya, atau hapus kapan pun Anda mau.</p>
       <p class="status-line" id="galleryStatus">Memuat galeri…</p>
       <div class="gallery-grid" id="galleryList"></div>
       <div class="btn-row"><button class="btn danger" id="btnDeleteAllGallery" type="button" hidden>Hapus semua video</button></div>
     </div>
   </section>
 
-  <footer>Karyawan Konten Bola <span class="version-badge">v28-3</span> — konten preview, jadwal, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+  <footer>Karyawan Konten Bola <span class="version-badge">v28-4</span> — konten preview, jadwal, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
 </main>
 
 <!-- modal riwayat -->
@@ -702,7 +758,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
       <select id="setBrand"><option value="tigoals">Tigoals Livescore</option><option value="score808">Score808</option><option value="candil">Candil Sports</option></select>
     </div>
     <div class="field" style="margin-top:14px"><label for="setLang">Bahasa naskah bawaan</label>
-      <select id="setLang"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select>
+      <select id="setLang"><option value="en">English (target global)</option><option value="id">Bahasa Indonesia</option></select>
     </div>
     <div class="btn-row"><button class="btn blue grow" id="btnApplySettings" type="button">Terapkan</button><button class="btn" type="button" data-close>Tutup</button></div>
   </div>
@@ -713,8 +769,10 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
-var state={step:1,type:"preview",lang:"id",style:"presenter",mode:"single",
-  edgeVoice:"id-ID-ArdiNeural",edgeVoiceByLang:{id:"id-ID-ArdiNeural",en:"en-US-GuyNeural"},
+var state={step:1,type:"preview",lang:"en",style:"presenter",mode:"single",
+  voiceProvider:"backup",backupGender:"pria",
+  edgeVoice:"en-US-GuyNeural",edgeVoiceByLang:{id:"id-ID-ArdiNeural",en:"en-US-GuyNeural"},
+  checked:{},queueRunning:false,queueStop:false,queueResults:null,
   voiceMode:"edge",deviceVoices:[],deviceVoiceKey:"",deviceVoiceByLang:{},pendingDeviceVoice:null,
   speechToken:0,speechPaused:false,ttsCache:null,scriptKey:"",
   uploadedLogos:{home:null,away:null,comp:null},uploadedVoice:null,uploadedMusic:null,
@@ -874,7 +932,7 @@ function loadMatches(){
       return (+a.matchTime_t||0)-(+b.matchTime_t||0);
     });
     renderMatches();
-    $("apiStatus").textContent=state.matches.length+" pertandingan termuat untuk "+date+". Indonesia Liga 1 tampil paling atas, laga yang sedang berjalan berikutnya. Klik satu pertandingan untuk memilihnya.";
+    $("apiStatus").textContent=state.matches.length+" pertandingan termuat untuk "+date+". Centang beberapa pertandingan untuk multi video, atau klik satu untuk pratinjau.";
   }).catch(function(e){
     state.matches=[];renderMatches();
     $("apiStatus").className="status-line err";
@@ -902,18 +960,59 @@ function renderMatches(){
   box.innerHTML=shown.map(function(m,i){
     var p=m.matchTime_t?partsFromInstant(+m.matchTime_t):null;
     var sel=state.selected&&String(state.selected.matchId)===String(m.matchId);
-    return '<button type="button" class="match-item" role="option" aria-pressed="'+!!sel+'" data-idx="'+state.matches.indexOf(m)+'">'+
+    var chk=!!state.checked[matchKey(m)];
+    return '<div class="match-item'+(chk?" checked":"")+'" data-idx="'+state.matches.indexOf(m)+'">'+
+      '<label class="match-check" title="Centang untuk multi video"><input type="checkbox" data-check="'+state.matches.indexOf(m)+'"'+(chk?" checked":"")+' aria-label="Pilih '+esc(m.homeName)+" vs "+esc(m.awayName)+' untuk multi video"></label>'+
+      '<button type="button" class="match-main" role="option" aria-pressed="'+!!sel+'" data-main="'+state.matches.indexOf(m)+'">'+
       '<span class="when"><b>'+(p?pad(p.hh)+":"+pad(p.mm):"--:--")+'</b><span>WIB</span></span>'+
       '<span class="match-logos">'+logoBadgeHTML(m.homeName,m.homeLogoUrl||m.homeLogo,"logo-sm")+logoBadgeHTML(m.awayName,m.awayLogoUrl||m.awayLogo,"logo-sm")+'</span>'+
       '<span class="teams"><b>'+esc(m.homeName)+" vs "+esc(m.awayName)+"</b><span>"+esc(m.leagueEn||"")+(p?" • "+DAYS_ID[p.wd]+", "+p.d+" "+MON_ID_S[p.m-1]:"")+"</span></span>"+
-      statusBadge(m)+"</button>";
+      statusBadge(m)+"</button></div>";
   }).join("")+(list.length>80?'<p class="status-line">Menampilkan 80 dari '+list.length+' pertandingan. Gunakan pencarian nama tim atau liga untuk mempersempit.</p>':"");
   attachLogoImgs(box);
-  Array.prototype.forEach.call(box.querySelectorAll(".match-item"),function(el){
-    el.addEventListener("click",function(){selectMatch(state.matches[+el.dataset.idx])});
+  Array.prototype.forEach.call(box.querySelectorAll("[data-main]"),function(el){
+    el.addEventListener("click",function(){selectMatch(state.matches[+el.dataset.main])});
   });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-check]"),function(el){
+    el.addEventListener("change",function(){
+      var m=state.matches[+el.dataset.check];
+      if(!m)return;
+      if(el.checked)state.checked[matchKey(m)]=m;else delete state.checked[matchKey(m)];
+      var row=el.closest(".match-item");if(row)row.classList.toggle("checked",el.checked);
+      updateCheckedUI();
+    });
+  });
+  updateCheckedUI();
 }
-function selectMatch(m){
+function matchKey(m){return String(m.matchId||((m.homeName||"")+"|"+(m.awayName||"")+"|"+(m.matchTime_t||"")))}
+function checkedMatches(){
+  return Object.keys(state.checked).map(function(k){return state.checked[k]})
+    .sort(function(a,b){return (+a.matchTime_t||0)-(+b.matchTime_t||0)});
+}
+function updateCheckedUI(){
+  var list=checkedMatches(),n=list.length;
+  var cc=$("checkedCount");
+  if(cc)cc.textContent=n?n+" pertandingan dicentang untuk multi video":"0 pertandingan dicentang";
+  var go=$("btnGoQueue");if(go)go.disabled=!n||state.queueRunning;
+  var hint=$("queueHint"),ql=$("queueList"),btn=$("btnMakeAll"),qs=$("queueStatus");
+  if(!hint||!ql||!btn)return;
+  if(!n){
+    hint.textContent="Belum ada pertandingan dicentang. Centang beberapa pertandingan di langkah Ide, lalu kembali ke sini dan tekan Buat Semua Video. Video dibuat satu per satu otomatis: naskah → suara → render → simpan ke galeri beserta paket uploadnya.";
+    ql.innerHTML="";btn.disabled=true;btn.textContent="▶ Buat Semua Video";
+    if(qs&&!state.queueRunning)qs.textContent="Antrean kosong.";
+    return;
+  }
+  var est=Math.max(1,Math.round(n*(+$("durationSel").value+25)/60));
+  hint.textContent=n+" video akan dibuat berurutan dengan gaya, format, background, musik, subtitle, dan suara yang sama seperti pilihan di halaman ini. Perkiraan total ±"+est+" menit (render berjalan real-time mengikuti durasi suara). Jangan pindah tab selama antrean berjalan; satu video gagal tidak menghentikan antrean.";
+  ql.innerHTML=list.map(function(m,i){
+    var st=state.queueResults&&state.queueResults[matchKey(m)];
+    return '<span class="'+(st?st:"")+'">'+(i+1)+". "+esc(m.homeName)+" vs "+esc(m.awayName)+(st==="done"?" ✓":st==="fail"?" ✗":st==="now"?" …":"")+"</span>";
+  }).join("");
+  btn.disabled=state.queueRunning;
+  btn.textContent="▶ Buat Semua Video ("+n+")";
+  if(qs&&!state.queueRunning)qs.textContent="Siap membuat "+n+" video. Tekan Buat Semua Video untuk memulai antrean.";
+}
+function selectMatch(m,silent){
   if(!m)return;
   state.selected=m;state.vImageKey="";state.vLogoPromise=null;
   $("homeTeam").value=m.homeName||"";
@@ -921,10 +1020,11 @@ function selectMatch(m){
   $("leagueName").value=m.leagueEn||"";
   if(m.matchTime_t)$("kickoffInput").value=inputFromParts(partsFromInstant(+m.matchTime_t));
   if(+m.state===-1){$("homeScore").value=m.homeScore||0;$("awayScore").value=m.awayScore||0;setType("hasil")}
-  else{$("homeScore").value="";$("awayScore").value=""}
+  else{$("homeScore").value="";$("awayScore").value="";if(state.type==="hasil")setType("preview")}
+  state.scriptKey="";
   loadVideoLogos();
   renderMatches();updateSelected();updateUploadTime();
-  toast("Terpilih: "+m.homeName+" vs "+m.awayName);
+  if(!silent)toast("Terpilih: "+m.homeName+" vs "+m.awayName);
 }
 function updateSelected(){
   var d=matchData();
@@ -1106,8 +1206,12 @@ function writeScript(){
   toast("Naskah selesai ditulis. Silakan diedit bila perlu.");
 }
 
-/* ---------- suara: Edge TTS neural + cadangan perangkat ---------- */
-var APP_VERSION="v28-3";
+/* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
+var APP_VERSION="v28-4";
+var MAIN_VOICES=[
+  {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Suara utama pria English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."},
+  {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Suara utama wanita English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."}
+];
 var EDGE_VOICES=[
   {id:"id-ID-ArdiNeural",label:"Ardi — Pria Indonesia",lang:"id-ID",gender:"pria",backupVoice:"en_us_006",desc:"Suara neural Indonesia, tegas dan natural."},
   {id:"id-ID-GadisNeural",label:"Gadis — Wanita Indonesia",lang:"id-ID",gender:"wanita",backupVoice:"en_us_001",desc:"Suara neural Indonesia, jernih dan ramah."},
@@ -1117,48 +1221,34 @@ var EDGE_VOICES=[
   {id:"en-GB-SoniaNeural",label:"Sonia — Female English UK",lang:"en-GB",gender:"wanita",backupVoice:"en_us_001",desc:"Natural British English female voice."}
 ];
 function backupVoiceLabel(cfg){
-  if(!cfg)return "suara cadangan online";
-  return "suara cadangan online "+cfg.gender+" (pengganti "+cfg.label+")";
+  if(!cfg)return "suara utama online";
+  if(cfg.provider==="backup")return cfg.label+" (suara utama "+cfg.backupVoice+")";
+  return "suara utama "+cfg.gender+" (pengganti "+cfg.label+")";
 }
 function backupVoiceNote(cfg){
-  return "Aksennya mungkin tidak se-Indonesia "+(cfg?cfg.label.split(" — ")[0]:"suara utama")+
-    ", dan slider kecepatan/nada tidak berlaku di suara cadangan.";
+  if(cfg&&cfg.provider==="backup")return "Suara utama English untuk target global.";
+  return "Aksennya English (target global), dan slider kecepatan/nada tidak berlaku di suara utama.";
 }
 function edgeVoiceCfg(id){return EDGE_VOICES.filter(function(v){return v.id===(id||state.edgeVoice)})[0]||null}
-function voiceLabel(cfg){return cfg?cfg.label+" ("+cfg.id+")":"suara tidak dikenal"}
-function renderEdgeVoices(){
-  $("edgeVoiceGrid").innerHTML=EDGE_VOICES.map(function(v){
-    return '<button class="type-card" type="button" data-edgevoice="'+v.id+'" aria-pressed="'+(v.id===state.edgeVoice&&state.voiceMode==="edge")+'"><b>'+esc(v.label)+"</b><span>"+esc(v.desc)+"</span><span class=\"rec-badge\">"+v.id+"</span></button>";
-  }).join("");
-  Array.prototype.forEach.call($("edgeVoiceGrid").querySelectorAll("[data-edgevoice]"),function(el){
-    el.addEventListener("click",function(){setEdgeVoice(el.dataset.edgevoice);toast("Suara: "+edgeVoiceCfg().label)});
-  });
-  var sel=$("videoVoiceSel");
-  if(sel&&!sel.options.length){
-    sel.innerHTML=EDGE_VOICES.map(function(v){return '<option value="'+v.id+'">'+esc(v.label)+"</option>"}).join("");
-  }
-  if(sel)sel.value=state.edgeVoice;
-  updateVoiceStatusLine();
+function voiceCfgById(id){
+  return MAIN_VOICES.filter(function(v){return v.id===id})[0]||edgeVoiceCfg(id);
 }
-function updateVoiceStatusLine(){
-  var cfg=edgeVoiceCfg();
-  var el=$("voiceNow");
-  if(el)el.textContent=state.voiceMode==="device"
-    ?"Pratinjau memakai suara perangkat cadangan (bukan suara pilihan). Video tetap memakai suara pilihan "+voiceLabel(cfg)+" yang masuk ke file."
-    :"Suara terpilih: "+voiceLabel(cfg)+". Suara ini yang masuk ke file video. Bila suara utama gagal, otomatis diganti "+backupVoiceLabel(cfg)+".";
-  var vs=$("videoVoiceStatus");
-  if(vs)vs.textContent=state.uploadedVoice
-    ?"Suara: terpasang dari file Anda ("+state.uploadedVoice.name+") dan masuk ke file video."
-    :"Suara: "+voiceLabel(cfg)+" dibuat otomatis dan masuk ke file video. Bila gagal, otomatis memakai "+backupVoiceLabel(cfg)+". Durasi video mengikuti suara.";
+function currentVoiceId(){
+  return state.voiceProvider==="backup"
+    ?(state.backupGender==="wanita"?"backup-en_us_001":"backup-en_us_006")
+    :state.edgeVoice;
 }
-function setEdgeVoice(id){
-  var cfg=edgeVoiceCfg(id);
-  if(!cfg)return;
-  var changed=state.edgeVoice!==id;
-  state.edgeVoice=id;state.voiceMode="edge";
-  state.edgeVoiceByLang[cfg.lang.slice(0,2)]=id;
+function currentVoiceCfg(){return voiceCfgById(currentVoiceId())}
+function voiceLabel(cfg){
+  if(!cfg)return "suara tidak dikenal";
+  return cfg.provider==="backup"?cfg.label+" (suara utama "+cfg.backupVoice+")":cfg.label+" ("+cfg.id+")";
+}
+function setVoiceChoice(id){
+  var cfg=voiceCfgById(id);if(!cfg)return;
+  var changed=currentVoiceId()!==id;
+  if(cfg.provider==="backup"){state.voiceProvider="backup";state.backupGender=cfg.gender;state.voiceMode="edge"}
+  else{state.voiceProvider="edge";state.edgeVoice=id;state.voiceMode="edge";state.edgeVoiceByLang[cfg.lang.slice(0,2)]=id}
   if(changed){
-    /* ganti voice = audio lama tidak boleh terpakai lagi */
     if(state.ttsCache&&state.ttsCache.url)URL.revokeObjectURL(state.ttsCache.url);
     state.ttsCache=null;
     if(typeof stopNarration==="function")stopNarration();
@@ -1166,6 +1256,49 @@ function setEdgeVoice(id){
   renderEdgeVoices();
   if(typeof renderDeviceVoices==="function"&&state.deviceVoices.length)renderDeviceVoices();
 }
+function renderEdgeVoices(){
+  var cur=currentVoiceId();
+  var main=$("mainVoiceGrid");
+  if(main){
+    main.innerHTML=MAIN_VOICES.map(function(v){
+      return '<button class="type-card" type="button" data-voicechoice="'+v.id+'" aria-pressed="'+(v.id===cur&&state.voiceMode!=="device")+'"><b>'+esc(v.label)+'</b><span>'+esc(v.desc)+'</span><span class="rec-badge">Suara utama • '+v.backupVoice+"</span></button>";
+    }).join("");
+    Array.prototype.forEach.call(main.querySelectorAll("[data-voicechoice]"),function(el){
+      el.addEventListener("click",function(){setVoiceChoice(el.dataset.voicechoice);toast("Suara: "+currentVoiceCfg().label)});
+    });
+  }
+  $("edgeVoiceGrid").innerHTML=EDGE_VOICES.map(function(v){
+    return '<button class="type-card" type="button" data-edgevoice="'+v.id+'" aria-pressed="'+(v.id===cur&&state.voiceMode!=="device")+'"><b>'+esc(v.label)+"</b><span>"+esc(v.desc)+'</span><span class="rec-badge">'+v.id+"</span></button>";
+  }).join("");
+  Array.prototype.forEach.call($("edgeVoiceGrid").querySelectorAll("[data-edgevoice]"),function(el){
+    el.addEventListener("click",function(){setVoiceChoice(el.dataset.edgevoice);toast("Suara tambahan: "+currentVoiceCfg().label)});
+  });
+  var sel=$("videoVoiceSel");
+  if(sel&&!sel.options.length){
+    sel.innerHTML='<optgroup label="Suara utama (disarankan)">'+
+      MAIN_VOICES.map(function(v){return '<option value="'+v.id+'">'+esc(v.label)+" — suara utama</option>"}).join("")+"</optgroup>"+
+      '<optgroup label="Suara tambahan (Edge TTS)">'+
+      EDGE_VOICES.map(function(v){return '<option value="'+v.id+'">'+esc(v.label)+"</option>"}).join("")+"</optgroup>";
+  }
+  if(sel)sel.value=cur;
+  updateVoiceStatusLine();
+}
+function updateVoiceStatusLine(){
+  var cfg=currentVoiceCfg();
+  var el=$("voiceNow");
+  if(el)el.textContent=state.voiceMode==="device"
+    ?"Pratinjau memakai suara perangkat cadangan (bukan suara pilihan). Video tetap memakai suara pilihan "+voiceLabel(cfg)+" yang masuk ke file."
+    :(cfg.provider==="backup"
+      ?"Suara terpilih: "+voiceLabel(cfg)+". Langsung dipakai sebagai jalur pertama dan masuk ke file video."
+      :"Suara tambahan terpilih: "+voiceLabel(cfg)+". Bila layanan ini gagal, otomatis diganti "+backupVoiceLabel(cfg)+" agar video tetap bersuara.");
+  var vs=$("videoVoiceStatus");
+  if(vs)vs.textContent=state.uploadedVoice
+    ?"Suara: terpasang dari file Anda ("+state.uploadedVoice.name+") untuk video tunggal dan masuk ke file video. Antrean multi video memakai suara otomatis pilihan di atas."
+    :(cfg.provider==="backup"
+      ?"Suara: "+voiceLabel(cfg)+" dibuat otomatis sebagai jalur pertama dan masuk ke file video. Durasi video mengikuti suara."
+      :"Suara tambahan: "+voiceLabel(cfg)+" dibuat otomatis; bila gagal, otomatis memakai "+backupVoiceLabel(cfg)+". Durasi video mengikuti suara.");
+}
+function setEdgeVoice(id){setVoiceChoice(id)}
 
 /* angka -> kata agar dibacakan wajar */
 var NUM_ID=["nol","satu","dua","tiga","empat","lima","enam","tujuh","delapan","sembilan","sepuluh","sebelas"];
@@ -1543,7 +1676,7 @@ function edgeSynthesize(text,lang,onProgress,voiceId){
   }
   return next();
 }
-/* ---------- suara cadangan online (otomatis bila suara utama gagal) ----------
+/* ---------- suara utama online pria/wanita (jalur pertama) ----------
    POST https://ottsy.weilbyte.dev/api/generation {"text","voice"} ->
    {"success":true,"data":"<base64 MP3>"}, CORS *, teruji 2026-12-28:
    en_us_006 (pria) & en_us_001 (wanita) sukses untuk teks Indonesia.
@@ -1595,12 +1728,12 @@ function backupChunkOnce(chunk,backupVoice){
     });
   }).catch(function(e){
     if(timer)clearTimeout(timer);
-    if(e&&e.name==="AbortError")throw new Error("timeout 40 detik ke layanan suara cadangan");
+    if(e&&e.name==="AbortError")throw new Error("timeout 40 detik ke layanan suara utama");
     throw e;
   });
 }
 function backupSynthesize(text,lang,onProgress,voiceId){
-  var cfg=edgeVoiceCfg(voiceId);
+  var cfg=voiceCfgById(voiceId);
   if(!cfg)return Promise.reject(new Error("voice tidak dikenal: "+voiceId));
   var chunks=backupChunks(text,lang);
   if(!chunks.length)return Promise.reject(new Error("naskah kosong"));
@@ -1627,11 +1760,19 @@ function backupSynthesize(text,lang,onProgress,voiceId){
     return {blob:new Blob(blobs,{type:"audio/mpeg"}),parts:blobs};
   });
 }
-/* Rantai suara: Edge TTS dulu; gagal -> OTOMATIS suara cadangan online
-   segender, tanpa pengguna menekan apa pun. Hasil jujur dilabeli. */
+/* Rantai suara v28-4: suara utama pria/wanita LANGSUNG dipakai sebagai
+   jalur pertama (terbukti jalan). Suara tambahan Edge TTS hanya bila dipilih
+   sendiri; bila gagal, otomatis kembali ke suara utama segender. */
 function synthesizeVoice(text,lang,onProgress,voiceId,onFallback){
-  var cfg=edgeVoiceCfg(voiceId);
+  var cfg=voiceCfgById(voiceId);
   if(!cfg)return Promise.reject(new Error("voice tidak dikenal: "+voiceId));
+  if(cfg.provider==="backup"){
+    return backupSynthesize(text,lang,onProgress,voiceId).then(function(res){
+      return {blob:res.blob,parts:res.parts,source:"backup",label:voiceLabel(cfg),edgeError:""};
+    }).catch(function(e){
+      throw new Error("Suara utama "+cfg.gender+" gagal dibuat: "+(e&&e.message?e.message:String(e)));
+    });
+  }
   return edgeSynthesize(text,lang,function(i,n,retry){
     if(onProgress)onProgress(i,n,retry,"edge");
   },voiceId).then(function(blob){
@@ -1643,19 +1784,19 @@ function synthesizeVoice(text,lang,onProgress,voiceId,onFallback){
       return {blob:res.blob,parts:res.parts,source:"backup",
         label:backupVoiceLabel(cfg),edgeError:detail};
     }).catch(function(backupErr){
-      throw new Error("Suara utama gagal: "+detail+
-        " | Suara cadangan online ("+cfg.gender+") juga gagal: "+
+      throw new Error("Suara tambahan gagal: "+detail+
+        " | Suara utama ("+cfg.gender+") juga gagal: "+
         (backupErr&&backupErr.message?backupErr.message:String(backupErr)));
     });
   });
 }
 function narrationBlob(onProgress,voiceId,onFallback){
   if(!ensureScript())return Promise.reject(new Error("naskah belum ada"));
-  var chosenVoiceId=voiceId||state.edgeVoice;
+  var chosenVoiceId=voiceId||currentVoiceId();
   var text=$("scriptText").value;
   var key=chosenVoiceId+"|"+state.lang+"|"+$("rateRange").value+"|"+$("pitchRange").value+"|"+hash(text);
   if(state.ttsCache&&state.ttsCache.key===key&&state.ttsCache.voiceId===chosenVoiceId){
-    if(state.ttsCache.source==="backup"&&onFallback)onFallback(state.ttsCache.edgeError,edgeVoiceCfg(chosenVoiceId));
+    if(state.ttsCache.source==="backup"&&state.ttsCache.edgeError&&onFallback)onFallback(state.ttsCache.edgeError,voiceCfgById(chosenVoiceId));
     return Promise.resolve(state.ttsCache);
   }
   return synthesizeVoice(text,state.lang,onProgress,chosenVoiceId,onFallback).then(function(res){
@@ -1729,7 +1870,7 @@ function sampleText(lang,cfg){
     :"Halo, saya "+name+". Ini contoh suara saya. Pertandingan seru dimulai pukul 19.00 WIB, dan prediksi skornya saya simpan untuk akhir video.";
 }
 function testVoice(){
-  var cfg=edgeVoiceCfg(),lang=cfg.lang.slice(0,2);
+  var cfg=currentVoiceCfg(),lang=cfg.provider==="backup"?"en":cfg.lang.slice(0,2);
   if(state.voiceMode==="device"){
     speakDevice(sampleText(lang,cfg),"Tes suara perangkat cadangan",
       "Mode suara perangkat cadangan aktif, jadi ini bukan suara pilihan "+voiceLabel(cfg)+". Klik kartu "+cfg.label+" untuk kembali ke suara pilihan. ");
@@ -1738,21 +1879,21 @@ function testVoice(){
   $("voiceStatus").textContent="Membuat suara "+voiceLabel(cfg)+"…";
   synthesizeVoice(sampleText(lang,cfg),lang,function(i,n,retry,phase){
     $("voiceStatus").textContent=phase==="backup"
-      ?"Suara utama gagal, memakai "+backupVoiceLabel(cfg)+"… (potongan "+i+"/"+n+")"+(retry?" — percobaan ulang":"")
+      ?(cfg.provider==="backup"?"Membuat suara "+voiceLabel(cfg)+"… (potongan "+i+"/"+n+")":"Suara tambahan gagal, memakai "+backupVoiceLabel(cfg)+"… (potongan "+i+"/"+n+")")+(retry?" — percobaan ulang":"")
       :"Membuat suara "+voiceLabel(cfg)+" (potongan "+i+"/"+n+")"+(retry?" — percobaan ulang "+retry+" dengan token segar":"")+"…";
   },cfg.id,function(detail){
-    $("voiceStatus").textContent="Suara utama gagal, memakai "+backupVoiceLabel(cfg)+"… "+backupVoiceNote(cfg)+" Detail teknis suara utama: "+detail;
+    $("voiceStatus").textContent="Suara tambahan gagal, memakai "+backupVoiceLabel(cfg)+"… "+backupVoiceNote(cfg)+" Detail teknis: "+detail;
   }).then(function(res){
     var url=URL.createObjectURL(res.blob);
     return playEdgeAudio(url,"Tes suara",cfg,null,res.label).then(function(){setTimeout(function(){URL.revokeObjectURL(url)},60000)});
   }).catch(function(e){
     speakDevice(sampleText(lang,cfg),"Tes suara perangkat cadangan",
-      "Suara utama dan suara cadangan online gagal dibuat ("+(e&&e.message?e.message:e)+"). Yang terdengar sekarang suara perangkat cadangan, bukan suara pilihan "+cfg.label+", jadi semua pilihan bisa terdengar sama. ");
+      "Suara online gagal dibuat ("+(e&&e.message?e.message:e)+"). Yang terdengar sekarang suara perangkat cadangan, bukan suara pilihan "+cfg.label+". ");
   });
 }
 function playNarration(){
   if(!ensureScript()){toast("Pilih pertandingan dulu ya.");gotoStep(1);return}
-  var cfg=edgeVoiceCfg();
+  var cfg=currentVoiceCfg();
   if(state.voiceMode==="device"){
     speakDevice($("scriptText").value,"Narasi suara perangkat cadangan",
       "Mode suara perangkat cadangan aktif, jadi ini bukan suara pilihan "+voiceLabel(cfg)+". Klik kartu "+cfg.label+" untuk kembali ke suara pilihan. ");
@@ -1761,15 +1902,15 @@ function playNarration(){
   $("voiceStatus").textContent="Membuat suara "+voiceLabel(cfg)+"…";
   narrationBlob(function(i,n,retry,phase){
     $("voiceStatus").textContent=phase==="backup"
-      ?"Suara utama gagal, memakai "+backupVoiceLabel(cfg)+"… (potongan "+i+"/"+n+")"+(retry?" — percobaan ulang":"")
+      ?(cfg.provider==="backup"?"Membuat suara "+voiceLabel(cfg)+"… (potongan "+i+"/"+n+")":"Suara tambahan gagal, memakai "+backupVoiceLabel(cfg)+"… (potongan "+i+"/"+n+")")+(retry?" — percobaan ulang":"")
       :"Membuat suara "+voiceLabel(cfg)+" (potongan "+i+"/"+n+")"+(retry?" — percobaan ulang "+retry+" dengan token segar":"")+"…";
   },cfg.id,function(detail){
-    $("voiceStatus").textContent="Suara utama gagal, memakai "+backupVoiceLabel(cfg)+"… "+backupVoiceNote(cfg)+" Detail teknis suara utama: "+detail;
+    $("voiceStatus").textContent="Suara tambahan gagal, memakai "+backupVoiceLabel(cfg)+"… "+backupVoiceNote(cfg)+" Detail teknis: "+detail;
   }).then(function(cache){
     return playEdgeAudio(cache.url,"Narasi",cfg,null,cache.label);
   }).catch(function(e){
     speakDevice($("scriptText").value,"Narasi suara perangkat cadangan",
-      "Suara utama dan suara cadangan online gagal dibuat ("+(e&&e.message?e.message:e)+"). Yang terdengar sekarang suara perangkat cadangan, bukan suara pilihan "+cfg.label+", jadi semua pilihan bisa terdengar sama. Untuk video, coba lagi atau pakai suara sendiri di Pengaturan lanjutan langkah 5. ");
+      "Suara online gagal dibuat ("+(e&&e.message?e.message:e)+"). Yang terdengar sekarang suara perangkat cadangan, bukan suara pilihan "+cfg.label+". Untuk video, coba lagi atau pakai suara sendiri di Pengaturan lanjutan langkah 5. ");
   });
 }
 
@@ -1891,9 +2032,9 @@ function speakDevice(text,label,notice){
 
 /* ---------- paket upload ---------- */
 function hashtagify(name){return "#"+String(name).replace(/[^A-Za-z0-9 ]/g,"").split(/\s+/).filter(Boolean).map(function(w){return w.charAt(0).toUpperCase()+w.slice(1)}).join("")}
-function buildPackage(){
+function buildPackageData(){
   var d=matchData();
-  if(!d.home||!d.away){toast("Pilih pertandingan atau isi nama kedua tim dulu ya.");gotoStep(1);return}
+  if(!d.home||!d.away)return null;
   var lang=state.lang,brand=BRANDS[$("brandSel").value];
   var home=spokenTeam(d.home),away=spokenTeam(d.away),league=cleanLeague(d.league,lang);
   var when=whenText(d.parts,lang),ds=dateShort(d.parts,lang),tw=timeWib(d.parts);
@@ -1918,45 +2059,74 @@ function buildPackage(){
       home+" vs "+away+" Preview, "+league+" "+ds+" at "+tw.replace(" WIB","")+" WIB",
       home+" Face "+away+" in the "+league+", Who Wins? Prediction at the End"];
   }
-  state.pkgTitles=titles;
-  $("altTitles").innerHTML=titles.map(function(t,i){
+  var script=$("scriptText").value.replace(/===.*?===/g," ").replace(/\s+/g," ").trim();
+  var intro=script?(script.match(/[^.!?]+[.!?]+/g)||[]).slice(0,2).join(" ").trim():"";
+  var tags=lang==="en"
+    ?[home+" vs "+away,home,away,league,"football fixtures","live score","score prediction",brand.short,
+      "football","soccer","match preview",home+" "+away].join(", ")
+    :[home+" vs "+away,home,away,league,"jadwal bola","skor langsung","prediksi skor",brand.short,
+      "sepak bola","football","livescore",home+" "+away].join(", ");
+  var hashtags=lang==="en"
+    ?[hashtagify(league),hashtagify(home),hashtagify(away),brand.tag,"#Football","#MatchPreview"].join(" ")
+    :[hashtagify(league),hashtagify(home),hashtagify(away),brand.tag,"#SepakBola","#JadwalBola"].join(" ");
+  var desc,fb,ig,x,yt;
+  if(lang==="id"){
+    desc=(intro?intro+"\n\n":"")+
+      "Pertandingan "+home+" melawan "+away+" di "+league+" digelar "+when+".\n\n"+
+      "Di video ini kita bahas jadwal, kunci pertandingan, dan prediksi skor yang sengaja disimpan sampai akhir. Tulis prediksi Anda di kolom komentar.\n\n"+
+      "Pantau jadwal, skor langsung, dan hasil pertandingan lainnya di "+brand.name+": "+brand.url+"\n\n"+
+      hashtags+"\n\nKonten preview dan diskusi sepak bola, bukan siaran pertandingan.";
+    fb=home+" vs "+away+" di "+league+", "+when+".\n\nSiapa yang Anda jagokan? Prediksi saya ada di akhir video, tulis skor versi Anda di komentar ya.\n\nJadwal dan skor langsung: "+brand.url+"\n"+hashtags;
+    ig=home+" vs "+away+"\n"+league+" • "+ds+" • "+tw+"\n\nPrediksi skor saya simpan sampai akhir video. Anda jagokan siapa?\n\n"+hashtags;
+    x=(home+" vs "+away+" | "+league+", "+ds+" "+tw+". Siapa yang menang? Prediksi saya di akhir video. "+brand.tag+" "+hashtagify(home)).slice(0,280);
+    yt="Prediksi skor Anda untuk "+home+" vs "+away+" berapa? Tulis di komentar, prediksi saya ada di akhir video. Jadwal dan skor langsung di "+brand.name+": "+brand.url;
+  }else{
+    desc=(intro?intro+"\n\n":"")+
+      home+" take on "+away+" in the "+league+" "+when+".\n\n"+
+      "In this video we look at the fixture, the key battles, and a score prediction saved until the very end. Share your prediction in the comments.\n\n"+
+      "Follow fixtures, live scores, and results on "+brand.name+": "+brand.url+"\n\n"+
+      hashtags+"\n\nFootball preview and discussion content, not a match broadcast.";
+    fb=home+" vs "+away+" in the "+league+", "+when+".\n\nWho are you backing? My prediction is at the end of the video, drop your score in the comments.\n\nFixtures and live scores: "+brand.url+"\n"+hashtags;
+    ig=home+" vs "+away+"\n"+league+" • "+ds+" • "+tw+"\n\nMy score prediction is saved until the end. Who are you backing?\n\n"+hashtags;
+    x=(home+" vs "+away+" | "+league+", "+ds+" "+tw+". Who wins? My prediction is at the end of the video. "+brand.tag+" "+hashtagify(home)).slice(0,280);
+    yt="What is your score prediction for "+home+" vs "+away+"? Tell us in the comments, mine is at the end of the video. Fixtures and live scores on "+brand.name+": "+brand.url;
+  }
+  var up=d.parts?uploadParts(d.parts):null;
+  return{
+    lang:lang,title:titles[0],titles:titles,desc:desc,tags:tags,hashtag:hashtags,
+    fb:fb,ig:ig,x:x,yt:yt,
+    uploadClock:up?pad(up.hh)+":"+pad(up.mm):"--:--",
+    uploadDate:up?(lang==="en"
+      ?DAYS_EN[up.wd]+", "+dateShort(up,"en")+" WIB (kick-off "+tw+")"
+      :DAYS_ID[up.wd]+", "+dateShort(up,"id")+" WIB (kick-off "+tw+")"):"",
+    kickoff:tw
+  };
+}
+function packageAllText(pkg){
+  if(!pkg)return "";
+  return "TITLE:\n"+pkg.title+"\n\nDESCRIPTION:\n"+pkg.desc+
+    "\n\nTAGS:\n"+pkg.tags+"\n\nHASHTAGS:\n"+pkg.hashtag+
+    "\n\nFACEBOOK CAPTION:\n"+pkg.fb+"\n\nINSTAGRAM CAPTION:\n"+pkg.ig+
+    "\n\nX CAPTION:\n"+pkg.x+"\n\nYOUTUBE COMMENT:\n"+pkg.yt+
+    "\n\nUPLOAD TIME: "+pkg.uploadClock+" WIB"+(pkg.uploadDate?" ("+pkg.uploadDate+")":"");
+}
+function buildPackage(){
+  var pkg=buildPackageData();
+  if(!pkg){toast("Pilih pertandingan atau isi nama kedua tim dulu ya.");gotoStep(1);return}
+  state.pkgTitles=pkg.titles;
+  $("altTitles").innerHTML=pkg.titles.map(function(t,i){
     return '<button type="button" class="alt-title" data-t="'+i+'">'+esc(t)+"<small>"+t.length+" karakter"+(i===0?" • rekomendasi":"")+"</small></button>";
   }).join("");
   Array.prototype.forEach.call($("altTitles").querySelectorAll(".alt-title"),function(el){
     el.addEventListener("click",function(){$("pkgTitle").value=state.pkgTitles[+el.dataset.t];titleCount()});
   });
-  $("pkgTitle").value=titles[0];titleCount();
-  var script=$("scriptText").value.replace(/===.*?===/g," ").replace(/\s+/g," ").trim();
-  var intro=script?(script.match(/[^.!?]+[.!?]+/g)||[]).slice(0,2).join(" ").trim():"";
-  var tags=[home+" vs "+away,home,away,league,"jadwal bola","skor langsung","prediksi skor",brand.short,
-            "sepak bola","football","livescore",home+" "+away].join(", ");
-  var hashtags=[hashtagify(league.replace(/^(Liga|Premier|Serie|La|Bundesliga)/,"$1")),hashtagify(home),hashtagify(away),brand.tag,"#SepakBola","#JadwalBola"].join(" ");
-  if(lang==="en")hashtags=[hashtagify(league),hashtagify(home),hashtagify(away),brand.tag,"#Football","#MatchPreview"].join(" ");
-  $("pkgTags").value=tags;
-  $("pkgHashtag").value=hashtags;
-  if(lang==="id"){
-    $("pkgDesc").value=(intro?intro+"\n\n":"")+
-      "Pertandingan "+home+" melawan "+away+" di "+league+" digelar "+when+".\n\n"+
-      "Di video ini kita bahas jadwal, kunci pertandingan, dan prediksi skor yang sengaja disimpan sampai akhir. Tulis prediksi Anda di kolom komentar.\n\n"+
-      "Pantau jadwal, skor langsung, dan hasil pertandingan lainnya di "+brand.name+": "+brand.url+"\n\n"+
-      hashtags+"\n\nKonten preview dan diskusi sepak bola, bukan siaran pertandingan.";
-    $("capFb").value=home+" vs "+away+" di "+league+", "+when+".\n\nSiapa yang Anda jagokan? Prediksi saya ada di akhir video, tulis skor versi Anda di komentar ya.\n\nJadwal dan skor langsung: "+brand.url+"\n"+hashtags;
-    $("capIg").value=home+" vs "+away+"\n"+league+" • "+ds+" • "+tw+"\n\nPrediksi skor saya simpan sampai akhir video. Anda jagokan siapa?\n\n"+hashtags;
-    $("capX").value=(home+" vs "+away+" | "+league+", "+ds+" "+tw+". Siapa yang menang? Prediksi saya di akhir video. "+brand.tag+" "+hashtagify(home)).slice(0,280);
-    $("capYt").value="Prediksi skor Anda untuk "+home+" vs "+away+" berapa? Tulis di komentar, prediksi saya ada di akhir video. Jadwal dan skor langsung di "+brand.name+": "+brand.url;
-  }else{
-    $("pkgDesc").value=(intro?intro+"\n\n":"")+
-      home+" take on "+away+" in the "+league+" "+when+".\n\n"+
-      "In this video we look at the fixture, the key battles, and a score prediction saved until the very end. Share your prediction in the comments.\n\n"+
-      "Follow fixtures, live scores, and results on "+brand.name+": "+brand.url+"\n\n"+
-      hashtags+"\n\nFootball preview and discussion content, not a match broadcast.";
-    $("capFb").value=home+" vs "+away+" in the "+league+", "+when+".\n\nWho are you backing? My prediction is at the end of the video, drop your score in the comments.\n\nFixtures and live scores: "+brand.url+"\n"+hashtags;
-    $("capIg").value=home+" vs "+away+"\n"+league+" • "+ds+" • "+tw+"\n\nMy score prediction is saved until the end. Who are you backing?\n\n"+hashtags;
-    $("capX").value=(home+" vs "+away+" | "+league+", "+ds+" "+tw+". Who wins? My prediction is at the end of the video. "+brand.tag+" "+hashtagify(home)).slice(0,280);
-    $("capYt").value="What is your score prediction for "+home+" vs "+away+"? Tell us in the comments, mine is at the end of the video. Fixtures and live scores on "+brand.name+": "+brand.url;
-  }
+  $("pkgTitle").value=pkg.title;titleCount();
+  $("pkgDesc").value=pkg.desc;
+  $("pkgTags").value=pkg.tags;
+  $("pkgHashtag").value=pkg.hashtag;
+  $("capFb").value=pkg.fb;$("capIg").value=pkg.ig;$("capX").value=pkg.x;$("capYt").value=pkg.yt;
   xCount();updateUploadTime();
-  toast("Paket upload siap. Tinggal copy satu per satu.");
+  toast("Paket upload siap. Paket yang sama juga tersimpan di kartu video di galeri.");
 }
 function titleCount(){$("titleCount").textContent=$("pkgTitle").value.length+" karakter"}
 function xCount(){$("xCount").textContent=$("capX").value.length+"/280"}
@@ -1965,7 +2135,9 @@ function updateUploadTime(){
   if(!d.parts){$("uploadClock").textContent="--:--";$("uploadDate").textContent="Pilih pertandingan dulu di langkah Ide.";return}
   var up=uploadParts(d.parts);
   $("uploadClock").textContent=pad(up.hh)+":"+pad(up.mm);
-  $("uploadDate").textContent=DAYS_ID[up.wd]+", "+dateShort(up,"id")+" WIB (kick-off "+timeWib(d.parts)+")";
+  $("uploadDate").textContent=state.lang==="en"
+    ?DAYS_EN[up.wd]+", "+dateShort(up,"en")+" WIB (kick-off "+timeWib(d.parts)+")"
+    :DAYS_ID[up.wd]+", "+dateShort(up,"id")+" WIB (kick-off "+timeWib(d.parts)+")";
 }
 
 /* ---------- copy & unduh ---------- */
@@ -1984,7 +2156,7 @@ function copyText(text,label){
 
 /* ---------- output video (canvas + MediaRecorder) ---------- */
 /* ---------- logo: CDN API -> TheSportsDB -> badge inisial / upload sendiri ----------
-   Rantai logo asli (v28-3):
+   Rantai logo asli (v28-4):
    1) Logo CDN API pertandingan (fixLogoUrl, kedua host win007/titan007).
       CDN ini hanya mengizinkan domain tigoals/score808, jadi dari domain lain
       (mis. GitHub Pages) gambarnya ditolak — itu sebabnya dulu logo tidak muncul.
@@ -3246,7 +3418,7 @@ function playPreview(withNarration){
   state.vPlaying=true;
   playBgVideo();startPreviewMusic(dur);
   $("videoStatus").textContent=withNarration
-    ?"Membuat suara "+voiceLabel(edgeVoiceCfg())+" untuk preview. Suara yang sama ini masuk ke file video."
+    ?"Membuat suara "+voiceLabel(currentVoiceCfg())+" untuk preview. Suara yang sama ini masuk ke file video."
     :"Memutar preview animasi "+dur+" detik…";
   function frame(now){
     if(!state.vPlaying)return;
@@ -3283,62 +3455,150 @@ function fmtDur(sec){
 function fmtSize(bytes){
   return bytes>=1048576?(bytes/1048576).toFixed(1)+" MB":Math.max(1,Math.round(bytes/1024))+" KB";
 }
-function makeVoicedVideo(){
-  if(state.vRendering)return;
-  if(!ensureVideoReady())return;
+function queueStage(text){
+  if(state.queueRunning&&state.queueCtx){
+    $("queueStatus").textContent="Video "+state.queueCtx.idx+" dari "+state.queueCtx.total+" — "+state.queueCtx.name+": "+text;
+  }
+}
+function makeVoicedVideo(opts){
+  opts=opts||{};
+  if(state.vRendering)return Promise.reject(new Error("render lain sedang berjalan"));
+  if(!ensureVideoReady())return Promise.reject(new Error("pertandingan belum dipilih"));
   stopPreview(true);stopNarration();
   $("voiceFallbackRow").hidden=true;
   var td0=$("voiceTechDetail");if(td0){td0.hidden=true;td0.textContent=""}
   var btn=$("btnMakeVideo");btn.disabled=true;btn.textContent="Membuat suara…";
   $("renderBar").style.width="12%";
-  var chosenLabel,bufferPromise,cfg=edgeVoiceCfg();
+  var chosenLabel,bufferPromise,cfg=currentVoiceCfg();
   var logoPromise=waitLogos(5000);
-  if(state.uploadedVoice){
+  var useUploaded=state.uploadedVoice&&!opts.queue;
+  if(useUploaded){
     chosenLabel="suara sendiri ("+state.uploadedVoice.name+")";
-    $("videoStatus").textContent="Menyiapkan suara sendiri…";
+    $("videoStatus").textContent="Menyiapkan suara sendiri…";queueStage("menyiapkan suara sendiri…");
     bufferPromise=state.uploadedVoice.buffer
       ?Promise.resolve(state.uploadedVoice.buffer)
       :decodeAudio(state.uploadedVoice.arrayBuffer);
   }else{
     chosenLabel=voiceLabel(cfg);
-    $("videoStatus").textContent="Membuat suara "+chosenLabel+"…";
+    $("videoStatus").textContent="Membuat suara "+chosenLabel+"…";queueStage("membuat suara "+chosenLabel+"…");
     bufferPromise=narrationBlob(function(i,n,retry,phase){
       if(phase==="backup"){
-        $("videoStatus").textContent="Suara utama gagal, memakai "+backupVoiceLabel(cfg)+"… (potongan "+i+"/"+n+")"+(retry?" — percobaan ulang":"")+" Video tetap dibuat bersuara.";
+        $("videoStatus").textContent=(cfg.provider==="backup"
+          ?"Membuat suara "+voiceLabel(cfg)+"… (potongan "+i+"/"+n+")"
+          :"Suara tambahan gagal, memakai "+backupVoiceLabel(cfg)+"… (potongan "+i+"/"+n+")")+(retry?" — percobaan ulang":"")+" Video tetap dibuat bersuara.";
       }else{
         $("videoStatus").textContent="Membuat suara "+voiceLabel(cfg)+" (potongan "+i+"/"+n+")"+(retry?" — percobaan ulang "+retry+" dengan token segar":"")+"…";
       }
+      queueStage("membuat suara (potongan "+i+"/"+n+")…");
       $("renderBar").style.width=(8+Math.round(i/n*22))+"%";
+      if(state.queueRunning&&state.queueCtx)$("queueBar").style.width=Math.round(((state.queueCtx.idx-1)+0.3*(i/n))/state.queueCtx.total*100)+"%";
     },cfg.id,function(detail){
       chosenLabel=backupVoiceLabel(cfg);
-      $("videoStatus").textContent="Suara utama gagal, memakai "+backupVoiceLabel(cfg)+"… "+backupVoiceNote(cfg)+" Video tetap dibuat bersuara, tanpa perlu menekan apa pun lagi.";
+      $("videoStatus").textContent="Suara tambahan gagal, memakai "+backupVoiceLabel(cfg)+"… "+backupVoiceNote(cfg)+" Video tetap dibuat bersuara, tanpa perlu menekan apa pun lagi.";
       var td=$("voiceTechDetail");
-      if(td){td.hidden=false;td.textContent="Detail teknis kegagalan suara utama ("+APP_VERSION+"): "+detail}
+      if(td){td.hidden=false;td.textContent="Detail teknis kegagalan suara tambahan ("+APP_VERSION+"): "+detail}
     }).then(function(cache){
       chosenLabel=cache.label||chosenLabel;
-      if(cache.source==="backup"){
+      if(cache.source==="backup"&&cache.edgeError){
         var td=$("voiceTechDetail");
-        if(td&&cache.edgeError){td.hidden=false;td.textContent="Detail teknis kegagalan suara utama ("+APP_VERSION+"): "+cache.edgeError+" — video memakai "+cache.label+". "+backupVoiceNote(cfg)}
+        if(td){td.hidden=false;td.textContent="Detail teknis kegagalan suara tambahan ("+APP_VERSION+"): "+cache.edgeError+" — video memakai "+cache.label+". "+backupVoiceNote(cfg)}
       }
       return decodeVoiceParts(cache);
     });
   }
-  bufferPromise.then(function(buffer){
-    btn.textContent="Menyiapkan logo tim & kompetisi…";
+  return bufferPromise.then(function(buffer){
+    if(opts.queue&&state.queueStop)throw new Error("dihentikan sebelum render");
+    btn.textContent="Menyiapkan logo tim & kompetisi…";queueStage("menyiapkan logo tim & kompetisi…");
     return logoPromise.then(function(){
-      btn.textContent="Merender video bersuara…";
-      renderWithAudio(buffer,chosenLabel);
+      if(opts.queue&&state.queueStop)throw new Error("dihentikan sebelum render");
+      btn.textContent="Merender video bersuara…";queueStage("merender video bersuara…");
+      return new Promise(function(resolve,reject){
+        renderWithAudio(buffer,chosenLabel,null,function(err,info){
+          if(err)reject(err);else resolve(info);
+        },opts);
+      });
     });
   }).catch(function(e){
-    btn.disabled=false;btn.textContent="▶ Buat Video Bersuara";
+    resetMakeButton();
     $("renderBar").style.width="0%";
     var detail=(e&&e.message?e.message:String(e));
-    $("videoStatus").textContent="Suara utama dan suara cadangan online gagal dibuat. Detail teknis: "+detail+". Video belum dibuat agar tidak bisu.";
-    var td2=$("voiceTechDetail");if(td2){td2.hidden=false;td2.textContent="Detail teknis ("+APP_VERSION+"): "+detail}
-    var fd=$("voiceFallbackDetail");
-    if(fd)fd.textContent="Detail teknis: "+detail+".";
-    $("voiceFallbackRow").hidden=false;
+    if(!opts.queue){
+      $("videoStatus").textContent="Suara gagal dibuat. Detail teknis: "+detail+". Video belum dibuat agar tidak bisu.";
+      var td2=$("voiceTechDetail");if(td2){td2.hidden=false;td2.textContent="Detail teknis ("+APP_VERSION+"): "+detail}
+      var fd=$("voiceFallbackDetail");
+      if(fd)fd.textContent="Detail teknis: "+detail+".";
+      $("voiceFallbackRow").hidden=false;
+    }
+    throw e;
   });
+}
+/* ---------- multi video: antrean satu per satu ---------- */
+function makeAllVideos(){
+  var list=checkedMatches();
+  if(!list.length){toast("Centang pertandingan dulu di langkah Ide ya.");gotoStep(1);return}
+  if(state.queueRunning||state.vRendering)return;
+  stopPreview(true);stopNarration();
+  state.queueRunning=true;state.queueStop=false;state.queueResults={};
+  $("queueSummary").innerHTML="";
+  $("btnStopQueue").hidden=false;$("btnStopQueue").disabled=false;
+  $("btnMakeVideo").disabled=true;
+  /* logo & suara upload hanya untuk video tunggal; antrean memakai logo otomatis + suara otomatis */
+  var stashLogos=state.uploadedLogos;
+  state.uploadedLogos={home:null,away:null,comp:null};
+  var done=[],failed=[];
+  function finish(stopped){
+    state.queueRunning=false;state.queueCtx=null;
+    state.uploadedLogos=stashLogos;
+    $("btnStopQueue").hidden=true;
+    resetMakeButton();
+    updateCheckedUI();
+    var remain=list.length-done.length-failed.length;
+    $("queueBar").style.width=Math.round((done.length+failed.length)/list.length*100)+"%";
+    $("queueStatus").textContent=(stopped?"Antrean dihentikan. ":"Antrean selesai. ")+
+      done.length+" dari "+list.length+" video jadi dan tersimpan di galeri Video Jadi beserta paket uploadnya."+
+      (failed.length?" "+failed.length+" gagal (antrean tetap lanjut).":"")+
+      (remain>0?" "+remain+" belum dibuat.":"");
+    var html="<b>Ringkasan antrean:</b> "+done.length+" berhasil, "+failed.length+" gagal"+(remain>0?", "+remain+" belum dibuat":"")+".";
+    if(done.length)html+="<br>Berhasil: "+done.map(function(x){return esc(x)}).join("; ")+".";
+    if(failed.length)html+="<br>Gagal: "+failed.map(function(x){return esc(x.name)+" ("+esc(x.error)+")"}).join("; ")+". Centang ulang yang gagal lalu tekan Buat Semua Video lagi.";
+    html+="<br>Paket upload tiap video ada di kartu videonya di galeri Video Jadi di bawah.";
+    $("queueSummary").innerHTML=html;
+    toast(done.length+" video jadi tersimpan di galeri.");
+    renderGallery();
+    var gc=$("galleryCard");if(gc)gc.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function next(i){
+    if(state.queueStop||i>=list.length){finish(state.queueStop);return}
+    var m=list[i],name=m.homeName+" vs "+m.awayName;
+    state.queueCtx={idx:i+1,total:list.length,name:name};
+    state.queueResults[matchKey(m)]="now";
+    selectMatch(m,true);
+    state.ttsCache=null;state.scriptKey="";
+    ensureScript();refreshVideoPanel();updateCheckedUI();
+    $("queueStatus").textContent="Video "+(i+1)+" dari "+list.length+" — "+name+": menulis naskah "+(state.lang==="en"?"English":"Indonesia")+"…";
+    $("queueBar").style.width=Math.round(i/list.length*100)+"%";
+    makeVoicedVideo({queue:true}).then(function(info){
+      done.push(name);state.queueResults[matchKey(m)]="done";
+    }).catch(function(e){
+      var msg=(e&&e.message?e.message:String(e));
+      if(state.queueStop&&/dihentikan|dibatalkan/.test(msg)){
+        delete state.queueResults[matchKey(m)];
+      }else{
+        failed.push({name:name,error:msg});state.queueResults[matchKey(m)]="fail";
+      }
+    }).then(function(){
+      updateCheckedUI();
+      next(i+1);
+    });
+  }
+  next(0);
+}
+function stopQueue(){
+  if(!state.queueRunning)return;
+  state.queueStop=true;
+  $("btnStopQueue").disabled=true;
+  $("queueStatus").textContent="Menghentikan antrean… video yang sedang dibuat dibatalkan, sisanya tidak dilanjutkan.";
+  if(state.vRendering)state.vCancel=true;
 }
 function renderSilent(){
   if(state.vRendering)return;
@@ -3346,7 +3606,7 @@ function renderSilent(){
   stopPreview(true);stopNarration();
   $("voiceFallbackRow").hidden=true;
   $("videoStatus").textContent="Menyiapkan logo tim & kompetisi…";
-  waitLogos(3500).then(function(){renderWithAudio(null,"tanpa suara")});
+  waitLogos(3500).then(function(){renderWithAudio(null,"tanpa suara",null,null,{})});
 }
 function webmMime(withAudio){
   if(typeof MediaRecorder==="undefined")return null;
@@ -3355,13 +3615,15 @@ function webmMime(withAudio){
   for(var i=0;i<c.length;i++){try{if(MediaRecorder.isTypeSupported(c[i]))return c[i]}catch(e){}}
   return null;
 }
-function renderWithAudio(buffer,voiceLabel,retryMime){
+function renderWithAudio(buffer,voiceLabel,retryMime,onDone,opts){
+  opts=opts||{};
+  var pkg=null;try{pkg=buildPackageData()}catch(e){}
   var hasMusic=state.music!=="none"&&(state.music!=="upload"||!!state.uploadedMusic);
   var mime=retryMime||videoMime(!!buffer||hasMusic),canvas=$("videoCanvas");
   if(mime===null||!canvas.captureStream){
     $("videoStatus").textContent="Browser ini belum mendukung render video (MediaRecorder/captureStream). Buka website ini di Chrome/Edge/Safari terbaru.";
     toast("Render video belum didukung browser ini.");
-    resetMakeButton();return;
+    resetMakeButton();if(onDone)onDone(new Error("render video tidak didukung browser ini"));return;
   }
   var dur=buffer?buffer.duration+0.8:videoDuration();
   state.renderDur=dur;
@@ -3405,7 +3667,7 @@ function renderWithAudio(buffer,voiceLabel,retryMime){
       audioBitsPerSecond:128000});
   }catch(e){
     $("videoStatus").textContent="Render gagal dimulai: "+e.message;
-    state.renderDur=0;resetMakeButton();return;
+    state.renderDur=0;resetMakeButton();if(onDone)onDone(e);return;
   }
   var parts=[],thumb="";
   recorder.ondataavailable=function(e){if(e.data&&e.data.size)parts.push(e.data)};
@@ -3422,22 +3684,25 @@ function renderWithAudio(buffer,voiceLabel,retryMime){
     if(state.vCancel){
       $("renderBar").style.width="0%";
       $("videoStatus").textContent="Render dibatalkan. Tidak ada file yang dibuat.";
-      drawVideoFrame(1.4);return;
+      drawVideoFrame(1.4);if(onDone)onDone(new Error("render dibatalkan"));return;
     }
     var blob=new Blob(parts,{type:mime||"video/webm"});
     if(blob.size<30000&&!retryMime){
       var wm=webmMime(!!buffer||hasMusic);
       if(wm&&wm!==mime){
         $("videoStatus").textContent="Format "+ext.toUpperCase()+" tidak menghasilkan file di browser ini, mencoba WebM…";
-        renderWithAudio(buffer,voiceLabel,wm);
+        renderWithAudio(buffer,voiceLabel,wm,onDone,opts);
         return;
       }
     }
-    showVideoResult(blob,fileName,ext,dur,voiceLabel);
+    showVideoResult(blob,fileName,ext,dur,voiceLabel,opts);
     saveToGallery({blob:blob,fileName:fileName,mime:blob.type,thumb:thumb,
-      title:(d.home||"")+" vs "+(d.away||""),league:cleanLeague(d.league,"id"),
-      format:state.vformat,duration:dur,voice:voiceLabel,createdAt:Date.now(),
-      styleName:styleCfg().name,bgName:bgCfg().name,musicName:musicCfg().name,subtitle:state.subtitle});
+      title:(d.home||"")+" vs "+(d.away||""),league:cleanLeague(d.league,state.lang),
+      format:state.vformat,duration:dur,voice:voiceLabel,createdAt:Date.now(),lang:state.lang,
+      pkg:pkg,
+      styleName:styleCfg().name,bgName:bgCfg().name,musicName:musicCfg().name,subtitle:state.subtitle})
+    .then(function(){if(onDone)onDone(null,{fileName:fileName})})
+    .catch(function(e){if(onDone)onDone(e)});
   };
   playBgVideo();
   recorder.start(250);
@@ -3454,6 +3719,10 @@ function renderWithAudio(buffer,voiceLabel,retryMime){
     $("videoStatus").textContent=(buffer?"Merender video bersuara":"Merender video tanpa suara")+": "+
       Math.floor(pct)+"% ("+Math.min(Math.ceil(t),Math.ceil(dur))+" dari "+Math.ceil(dur)+" detik, sisa ~"+
       Math.max(0,Math.ceil(dur-t))+" detik). Gaya "+styleCfg().name+(state.subtitle?", subtitle nyala":"")+". Jangan pindah tab.";
+    if(state.queueRunning&&state.queueCtx){
+      queueStage("merender "+Math.floor(pct)+"% (sisa ~"+Math.max(0,Math.ceil(dur-t))+" detik)…");
+      $("queueBar").style.width=Math.round(((state.queueCtx.idx-1)+0.3+0.7*clamp(t/dur,0,1))/state.queueCtx.total*100)+"%";
+    }
     if(state.vCancel){
       sources.forEach(function(s){if(s.stopFn)s.stopFn();else try{s.node.stop()}catch(e){}});
       if(recorder.state!=="inactive")recorder.stop();
@@ -3469,7 +3738,7 @@ function renderWithAudio(buffer,voiceLabel,retryMime){
 }
 function resetMakeButton(){
   var btn=$("btnMakeVideo");
-  btn.disabled=false;btn.textContent="▶ Buat Video Bersuara";
+  btn.disabled=!!state.queueRunning;btn.textContent="▶ Buat Video Bersuara (1 pertandingan)";
 }
 function captureThumb(canvas){
   try{
@@ -3479,7 +3748,8 @@ function captureThumb(canvas){
     return c.toDataURL("image/jpeg",0.72);
   }catch(e){return ""}
 }
-function showVideoResult(blob,fileName,ext,dur,voiceLabel){
+function showVideoResult(blob,fileName,ext,dur,voiceLabel,opts){
+  opts=opts||{};
   if(state.vBlobUrl)URL.revokeObjectURL(state.vBlobUrl);
   state.vBlobUrl=URL.createObjectURL(blob);
   state.vFileName=fileName;
@@ -3493,11 +3763,11 @@ function showVideoResult(blob,fileName,ext,dur,voiceLabel){
   $("downloadReady").classList.add("show");
   $("resultHint").textContent=voiceLabel==="tanpa suara"
     ?"File ini berisi gambar dan teks, tanpa suara. Untuk yang bersuara, tekan Buat Video Bersuara di atas."
-    :"Satu file ini sudah berisi gambar, subtitle, musik pilihan, dan suara. Siap diupload bersama paket di langkah 4.";
+    :"Satu file ini sudah berisi gambar, subtitle, musik pilihan, dan suara. Paket uploadnya tersimpan di kartu video ini di galeri Video Jadi di bawah.";
   $("videoResultCard").hidden=false;
   $("videoStatus").textContent="Selesai. Video "+(voiceLabel==="tanpa suara"?"tanpa suara":"bersuara")+" siap diunduh dan tersimpan di Video Jadi: "+fileName;
-  toast("Video "+(voiceLabel==="tanpa suara"?"tanpa suara":"bersuara")+" selesai: "+fileName);
-  $("videoResultCard").scrollIntoView({behavior:"smooth",block:"start"});
+  if(!opts.queue)toast("Video "+(voiceLabel==="tanpa suara"?"tanpa suara":"bersuara")+" selesai: "+fileName);
+  if(!opts.queue)$("videoResultCard").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 
@@ -3699,13 +3969,40 @@ function galleryTx(mode,fn){
   });
 }
 function saveToGallery(item){
-  galleryTx("readwrite",function(store){return store.add(item)}).then(function(){
+  return galleryTx("readwrite",function(store){return store.add(item)}).then(function(){
     renderGallery();
   }).catch(function(e){
     $("galleryStatus").textContent="Video tidak bisa disimpan ke galeri ("+(e&&e.message?e.message:e)+
       "), kemungkinan penyimpanan browser penuh. Video di atas tetap bisa diunduh sekarang.";
     renderGallery(true);
+    throw e;
   });
+}
+function galleryPkgHTML(it){
+  var pkg=it.pkg;
+  if(!pkg)return '<p class="hint">Paket upload belum tersimpan untuk video lama ini. Video baru otomatis menyimpan paketnya di sini.</p>';
+  function field(label,key,rows){
+    var val=pkg[key]||"";
+    var input=rows>1
+      ?'<textarea readonly rows="'+rows+'" aria-label="'+esc(label)+'">'+esc(val)+"</textarea>"
+      :'<input readonly value="'+esc(val)+'" aria-label="'+esc(label)+'">';
+    return '<div class="gpkg-field"><div class="pkg-head"><label>'+esc(label)+'</label>'+
+      '<button class="copy-btn" type="button" data-gcopy="'+it.id+"|"+key+'">Salin</button></div>'+input+"</div>";
+  }
+  return '<details class="gpkg"><summary>Paket upload — judul, deskripsi, tags &amp; caption</summary>'+
+    '<div class="gpkg-upload"><div><small>JADWAL UPLOAD — 20 MENIT SEBELUM KICK-OFF</small><span class="clock">'+esc(pkg.uploadClock||"--:--")+'</span></div>'+
+    '<div style="font-size:12.5px;color:#d6e6ff">'+esc(pkg.uploadDate||"")+'</div><span class="spacer"></span>'+
+    '<button class="btn yellow" type="button" data-gcopyjam="'+it.id+'" style="min-height:42px;padding:8px 14px">Copy Jam</button></div>'+
+    field("Judul SEO","title",1)+
+    field("Deskripsi YouTube","desc",6)+
+    field("Tags","tags",3)+
+    field("Hashtag","hashtag",1)+
+    field("Caption Facebook","fb",4)+
+    field("Caption Instagram","ig",4)+
+    field("Caption X","x",3)+
+    field("Caption / komentar YouTube","yt",3)+
+    '<div class="btn-row"><button class="btn blue grow" type="button" data-gcopyall="'+it.id+'">Salin semua paket</button></div>'+
+    "</details>";
 }
 function renderGallery(keepStatus){
   galleryTx("readonly",function(store){return store.getAll()}).then(function(items){
@@ -3713,8 +4010,8 @@ function renderGallery(keepStatus){
     state.galleryUrls.forEach(function(u){URL.revokeObjectURL(u)});
     state.galleryUrls=[];
     if(!keepStatus)$("galleryStatus").textContent=items.length
-      ?items.length+" video tersimpan di browser ini."
-      :"Belum ada video jadi. Tekan Buat Video Bersuara dan hasilnya terkumpul di sini.";
+      ?items.length+" video tersimpan di browser ini, lengkap dengan paket upload di kartu tiap video."
+      :"Belum ada video jadi. Tekan Buat Semua Video atau Buat Video Bersuara dan hasilnya terkumpul di sini beserta paket uploadnya.";
     $("btnDeleteAllGallery").hidden=!items.length;
     $("galleryList").innerHTML=items.map(function(it){
       var url=URL.createObjectURL(it.blob);state.galleryUrls.push(url);
@@ -3726,12 +4023,12 @@ function renderGallery(keepStatus){
         (it.format==="vertical"?"Vertikal 1080×1920":"Horizontal 1920×1080")+" \u2022 "+ext+" \u2022 "+fmtDur(it.duration)+" \u2022 "+fmtSize(it.blob.size)+"<br>"+
         "Suara: "+esc(it.voice||"-")+
         (it.styleName?"<br>Gaya: "+esc(it.styleName)+" • Subtitle "+(it.subtitle?"nyala":"mati")+" • Musik: "+esc(it.musicName||"Tanpa musik"):"")+
-        "<br>Dibuat "+tgl+"</span>"+
+        "<br>Dibuat "+tgl+(it.lang?" • "+(it.lang==="en"?"English":"Indonesia"):"")+"</span>"+
         '<div class="btn-row">'+
         '<button class="btn" type="button" data-gplay="'+it.id+'">Putar</button>'+
         '<a class="btn blue" href="'+url+'" download="'+esc(it.fileName)+'">Unduh</a>'+
         '<button class="btn danger" type="button" data-gdel="'+it.id+'">Hapus</button>'+
-        "</div></div></div>";
+        "</div>"+galleryPkgHTML(it)+"</div></div>";
     }).join("");
     Array.prototype.forEach.call($("galleryList").querySelectorAll("[data-gplay]"),function(el){
       el.addEventListener("click",function(){
@@ -3746,10 +4043,29 @@ function renderGallery(keepStatus){
         $("downloadReady").classList.add("show");
         $("resultHint").textContent=(it.voice==="tanpa suara"
           ?"File ini berisi gambar dan teks, tanpa suara."
-          :"Satu file ini sudah berisi gambar, subtitle, musik pilihan, dan suara.")+" Siap diupload bersama paket di langkah 4.";
+          :"Satu file ini sudah berisi gambar, subtitle, musik pilihan, dan suara.")+" Paket uploadnya ada di kartu video ini di galeri Video Jadi.";
         $("videoResultCard").hidden=false;
         $("videoResultCard").scrollIntoView({behavior:"smooth",block:"start"});
         $("resultVideo").play().catch(function(){});
+      });
+    });
+    function galleryItem(id){return items.filter(function(x){return String(x.id)===String(id)})[0]}
+    Array.prototype.forEach.call($("galleryList").querySelectorAll("[data-gcopy]"),function(el){
+      el.addEventListener("click",function(){
+        var parts=el.dataset.gcopy.split("|"),it=galleryItem(parts[0]);
+        if(it&&it.pkg)copyText(it.pkg[parts[1]]||"","Teks paket upload");
+      });
+    });
+    Array.prototype.forEach.call($("galleryList").querySelectorAll("[data-gcopyjam]"),function(el){
+      el.addEventListener("click",function(){
+        var it=galleryItem(el.dataset.gcopyjam);
+        if(it&&it.pkg)copyText(it.pkg.uploadClock||"","Jam upload "+(it.pkg.uploadClock||""));
+      });
+    });
+    Array.prototype.forEach.call($("galleryList").querySelectorAll("[data-gcopyall]"),function(el){
+      el.addEventListener("click",function(){
+        var it=galleryItem(el.dataset.gcopyall);
+        if(it&&it.pkg)copyText(packageAllText(it.pkg),"Semua paket upload");
       });
     });
     Array.prototype.forEach.call($("galleryList").querySelectorAll("[data-gdel]"),function(el){
@@ -3776,7 +4092,7 @@ function snapshot(){
     kickoff:$("kickoffInput").value,hs:$("homeScore").value,as:$("awayScore").value,
     extra:$("extraData").value,type:state.type,lang:state.lang,style:state.style,mode:state.mode,
     parts:$("partsCount").value,duration:$("durationSel").value,brand:$("brandSel").value,
-    edgeVoice:state.edgeVoice,voiceMode:state.voiceMode,scriptKey:state.scriptKey,
+    edgeVoice:state.edgeVoice,voiceProvider:state.voiceProvider,backupGender:state.backupGender,voiceMode:state.voiceMode,scriptKey:state.scriptKey,
     vstyle:state.vstyle,bg:state.bg,music:state.music,subtitle:state.subtitle,vformat:state.vformat,
     deviceVoice:(function(){var v=selectedDeviceVoice();return v?{key:deviceVoiceKey(v),name:v.name,lang:v.lang}:null})(),
     rate:$("rateRange").value,pitch:$("pitchRange").value,
@@ -3797,7 +4113,8 @@ function applySnapshot(s){
   $("pkgHashtag").value=s.pkg.hashtag;$("capFb").value=s.pkg.fb;$("capIg").value=s.pkg.ig;
   $("capX").value=s.pkg.x;$("capYt").value=s.pkg.yt;
   setType(s.type);setLang(s.lang);setStyle(s.style);setMode(s.mode);
-  if(s.edgeVoice)setEdgeVoice(s.edgeVoice);
+  if(s.voiceProvider==="backup")setVoiceChoice(s.backupGender==="wanita"?"backup-en_us_001":"backup-en_us_006");
+  else if(s.edgeVoice)setEdgeVoice(s.edgeVoice);
   state.voiceMode=s.voiceMode||"edge";state.scriptKey=s.scriptKey||"";
   if(s.deviceVoice)state.pendingDeviceVoice=s.deviceVoice;
   if(s.rate){$("rateRange").value=s.rate;$("rateRange").dispatchEvent(new Event("input"))}
@@ -3855,7 +4172,8 @@ function newVideo(){
   state.vImages={home:null,away:null,comp:null};
   $("resultVideo").removeAttribute("src");$("resultVideo").load();
   $("videoResultCard").hidden=true;$("renderBar").style.width="0%";
-  state.selected=null;state.variant=0;
+  state.selected=null;state.variant=0;state.checked={};state.queueResults=null;
+  if($("queueSummary"))$("queueSummary").innerHTML="";
   ["homeTeam","awayTeam","leagueName","kickoffInput","homeScore","awayScore","extraData","scriptText",
    "pkgTitle","pkgDesc","pkgTags","pkgHashtag","capFb","capIg","capX","capYt"].forEach(function(id){$(id).value=""});
   $("altTitles").innerHTML="";
@@ -3879,7 +4197,7 @@ function gotoStep(n){
   if(n===4&&!$("pkgTitle").value&&$("homeTeam").value)buildPackage();
   if(n===5){
     if($("homeTeam").value)ensureScript();
-    refreshVideoPanel();renderGallery();
+    refreshVideoPanel();renderGallery();updateCheckedUI();
   }
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -3917,6 +4235,38 @@ document.addEventListener("DOMContentLoaded",function(){
     });
   });
   $("btnLoad").addEventListener("click",loadMatches);
+  $("btnCheckAll").addEventListener("click",function(){
+    var q=$("matchSearch").value.trim().toLowerCase();
+    var list=state.matches.filter(function(m){
+      return !q||(m.homeName+" "+m.awayName+" "+(m.leagueEn||"")).toLowerCase().indexOf(q)>-1;
+    });
+    list.forEach(function(m){state.checked[matchKey(m)]=m});
+    renderMatches();
+    toast(list.length+" pertandingan dicentang untuk multi video.");
+  });
+  $("btnCheckLeague").addEventListener("click",function(){
+    var league=state.selected?state.selected.leagueEn:"";
+    if(!league&&state.matches.length){
+      var q=$("matchSearch").value.trim().toLowerCase();
+      var first=state.matches.filter(function(m){return !q||(m.leagueEn||"").toLowerCase().indexOf(q)>-1})[0];
+      league=first?first.leagueEn:"";
+    }
+    if(!league){toast("Klik satu pertandingan dulu untuk memilih liganya.");return}
+    var list=state.matches.filter(function(m){return m.leagueEn===league});
+    list.forEach(function(m){state.checked[matchKey(m)]=m});
+    renderMatches();
+    toast(list.length+" pertandingan "+league+" dicentang.");
+  });
+  $("btnClearChecked").addEventListener("click",function(){
+    state.checked={};state.queueResults=null;renderMatches();toast("Pilihan multi video dihapus.");
+  });
+  $("btnGoQueue").addEventListener("click",function(){
+    if(!checkedMatches().length){toast("Centang pertandingan dulu ya.");return}
+    if(!state.selected)selectMatch(checkedMatches()[0],true);
+    gotoStep(5);
+  });
+  $("btnMakeAll").addEventListener("click",makeAllVideos);
+  $("btnStopQueue").addEventListener("click",stopQueue);
   $("matchDate").addEventListener("change",loadMatches);
   $("matchSearch").addEventListener("input",renderMatches);
   ["homeTeam","awayTeam","leagueName","kickoffInput"].forEach(function(id){
@@ -4021,19 +4371,19 @@ document.addEventListener("DOMContentLoaded",function(){
     });
   });
   $("videoDurSel").addEventListener("change",refreshVideoPanel);
-  $("videoVoiceSel").addEventListener("change",function(){setEdgeVoice(this.value);toast("Suara video: "+edgeVoiceCfg().label)});
+  $("videoVoiceSel").addEventListener("change",function(){setVoiceChoice(this.value);toast("Suara video: "+currentVoiceCfg().label)});
   $("btnPreviewVideo").addEventListener("click",function(){playPreview(false)});
   $("btnPreviewNarasi").addEventListener("click",function(){playPreview(true)});
   $("btnStopPreview").addEventListener("click",function(){
     stopPreview(false);stopNarration();
   });
-  $("btnMakeVideo").addEventListener("click",makeVoicedVideo);
-  $("btnRetryVoice").addEventListener("click",makeVoicedVideo);
+  $("btnMakeVideo").addEventListener("click",function(){makeVoicedVideo().catch(function(){})});
+  $("btnRetryVoice").addEventListener("click",function(){makeVoicedVideo().catch(function(){})});
   $("btnRenderSilent").addEventListener("click",renderSilent);
   $("btnRenderSilent2").addEventListener("click",renderSilent);
   $("btnPreviewDevice").addEventListener("click",function(){
     if(ensureScript())speakDevice($("scriptText").value,"Pratinjau suara perangkat cadangan",
-      "Ini suara perangkat cadangan, bukan suara pilihan "+voiceLabel(edgeVoiceCfg())+", jadi bisa terdengar sama untuk semua pilihan. ");
+      "Ini suara perangkat cadangan, bukan suara pilihan "+voiceLabel(currentVoiceCfg())+". ");
     gotoStep(3);
   });
   $("btnCancelRender").addEventListener("click",function(){state.vCancel=true});
@@ -4069,7 +4419,8 @@ document.addEventListener("DOMContentLoaded",function(){
       toast("Semua video dihapus dari Video Jadi.");renderGallery();
     }).catch(function(){toast("Galeri gagal dikosongkan.")});
   });
-  renderEdgeVoices();initDeviceVoices();refreshLogoSlots();renderGallery();
+  setLang("en");
+  renderEdgeVoices();initDeviceVoices();refreshLogoSlots();renderGallery();updateCheckedUI();
   renderStyleCards();renderBgCards();renderMusicCards();refreshVideoMeta();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){renderStyleMinis();if(state.step===5&&!state.vPlaying&&!state.vRendering)drawVideoFrame(1.4)});
   totalDur();scriptStats();updateSelected();updateUploadTime();
