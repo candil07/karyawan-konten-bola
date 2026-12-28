@@ -315,6 +315,83 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
   .tool-btn .lbl{display:none}
   .tool-btn.keep .lbl{display:inline}
 }
+
+/* ===== v28-9: template pro, alur 2 langkah, galeri Video Jadi menarik ===== */
+:root{--bg:#e8eef7;--ink:#0c1f3d;--muted:#5a6d8a;--line:#d7e2f2;--radius:20px;--shadow:0 12px 32px rgba(10,42,94,.09)}
+body{background:linear-gradient(180deg,#dfe9f7 0,#eef3fb 340px,var(--bg) 100%)}
+.wrap{max-width:1180px}
+.toolbar{background:rgba(255,255,255,.92);box-shadow:0 6px 24px rgba(10,42,94,.08)}
+.main-nav{background:var(--navy);border-color:var(--navy);padding:5px;box-shadow:0 8px 20px rgba(10,42,94,.25)}
+.main-nav button{color:#c9dcf7;padding:10px 24px;font-size:15px}
+.main-nav button:hover{color:#fff}
+.main-nav button.active{background:var(--yellow);color:#3d2c00;box-shadow:none}
+.count-badge{background:#fff;color:var(--navy)}
+.main-nav button.active .count-badge{background:var(--navy);color:#fff}
+.tool-btn{border-color:transparent;background:transparent}
+.tool-btn:hover{background:var(--blue-soft)}
+.tool-btn.primary{background:var(--blue);border-color:var(--blue)}
+.hero{border-radius:26px;padding:30px 30px 26px;background:linear-gradient(115deg,#061a3d 0%,#0a2a5e 45%,#0b57c9 100%)}
+.hero p{font-size:15.5px}
+.card{border-radius:var(--radius);padding:24px}
+.stepper{grid-template-columns:repeat(3,1fr)}
+.step-btn{position:relative;border-radius:18px;padding:14px 16px;min-height:66px}
+.step-btn b{font-size:15.5px}
+.step-btn small{font-size:12px}
+.step-btn.active{border-color:var(--navy);background:var(--navy);color:#fff;box-shadow:0 12px 26px rgba(10,42,94,.28)}
+.step-btn.active small{color:#bcd7ff}
+.step-btn.active .num{background:var(--yellow);color:#3d2c00}
+.step-btn.done{border-color:#a7e8c5;background:#f2fbf6}
+.btn.yellow{box-shadow:0 8px 20px rgba(255,184,0,.35)}
+.btn.blue{box-shadow:0 8px 20px rgba(22,119,255,.25)}
+.match-item{border-radius:16px}
+.selected-box{border-radius:18px}
+details.advanced{border-style:solid;background:#f7faff}
+.adv-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.adv-actions .btn{flex:1;min-width:200px}
+/* galeri Video Jadi */
+.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(min(350px,100%),1fr));gap:20px}
+.gallery-item{border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
+.gallery-item:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(10,42,94,.16)}
+@media(prefers-reduced-motion:reduce){.gallery-item{transition:none}.gallery-item:hover{transform:none}}
+.gallery-item .thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#061a3d,#0b57c9)}
+.gallery-item .thumb img{object-position:center 28%}
+.thumb-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,26,61,.28),transparent 38%,transparent 62%,rgba(6,26,61,.45));pointer-events:none}
+.thumb-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:#fff;font-family:Sora,sans-serif;font-size:18px;line-height:1.35}
+.g-badge{position:absolute;top:12px;z-index:2;display:inline-flex;align-items:center;background:rgba(6,26,61,.78);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 11px;font-size:11px;font-weight:800;letter-spacing:.05em;backdrop-filter:blur(6px)}
+.g-badge-fmt{left:12px}
+.g-badge-dur{right:12px}
+.gallery-item .play-ico i{width:64px;height:64px;background:rgba(255,197,49,.95);color:#3d2c00;border:3px solid rgba(255,255,255,.95);font-size:23px}
+.gallery-item .ginfo{padding:16px 18px 18px}
+.g-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.g-league{display:inline-flex;background:var(--blue-soft);color:var(--blue-dark);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.g-date{font-size:12px;color:var(--muted);font-weight:700;margin-left:auto}
+.gallery-item .g-title{font-family:Sora,sans-serif;font-size:17.5px;line-height:1.35;color:var(--ink)}
+.g-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.g-meta span{display:inline-flex;margin:0;background:#f2f6fd;border:1px solid var(--line);color:var(--navy);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;line-height:1.4}
+.g-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+.g-actions .btn{min-height:48px;padding:10px 12px;font-size:14px}
+.g-actions .btn.danger{background:#fff}
+.g-actions .btn.danger:hover{background:#fff1f1}
+.gallery-item:has(details.gpkg[open]){grid-template-columns:420px minmax(0,1fr)}
+details.gpkg{border-color:#c3dbff;background:#f7faff;border-radius:16px}
+details.gpkg summary{color:var(--blue-dark);font-size:14px}
+.gallery-empty-state{border:2px dashed #b9cff0;border-radius:20px;background:#f7faff;padding:38px 22px;text-align:center;margin-top:16px}
+.gallery-empty-state .empty-ico{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:var(--navy);color:var(--yellow);display:grid;place-items:center;font-size:28px;padding-left:5px}
+.gallery-empty-state b{font-family:Sora,sans-serif;font-size:18px;display:block}
+.gallery-empty-state p{color:var(--muted);font-size:14px;line-height:1.6;margin:8px auto 0;max-width:460px}
+.gallery-empty-state .btn-row{justify-content:center}
+#galleryPlayerCard{border:2px solid var(--navy)}
+@media(max-width:760px){
+  .brand{gap:8px}
+  .ball{width:34px;height:34px;flex-basis:34px}
+  .brand b{font-size:14px;white-space:nowrap}
+  .step-btn{flex-direction:column;align-items:flex-start;gap:6px;padding:11px 12px}
+  .step-btn b{font-size:13.5px}
+  .step-btn small{display:block;font-size:10.5px}
+  .hero{padding:24px 20px}
+  .card{padding:19px 16px}
+  .gallery-item:has(details.gpkg[open]){grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -325,7 +402,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-8</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-9</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -351,24 +428,22 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
 
 <main class="wrap" id="pageBuat">
   <section class="hero">
-    <h1>Bikin video bola sepuasnya — <span class="hl">Tanpa API Key</span></h1>
-    <p>Centang banyak pertandingan sekaligus, tekan satu tombol, dan semua video dibuat berurutan otomatis: naskah English, suara pria atau wanita, subtitle, lalu tersimpan di galeri lengkap dengan paket uploadnya. Semua dari satu halaman ini.</p>
-    <div class="hero-tags"><span>Jadwal 3 hari sekaligus, semua laga tampil tanpa batas</span><span>Multi video: centang banyak laga lintas hari, satu tombol</span><span>English untuk target global (Indonesia tetap ada)</span><span>Suara utama pria &amp; wanita, langsung jalan</span><span>Paket upload tersimpan di galeri video</span><span>8 gaya scoreboard, background &amp; musik pilihan</span><span>Versi v28-8 — outro Google Search “Tigoals Candil” di akhir setiap video</span></div>
+    <h1>Pilih pertandingan, tekan buat, <span class="hl">video jadi</span></h1>
+    <p>Cukup dua langkah: centang satu atau banyak pertandingan, lalu tekan Buat Video. Naskah English, suara pria atau wanita, subtitle, dan outro “Tigoals Candil” dibuat otomatis — hasil dan paket uploadnya langsung tersimpan di Video Jadi.</p>
+    <div class="hero-tags"><span>1 · Pilih pertandingan (bisa banyak sekaligus)</span><span>2 · Buat video bersuara</span><span>3 · Unduh + paket upload di Video Jadi</span></div>
   </section>
 
-  <nav class="stepper" aria-label="Langkah pembuatan konten">
-    <button class="step-btn active" type="button" data-step="1"><span class="num">1</span><span><b>Ide</b><small>Pilih pertandingan</small></span></button>
-    <button class="step-btn" type="button" data-step="2"><span class="num">2</span><span><b>Naskah</b><small>Tulis &amp; edit</small></span></button>
-    <button class="step-btn" type="button" data-step="3"><span class="num">3</span><span><b>Narasi</b><small>Dengarkan suara</small></span></button>
-    <button class="step-btn" type="button" data-step="4"><span class="num">4</span><span><b>Paket Upload</b><small>Opsional — juga di galeri</small></span></button>
-    <button class="step-btn" type="button" data-step="5"><span class="num">5</span><span><b>Video</b><small>Bersuara &amp; unduh</small></span></button>
+  <nav class="stepper" aria-label="Langkah pembuatan video">
+    <button class="step-btn active" type="button" data-step="1"><span class="num">1</span><span><b>Pilih Pertandingan</b><small>Centang satu atau banyak laga</small></span></button>
+    <button class="step-btn" type="button" data-step="5"><span class="num">2</span><span><b>Buat Video</b><small>Gaya, suara, subtitle, outro</small></span></button>
+    <button class="step-btn" type="button" id="btnStepGallery"><span class="num">3</span><span><b>Video Jadi</b><small>Unduh + paket upload</small></span></button>
   </nav>
 
-  <!-- ============ LANGKAH 1: IDE ============ -->
+  <!-- ============ LANGKAH 1: PILIH PERTANDINGAN ============ -->
   <section class="panel active" id="panel1">
     <div class="card">
       <h2>Pilih pertandingan</h2>
-      <p class="sub">Jadwal dimuat beberapa hari sekaligus — bawaan 3 hari (hari ini, besok, lusa) — dan <b>semua pertandingan ditampilkan tanpa batas jumlah</b>, urut jam kick-off, dikelompokkan per hari. Centang banyak pertandingan lintas hari untuk multi video, atau klik satu pertandingan untuk pratinjau tunggal. Pakai filter liga / pencarian untuk mempersempit. Kalau API sedang tidak bisa diakses, isi manual di bawahnya.</p>
+      <p class="sub">Jadwal 3 hari sekaligus, urut dari yang terdekat. <b>Centang banyak pertandingan</b> untuk multi video, atau klik satu pertandingan untuk video tunggal. Saring dengan filter liga / pencarian bila perlu.</p>
       <div class="match-tools">
         <div class="field"><label for="matchDate">Mulai tanggal</label><input type="date" id="matchDate"></div>
         <div class="field"><label for="matchRange">Rentang jadwal</label>
@@ -394,7 +469,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
         <span class="spacer"></span>
         <button class="btn yellow" id="btnGoQueue" type="button" disabled>Buat video dari pilihan →</button>
       </div>
-      <p class="hint">Tips: pilih filter liga atau cari nama tim/liga dulu (mis. “Premier League”), lalu “Pilih semua tampil” hanya mencentang hasil filter itu — termasuk lintas hari dalam rentang yang dimuat. Centangan tidak hilang saat ganti filter/pencarian. Gaya scoreboard, format, background, musik, dan subtitle yang dipilih di langkah Video berlaku untuk semua video dalam antrean.</p>
+      <p class="hint">Tips: saring dulu (mis. “Premier League”), lalu “Pilih semua tampil” hanya mencentang hasil saringan itu, termasuk lintas hari. Centangan tidak hilang saat ganti filter.</p>
       <div class="match-list" id="matchList" role="listbox" aria-label="Daftar pertandingan"></div>
       <div class="selected-box" id="selectedBox">
         <div class="sel-logos" id="selLogos"></div>
@@ -406,8 +481,9 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
     </div>
 
     <div class="card">
-      <h3>Isi manual / sesuaikan pertandingan</h3>
-      <p class="sub">Terisi otomatis saat pertandingan dipilih. Bisa diubah bebas, misalnya untuk laga yang tidak ada di API.</p>
+      <details class="advanced" style="margin-top:0">
+      <summary>Isi manual / sesuaikan pertandingan (opsional)</summary>
+      <p class="sub" style="margin-top:10px">Terisi otomatis saat pertandingan dipilih. Buka hanya bila ingin mengubah nama tim, kompetisi, kick-off, skor, atau menambah fakta sendiri.</p>
       <div class="grid2">
         <div class="field"><label for="homeTeam">Tim tuan rumah</label><input id="homeTeam" placeholder="Contoh: Persib Bandung"></div>
         <div class="field"><label for="awayTeam">Tim tamu</label><input id="awayTeam" placeholder="Contoh: PSIM Yogyakarta"></div>
@@ -421,6 +497,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
         <textarea id="extraData" placeholder="Tulis fakta unik, rekor pertemuan, atau data klasemen yang sudah tervalidasi. Satu fakta per baris. Data ini akan masuk ke naskah apa adanya."></textarea>
         <p class="hint">Klasemen hanya disebut di naskah bila datanya Anda tulis sendiri di sini dari sumber tervalidasi.</p>
       </div>
+      </details>
     </div>
 
     <div class="card">
@@ -432,15 +509,15 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
         <button class="type-card" type="button" data-type="klasemen" aria-pressed="false"><b>Klasemen</b><span>Persaingan papan atas dan bawah, dari data Anda.</span></button>
         <button class="type-card" type="button" data-type="fakta" aria-pressed="false"><b>Fakta unik</b><span>Angle menarik seputar kedua tim.</span></button>
       </div>
-      <div class="btn-row"><button class="btn blue big grow" type="button" data-goto="2">Lanjut ke Naskah →</button></div>
+      <div class="btn-row"><button class="btn blue big grow" type="button" data-goto="5">Lanjut: Buat Video →</button></div>
     </div>
   </section>
 
-  <!-- ============ LANGKAH 2: NASKAH ============ -->
+  <!-- ============ LANJUTAN: NASKAH (bukan langkah wajib) ============ -->
   <section class="panel" id="panel2">
     <div class="card">
-      <h2>Pengaturan naskah</h2>
-      <p class="sub">Hook fakta dan angka dibuka di awal, prediksi ditahan sampai akhir. Hari, tanggal lengkap, dan jam kick-off selalu disebut supaya aman dijadwalkan kapan pun.</p>
+      <h2>Pengaturan lanjutan — naskah</h2>
+      <p class="sub">Tidak wajib dibuka: naskah dibuat otomatis di langkah Buat Video. Di sini hanya bila ingin mengubah gaya bahasa, durasi, brand, atau mengedit naskahnya sendiri. Hook dibuka di awal, prediksi ditahan sampai akhir.</p>
       <h3>Bahasa naskah</h3>
       <div class="chips" id="langChips">
         <button class="chip" type="button" data-lang="en" aria-pressed="true">English (target global)</button>
@@ -491,16 +568,17 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
       <div class="btn-row">
         <button class="btn" id="btnCopyScript" type="button">Copy naskah</button>
         <button class="btn" id="btnRegen" type="button">Buat variasi lain</button>
-        <button class="btn blue grow" type="button" data-goto="3">Lanjut ke Narasi →</button>
+        <button class="btn" type="button" data-goto="3">Dengarkan narasi →</button>
+        <button class="btn yellow grow" type="button" data-goto="5">Kembali ke Buat Video →</button>
       </div>
     </div>
   </section>
 
-  <!-- ============ LANGKAH 3: NARASI ============ -->
+  <!-- ============ LANJUTAN: NARASI (bukan langkah wajib) ============ -->
   <section class="panel" id="panel3">
     <div class="card">
-      <h2>Dengarkan narasi</h2>
-      <p class="sub">Suara utama di bawah ini yang terbukti jalan dan langsung dipakai, tanpa menunggu layanan lain gagal dulu: cukup pilih Pria atau Wanita (English, target global). Suara yang sama ini yang masuk ke dalam file video di langkah 5. Langkah ini pilihan saja — video bisa langsung dibuat dari langkah 5.</p>
+      <h2>Pengaturan lanjutan — narasi &amp; suara</h2>
+      <p class="sub">Suara utama di bawah ini yang terbukti jalan dan langsung dipakai, tanpa menunggu layanan lain gagal dulu: cukup pilih Pria atau Wanita (English, target global). Suara yang sama ini yang masuk ke dalam file video di langkah 2 (Buat Video). Langkah ini pilihan saja — video bisa langsung dibuat dari langkah 2 (Buat Video).</p>
       <h3>Suara utama (disarankan)</h3>
       <div class="voice-main-grid" id="mainVoiceGrid"></div>
       <details class="fallback" id="edgeVoiceBox">
@@ -546,80 +624,25 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
       </details>
       <div class="btn-row">
         <button class="btn" id="btnCopyScript2" type="button">Copy naskah</button>
-        <button class="btn blue grow" type="button" data-goto="4">Lanjut ke Paket Upload →</button>
-        <button class="btn yellow grow" type="button" data-goto="5">Langsung Buat Video Bersuara →</button>
+        <button class="btn yellow grow" type="button" data-goto="5">Kembali ke Buat Video →</button>
       </div>
     </div>
   </section>
 
-  <!-- ============ LANGKAH 4: PAKET UPLOAD ============ -->
-  <section class="panel" id="panel4">
-    <div class="card">
-      <h2>Paket upload siap copy</h2>
-      <p class="sub">Langkah ini opsional: paket upload yang sama otomatis tersimpan di kartu tiap video di halaman Video Jadi (tab di atas), lengkap dengan tombol salinnya. Di sini paketnya bisa diedit dulu sebelum dicopy. Wording aman: tanpa janji siaran, fokus jadwal dan preview.</p>
-      <div class="upload-time">
-        <div><small>JADWAL UPLOAD — 20 MENIT SEBELUM KICK-OFF</small><span class="clock" id="uploadClock">--:--</span></div>
-        <div style="font-size:13.5px;color:#d6e6ff" id="uploadDate">Pilih pertandingan dulu di langkah Ide.</div>
-        <div class="spacer"></div>
-        <button class="btn yellow" id="btnCopyJam" type="button">Copy Jam</button>
-      </div>
-      <div class="btn-row"><button class="btn yellow big grow" id="btnPackage" type="button">Buat / perbarui paket upload</button></div>
-    </div>
-
-    <div class="card">
-      <h3 style="margin-top:0">Pilihan judul (klik untuk memakai)</h3>
-      <div class="alt-titles" id="altTitles"></div>
-      <div class="pkg-field">
-        <div class="pkg-head"><label for="pkgTitle">Judul SEO</label><span class="meta" id="titleCount">0 karakter</span><button class="copy-btn" type="button" data-copy="pkgTitle">Copy</button></div>
-        <input id="pkgTitle">
-      </div>
-      <div class="pkg-field">
-        <div class="pkg-head"><label for="pkgDesc">Deskripsi YouTube</label><button class="copy-btn" type="button" data-copy="pkgDesc">Copy</button></div>
-        <textarea id="pkgDesc" rows="7"></textarea>
-      </div>
-      <div class="pkg-field">
-        <div class="pkg-head"><label for="pkgTags">Tags</label><button class="copy-btn" type="button" data-copy="pkgTags">Copy</button></div>
-        <textarea id="pkgTags" rows="3"></textarea>
-      </div>
-      <div class="pkg-field">
-        <div class="pkg-head"><label for="pkgHashtag">Hashtag</label><button class="copy-btn" type="button" data-copy="pkgHashtag">Copy</button></div>
-        <input id="pkgHashtag">
-      </div>
-    </div>
-
-    <div class="card">
-      <h3 style="margin-top:0">Caption tiap platform</h3>
-      <div class="pkg-field">
-        <div class="pkg-head"><label for="capFb">Caption Facebook</label><button class="copy-btn" type="button" data-copy="capFb">Copy</button></div>
-        <textarea id="capFb" rows="5"></textarea>
-      </div>
-      <div class="pkg-field">
-        <div class="pkg-head"><label for="capIg">Caption Instagram</label><button class="copy-btn" type="button" data-copy="capIg">Copy</button></div>
-        <textarea id="capIg" rows="5"></textarea>
-      </div>
-      <div class="pkg-field">
-        <div class="pkg-head"><label for="capX">Caption X</label><span class="meta" id="xCount">0/280</span><button class="copy-btn" type="button" data-copy="capX">Copy</button></div>
-        <textarea id="capX" rows="3"></textarea>
-      </div>
-      <div class="pkg-field">
-        <div class="pkg-head"><label for="capYt">Caption / komentar YouTube</label><button class="copy-btn" type="button" data-copy="capYt">Copy</button></div>
-        <textarea id="capYt" rows="4"></textarea>
-      </div>
-      <div class="btn-row">
-        <button class="btn blue big grow" id="btnCopyAll" type="button">Copy semua paket</button>
-        <button class="btn" id="btnSave2" type="button">Simpan proyek</button>
-        <button class="btn yellow grow" type="button" data-goto="5">Lanjut ke Video →</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ LANGKAH 5: VIDEO ============ -->
+  <!-- ============ LANGKAH 2: BUAT VIDEO ============ -->
   <section class="panel" id="panel5">
     <div class="video-layout">
       <div class="v-opt1">
         <div class="card">
           <h2>Buat video bersuara</h2>
-          <p class="sub">Satu tombol saja: naskah English dibuat otomatis, suara utama pria/wanita dibuatkan, lalu digabung masuk ke dalam satu file video lengkap dengan subtitle yang mengikuti suara. Untuk banyak pertandingan sekaligus, centang di langkah Ide lalu tekan “Buat Semua Video” di kartu antrean bawah. Gaya scoreboard, background, dan musik di sini berlaku untuk semua video dan semuanya pilihan — tanpa mengubah apa pun pun video tetap jadi, lengkap dengan outro Google Search “Tigoals Candil” di akhir (bisa dimatikan di bawah).</p>
+          <p class="sub">Atur seperlunya, lalu tekan tombol buat di bawah. Naskah, suara, subtitle, dan outro “Tigoals Candil” digabung otomatis jadi satu file video, lalu tersimpan di Video Jadi lengkap dengan paket uploadnya. Tanpa mengubah apa pun pun video tetap jadi.</p>
+          <h3>Bahasa naskah</h3>
+          <div class="chips" id="langChips2">
+            <button class="chip" type="button" data-lang="en" aria-pressed="true">English (target global)</button>
+            <button class="chip" type="button" data-lang="id" aria-pressed="false">Bahasa Indonesia</button>
+          </div>
+          <h3>Suara utama</h3>
+          <div class="voice-main-grid" id="mainVoiceGrid2"></div>
           <h3>Format video</h3>
           <div class="type-grid" id="videoFormatGrid">
             <button class="type-card" type="button" data-vformat="vertical" aria-pressed="true"><b>Vertikal 1080 × 1920</b><span>Shorts, Reels, TikTok.</span></button>
@@ -690,7 +713,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
           <p class="hint">Layar penutup ±3 detik setelah narasi selesai: teks “Tigoals Candil” terketik di kotak pencarian, ada ajakan subscribe/ikuti, suara outro mengikuti bahasa terpilih dan subtitle outro tampil. Berlaku untuk horizontal &amp; vertikal, semua gaya scoreboard, video tunggal maupun antrean multi video. Tekan “Preview outro” di pratinjau untuk melihatnya.</p>
 
           <div class="grid2" style="margin-top:16px">
-            <div class="field"><label for="videoVoiceSel">Suara narasi di dalam video</label>
+            <div class="field"><label for="videoVoiceSel">Suara lain / tambahan</label>
               <select id="videoVoiceSel"></select>
               <p class="hint" id="videoVoiceStatus">Suara: dibuat otomatis dan masuk ke file video.</p>
             </div>
@@ -701,7 +724,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
           <div class="meta-row" id="videoMeta"></div>
           <div class="queue-card" id="queueCard" style="margin:16px 0 0">
             <h3 style="margin-top:0">Multi video — antrean pertandingan</h3>
-            <p class="hint" style="margin:0" id="queueHint">Belum ada pertandingan dicentang. Centang beberapa pertandingan di langkah Ide, lalu kembali ke sini dan tekan Buat Semua Video. Video dibuat satu per satu otomatis: naskah → suara → render (termasuk outro “Tigoals Candil” bila nyala) → simpan ke galeri beserta paket uploadnya.</p>
+            <p class="hint" style="margin:0" id="queueHint">Belum ada pertandingan dicentang. Centang beberapa pertandingan di langkah 1 (Pilih Pertandingan), lalu kembali ke sini dan tekan Buat Semua Video. Video dibuat satu per satu otomatis: naskah → suara → render (termasuk outro “Tigoals Candil” bila nyala) → simpan ke galeri beserta paket uploadnya.</p>
             <div class="queue-list" id="queueList"></div>
             <div class="btn-row">
               <button class="btn blue big grow" id="btnMakeAll" type="button" disabled>▶ Buat Semua Video</button>
@@ -727,6 +750,14 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
             </div>
           </div>
 
+          <details class="advanced" id="scriptAdvBox">
+            <summary>Pengaturan lanjutan — naskah &amp; narasi (tidak wajib)</summary>
+            <p class="hint" style="margin-top:8px">Naskah dan suara sudah dibuat otomatis. Buka hanya bila ingin mengedit naskah, mengganti gaya penyampaian/durasi/brand, atau mendengarkan narasi sebelum render. Paket upload tidak perlu dibuat di sini — otomatis tersimpan di kartu video di Video Jadi.</p>
+            <div class="adv-actions">
+              <button class="btn" type="button" data-goto="2">Edit naskah</button>
+              <button class="btn" type="button" data-goto="3">Dengarkan narasi</button>
+            </div>
+          </details>
           <details class="advanced" id="advancedBox">
             <summary>Pengaturan lanjutan (tidak wajib)</summary>
             <p class="hint" style="margin-top:8px">Semua di sini pilihan tambahan. Logo tim dan kompetisi sudah dicari otomatis; upload di sini hanya bila ingin memakai logo sendiri. Tanpa membuka ini pun video bersuara sudah jadi.</p>
@@ -790,8 +821,9 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
 <main class="wrap wrap-wide" id="pageGaleri" hidden>
   <section class="hero">
     <h1>Galeri <span class="hl">Video Jadi</span></h1>
-    <p>Semua video yang selesai dibuat terkumpul di halaman khusus ini, tersimpan di browser ini, lengkap dengan paket uploadnya (judul SEO, deskripsi, tags, hashtag, caption, dan jam upload) di kartu tiap video. Putar besar, unduh lagi, salin paketnya, atau hapus kapan pun Anda mau.</p>
-    <div class="hero-tags"><span id="galleryHeroCount">Memuat galeri…</span><span>Paket upload terbuka lebar di kartu video</span><span>Tersimpan di browser ini</span></div>
+    <p>Semua video selesai terkumpul di sini, tersimpan di browser ini. Tiap kartu berisi tombol Putar, Unduh, dan Paket Upload (judul SEO, deskripsi, tags, hashtag, caption, jam upload) yang tinggal disalin.</p>
+    <div class="hero-tags"><span id="galleryHeroCount">Memuat galeri…</span><span>Paket upload ada di kartu tiap video</span><span>Tersimpan di browser ini</span></div>
+    <div class="btn-row" style="position:relative;z-index:1"><button class="btn yellow" id="btnGoBuatHero" type="button">+ Buat Video Baru</button></div>
   </section>
 
   <div class="card" id="galleryPlayerCard" hidden style="margin-top:18px">
@@ -804,10 +836,12 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
       <a class="btn blue big grow" id="galleryPlayerDownload" href="#" download>Unduh video ini</a>
       <button class="btn" id="btnCloseGalleryPlayer" type="button">Tutup pemutar</button>
     </div>
-    <p class="hint">Paket upload video ini ada di kartunya di bawah — klik “Paket upload” pada kartu tersebut, tampilannya membuka lebar.</p>
+    <p class="hint">Paket upload video ini ada di kartunya di bawah — tekan tombol kuning “Paket Upload” pada kartu tersebut.</p>
   </div>
 
   <div class="card" style="margin-top:18px">
+    <h2>Semua video</h2>
+    <p class="sub">Terbaru tampil duluan. Tekan thumbnail atau tombol Putar untuk menonton besar, Unduh untuk menyimpan file, Paket Upload untuk menyalin judul dan caption siap pakai.</p>
     <div class="gallery-tools">
       <div class="field"><label for="gallerySearch">Cari judul / liga</label><input type="search" id="gallerySearch" placeholder="Contoh: Arema, Premier League…" autocomplete="off"></div>
       <div class="field"><label for="galleryFormat">Filter format</label>
@@ -828,14 +862,16 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
     </div>
     <p class="status-line" id="galleryStatus" aria-live="polite">Memuat galeri…</p>
     <div class="gallery-grid" id="galleryList"></div>
-    <div class="note blue" id="galleryEmpty" hidden>
+    <div class="gallery-empty-state" id="galleryEmpty" hidden>
+      <div class="empty-ico" aria-hidden="true">▶</div>
       <b id="galleryEmptyText">Belum ada video jadi.</b>
-      <div class="btn-row"><button class="btn blue" id="btnGoBuatEmpty" type="button">Buat Video →</button></div>
+      <p>Video yang selesai dibuat akan tampil di sini sebagai kartu besar, lengkap dengan paket uploadnya.</p>
+      <div class="btn-row"><button class="btn blue" id="btnGoBuatEmpty" type="button">Buat Video Pertama →</button></div>
     </div>
   </div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-8</span> — konten preview, jadwal, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-9</span> — konten preview, jadwal, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -1223,7 +1259,7 @@ function updateCheckedUI(){
   var hint=$("queueHint"),ql=$("queueList"),btn=$("btnMakeAll"),qs=$("queueStatus");
   if(!hint||!ql||!btn)return;
   if(!n){
-    hint.textContent="Belum ada pertandingan dicentang. Centang beberapa pertandingan di langkah Ide, lalu kembali ke sini dan tekan Buat Semua Video. Video dibuat satu per satu otomatis: naskah → suara → render (termasuk outro “Tigoals Candil” bila nyala) → simpan ke galeri beserta paket uploadnya.";
+    hint.textContent="Belum ada pertandingan dicentang. Centang beberapa pertandingan di langkah 1 (Pilih Pertandingan), lalu kembali ke sini dan tekan Buat Semua Video. Video dibuat satu per satu otomatis: naskah → suara → render (termasuk outro “Tigoals Candil” bila nyala) → simpan ke galeri beserta paket uploadnya.";
     ql.innerHTML="";btn.disabled=true;btn.textContent="▶ Buat Semua Video";
     if(qs&&!state.queueRunning)qs.textContent="Antrean kosong.";
     return;
@@ -1434,7 +1470,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-8";
+var APP_VERSION="v28-9";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Suara utama pria English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Suara utama wanita English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."}
@@ -1485,15 +1521,16 @@ function setVoiceChoice(id){
 }
 function renderEdgeVoices(){
   var cur=currentVoiceId();
-  var main=$("mainVoiceGrid");
-  if(main){
+  ["mainVoiceGrid","mainVoiceGrid2"].forEach(function(gid){
+    var main=$(gid);
+    if(!main)return;
     main.innerHTML=MAIN_VOICES.map(function(v){
       return '<button class="type-card" type="button" data-voicechoice="'+v.id+'" aria-pressed="'+(v.id===cur&&state.voiceMode!=="device")+'"><b>'+esc(v.label)+'</b><span>'+esc(v.desc)+'</span><span class="rec-badge">Suara utama • '+v.backupVoice+"</span></button>";
     }).join("");
     Array.prototype.forEach.call(main.querySelectorAll("[data-voicechoice]"),function(el){
       el.addEventListener("click",function(){setVoiceChoice(el.dataset.voicechoice);toast("Suara: "+currentVoiceCfg().label)});
     });
-  }
+  });
   $("edgeVoiceGrid").innerHTML=EDGE_VOICES.map(function(v){
     return '<button class="type-card" type="button" data-edgevoice="'+v.id+'" aria-pressed="'+(v.id===cur&&state.voiceMode!=="device")+'"><b>'+esc(v.label)+"</b><span>"+esc(v.desc)+'</span><span class="rec-badge">'+v.id+"</span></button>";
   }).join("");
@@ -2149,7 +2186,7 @@ function playNarration(){
     return playEdgeAudio(cache.url,"Narasi",cfg,null,cache.label);
   }).catch(function(e){
     speakDevice(scriptWithOutro($("scriptText").value),"Narasi suara perangkat cadangan",
-      "Suara online gagal dibuat ("+(e&&e.message?e.message:e)+"). Yang terdengar sekarang suara perangkat cadangan, bukan suara pilihan "+cfg.label+". Untuk video, coba lagi atau pakai suara sendiri di Pengaturan lanjutan langkah 5. ");
+      "Suara online gagal dibuat ("+(e&&e.message?e.message:e)+"). Yang terdengar sekarang suara perangkat cadangan, bukan suara pilihan "+cfg.label+". Untuk video, coba lagi atau pakai suara sendiri di Pengaturan lanjutan langkah 2 (Buat Video). ");
   });
 }
 
@@ -2350,34 +2387,15 @@ function packageAllText(pkg){
     "\n\nUPLOAD TIME: "+pkg.uploadClock+" WIB"+(pkg.uploadDate?" ("+pkg.uploadDate+")":"");
 }
 function buildPackage(){
+  /* Paket upload tidak lagi punya langkah sendiri: dibuat otomatis saat
+     video selesai dan tersimpan di kartu video di halaman Video Jadi. */
   var pkg=buildPackageData();
-  if(!pkg){toast("Pilih pertandingan atau isi nama kedua tim dulu ya.");gotoStep(1);return}
-  state.pkgTitles=pkg.titles;
-  $("altTitles").innerHTML=pkg.titles.map(function(t,i){
-    return '<button type="button" class="alt-title" data-t="'+i+'">'+esc(t)+"<small>"+t.length+" karakter"+(i===0?" • rekomendasi":"")+"</small></button>";
-  }).join("");
-  Array.prototype.forEach.call($("altTitles").querySelectorAll(".alt-title"),function(el){
-    el.addEventListener("click",function(){$("pkgTitle").value=state.pkgTitles[+el.dataset.t];titleCount()});
-  });
-  $("pkgTitle").value=pkg.title;titleCount();
-  $("pkgDesc").value=pkg.desc;
-  $("pkgTags").value=pkg.tags;
-  $("pkgHashtag").value=pkg.hashtag;
-  $("capFb").value=pkg.fb;$("capIg").value=pkg.ig;$("capX").value=pkg.x;$("capYt").value=pkg.yt;
-  xCount();updateUploadTime();
-  toast("Paket upload siap. Paket yang sama juga tersimpan di kartu video di galeri.");
+  if(pkg)state.pkgTitles=pkg.titles;
+  return pkg;
 }
-function titleCount(){$("titleCount").textContent=$("pkgTitle").value.length+" karakter"}
-function xCount(){$("xCount").textContent=$("capX").value.length+"/280"}
-function updateUploadTime(){
-  var d=matchData();
-  if(!d.parts){$("uploadClock").textContent="--:--";$("uploadDate").textContent="Pilih pertandingan dulu di langkah Ide.";return}
-  var up=uploadParts(d.parts);
-  $("uploadClock").textContent=pad(up.hh)+":"+pad(up.mm);
-  $("uploadDate").textContent=state.lang==="en"
-    ?DAYS_EN[up.wd]+", "+dateShort(up,"en")+" WIB (kick-off "+timeWib(d.parts)+")"
-    :DAYS_ID[up.wd]+", "+dateShort(up,"id")+" WIB (kick-off "+timeWib(d.parts)+")";
-}
+function titleCount(){}
+function xCount(){}
+function updateUploadTime(){}
 
 /* ---------- copy & unduh ---------- */
 function copyText(text,label){
@@ -4111,7 +4129,7 @@ function makeVoicedVideo(opts){
 /* ---------- multi video: antrean satu per satu ---------- */
 function makeAllVideos(){
   var list=checkedMatches();
-  if(!list.length){toast("Centang pertandingan dulu di langkah Ide ya.");gotoStep(1);return}
+  if(!list.length){toast("Centang pertandingan dulu di langkah 1 (Pilih Pertandingan) ya.");gotoStep(1);return}
   if(state.queueRunning||state.vRendering)return;
   stopPreview(true);stopNarration();
   state.queueRunning=true;state.queueStop=false;state.queueResults={};
@@ -4561,7 +4579,7 @@ function saveToGallery(item){
 }
 function galleryPkgHTML(it){
   var pkg=it.pkg;
-  if(!pkg)return '<p class="hint">Paket upload belum tersimpan untuk video lama ini. Video baru otomatis menyimpan paketnya di sini.</p>';
+  if(!pkg)return '<details class="gpkg"><summary>Paket upload</summary><p class="hint">Paket upload belum tersimpan untuk video lama ini. Video baru otomatis menyimpan paketnya di sini.</p></details>';
   function field(label,key,rows,wide){
     var val=pkg[key]||"";
     var input=rows>1
@@ -4570,7 +4588,7 @@ function galleryPkgHTML(it){
     return '<div class="gpkg-field'+(wide?" wide":"")+'"><div class="pkg-head"><label>'+esc(label)+'</label>'+
       '<button class="copy-btn" type="button" data-gcopy="'+it.id+"|"+key+'">Salin</button></div>'+input+"</div>";
   }
-  return '<details class="gpkg"><summary>Paket upload — judul, deskripsi, tags &amp; caption</summary>'+
+  return '<details class="gpkg"><summary>Paket upload — judul, deskripsi, tags &amp; caption (siap salin)</summary>'+
     '<div class="gpkg-upload"><div><small>JADWAL UPLOAD — 20 MENIT SEBELUM KICK-OFF</small><span class="clock">'+esc(pkg.uploadClock||"--:--")+'</span></div>'+
     '<div style="font-size:12.5px;color:#d6e6ff">'+esc(pkg.uploadDate||"")+'</div><span class="spacer"></span>'+
     '<button class="btn yellow" type="button" data-gcopyjam="'+it.id+'" style="min-height:42px;padding:8px 14px">Copy Jam</button></div>'+
@@ -4593,8 +4611,8 @@ function updateGalleryCounts(total){
   if(hero)hero.textContent=total?total+" video tersimpan":"Belum ada video tersimpan";
   var teaser=$("galleryTeaserText");
   if(teaser)teaser.textContent=total
-    ?total+" video tersimpan di browser ini, lengkap dengan paket upload di kartu tiap video. Galeri sekarang punya halaman khusus yang lebar — putar besar, cari, saring format, unduh, salin paket, atau hapus dari sana."
-    :"Belum ada video jadi. Tekan Buat Semua Video atau Buat Video Bersuara dan hasilnya terkumpul di halaman Video Jadi beserta paket uploadnya.";
+    ?total+" video tersimpan di browser ini. Buka halaman Video Jadi untuk memutar, mengunduh, dan menyalin paket upload tiap video."
+    :"Belum ada video jadi. Buat video di langkah 2 dan hasilnya terkumpul di halaman Video Jadi beserta paket uploadnya.";
   var del=$("btnDeleteAllGallery");if(del)del.hidden=!total;
 }
 function playGalleryItem(it){
@@ -4643,16 +4661,22 @@ function renderGalleryList(keepStatus){
     var tgl=new Date(it.createdAt).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
     var ext=(it.fileName.split(".").pop()||"").toUpperCase();
     return '<div class="gallery-item"><button class="thumb" type="button" data-gplay="'+it.id+'" aria-label="Putar '+esc(it.title)+'">'+
-      (it.thumb?'<img alt="Thumbnail '+esc(it.title)+'" src="'+it.thumb+'">':esc(it.title))+
+      (it.thumb?'<img alt="Thumbnail '+esc(it.title)+'" src="'+it.thumb+'">':'<span class="thumb-fallback">'+esc(it.title)+"</span>")+
+      '<span class="thumb-shade" aria-hidden="true"></span>'+
+      '<span class="g-badge g-badge-fmt">'+(it.format==="vertical"?"VERTIKAL 9:16":"HORIZONTAL 16:9")+"</span>"+
+      '<span class="g-badge g-badge-dur">'+fmtDur(it.duration)+"</span>"+
       '<span class="play-ico" aria-hidden="true"><i>\u25B6</i></span></button>'+
-      '<div class="ginfo"><b>'+esc(it.title)+"</b><span>"+esc(it.league||"")+"<br>"+
-      (it.format==="vertical"?"Vertikal 1080\u00d71920":"Horizontal 1920\u00d71080")+" \u2022 "+ext+" \u2022 "+fmtDur(it.duration)+" \u2022 "+fmtSize(it.blob.size)+"<br>"+
-      "Suara: "+esc(it.voice||"-")+
-      (it.styleName?"<br>Gaya: "+esc(it.styleName)+" \u2022 Subtitle "+(it.subtitle?"nyala":"mati")+" \u2022 Musik: "+esc(it.musicName||"Tanpa musik")+(it.outro===true?" \u2022 Outro Tigoals Candil":it.outro===false?" \u2022 Tanpa outro":""):"")+
-      "<br>Dibuat "+tgl+(it.lang?" \u2022 "+(it.lang==="en"?"English":"Indonesia"):"")+"</span>"+
-      '<div class="btn-row">'+
-      '<button class="btn" type="button" data-gplay="'+it.id+'">Putar</button>'+
-      '<a class="btn blue" href="'+url+'" download="'+esc(it.fileName)+'">Unduh</a>'+
+      '<div class="ginfo"><div class="g-top"><span class="g-league">'+esc(it.league||"Pertandingan")+'</span><span class="g-date">'+tgl+"</span></div>"+
+      '<b class="g-title">'+esc(it.title)+"</b>"+
+      '<div class="g-meta"><span>'+ext+" \u2022 "+fmtSize(it.blob.size)+"</span>"+
+      "<span>Suara: "+esc(it.voice||"-")+"</span>"+
+      (it.lang?"<span>"+(it.lang==="en"?"English":"Indonesia")+"</span>":"")+
+      (it.styleName?"<span>"+esc(it.styleName)+"</span><span>Subtitle "+(it.subtitle?"nyala":"mati")+"</span><span>Musik: "+esc(it.musicName||"Tanpa musik")+"</span>"+(it.outro===true?"<span>Outro Tigoals Candil</span>":""):"")+
+      "</div>"+
+      '<div class="g-actions">'+
+      '<button class="btn" type="button" data-gplay="'+it.id+'">\u25B6 Putar</button>'+
+      '<a class="btn blue" href="'+url+'" download="'+esc(it.fileName)+'">\u2B07 Unduh</a>'+
+      '<button class="btn yellow" type="button" data-gpkgbtn="'+it.id+'">Paket Upload</button>'+
       '<button class="btn danger" type="button" data-gdel="'+it.id+'">Hapus</button>'+
       "</div>"+galleryPkgHTML(it)+"</div></div>";
   }).join("");
@@ -4661,6 +4685,15 @@ function renderGalleryList(keepStatus){
     el.addEventListener("click",function(){
       var it=galleryItem(el.dataset.gplay);
       if(it)playGalleryItem(it);
+    });
+  });
+  Array.prototype.forEach.call($("galleryList").querySelectorAll("[data-gpkgbtn]"),function(el){
+    el.addEventListener("click",function(){
+      var card=el.closest(".gallery-item"),det=card?card.querySelector("details.gpkg"):null;
+      if(!det)return;
+      det.open=!det.open;
+      el.textContent=det.open?"Tutup Paket":"Paket Upload";
+      if(det.open)card.scrollIntoView({behavior:"smooth",block:"start"});
     });
   });
   Array.prototype.forEach.call($("galleryList").querySelectorAll("[data-gcopy]"),function(el){
@@ -4732,8 +4765,7 @@ function snapshot(){
            away:state.uploadedLogos.away?state.uploadedLogos.away.dataUrl:"",
            comp:state.uploadedLogos.comp?state.uploadedLogos.comp.dataUrl:""},
     script:$("scriptText").value,
-    pkg:{title:$("pkgTitle").value,desc:$("pkgDesc").value,tags:$("pkgTags").value,hashtag:$("pkgHashtag").value,
-         fb:$("capFb").value,ig:$("capIg").value,x:$("capX").value,yt:$("capYt").value},
+    pkg:(function(){try{return buildPackageData()}catch(e){return null}})(),
     savedAt:new Date()};
 }
 function applySnapshot(s){
@@ -4741,9 +4773,6 @@ function applySnapshot(s){
   $("kickoffInput").value=s.kickoff;$("homeScore").value=s.hs;$("awayScore").value=s.as;
   $("extraData").value=s.extra;$("partsCount").value=s.parts;$("durationSel").value=s.duration;
   $("brandSel").value=s.brand;$("scriptText").value=s.script;
-  $("pkgTitle").value=s.pkg.title;$("pkgDesc").value=s.pkg.desc;$("pkgTags").value=s.pkg.tags;
-  $("pkgHashtag").value=s.pkg.hashtag;$("capFb").value=s.pkg.fb;$("capIg").value=s.pkg.ig;
-  $("capX").value=s.pkg.x;$("capYt").value=s.pkg.yt;
   setType(s.type);setLang(s.lang);setStyle(s.style);setMode(s.mode);
   if(s.voiceProvider==="backup")setVoiceChoice(s.backupGender==="wanita"?"backup-en_us_001":"backup-en_us_006");
   else if(s.edgeVoice)setEdgeVoice(s.edgeVoice);
@@ -4782,7 +4811,7 @@ function renderHistory(){
       '<button class="copy-btn" type="button" data-del="'+i+'" aria-label="Hapus proyek">Hapus</button></div>';
   }).join("");
   Array.prototype.forEach.call(box.querySelectorAll("[data-open]"),function(el){
-    el.addEventListener("click",function(){applySnapshot(state.history[+el.dataset.open]);closeModals();gotoStep(2);toast("Proyek dibuka kembali.")});
+    el.addEventListener("click",function(){applySnapshot(state.history[+el.dataset.open]);closeModals();gotoStep(5);toast("Proyek dibuka kembali.")});
   });
   Array.prototype.forEach.call(box.querySelectorAll("[data-del]"),function(el){
     el.addEventListener("click",function(){state.history.splice(+el.dataset.del,1);renderHistory()});
@@ -4807,9 +4836,7 @@ function newVideo(){
   $("videoResultCard").hidden=true;$("renderBar").style.width="0%";
   state.selected=null;state.variant=0;state.checked={};state.queueResults=null;
   if($("queueSummary"))$("queueSummary").innerHTML="";
-  ["homeTeam","awayTeam","leagueName","kickoffInput","homeScore","awayScore","extraData","scriptText",
-   "pkgTitle","pkgDesc","pkgTags","pkgHashtag","capFb","capIg","capX","capYt"].forEach(function(id){$(id).value=""});
-  $("altTitles").innerHTML="";
+  ["homeTeam","awayTeam","leagueName","kickoffInput","homeScore","awayScore","extraData","scriptText"].forEach(function(id){$(id).value=""});
   renderMatches();updateSelected();updateUploadTime();scriptStats();titleCount();xCount();
   gotoStep(1);toast("Siap bikin video baru. Pilih pertandingannya.");
 }
@@ -4818,17 +4845,18 @@ function newVideo(){
 function gotoStep(n){
   if(state.page!=="buat")showPage("buat",false);
   state.step=n;
-  [1,2,3,4,5].forEach(function(i){
+  [1,2,3,5].forEach(function(i){
     $("panel"+i).classList.toggle("active",i===n);
   });
-  Array.prototype.forEach.call(document.querySelectorAll(".step-btn"),function(b){
+  Array.prototype.forEach.call(document.querySelectorAll(".step-btn[data-step]"),function(b){
     var s=+b.dataset.step;
-    b.classList.toggle("active",s===n);
-    b.classList.toggle("done",s<n);
-    b.querySelector(".num").textContent=s<n?"✓":s;
+    /* Alur utama hanya 2 langkah: 1 Pilih Pertandingan, 2 Buat Video
+       (panel internal 5). Panel 2/3 adalah pengaturan lanjutan. */
+    b.classList.toggle("active",s===n||(n>1&&s===5));
+    b.classList.toggle("done",s===1&&n>1);
+    b.querySelector(".num").textContent=(s===1&&n>1)?"✓":(s===5?2:s);
   });
   if(n===3){renderEdgeVoices();initDeviceVoices()}
-  if(n===4&&!$("pkgTitle").value&&$("homeTeam").value)buildPackage();
   if(n===5){
     if($("homeTeam").value)ensureScript();
     refreshVideoPanel();renderGallery();updateCheckedUI();
@@ -4841,7 +4869,7 @@ function pressGroup(selector,attr,value){
   });
 }
 function setType(v){state.type=v;pressGroup("#typeGrid .type-card","type",v)}
-function setLang(v){state.lang=v;pressGroup("#langChips .chip","lang",v);
+function setLang(v){state.lang=v;pressGroup("#langChips .chip","lang",v);pressGroup("#langChips2 .chip","lang",v);
   /* pilihan voice tidak diubah otomatis saat bahasa naskah diganti */
   renderEdgeVoices();
   scriptStats()}
@@ -4856,9 +4884,10 @@ function closeModals(){Array.prototype.forEach.call(document.querySelectorAll(".
 /* ---------- wiring ---------- */
 document.addEventListener("DOMContentLoaded",function(){
   $("matchDate").value=jakartaToday();
-  Array.prototype.forEach.call(document.querySelectorAll(".step-btn"),function(b){
+  Array.prototype.forEach.call(document.querySelectorAll(".step-btn[data-step]"),function(b){
     b.addEventListener("click",function(){gotoStep(+b.dataset.step)});
   });
+  if($("btnStepGallery"))$("btnStepGallery").addEventListener("click",function(){showPage("galeri")});
   Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"),function(b){
     b.addEventListener("click",function(){
       var n=+b.dataset.goto;
@@ -4911,7 +4940,7 @@ document.addEventListener("DOMContentLoaded",function(){
   Array.prototype.forEach.call(document.querySelectorAll("#typeGrid .type-card"),function(el){
     el.addEventListener("click",function(){setType(el.dataset.type)});
   });
-  Array.prototype.forEach.call(document.querySelectorAll("#langChips .chip"),function(el){
+  Array.prototype.forEach.call(document.querySelectorAll("#langChips .chip, #langChips2 .chip"),function(el){
     el.addEventListener("click",function(){setLang(el.dataset.lang);toast(el.dataset.lang==="id"?"Bahasa naskah: Indonesia":"Script language: English")});
   });
   Array.prototype.forEach.call(document.querySelectorAll("#styleGrid .type-card"),function(el){
@@ -4952,27 +4981,6 @@ document.addEventListener("DOMContentLoaded",function(){
     var v=parseFloat(this.value);
     $("pitchLabel").textContent=v.toFixed(2)+"\u00d7"+(v===1?" natural":"");
   });
-  $("btnPackage").addEventListener("click",buildPackage);
-  $("pkgTitle").addEventListener("input",titleCount);
-  $("capX").addEventListener("input",xCount);
-  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"),function(el){
-    el.addEventListener("click",function(){copyText($(el.dataset.copy).value,"Teks")});
-  });
-  $("btnCopyJam").addEventListener("click",function(){
-    var d=matchData();if(!d.parts){toast("Pilih pertandingan dulu ya.");return}
-    var up=uploadParts(d.parts);
-    copyText(pad(up.hh)+":"+pad(up.mm),"Jam upload "+pad(up.hh)+":"+pad(up.mm));
-  });
-  $("btnCopyAll").addEventListener("click",function(){
-    var all="JUDUL:\n"+$("pkgTitle").value+"\n\nDESKRIPSI:\n"+$("pkgDesc").value+
-      "\n\nTAGS:\n"+$("pkgTags").value+"\n\nHASHTAG:\n"+$("pkgHashtag").value+
-      "\n\nCAPTION FACEBOOK:\n"+$("capFb").value+"\n\nCAPTION INSTAGRAM:\n"+$("capIg").value+
-      "\n\nCAPTION X:\n"+$("capX").value+"\n\nCAPTION YOUTUBE:\n"+$("capYt").value+
-      "\n\nJAM UPLOAD: "+$("uploadClock").textContent+" WIB";
-    copyText(all,"Semua paket upload");
-  });
-  $("btnSave").addEventListener("click",saveProject);
-  $("btnSave2").addEventListener("click",saveProject);
   $("btnNew").addEventListener("click",newVideo);
   $("btnHistory").addEventListener("click",function(){renderHistory();$("historyModal").classList.add("open")});
   $("btnSettings").addEventListener("click",function(){
@@ -5052,6 +5060,7 @@ document.addEventListener("DOMContentLoaded",function(){
   $("btnGoGallery").addEventListener("click",function(){showPage("galeri")});
   $("btnGoGalleryResult").addEventListener("click",function(){showPage("galeri")});
   $("btnGoBuatEmpty").addEventListener("click",function(){showPage("buat")});
+  if($("btnGoBuatHero"))$("btnGoBuatHero").addEventListener("click",function(){showPage("buat")});
   $("gallerySearch").addEventListener("input",function(){renderGalleryList()});
   $("galleryFormat").addEventListener("change",function(){renderGalleryList()});
   $("gallerySort").addEventListener("change",function(){renderGalleryList()});
