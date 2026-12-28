@@ -436,6 +436,111 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
 @media(max-width:620px){#pageGambar .img-gallery-grid{grid-template-columns:1fr}}#pageGambar .img-gcard{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}#pageGambar .img-gcard img.img-thumb{width:100%;aspect-ratio:4/3;object-fit:contain;background:#0a1f44;display:block}#pageGambar .img-gcard .img-gbody{padding:13px;display:flex;flex-direction:column;gap:9px;flex:1}#pageGambar .img-gcard .img-gname{font-weight:800;font-size:13.5px;word-break:break-all;line-height:1.35}#pageGambar .img-gcard .img-gmeta{color:var(--muted);font-size:12.5px}#pageGambar .img-gcard .img-gactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}#pageGambar .img-gcard details{border-top:1px solid var(--line);padding-top:9px}#pageGambar .img-gcard summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}#pageGambar .img-gcard .img-captext{white-space:pre-wrap;word-break:break-word;font-size:13px;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:10px;max-height:220px;overflow:auto}#pageGambar .img-empty{border:1.5px dashed var(--line);border-radius:16px;padding:34px 18px;text-align:center;color:var(--muted)}#pageGambar .img-toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--navy);color:#fff;font-weight:700;border-radius:999px;padding:11px 20px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}#pageGambar .img-toast.img-show{opacity:1;transform:translateX(-50%) translateY(0)}#pageGambar .img-view{display:none}#pageGambar .img-view.img-active{display:block}#pageGambar details.img-manual{border:1px solid var(--line);border-radius:14px;padding:4px 16px 14px;margin-top:16px}#pageGambar details.img-manual summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}#pageGambar .img-hint{color:var(--muted);font-size:13px}
 @media(max-width:620px){#pageGambar .img-stickybar .img-grow{display:none}#pageGambar .img-stickybar .img-btn{flex:1;padding:11px 10px}}
 
+/* ===== v28-21: panel Paket Upload / Paket Caption profesional + thumbnail 16:9 ===== */
+/* thumbnail galeri: horizontal selalu 16:9 utuh, vertikal tidak terpotong */
+.gallery-item .thumb{aspect-ratio:16/9}
+.gallery-item.is-vertical .thumb img{object-fit:contain}
+/* kartu terbuka: satu kolom dashboard, thumbnail 16:9 di tengah atas */
+.gallery-item:has(details.gpkg[open]){grid-column:1/-1;display:block}
+.gallery-item:has(details.gpkg[open]):hover{transform:none}
+.gallery-item:has(details.gpkg[open]) .thumb{display:block;width:min(680px,calc(100% - 36px));margin:18px auto 0;aspect-ratio:16/9;height:auto;min-height:0;border-radius:16px;box-shadow:0 14px 34px rgba(6,26,61,.28)}
+.gallery-item.is-vertical:has(details.gpkg[open]) .thumb{width:min(320px,calc(100% - 36px));aspect-ratio:9/16}
+.gallery-item.is-vertical:has(details.gpkg[open]) .thumb img{object-fit:cover}
+@media(max-width:760px){.gallery-item:has(details.gpkg[open]) .thumb{width:calc(100% - 28px);margin-top:14px}}
+/* panel paket: tertutup tidak makan tempat, terbuka jadi dashboard */
+details.gpkg{margin-top:0;border:0;background:transparent;border-radius:18px;padding:0}
+details.gpkg:not([open]) summary{display:none}
+details.gpkg[open]{margin-top:16px;border:1.5px solid #b9cff0;background:#f4f8ff;box-shadow:0 16px 38px rgba(10,42,94,.14);overflow:hidden}
+details.gpkg summary.gpkg-sum{display:flex;align-items:center;gap:13px;padding:16px 18px;cursor:pointer;list-style:none;color:#fff;background:linear-gradient(115deg,#061a3d 0%,#0a2a5e 52%,#0b57c9 100%);min-height:0}
+details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
+.gpkg-ico{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:var(--yellow);color:#3d2c00;display:grid;place-items:center}
+.gpkg-ico svg{width:21px;height:21px}
+.gpkg-sum-text{flex:1;min-width:0}
+.gpkg-sum-text b{display:block;font-family:Sora,sans-serif;font-size:17px;line-height:1.25}
+.gpkg-sum-text small{display:block;color:#bcd7ff;font-size:12.5px;font-weight:600;margin-top:2px;line-height:1.4}
+.gpkg-ready{flex:0 0 auto;background:rgba(14,159,110,.22);border:1px solid rgba(94,234,190,.55);color:#a7f3d0;border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:800;letter-spacing:.04em}
+.gpkg-chev{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;transition:transform .25s ease}
+.gpkg-chev svg{width:17px;height:17px}
+details.gpkg[open] .gpkg-chev{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.gpkg-chev{transition:none}}
+@media(max-width:560px){.gpkg-ready{display:none}details.gpkg summary.gpkg-sum{padding:14px 15px}.gpkg-sum-text b{font-size:15.5px}}
+.gpkg-body{padding:18px}
+@media(max-width:560px){.gpkg-body{padding:14px}}
+/* jadwal upload ringkas elegan */
+.gpkg-upload{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:0;color:var(--ink);box-shadow:0 6px 18px rgba(10,42,94,.06)}
+.gpkg-upload .clock-ico{width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:var(--blue-soft);color:var(--blue-dark);display:grid;place-items:center}
+.gpkg-upload .clock-ico svg{width:23px;height:23px}
+.gpkg-upload .up-text{flex:1;min-width:170px}
+.gpkg-upload .up-text small{display:block;color:var(--muted);font-weight:800;font-size:11px;letter-spacing:.07em}
+.gpkg-upload .up-text span{display:block;color:var(--navy);font-weight:700;font-size:13.5px;margin-top:3px;line-height:1.45}
+.gpkg-upload .clock{font-family:Sora,sans-serif;font-size:34px;font-weight:800;line-height:1;color:var(--navy);letter-spacing:.01em}
+.gpkg-copyjam{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:11px 20px;border:0;border-radius:13px;background:var(--yellow);color:#3d2c00;font-weight:800;font-size:14.5px;box-shadow:0 8px 20px rgba(255,184,0,.35)}
+.gpkg-copyjam:hover{background:#ffb800}
+.gpkg-copyjam svg{width:17px;height:17px;flex:0 0 17px}
+@media(max-width:560px){.gpkg-upload .clock{font-size:29px}.gpkg-copyjam{flex:1;justify-content:center}}
+/* judul seksi field */
+.gpkg-sec{display:flex;align-items:center;gap:12px;margin:20px 2px 12px}
+.gpkg-sec span{font-size:11.5px;font-weight:800;letter-spacing:.09em;color:var(--blue-dark);text-transform:uppercase;white-space:nowrap}
+.gpkg-sec::after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,#c3dbff,transparent)}
+/* kartu field */
+.gpkg-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.gpkg-grid{grid-template-columns:1fr}}
+.gpkg-field{margin-top:0;min-width:0;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 15px 15px;box-shadow:0 4px 14px rgba(10,42,94,.05)}
+.gpkg-field.wide{grid-column:1/-1}
+.gpkg-fhead{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.gpkg-fhead label{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--navy);margin-right:auto;line-height:1.35}
+.gpkg-count{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--muted);background:#f2f6fd;border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+@media(max-width:420px){.gpkg-count{display:none}}
+.gpkg-copy{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-height:40px;padding:8px 15px;border-radius:999px;border:1.5px solid #c3dbff;background:var(--blue-soft);color:var(--blue-dark);font-weight:800;font-size:13px}
+.gpkg-copy svg{width:15px;height:15px}
+.gpkg-copy:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.gpkg-copy.copied,.gpkg-copyjam.copied{background:var(--green);border-color:var(--green);color:#fff;box-shadow:none}
+.gpkg-field textarea.gpkg-text{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfdff;color:var(--ink);line-height:1.65;resize:vertical;font-size:14px;overflow-wrap:anywhere}
+.gpkg-field textarea.gpkg-text:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(22,119,255,.16);background:#fff}
+.gpkg-field textarea.gpkg-text.is-title{font-size:15.5px;font-weight:700;color:var(--navy);line-height:1.5}
+.gpkg-empty{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+/* tombol salin semua menonjol */
+.gpkg-copyall{display:flex;align-items:center;gap:14px;width:100%;margin-top:20px;padding:16px 20px;border:0;border-radius:16px;text-align:left;color:#fff;background:linear-gradient(115deg,#061a3d,#0b57c9);box-shadow:0 14px 30px rgba(10,42,94,.30)}
+.gpkg-copyall:hover{background:linear-gradient(115deg,#0a2a5e,#1677ff)}
+.gpkg-copyall .ca-ico{width:44px;height:44px;flex:0 0 44px;border-radius:13px;background:var(--yellow);color:#3d2c00;display:grid;place-items:center}
+.gpkg-copyall .ca-ico svg{width:21px;height:21px}
+.gpkg-copyall b{display:block;font-family:Sora,sans-serif;font-size:16.5px;line-height:1.3}
+.gpkg-copyall small{display:block;color:#bcd7ff;font-size:12.5px;font-weight:600;margin-top:2px;line-height:1.45}
+.gpkg-copyall.copied{background:linear-gradient(115deg,#065f46,#0e9f6e)}
+/* Gambar Jadi: paket caption sekelas */
+#pageGambar .img-gcard details.img-pkg{border-top:0;padding-top:0;margin-top:2px}
+#pageGambar .img-gcard details.img-pkg:not([open]) summary{display:none}
+#pageGambar .img-gcard details.img-pkg[open]{border:1.5px solid #b9cff0;border-radius:16px;background:#f4f8ff;overflow:hidden;box-shadow:0 12px 28px rgba(10,31,68,.12)}
+#pageGambar .img-pkg-sum{display:flex;align-items:center;gap:11px;padding:13px 15px;cursor:pointer;list-style:none;color:#fff;background:linear-gradient(115deg,#061a3d,#0a1f44 55%,#1663ff);min-height:0}
+#pageGambar .img-pkg-sum::-webkit-details-marker{display:none}
+#pageGambar .img-pkg-ico{width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:var(--gold);color:#231a00;display:grid;place-items:center}
+#pageGambar .img-pkg-ico svg{width:18px;height:18px}
+#pageGambar .img-pkg-sum-text{flex:1;min-width:0}
+#pageGambar .img-pkg-sum-text b{display:block;font-family:Archivo,sans-serif;font-size:15px;line-height:1.25}
+#pageGambar .img-pkg-sum-text small{display:block;color:#bcd7ff;font-size:11.5px;font-weight:600;margin-top:1px}
+#pageGambar .img-pkg-chev{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;transition:transform .25s ease}
+#pageGambar .img-pkg-chev svg{width:15px;height:15px}
+#pageGambar details.img-pkg[open] .img-pkg-chev{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){#pageGambar .img-pkg-chev{transition:none}}
+#pageGambar .img-pkg-body{padding:14px;display:grid;gap:12px}
+#pageGambar .img-capfield{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 13px 13px;box-shadow:0 4px 14px rgba(10,31,68,.05)}
+#pageGambar .img-caphead{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+#pageGambar .img-caplabel{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--navy);margin-right:auto}
+#pageGambar .img-capcount{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--muted);background:#f2f6fd;border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+@media(max-width:420px){#pageGambar .img-capcount{display:none}}
+#pageGambar .img-capcopy{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-height:38px;padding:7px 14px;border-radius:999px;border:1.5px solid #c3dbff;background:#e8f1ff;color:#0b57c9;font-weight:800;font-size:12.5px}
+#pageGambar .img-capcopy svg{width:14px;height:14px}
+#pageGambar .img-capcopy:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+#pageGambar .img-capcopy.copied,#pageGambar .img-copyall.copied{background:var(--green);border-color:var(--green);color:#fff}
+#pageGambar .img-gcard .img-captext{white-space:pre-wrap;word-break:break-word;font-size:13.5px;line-height:1.65;background:#fbfdff;border:1.5px solid var(--line);border-radius:11px;padding:11px 13px;max-height:230px;overflow:auto;color:var(--ink)}
+#pageGambar .img-copyall{display:flex;align-items:center;gap:12px;width:100%;padding:14px 17px;border:0;border-radius:14px;text-align:left;color:#fff;background:linear-gradient(115deg,#061a3d,#1663ff);box-shadow:0 12px 26px rgba(10,31,68,.28)}
+#pageGambar .img-copyall .ca-ico{width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:var(--gold);color:#231a00;display:grid;place-items:center}
+#pageGambar .img-copyall .ca-ico svg{width:19px;height:19px}
+#pageGambar .img-copyall b{display:block;font-family:Archivo,sans-serif;font-size:15px;line-height:1.3}
+#pageGambar .img-copyall small{display:block;color:#bcd7ff;font-size:12px;font-weight:600;margin-top:1px}
+#pageGambar .img-gcard .img-gactions .img-btn{flex:1}
+#pageGambar .img-pkgbtn{background:var(--gold);color:#231a00}
+
 </style>
 </head>
 <body>
@@ -446,7 +551,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-20</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-21</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -1095,7 +1200,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
 <div class="img-toast" id="img-toast" role="status" aria-live="polite"></div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-20</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-21</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -2120,7 +2225,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-20";
+var APP_VERSION="v28-21";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Suara utama pria English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Suara utama wanita English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."}
@@ -6401,33 +6506,60 @@ function saveToGallery(item){
     throw e;
   });
 }
+var ICON_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+var ICON_CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+var ICON_PKG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 11h6M9 15h4"/></svg>';
+var ICON_CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
+var ICON_CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>';
+function flashCopied(el){
+  if(!el)return;
+  if(!el.dataset.origHtml)el.dataset.origHtml=el.innerHTML;
+  clearTimeout(el._flashH);
+  el.classList.add("copied");
+  el.innerHTML=el.classList.contains("gpkg-copyall")
+    ?'<span class="ca-ico">'+ICON_CHECK+'</span><span><b>Tersalin!</b><small>Semua paket sudah di clipboard, tinggal paste</small></span>'
+    :ICON_CHECK+" Tersalin";
+  el._flashH=setTimeout(function(){el.classList.remove("copied");el.innerHTML=el.dataset.origHtml},1900);
+}
+function gpkgSummary(sub){
+  return '<summary class="gpkg-sum"><span class="gpkg-ico">'+ICON_PKG+'</span>'+
+    '<span class="gpkg-sum-text"><b>Paket Upload</b><small>'+sub+'</small></span>'+
+    '<span class="gpkg-ready">SIAP SALIN</span><span class="gpkg-chev">'+ICON_CHEV+"</span></summary>";
+}
 function galleryPkgHTML(it){
   var pkg=it.pkg;
-  if(!pkg)return '<details class="gpkg"><summary>Paket upload</summary><p class="hint">Paket upload belum tersimpan untuk video lama ini. Video baru otomatis menyimpan paketnya di sini.</p></details>';
-  function field(label,key,rows,wide){
+  if(!pkg)return '<details class="gpkg">'+gpkgSummary("Judul, deskripsi, tags &amp; caption siap posting")+
+    '<div class="gpkg-body"><p class="gpkg-empty">Paket upload belum tersimpan untuk video lama ini. Video baru otomatis menyimpan paketnya di sini.</p></div></details>';
+  function field(label,key,rows,wide,cls){
     var val=pkg[key]||"";
-    var input=rows>1
-      ?'<textarea readonly rows="'+rows+'" aria-label="'+esc(label)+'">'+esc(val)+"</textarea>"
-      :'<input readonly value="'+esc(val)+'" aria-label="'+esc(label)+'">';
-    return '<div class="gpkg-field'+(wide?" wide":"")+'"><div class="pkg-head"><label>'+esc(label)+'</label>'+
-      '<button class="copy-btn" type="button" data-gcopy="'+it.id+"|"+key+'">Salin</button></div>'+input+"</div>";
+    return '<div class="gpkg-field'+(wide?" wide":"")+'"><div class="gpkg-fhead"><label>'+esc(label)+'</label>'+
+      '<span class="gpkg-count">'+val.length+' karakter</span>'+
+      '<button class="gpkg-copy" type="button" data-gcopy="'+it.id+"|"+key+'" aria-label="Salin '+esc(label)+'">'+ICON_COPY+'Salin</button></div>'+
+      '<textarea class="gpkg-text'+(cls?" "+cls:"")+'" readonly rows="'+rows+'" aria-label="'+esc(label)+'" placeholder="Belum ada teks untuk field ini">'+esc(val)+"</textarea></div>";
   }
-  return '<details class="gpkg"><summary>Paket upload — judul, deskripsi, tags &amp; caption (siap salin)</summary>'+
-    '<div class="gpkg-upload"><div><small>JADWAL UPLOAD — 20 MENIT SEBELUM KICK-OFF</small><span class="clock">'+esc(pkg.uploadClock||"--:--")+'</span></div>'+
-    '<div style="font-size:12.5px;color:#d6e6ff">'+esc(pkg.uploadDate||"")+'</div><span class="spacer"></span>'+
-    '<button class="btn yellow" type="button" data-gcopyjam="'+it.id+'" style="min-height:42px;padding:8px 14px">Copy Jam</button></div>'+
+  return '<details class="gpkg">'+gpkgSummary("Judul, deskripsi, tags &amp; caption siap posting")+
+    '<div class="gpkg-body">'+
+    '<div class="gpkg-upload"><span class="clock-ico">'+ICON_CLOCK+'</span>'+
+    '<div class="up-text"><small>JADWAL UPLOAD — 20 MENIT SEBELUM KICK-OFF</small><span>'+esc(pkg.uploadDate||"Jadwalkan 20 menit sebelum kick-off")+'</span></div>'+
+    '<span class="clock">'+esc(pkg.uploadClock||"--:--")+'</span>'+
+    '<button class="gpkg-copyjam" type="button" data-gcopyjam="'+it.id+'">'+ICON_COPY+'Copy Jam</button></div>'+
+    '<div class="gpkg-sec"><span>YouTube</span></div>'+
     '<div class="gpkg-grid">'+
-    field("Judul SEO","title",1,true)+
-    field("Deskripsi YouTube","desc",6,true)+
+    field("Judul SEO","title",2,true,"is-title")+
+    field("Deskripsi YouTube","desc",7,true)+
     field("Tags","tags",3)+
-    field("Hashtag","hashtag",1)+
-    field("Caption Facebook","fb",4)+
-    field("Caption Instagram","ig",4)+
-    field("Caption X","x",3)+
-    field("Caption / komentar YouTube","yt",3)+
+    field("Hashtag","hashtag",3)+
     "</div>"+
-    '<div class="btn-row"><button class="btn blue grow" type="button" data-gcopyall="'+it.id+'">Salin semua paket</button></div>'+
-    "</details>";
+    '<div class="gpkg-sec"><span>Caption media sosial</span></div>'+
+    '<div class="gpkg-grid">'+
+    field("Caption Facebook","fb",5)+
+    field("Caption Instagram","ig",5)+
+    field("Caption X","x",4)+
+    field("Caption / komentar YouTube","yt",4)+
+    "</div>"+
+    '<button class="gpkg-copyall" type="button" data-gcopyall="'+it.id+'"><span class="ca-ico">'+ICON_COPY+'</span>'+
+    '<span><b>Salin Semua Paket</b><small>Judul, deskripsi, tags, hashtag &amp; semua caption sekaligus</small></span></button>'+
+    "</div></details>";
 }
 function updateGalleryCounts(total){
   var badge=$("galleryCountBadge");if(badge)badge.textContent=total;
@@ -6485,7 +6617,7 @@ function renderGalleryList(keepStatus){
     var tgl=new Date(it.createdAt).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
     var ext=(it.fileName.split(".").pop()||"").toUpperCase();
     var gTitle=galleryTitle(it);
-    return '<div class="gallery-item"><button class="thumb" type="button" data-gplay="'+it.id+'" aria-label="Putar '+esc(gTitle)+'">'+
+    return '<div class="gallery-item'+(it.format==="vertical"?" is-vertical":"")+'"><button class="thumb" type="button" data-gplay="'+it.id+'" aria-label="Putar '+esc(gTitle)+'">'+
       (it.thumb?'<img alt="Thumbnail '+esc(gTitle)+'" src="'+it.thumb+'">':'<span class="thumb-fallback">'+esc(gTitle)+"</span>")+
       '<span class="thumb-shade" aria-hidden="true"></span>'+
       '<span class="g-badge g-badge-fmt">'+(it.format==="vertical"?"VERTIKAL 9:16":it.format==="long"?"LONG VIDEO 16:9":"HORIZONTAL 16:9")+"</span>"+
@@ -6521,22 +6653,28 @@ function renderGalleryList(keepStatus){
       if(det.open)card.scrollIntoView({behavior:"smooth",block:"start"});
     });
   });
+  Array.prototype.forEach.call($("galleryList").querySelectorAll("details.gpkg"),function(det){
+    det.addEventListener("toggle",function(){
+      var card=det.closest(".gallery-item"),btn=card?card.querySelector("[data-gpkgbtn]"):null;
+      if(btn)btn.textContent=det.open?"Tutup Paket":"Paket Upload";
+    });
+  });
   Array.prototype.forEach.call($("galleryList").querySelectorAll("[data-gcopy]"),function(el){
     el.addEventListener("click",function(){
       var parts=el.dataset.gcopy.split("|"),it=galleryItem(parts[0]);
-      if(it&&it.pkg)copyText(cleanCaptionText(it.pkg[parts[1]]||""),"Teks paket upload");
+      if(it&&it.pkg){copyText(cleanCaptionText(it.pkg[parts[1]]||""),"Teks paket upload");flashCopied(el)}
     });
   });
   Array.prototype.forEach.call($("galleryList").querySelectorAll("[data-gcopyjam]"),function(el){
     el.addEventListener("click",function(){
       var it=galleryItem(el.dataset.gcopyjam);
-      if(it&&it.pkg)copyText(it.pkg.uploadClock||"","Jam upload "+(it.pkg.uploadClock||""));
+      if(it&&it.pkg){copyText(it.pkg.uploadClock||"","Jam upload "+(it.pkg.uploadClock||""));flashCopied(el)}
     });
   });
   Array.prototype.forEach.call($("galleryList").querySelectorAll("[data-gcopyall]"),function(el){
     el.addEventListener("click",function(){
       var it=galleryItem(el.dataset.gcopyall);
-      if(it&&it.pkg)copyText(packageAllText(it.pkg),"Semua paket upload");
+      if(it&&it.pkg){copyText(packageAllText(it.pkg),"Semua paket upload");flashCopied(el)}
     });
   });
   Array.prototype.forEach.call($("galleryList").querySelectorAll("[data-gdel]"),function(el){
@@ -8873,24 +9011,74 @@ function renderGallery(){
   $("img-galleryInfo").textContent=state.gallery.length
     ?state.gallery.length+" gambar jadi. Paket caption ada di dalam tiap kartu."
     :"Belum ada gambar.";
+  var CAP_LABELS={facebook:"Facebook",instagram:"Instagram",tiktok:"TikTok",x:"X",youtube:"YouTube"};
+  var ICO_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  var ICO_PKG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 11h6M9 15h4"/></svg>';
+  var ICO_CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
   grid.innerHTML=state.gallery.map(function(item){
     var caps=["facebook","instagram","tiktok","x","youtube"].map(function(p){
-      return '<div style="margin-top:10px"><b style="text-transform:capitalize">'+p+'</b>'
-        +'<div class="img-captext">'+esc(item.captions[p])+"</div>"
-        +'<button type="button" class="img-btn img-ghost img-small" data-copycap="'+item.id+"|"+p+'" style="margin-top:6px">Copy caption '+p+"</button></div>";
+      var val=item.captions[p]||"";
+      return '<div class="img-capfield"><div class="img-caphead"><span class="img-caplabel">'+CAP_LABELS[p]+'</span>'
+        +'<span class="img-capcount">'+val.length+' karakter</span>'
+        +'<button type="button" class="img-capcopy" data-copycap="'+item.id+"|"+p+'" aria-label="Salin caption '+CAP_LABELS[p]+'">'+ICO_COPY+'Salin</button></div>'
+        +'<div class="img-captext">'+esc(val)+"</div></div>";
     }).join("");
     return '<article class="img-gcard">'
       +'<img class="img-thumb" src="'+item.url+'" alt="'+esc(item.name)+'">'
       +'<div class="img-gbody">'
       +'<div class="img-gname">'+esc(item.name)+"</div>"
       +'<div class="img-gmeta">'+esc(item.meta)+"</div>"
-      +"<details><summary>Paket caption</summary>"+caps+"</details>"
       +'<div class="img-gactions">'
-      +'<button type="button" class="img-btn img-gold img-small" data-download="'+item.id+'">Unduh PNG</button>'
+      +'<button type="button" class="img-btn img-small" data-download="'+item.id+'">Unduh PNG</button>'
+      +'<button type="button" class="img-btn img-small img-pkgbtn" data-pkgcap="'+item.id+'">Paket Caption</button>'
       +'<button type="button" class="img-btn img-ghost img-small" data-copyname="'+item.id+'">Copy nama file</button>'
       +'<button type="button" class="img-btn img-danger img-small" data-delete="'+item.id+'">Hapus</button>'
-      +"</div></div></article>";
+      +"</div>"
+      +'<details class="img-pkg"><summary class="img-pkg-sum"><span class="img-pkg-ico">'+ICO_PKG+'</span>'
+      +'<span class="img-pkg-sum-text"><b>Paket Caption</b><small>Facebook, Instagram, TikTok, X &amp; YouTube — siap salin</small></span>'
+      +'<span class="img-pkg-chev">'+ICO_CHEV+'</span></summary>'
+      +'<div class="img-pkg-body">'+caps
+      +'<button type="button" class="img-copyall" data-copyallcap="'+item.id+'"><span class="ca-ico">'+ICO_COPY+'</span>'
+      +'<span><b>Salin Semua Caption</b><small>Semua platform sekaligus</small></span></button>'
+      +"</div></details>"
+      +"</div></article>";
   }).join("");
+  function imgFlashCopied(el){
+    if(!el)return;
+    if(!el.dataset.origHtml)el.dataset.origHtml=el.innerHTML;
+    clearTimeout(el._flashH);
+    el.classList.add("copied");
+    el.innerHTML=el.classList.contains("img-copyall")
+      ?'<span class="ca-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><b>Tersalin!</b><small>Semua caption sudah di clipboard</small></span>'
+      :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg> Tersalin';
+    el._flashH=setTimeout(function(){el.classList.remove("copied");el.innerHTML=el.dataset.origHtml},1900);
+  }
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-pkgcap]"),function(el){
+    el.addEventListener("click",function(){
+      var card=el.closest(".img-gcard"),det=card?card.querySelector("details.img-pkg"):null;
+      if(!det)return;
+      det.open=!det.open;
+      el.textContent=det.open?"Tutup Paket":"Paket Caption";
+      if(det.open)card.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+  Array.prototype.forEach.call(grid.querySelectorAll("details.img-pkg"),function(det){
+    det.addEventListener("toggle",function(){
+      var card=det.closest(".img-gcard"),btn=card?card.querySelector("[data-pkgcap]"):null;
+      if(btn)btn.textContent=det.open?"Tutup Paket":"Paket Caption";
+    });
+  });
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-copyallcap]"),function(el){
+    el.addEventListener("click",function(){
+      var item=findGallery(el.dataset.copyallcap);
+      if(!item)return;
+      var all=["facebook","instagram","tiktok","x","youtube"].map(function(p){
+        return CAP_LABELS[p].toUpperCase()+":\n"+(item.captions[p]||"");
+      }).join("\n\n");
+      copyText(all,"Semua caption tersalin");
+      imgFlashCopied(el);
+    });
+  });
   Array.prototype.forEach.call(grid.querySelectorAll("[data-download]"),function(el){
     el.addEventListener("click",function(){
       var item=findGallery(el.dataset.download);
@@ -8916,7 +9104,7 @@ function renderGallery(){
     el.addEventListener("click",function(){
       var parts=el.dataset.copycap.split("|");
       var item=findGallery(parts[0]);
-      if(item)copyText(item.captions[parts[1]],"Caption "+parts[1]+" tersalin");
+      if(item){copyText(item.captions[parts[1]],"Caption "+parts[1]+" tersalin");imgFlashCopied(el)}
     });
   });
 }
