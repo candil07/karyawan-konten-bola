@@ -555,7 +555,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-22</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-23</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -806,7 +806,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
           </div>
           <p class="hint" style="margin:10px 0 0">Long Video render-nya real-time mengikuti suara (±3,5–4 menit per video, multi video juga bisa). Selama render jangan tutup tab-nya; pindah tab sebentar sekarang tetap jalan, background dan subtitle tidak berhenti di tengah.</p>
           <h3>Tampilan scoreboard</h3>
-          <p class="hint" style="margin:0 0 10px">Sembilan gaya profesional untuk vertikal maupun horizontal. Khusus <b>TV Live Realistis</b> horizontal (termasuk Horizontal Long Video) scoreboard-nya satu bar siaran TV di tengah bawah: logo dan nama tim kandang di kiri, logo dan nama tim tandang di kanan, bagian tengahnya bertingkat — logo dan nama kompetisi paling atas, tanggal/jam kick-off di bawahnya, lalu VS/skor yang bersih di dalam bar dengan jam pertandingan berjalan di bawahnya, ikon LIVE, watermark #RealisticSimulation&amp;Recreation, subtitle kecil di bawah bar, dan background terlihat hidup — video background sendiri tetap bergerak terlihat, background bawaan bergerak halus dengan cahaya dan partikel. Gaya horizontal lainnya seperti biasa: kartu scoreboard klasik di tengah. Ukuran sedang agar background tetap terlihat. Klik satu gaya, pratinjau besar langsung berubah, dan gaya itu yang dipakai persis di file video.</p>
+          <p class="hint" style="margin:0 0 10px">Sembilan gaya profesional untuk vertikal maupun horizontal. Khusus <b>TV Live Realistis</b> horizontal (termasuk Horizontal Long Video) scoreboard-nya satu bar siaran TV di tengah bawah: logo dan nama tim kandang di kiri, logo dan nama tim tandang di kanan, bagian tengahnya bertingkat — logo dan nama kompetisi paling atas tanpa background (transparan di atas background video), tanggal/jam kick-off di bawahnya, lalu VS/skor yang bersih di dalam bar, chip menit/jam pertandingan berjalan menempel di bagian kanan bar, ikon LIVE, watermark #RealisticSimulation&amp;Recreation, subtitle kecil di bawah bar, dan background terlihat hidup — video background sendiri tetap bergerak terlihat, background bawaan bergerak halus dengan cahaya dan partikel. Gaya horizontal lainnya seperti biasa: kartu scoreboard klasik di tengah. Ukuran sedang agar background tetap terlihat. Klik satu gaya, pratinjau besar langsung berubah, dan gaya itu yang dipakai persis di file video.</p>
           <div class="style-grid" id="videoStyleGrid"></div>
           <p class="status-line" id="styleNow">Gaya terpilih: Broadcast TV.</p>
         </div>
@@ -1204,7 +1204,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
 <div class="img-toast" id="img-toast" role="status" aria-live="polite"></div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-22</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-23</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -2229,7 +2229,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-22";
+var APP_VERSION="v28-23";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Suara utama pria English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Suara utama wanita English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."}
@@ -4679,14 +4679,17 @@ function drawSubtitle(ctx,seg,local,W,H,vert,theme,stage){
   ctx.restore();
 }
 
-/* ---------- Bar TV Live Realistis horizontal (v28-20, tengah bertingkat v28-22) ----------
+/* ---------- Bar TV Live Realistis horizontal (v28-20, tengah bertingkat v28-22, kompetisi transparan + chip menit kanan v28-23) ----------
    KHUSUS gaya TV Live Realistis horizontal (biasa maupun Long Video):
    satu bar siaran TV di tengah bawah layar, susunan kiri-kanan (bukan
    atas-bawah): logo + nama tim kandang di kiri, logo + nama tim tandang
    di kanan. Bagian tengah TIDAK lagi menumpuk di dalam bar, melainkan
-   bertingkat naik ke atas bar: paling atas logo + nama kompetisi, di
-   bawahnya tanggal/jam kick-off, lalu di dalam bar VS/skor yang bersih
-   dan lega dengan chip jam laga + babak kecil di bawahnya. Logo yang
+   bertingkat naik ke atas bar: paling atas logo + nama kompetisi
+   melayang TANPA background/kotak (transparan di atas background
+   video, bayangan halus saja), di bawahnya tanggal/jam kick-off di
+   tab kecil menyatu ke bar, lalu di dalam bar VS/skor yang bersih
+   dan lega. Chip menit/jam laga + babak menempel di bagian kanan
+   bar (tepi atas kanan), bukan di bawah VS. Logo yang
    dipakai hanya logo yang sudah ada (kandang, tandang, kompetisi) —
    tidak ada logo tambahan/ganda. Ukuran sedang (bar 1580×208 dari
    1920×1080, menara tengah sempit 560px) agar background custom tetap
@@ -4814,95 +4817,125 @@ function drawHorizontalScoreBar(ctx,o){
     ctx.fillStyle=logoColors(o.away)[0];
     rr(ctx,barX+barW-188-76,cy+56,76,6,3);ctx.fill();
   }
-  /* tengah bertingkat (v28-22): menara sempit naik di atas bar —
-     tingkat 1 (paling atas) logo + nama kompetisi, tingkat 2 tanggal/
-     jam kick-off, tingkat 3 VS/skor bersih dan lega di dalam bar,
-     chip jam laga + babak kecil di bawah VS. Tidak ada lagi tiga
-     baris dijejalkan di zona tengah bar. */
+  /* tengah bertingkat (v28-22, dirapikan v28-23): tingkat 1 logo +
+     nama kompetisi TANPA background/kotak — logo tampil transparan
+     apa adanya dan nama kompetisi melayang langsung di atas
+     background video, hanya dengan bayangan halus agar terbaca.
+     Tingkat 2 tanggal/jam kick-off di tab kecil yang menyatu ke tepi
+     atas bar, tingkat 3 VS/skor bersih dan lega di tengah bar.
+     Chip menit/jam laga + babak TIDAK lagi di bawah VS, melainkan
+     menempel di bagian kanan bar (menjepit tepi atas kanan). */
   var tvParts=o.tv?String(o.bottomTxt).split("  •  "):null;
   var dateLine=(tvParts&&tvParts.length>=3)?tvParts.slice(2).join("  •  "):o.bottomTxt;
-  var towerW=560,towerX=W/2-towerW/2,towerH=142,towerY=barY-136;
-  var towerBottom=towerY+towerH; /* menyatu 6px ke tepi atas bar */
-  function towerPath(){
+  var towerW=560,towerX=W/2-towerW/2;
+  var dateBoxY=barY-56,dateBoxBottom=barY+6; /* tab tanggal menyatu 6px ke bar */
+  var compY=dateBoxY-42; /* pusat baris kompetisi melayang */
+  var towerTop=compY-34;
+  /* tingkat 2: tab tanggal saja yang diberi background */
+  function dateBoxPath(){
     ctx.beginPath();
-    ctx.moveTo(towerX,towerBottom);
-    ctx.lineTo(towerX,towerY+20);
-    ctx.arcTo(towerX,towerY,towerX+20,towerY,20);
-    ctx.lineTo(towerX+towerW-20,towerY);
-    ctx.arcTo(towerX+towerW,towerY,towerX+towerW,towerY+20,20);
-    ctx.lineTo(towerX+towerW,towerBottom);
+    ctx.moveTo(towerX,dateBoxBottom);
+    ctx.lineTo(towerX,dateBoxY+18);
+    ctx.arcTo(towerX,dateBoxY,towerX+18,dateBoxY,18);
+    ctx.lineTo(towerX+towerW-18,dateBoxY);
+    ctx.arcTo(towerX+towerW,dateBoxY,towerX+towerW,dateBoxY+18,18);
+    ctx.lineTo(towerX+towerW,dateBoxBottom);
     ctx.closePath();
   }
   ctx.save();
-  ctx.shadowColor="rgba(0,0,0,.42)";ctx.shadowBlur=36;ctx.shadowOffsetY=10;
+  ctx.shadowColor="rgba(0,0,0,.42)";ctx.shadowBlur=32;ctx.shadowOffsetY=8;
   if(state.bg==="upload"&&state.bgMedia)ctx.globalAlpha=o.enter*0.92;
-  ctx.fillStyle=cardFill;towerPath();ctx.fill();
+  ctx.fillStyle=cardFill;dateBoxPath();ctx.fill();
   ctx.globalAlpha=o.enter;
   ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
-  towerPath();ctx.clip();
+  dateBoxPath();ctx.clip();
   var tStripe=ctx.createLinearGradient(towerX,0,towerX+towerW,0);
   tStripe.addColorStop(0,theme.accent);tStripe.addColorStop(.55,theme.accent2);tStripe.addColorStop(1,theme.gold);
-  ctx.fillStyle=tStripe;ctx.fillRect(towerX,towerY,towerW,8);
-  ctx.fillStyle="rgba(255,255,255,.045)";
-  ctx.fillRect(towerX,towerY+8,towerW,74);
+  ctx.fillStyle=tStripe;ctx.fillRect(towerX,dateBoxY,towerW,8);
   ctx.restore();
-  /* garis tepi menara tanpa garis bawah (menyatu dengan bar) */
+  /* garis tepi tab tanggal tanpa garis bawah (menyatu dengan bar) */
   ctx.save();
   ctx.beginPath();
-  ctx.moveTo(towerX,towerBottom);
-  ctx.lineTo(towerX,towerY+20);
-  ctx.arcTo(towerX,towerY,towerX+20,towerY,20);
-  ctx.lineTo(towerX+towerW-20,towerY);
-  ctx.arcTo(towerX+towerW,towerY,towerX+towerW,towerY+20,20);
-  ctx.lineTo(towerX+towerW,towerBottom);
+  ctx.moveTo(towerX,dateBoxBottom);
+  ctx.lineTo(towerX,dateBoxY+18);
+  ctx.arcTo(towerX,dateBoxY,towerX+18,dateBoxY,18);
+  ctx.lineTo(towerX+towerW-18,dateBoxY);
+  ctx.arcTo(towerX+towerW,dateBoxY,towerX+towerW,dateBoxY+18,18);
+  ctx.lineTo(towerX+towerW,dateBoxBottom);
   ctx.lineWidth=3;ctx.strokeStyle=border;ctx.stroke();
   ctx.restore();
-  /* tingkat 1: logo + nama kompetisi */
-  var leagueTxt=o.league.toUpperCase();
-  fitFont(ctx,leagueTxt,430,"800",31,20,"Sora,'Plus Jakarta Sans',sans-serif");
-  var leagueW=ctx.measureText(leagueTxt).width;
-  var compTotal=54+16+leagueW,compX=W/2-compTotal/2;
-  ctx.save();ctx.globalAlpha=o.enter*Math.max(.25,pop);
-  drawLogoBadge(ctx,effectiveLogoImg("comp"),compX+27,towerY+45,54*(.86+.14*pop),
-    teamCode(o.league),o.league,theme.gold);
-  ctx.restore();
-  ctx.fillStyle=cardText;ctx.textAlign="left";ctx.textBaseline="middle";
-  fitFont(ctx,leagueTxt,430,"800",31,20,"Sora,'Plus Jakarta Sans',sans-serif");
-  ctx.fillText(leagueTxt,compX+70,towerY+47,430);
-  /* pemisah antar tingkat */
-  ctx.globalAlpha=.28;ctx.fillStyle=muted;
-  ctx.fillRect(towerX+40,towerY+82,towerW-80,2);
-  ctx.globalAlpha=o.enter;
-  /* tingkat 2: tanggal + jam kick-off */
   ctx.fillStyle=theme.gold;ctx.textAlign="center";ctx.textBaseline="middle";
   fitFont(ctx,dateLine,towerW-64,"800",27,19,"'Plus Jakarta Sans',sans-serif");
-  ctx.fillText(dateLine,W/2,towerY+112,towerW-64);
-  /* tingkat 3: VS/skor bersih di dalam bar */
+  ctx.fillText(dateLine,W/2,dateBoxY+36,towerW-64);
+  /* tingkat 1: logo + nama kompetisi melayang tanpa background.
+     Logo asli digambar transparan apa adanya (tanpa lingkaran/kotak
+     putih); badge inisial hanya bila logo kompetisi memang tidak ada. */
+  var leagueTxt=o.league.toUpperCase();
+  fitFont(ctx,leagueTxt,430,"800",32,20,"Sora,'Plus Jakarta Sans',sans-serif");
+  var leagueW=ctx.measureText(leagueTxt).width;
+  var compImg=effectiveLogoImg("comp");
+  var compLogoW=54,compLogoH=54;
+  if(compImg&&compImg.width&&compImg.height){
+    var compScale=Math.min(76/compImg.width,62/compImg.height);
+    compLogoW=compImg.width*compScale;compLogoH=compImg.height*compScale;
+  }
+  var compTotal=compLogoW+16+leagueW,compX=W/2-compTotal/2;
+  ctx.save();ctx.globalAlpha=o.enter*Math.max(.25,pop);
+  ctx.shadowColor="rgba(0,0,0,.78)";ctx.shadowBlur=14;ctx.shadowOffsetY=4;
+  if(compImg&&compImg.width&&compImg.height){
+    var popScale=.86+.14*pop;
+    ctx.drawImage(compImg,compX+compLogoW/2-compLogoW*popScale/2,
+      compY-compLogoH*popScale/2,compLogoW*popScale,compLogoH*popScale);
+  }else{
+    ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+    drawLogoBadge(ctx,null,compX+27,compY,54*(.86+.14*pop),
+      teamCode(o.league),o.league,theme.gold);
+  }
+  ctx.restore();
+  ctx.save();
+  ctx.fillStyle="#ffffff";ctx.textAlign="left";ctx.textBaseline="middle";
+  ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=12;ctx.shadowOffsetY=3;
+  fitFont(ctx,leagueTxt,430,"800",32,20,"Sora,'Plus Jakarta Sans',sans-serif");
+  ctx.fillText(leagueTxt,compX+compLogoW+16,compY+2,430);
+  ctx.fillText(leagueTxt,compX+compLogoW+16,compY+2,430);
+  ctx.restore();
+  /* tingkat 3: VS/skor bersih di tengah bar, tanpa chip di bawahnya */
   var centerTxt=o.hasScore?o.hs+" - "+o.as:"VS";
-  var pillW=272,pillH=92,pillY=barY+82-pillH/2;
+  var pillW=272,pillH=104,pillY=cy-pillH/2;
   ctx.fillStyle=centerBg;rr(ctx,W/2-pillW/2,pillY,pillW,pillH,26);ctx.fill();
   ctx.lineWidth=4;ctx.strokeStyle=theme.gold;
   rr(ctx,W/2-pillW/2,pillY,pillW,pillH,26);ctx.stroke();
   ctx.fillStyle=centerText;ctx.textAlign="center";ctx.textBaseline="middle";
-  fitFont(ctx,centerTxt,pillW-36,"800",64,38,"Sora,'Plus Jakarta Sans',sans-serif");
-  ctx.fillText(centerTxt,W/2,barY+84);
+  fitFont(ctx,centerTxt,pillW-36,"800",68,38,"Sora,'Plus Jakarta Sans',sans-serif");
+  ctx.fillText(centerTxt,W/2,cy+3);
   if(tvParts&&tvParts.length>=3){
-    /* di bawah VS: chip jam laga merah + babak saja (tanggal sudah
-       naik ke tingkat 2, tidak diulang di sini) */
+    /* chip menit/jam laga + babak di bagian kanan bar, menjepit tepi
+       atas kanan seperti scorebug TV — jauh dari VS, tidak menutupi
+       nama/logo tim tandang di bawahnya */
     var clockTxt=tvParts[0],halfTxt=tvParts[1];
-    ctx.font="800 25px 'Plus Jakarta Sans',sans-serif";
+    ctx.font="800 27px Sora,'Plus Jakarta Sans',sans-serif";
+    var clockW=ctx.measureText(clockTxt).width;
+    ctx.font="800 23px 'Plus Jakarta Sans',sans-serif";
     var halfW=ctx.measureText(halfTxt).width;
-    var chipW=128,gap=16,groupW=chipW+gap+halfW;
-    var gx=W/2-groupW/2,gy=barY+170;
-    var cg2=ctx.createLinearGradient(gx,gy-19,gx,gy+19);
+    var chipH=46,chipW=20+clockW+16+2+16+halfW+20;
+    var chipX=barX+barW-28-chipW,chipY=barY-chipH/2;
+    ctx.save();
+    ctx.shadowColor="rgba(0,0,0,.45)";ctx.shadowBlur=18;ctx.shadowOffsetY=6;
+    var cg2=ctx.createLinearGradient(chipX,chipY,chipX,chipY+chipH);
     cg2.addColorStop(0,"#f43f4e");cg2.addColorStop(1,"#c8102e");
-    ctx.fillStyle=cg2;rr(ctx,gx,gy-19,chipW,38,10);ctx.fill();
-    ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.textBaseline="middle";
-    ctx.font="800 26px Sora,'Plus Jakarta Sans',sans-serif";
-    ctx.fillText(clockTxt,gx+chipW/2,gy+2);
-    ctx.fillStyle=theme.gold;ctx.textAlign="left";
-    ctx.font="800 25px 'Plus Jakarta Sans',sans-serif";
-    ctx.fillText(halfTxt,gx+chipW+gap,gy+2);
+    ctx.fillStyle=cg2;rr(ctx,chipX,chipY,chipW,chipH,12);ctx.fill();
+    ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+    ctx.lineWidth=2;ctx.strokeStyle="rgba(255,255,255,.38)";
+    rr(ctx,chipX+1,chipY+1,chipW-2,chipH-2,11);ctx.stroke();
+    ctx.fillStyle="#ffffff";ctx.textAlign="left";ctx.textBaseline="middle";
+    ctx.font="800 27px Sora,'Plus Jakarta Sans',sans-serif";
+    ctx.fillText(clockTxt,chipX+20,chipY+chipH/2+2);
+    ctx.globalAlpha=.45;ctx.fillRect(chipX+20+clockW+16,chipY+11,2,chipH-22);
+    ctx.globalAlpha=o.enter;
+    ctx.fillStyle="#ffe9a8";
+    ctx.font="800 23px 'Plus Jakarta Sans',sans-serif";
+    ctx.fillText(halfTxt,chipX+20+clockW+34,chipY+chipH/2+2);
+    ctx.restore();
   }
   ctx.restore();
   return {x:barX,y:barY,w:barW,h:barH,towerTop:towerY};
@@ -5026,12 +5059,12 @@ function drawTvLiveFrame(ctx,o){
       :DAYS_ID[o.d.parts.wd]+", "+o.d.parts.d+" "+MON_ID[o.d.parts.m-1]+" "+o.d.parts.y+"  •  Pukul "+pad(o.d.parts.hh)+"."+pad(o.d.parts.mm)+" WIB")
     :(o.lang==="en"?"Kick-off time on screen":"Jam kick-off tertera di layar");
 
-  /* horizontal (v28-20, tengah bertingkat v28-22): KHUSUS TV Live
+  /* horizontal (v28-20, tengah bertingkat v28-22/v28-23): KHUSUS TV Live
      Realistis — satu bar tengah bawah kiri-kanan memakai logo yang
      sudah ada saja, tanpa logo tambahan di tengah layar dan tanpa
      scorebug dua baris atas-bawah. Tengahnya bertingkat: logo + nama
-     kompetisi paling atas, tanggal/jam kick-off di bawahnya, VS/skor
-     bersih di dalam bar. Strap tahapan lower-third kecil di kiri atas
+     kompetisi paling atas tanpa background, tanggal/jam kick-off di
+     bawahnya, VS/skor bersih di dalam bar, chip menit di kanan bar. Strap tahapan lower-third kecil di kiri atas
      bar (tidak menabrak menara tengah), subtitle kecil tetap di bawah
      bar. Background di belakangnya hidup (drawBackground alive). */
   if(!vert){
