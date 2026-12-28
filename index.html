@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Karyawan Konten Bola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef4ff; --card:#ffffff; --ink:#10233f; --muted:#5b6f8c; --line:#dbe7f7;
+  --blue:#1677ff; --blue-dark:#0b57c9; --blue-soft:#e8f1ff; --navy:#0a2a5e;
+  --yellow:#ffc531; --green:#0e9f6e; --red:#e5484d; --radius:18px;
+  --shadow:0 10px 30px rgba(16,55,120,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:
+  radial-gradient(900px 420px at 85% -80px,#cfe4ff 0,transparent 60%),
+  radial-gradient(700px 380px at -10% 120px,#d9f2e4 0,transparent 55%),var(--bg);
+  color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(22,119,255,.35);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 56px}
+
+/* toolbar */
+.toolbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.toolbar-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.ball{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:linear-gradient(145deg,var(--blue),var(--navy));display:grid;place-items:center;color:#fff}
+.brand b{font-family:Sora,sans-serif;font-size:16px;line-height:1.15;display:block}
+.brand span{font-size:11.5px;color:var(--muted);font-weight:600}
+.tool-btn{min-height:40px;padding:8px 13px;border:1px solid var(--line);background:#fff;border-radius:999px;font-weight:700;font-size:13px;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.tool-btn:hover{border-color:var(--blue);color:var(--blue-dark)}
+.tool-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.tool-btn.primary:hover{background:var(--blue-dark)}
+.tool-btn svg{width:16px;height:16px;flex:0 0 16px}
+
+/* hero */
+.hero{margin-top:18px;border-radius:24px;padding:26px 26px 22px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#0a2a5e 0%,#0b57c9 55%,#1677ff 100%);box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border:34px solid rgba(255,255,255,.10);border-radius:50%}
+.hero::before{content:"";position:absolute;right:90px;bottom:-130px;width:220px;height:220px;border:2px solid rgba(255,255,255,.18);border-radius:50%}
+.hero h1{font-family:Sora,sans-serif;font-size:clamp(24px,4.5vw,38px);line-height:1.15;margin:0 0 8px;max-width:640px;position:relative;z-index:1}
+.hero h1 .hl{color:var(--yellow)}
+.hero p{margin:0;color:#d6e6ff;font-size:15px;line-height:1.55;max-width:620px;position:relative;z-index:1}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
+.hero-tags span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700}
+
+/* stepper */
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.step-btn{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;min-height:60px;color:var(--ink)}
+.step-btn .num{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--blue-soft);color:var(--blue-dark);display:grid;place-items:center;font-weight:800;font-size:15px}
+.step-btn b{display:block;font-size:14.5px;line-height:1.2}
+.step-btn small{color:var(--muted);font-size:11.5px;font-weight:600}
+.step-btn.active{border-color:var(--blue);box-shadow:0 8px 20px rgba(22,119,255,.18)}
+.step-btn.active .num{background:var(--blue);color:#fff}
+.step-btn.done .num{background:var(--green);color:#fff}
+
+/* cards & forms */
+.panel{display:none}
+.panel.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.panel.active{animation:none}html{scroll-behavior:auto}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:16px}
+.card h2{font-family:Sora,sans-serif;font-size:20px;margin:0 0 4px}
+.card h3{font-family:Sora,sans-serif;font-size:15.5px;margin:20px 0 10px}
+.card h3:first-child{margin-top:0}
+.sub{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.field label{display:block;font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:6px;letter-spacing:.02em}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:#fbfdff;color:var(--ink);min-height:46px}
+.field textarea{min-height:84px;resize:vertical;line-height:1.55}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(22,119,255,.18)}
+.hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+.btn{min-height:48px;padding:12px 20px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:14.5px;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{border-color:var(--blue);color:var(--blue-dark)}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.blue:hover{background:var(--blue-dark);color:#fff}
+.btn.yellow{background:var(--yellow);border-color:var(--yellow);color:#3d2c00}
+.btn.yellow:hover{background:#ffb800;color:#3d2c00}
+.btn.big{width:100%;min-height:56px;font-size:16px;border-radius:16px}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn-row .grow{flex:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:42px;padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:13.5px;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.type-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.type-card{text-align:left;background:#fbfdff;border:1.5px solid var(--line);border-radius:16px;padding:14px;min-height:88px;color:var(--ink)}
+.type-card b{display:block;font-size:14.5px;margin-bottom:4px}
+.type-card span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block}
+.type-card[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft);box-shadow:0 8px 18px rgba(22,119,255,.15)}
+
+/* match list */
+.match-tools{display:grid;grid-template-columns:190px 1fr auto;gap:10px;align-items:end}
+.status-line{font-size:13px;color:var(--muted);font-weight:600;margin:12px 0 10px;line-height:1.5}
+.status-line.err{color:var(--red)}
+.match-list{display:grid;gap:9px;max-height:430px;overflow:auto;padding-right:2px}
+.match-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fbfdff;border:1.5px solid var(--line);border-radius:15px;padding:12px 14px;min-height:64px;color:var(--ink)}
+.match-item:hover{border-color:var(--blue)}
+.match-item[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft)}
+.match-item .when{flex:0 0 58px;text-align:center}
+.match-item .when b{display:block;font-size:15px;color:var(--blue-dark)}
+.match-item .when span{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.match-item .teams{flex:1;min-width:0}
+.match-item .teams b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.match-item .teams span{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.badge{flex:0 0 auto;font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue-dark)}
+.badge.live{background:#ffe3e3;color:#c81e1e}
+.badge.ft{background:#e6f6ee;color:#067647}
+.selected-box{background:linear-gradient(120deg,#0a2a5e,#0b57c9);color:#fff;border-radius:16px;padding:16px 18px;margin-top:14px}
+.selected-box small{font-weight:800;letter-spacing:.08em;font-size:11px;color:#bcd7ff}
+.selected-box b{display:block;font-family:Sora,sans-serif;font-size:18px;margin:3px 0 2px;line-height:1.3}
+.selected-box span{font-size:13px;color:#d6e6ff}
+
+/* script */
+textarea.script{min-height:320px;font-size:15.5px;line-height:1.75}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.meta{background:var(--blue-soft);color:var(--navy);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800}
+.meta.ok{background:#e6f6ee;color:#067647}
+.range-row{display:flex;align-items:center;gap:12px}
+.range-row input[type=range]{flex:1;accent-color:var(--blue);min-height:40px}
+.voice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.note{background:#fff8e1;border:1px solid #ffe1a1;border-radius:14px;padding:13px 15px;font-size:13px;line-height:1.6;color:#6b5200}
+.note.blue{background:var(--blue-soft);border-color:#c3dbff;color:var(--navy)}
+
+/* upload package */
+.pkg-field{margin-bottom:16px}
+.pkg-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.pkg-head label{font-size:12.5px;font-weight:800;color:var(--navy);margin-right:auto}
+.copy-btn{min-height:38px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--blue);background:#fff;color:var(--blue-dark);font-weight:800;font-size:12.5px}
+.copy-btn:hover{background:var(--blue);color:#fff}
+.pkg-field textarea,.pkg-field input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:#fbfdff;color:var(--ink);line-height:1.55;resize:vertical}
+.alt-titles{display:grid;gap:8px;margin-bottom:16px}
+.alt-title{text-align:left;background:#fbfdff;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font-size:13.5px;font-weight:600;color:var(--ink);min-height:46px}
+.alt-title:hover{border-color:var(--blue)}
+.alt-title small{display:block;color:var(--muted);font-weight:700;margin-top:2px}
+.upload-time{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(120deg,#0a2a5e,#0b57c9);border-radius:16px;padding:16px 18px;color:#fff}
+.upload-time .clock{font-family:Sora,sans-serif;font-size:34px;font-weight:800;line-height:1}
+.upload-time small{display:block;color:#bcd7ff;font-weight:700;font-size:12px;margin-bottom:4px}
+.upload-time .spacer{flex:1}
+
+/* modal & toast */
+.modal-back{position:fixed;inset:0;background:rgba(10,32,66,.5);z-index:80;display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal-back.open{display:flex}
+.modal{background:#fff;width:min(560px,100%);max-height:86vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px}
+@media(min-width:640px){.modal-back{align-items:center;padding:20px}.modal{border-radius:22px}}
+.modal h2{font-family:Sora,sans-serif;margin:0 0 4px;font-size:19px}
+.hist-item{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.hist-item .info{flex:1;min-width:0}
+.hist-item b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-item span{font-size:12px;color:var(--muted);font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--navy);color:#fff;font-weight:700;font-size:14px;padding:13px 20px;border-radius:999px;box-shadow:0 14px 34px rgba(10,32,66,.35);z-index:100;transition:transform .3s ease;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;padding:8px 16px 0;line-height:1.6}
+
+@media(max-width:760px){
+  .grid2,.grid3{grid-template-columns:1fr}
+  .match-tools{grid-template-columns:1fr 1fr}
+  .match-tools .btn{grid-column:1/-1}
+  .stepper{gap:7px}
+  .step-btn{flex-direction:column;align-items:flex-start;gap:7px;padding:11px}
+  .step-btn small{display:none}
+  .card{padding:18px 16px}
+  .hero{padding:22px 18px}
+  .brand span{display:none}
+  .tool-btn{padding:8px 11px}
+  .tool-btn .lbl{display:none}
+  .tool-btn.keep .lbl{display:inline}
+}
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-in">
+    <div class="brand">
+      <div class="ball" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
+      </div>
+      <div><b>Karyawan Konten Bola</b><span>Score808 • Tigoals • Candil Sports</span></div>
+    </div>
+    <button class="tool-btn" id="btnHistory" type="button" aria-label="Riwayat proyek">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5M12 7v5l3 2"/></svg><span class="lbl">Riwayat</span>
+    </button>
+    <button class="tool-btn" id="btnSave" type="button" aria-label="Simpan proyek">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h11l5 5v13H5z"/><path d="M8 3v5h8V3M8 21v-7h8v7"/></svg><span class="lbl">Simpan</span>
+    </button>
+    <button class="tool-btn primary keep" id="btnNew" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Bikin video baru</span>
+    </button>
+    <button class="tool-btn" id="btnSettings" type="button" aria-label="Pengaturan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.07-.4.1-.8.1-1.2z"/></svg><span class="lbl">Pengaturan</span>
+    </button>
+    <button class="tool-btn" id="btnFull" type="button" aria-label="Layar penuh">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl">Layar penuh</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Bikin video bola sepuasnya — <span class="hl">Tanpa API Key</span></h1>
+    <p>Pilih pertandingan, naskahnya dituliskan dengan hook di awal dan prediksi ditahan sampai akhir, lalu dengarkan narasinya dan ambil paket upload siap copy. Semua dari satu halaman ini.</p>
+    <div class="hero-tags"><span>Ide → Naskah → Narasi → Paket Upload</span><span>Bahasa Indonesia &amp; English</span><span>Jadwal upload otomatis</span></div>
+  </section>
+
+  <nav class="stepper" aria-label="Langkah pembuatan konten">
+    <button class="step-btn active" type="button" data-step="1"><span class="num">1</span><span><b>Ide</b><small>Pilih pertandingan</small></span></button>
+    <button class="step-btn" type="button" data-step="2"><span class="num">2</span><span><b>Naskah</b><small>Tulis &amp; edit</small></span></button>
+    <button class="step-btn" type="button" data-step="3"><span class="num">3</span><span><b>Narasi</b><small>Dengarkan suara</small></span></button>
+    <button class="step-btn" type="button" data-step="4"><span class="num">4</span><span><b>Paket Upload</b><small>Judul &amp; caption</small></span></button>
+  </nav>
+
+  <!-- ============ LANGKAH 1: IDE ============ -->
+  <section class="panel active" id="panel1">
+    <div class="card">
+      <h2>Pilih pertandingan</h2>
+      <p class="sub">Data jadwal diambil dari API pertandingan yang biasa dipakai. Pertandingan Indonesia Liga 1 selalu tampil paling atas. Kalau API sedang tidak bisa diakses, isi manual di bawahnya.</p>
+      <div class="match-tools">
+        <div class="field"><label for="matchDate">Tanggal pertandingan</label><input type="date" id="matchDate"></div>
+        <div class="field"><label for="matchSearch">Cari nama tim / liga</label><input type="search" id="matchSearch" placeholder="Contoh: Persib, Liga 1, Premier League…" autocomplete="off"></div>
+        <button class="btn blue" id="btnLoad" type="button">Muat pertandingan</button>
+      </div>
+      <p class="status-line" id="apiStatus">Menyiapkan daftar pertandingan…</p>
+      <div class="match-list" id="matchList" role="listbox" aria-label="Daftar pertandingan"></div>
+      <div class="selected-box" id="selectedBox">
+        <small>PERTANDINGAN TERPILIH</small>
+        <b id="selTitle">Belum dipilih</b>
+        <span id="selMeta">Klik salah satu pertandingan di atas, atau isi manual di bawah.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Isi manual / sesuaikan pertandingan</h3>
+      <p class="sub">Terisi otomatis saat pertandingan dipilih. Bisa diubah bebas, misalnya untuk laga yang tidak ada di API.</p>
+      <div class="grid2">
+        <div class="field"><label for="homeTeam">Tim tuan rumah</label><input id="homeTeam" placeholder="Contoh: Persib Bandung"></div>
+        <div class="field"><label for="awayTeam">Tim tamu</label><input id="awayTeam" placeholder="Contoh: PSIM Yogyakarta"></div>
+        <div class="field"><label for="leagueName">Kompetisi</label><input id="leagueName" placeholder="Contoh: Indonesia: Liga 1"></div>
+        <div class="field"><label for="kickoffInput">Kick-off (WIB)</label><input type="datetime-local" id="kickoffInput"></div>
+        <div class="field"><label for="homeScore">Skor tuan rumah (untuk konten hasil)</label><input id="homeScore" type="number" min="0" max="30" placeholder="Kosongkan bila belum main"></div>
+        <div class="field"><label for="awayScore">Skor tim tamu</label><input id="awayScore" type="number" min="0" max="30" placeholder="Kosongkan bila belum main"></div>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="extraData">Fakta / data tambahan (opsional)</label>
+        <textarea id="extraData" placeholder="Tulis fakta unik, rekor pertemuan, atau data klasemen yang sudah tervalidasi. Satu fakta per baris. Data ini akan masuk ke naskah apa adanya."></textarea>
+        <p class="hint">Klasemen hanya disebut di naskah bila datanya Anda tulis sendiri di sini dari sumber tervalidasi.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Jenis konten</h3>
+      <div class="type-grid" id="typeGrid">
+        <button class="type-card" type="button" data-type="preview" aria-pressed="true"><b>Preview pertandingan</b><span>Pemanasan sebelum kick-off, prediksi di akhir.</span></button>
+        <button class="type-card" type="button" data-type="jadwal" aria-pressed="false"><b>Jadwal pertandingan</b><span>Fokus hari, tanggal, dan jam kick-off.</span></button>
+        <button class="type-card" type="button" data-type="hasil" aria-pressed="false"><b>Hasil pertandingan</b><span>Skor akhir dan cerita jalannya laga.</span></button>
+        <button class="type-card" type="button" data-type="klasemen" aria-pressed="false"><b>Klasemen</b><span>Persaingan papan atas dan bawah, dari data Anda.</span></button>
+        <button class="type-card" type="button" data-type="fakta" aria-pressed="false"><b>Fakta unik</b><span>Angle menarik seputar kedua tim.</span></button>
+      </div>
+      <div class="btn-row"><button class="btn blue big grow" type="button" data-goto="2">Lanjut ke Naskah →</button></div>
+    </div>
+  </section>
+
+  <!-- ============ LANGKAH 2: NASKAH ============ -->
+  <section class="panel" id="panel2">
+    <div class="card">
+      <h2>Pengaturan naskah</h2>
+      <p class="sub">Hook fakta dan angka dibuka di awal, prediksi ditahan sampai akhir. Hari, tanggal lengkap, dan jam kick-off selalu disebut supaya aman dijadwalkan kapan pun.</p>
+      <h3>Bahasa naskah</h3>
+      <div class="chips" id="langChips">
+        <button class="chip" type="button" data-lang="id" aria-pressed="true">Bahasa Indonesia</button>
+        <button class="chip" type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+      <h3>Gaya penyampaian</h3>
+      <div class="type-grid" id="styleGrid">
+        <button class="type-card" type="button" data-style="presenter" aria-pressed="true"><b>Presenter olahraga profesional</b><span>Tegas, rapi, seperti pembawa acara studio.</span></button>
+        <button class="type-card" type="button" data-style="santai" aria-pressed="false"><b>Santai human</b><span>Ngobrol akrab seperti ke teman nonton bareng.</span></button>
+        <button class="type-card" type="button" data-style="dongeng" aria-pressed="false"><b>Dongeng bola</b><span>Bercerita mengalir, membangun rasa penasaran.</span></button>
+        <button class="type-card" type="button" data-style="berita" aria-pressed="false"><b>Berita</b><span>Singkat, padat, langsung ke fakta.</span></button>
+      </div>
+      <h3>Mode video</h3>
+      <div class="chips" id="modeChips">
+        <button class="chip" type="button" data-mode="single" aria-pressed="true">Satu video</button>
+        <button class="chip" type="button" data-mode="series" aria-pressed="false">Seri bersambung</button>
+      </div>
+      <div class="grid3" style="margin-top:16px">
+        <div class="field" id="partsField" hidden><label for="partsCount">Jumlah bagian</label>
+          <select id="partsCount"><option value="2">2 bagian</option><option value="3" selected>3 bagian</option><option value="4">4 bagian</option><option value="5">5 bagian</option></select>
+        </div>
+        <div class="field"><label for="durationSel">Target durasi per bagian</label>
+          <select id="durationSel">
+            <option value="30">30 detik (Shorts/Reels)</option>
+            <option value="45" selected>45 detik</option>
+            <option value="60">1 menit</option>
+            <option value="90">1,5 menit</option>
+            <option value="120">2 menit</option>
+            <option value="180">3 menit</option>
+          </select>
+        </div>
+        <div class="field"><label for="brandSel">Brand</label>
+          <select id="brandSel">
+            <option value="tigoals">Tigoals Livescore</option>
+            <option value="score808">Score808</option>
+            <option value="candil">Candil Sports</option>
+          </select>
+        </div>
+        <div class="field"><label>Total durasi</label><input id="totalDur" readonly value="45 detik"></div>
+      </div>
+      <div class="btn-row"><button class="btn yellow big grow" id="btnWrite" type="button">Tulis naskah</button></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Hasil naskah narasi</h3>
+      <div class="field"><textarea class="script" id="scriptText" placeholder="Klik “Tulis naskah” dan hasilnya muncul di sini. Naskah bebas diedit sebelum dipakai."></textarea></div>
+      <div class="meta-row" id="scriptMeta"></div>
+      <div class="btn-row">
+        <button class="btn" id="btnCopyScript" type="button">Copy naskah</button>
+        <button class="btn" id="btnRegen" type="button">Buat variasi lain</button>
+        <button class="btn blue grow" type="button" data-goto="3">Lanjut ke Narasi →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LANGKAH 3: NARASI ============ -->
+  <section class="panel" id="panel3">
+    <div class="card">
+      <h2>Dengarkan narasi</h2>
+      <p class="sub">Suara memakai speechSynthesis bawaan browser, tanpa API key. Pilih suara sesuai bahasa naskah, lalu tekan putar untuk mendengar hasilnya.</p>
+      <h3>Pilihan suara</h3>
+      <div class="voice-grid" id="voiceGrid">
+        <button class="type-card" type="button" data-voice="ardi" aria-pressed="true"><b>Ardi — Pria Indonesia</b><span>id-ID, untuk naskah Bahasa Indonesia.</span></button>
+        <button class="type-card" type="button" data-voice="gadis" aria-pressed="false"><b>Gadis — Wanita Indonesia</b><span>id-ID, untuk naskah Bahasa Indonesia.</span></button>
+        <button class="type-card" type="button" data-voice="guy" aria-pressed="false"><b>Guy — Male English US</b><span>en-US, for English scripts.</span></button>
+        <button class="type-card" type="button" data-voice="jenny" aria-pressed="false"><b>Jenny — Female English US</b><span>en-US, for English scripts.</span></button>
+      </div>
+      <h3>Kecepatan suara</h3>
+      <div class="range-row">
+        <span style="font-weight:700;font-size:13px">Lambat</span>
+        <input type="range" id="rateRange" min="0.8" max="1.15" step="0.05" value="1" aria-label="Kecepatan suara">
+        <span style="font-weight:700;font-size:13px">Cepat</span>
+        <span class="meta" id="rateLabel">1.00× natural</span>
+      </div>
+      <p class="hint">Biarkan 1.00× agar suara terdengar natural. Durasi video mengikuti suara, bukan sebaliknya.</p>
+      <div class="btn-row">
+        <button class="btn blue grow" id="btnPlay" type="button" style="min-height:56px;font-size:16px">▶ Putar narasi</button>
+        <button class="btn" id="btnPause" type="button">Jeda / Lanjut</button>
+        <button class="btn" id="btnStop" type="button">Berhenti</button>
+      </div>
+      <p class="status-line" id="voiceStatus">Siap. Suara yang tersedia mengikuti browser dan perangkat Anda.</p>
+      <div class="note blue"><b>Untuk render video:</b> naskah yang sama bisa dipakai di tools video dengan suara Edge TTS <b>id-ID-ArdiNeural</b> / <b>id-ID-GadisNeural</b> untuk Indonesia, dan <b>en-US-GuyNeural</b> / <b>en-US-JennyNeural</b> untuk English. Unduh naskahnya di bawah, lalu tempel ke tools.</div>
+      <div class="btn-row">
+        <button class="btn" id="btnDownload" type="button">Unduh naskah (.txt)</button>
+        <button class="btn" id="btnCopyScript2" type="button">Copy naskah</button>
+        <button class="btn blue grow" type="button" data-goto="4">Lanjut ke Paket Upload →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LANGKAH 4: PAKET UPLOAD ============ -->
+  <section class="panel" id="panel4">
+    <div class="card">
+      <h2>Paket upload siap copy</h2>
+      <p class="sub">Judul SEO, deskripsi, tags, hashtag, dan caption tiap platform. Semua bisa diedit dulu sebelum dicopy. Wording aman: tanpa janji siaran, fokus jadwal dan preview.</p>
+      <div class="upload-time">
+        <div><small>JADWAL UPLOAD — 20 MENIT SEBELUM KICK-OFF</small><span class="clock" id="uploadClock">--:--</span></div>
+        <div style="font-size:13.5px;color:#d6e6ff" id="uploadDate">Pilih pertandingan dulu di langkah Ide.</div>
+        <div class="spacer"></div>
+        <button class="btn yellow" id="btnCopyJam" type="button">Copy Jam</button>
+      </div>
+      <div class="btn-row"><button class="btn yellow big grow" id="btnPackage" type="button">Buat / perbarui paket upload</button></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Pilihan judul (klik untuk memakai)</h3>
+      <div class="alt-titles" id="altTitles"></div>
+      <div class="pkg-field">
+        <div class="pkg-head"><label for="pkgTitle">Judul SEO</label><span class="meta" id="titleCount">0 karakter</span><button class="copy-btn" type="button" data-copy="pkgTitle">Copy</button></div>
+        <input id="pkgTitle">
+      </div>
+      <div class="pkg-field">
+        <div class="pkg-head"><label for="pkgDesc">Deskripsi YouTube</label><button class="copy-btn" type="button" data-copy="pkgDesc">Copy</button></div>
+        <textarea id="pkgDesc" rows="7"></textarea>
+      </div>
+      <div class="pkg-field">
+        <div class="pkg-head"><label for="pkgTags">Tags</label><button class="copy-btn" type="button" data-copy="pkgTags">Copy</button></div>
+        <textarea id="pkgTags" rows="3"></textarea>
+      </div>
+      <div class="pkg-field">
+        <div class="pkg-head"><label for="pkgHashtag">Hashtag</label><button class="copy-btn" type="button" data-copy="pkgHashtag">Copy</button></div>
+        <input id="pkgHashtag">
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Caption tiap platform</h3>
+      <div class="pkg-field">
+        <div class="pkg-head"><label for="capFb">Caption Facebook</label><button class="copy-btn" type="button" data-copy="capFb">Copy</button></div>
+        <textarea id="capFb" rows="5"></textarea>
+      </div>
+      <div class="pkg-field">
+        <div class="pkg-head"><label for="capIg">Caption Instagram</label><button class="copy-btn" type="button" data-copy="capIg">Copy</button></div>
+        <textarea id="capIg" rows="5"></textarea>
+      </div>
+      <div class="pkg-field">
+        <div class="pkg-head"><label for="capX">Caption X</label><span class="meta" id="xCount">0/280</span><button class="copy-btn" type="button" data-copy="capX">Copy</button></div>
+        <textarea id="capX" rows="3"></textarea>
+      </div>
+      <div class="pkg-field">
+        <div class="pkg-head"><label for="capYt">Caption / komentar YouTube</label><button class="copy-btn" type="button" data-copy="capYt">Copy</button></div>
+        <textarea id="capYt" rows="4"></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn blue big grow" id="btnCopyAll" type="button">Copy semua paket</button>
+        <button class="btn" id="btnSave2" type="button">Simpan proyek</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>Karyawan Konten Bola — konten preview, jadwal, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+</main>
+
+<!-- modal riwayat -->
+<div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
+  <div class="modal">
+    <h2>Riwayat proyek</h2>
+    <p class="sub">Proyek yang disimpan selama sesi ini. Klik Buka untuk melanjutkan mengeditnya.</p>
+    <div id="historyList"></div>
+    <div class="btn-row"><button class="btn grow" type="button" data-close>Tutup</button></div>
+  </div>
+</div>
+
+<!-- modal pengaturan -->
+<div class="modal-back" id="settingsModal" role="dialog" aria-modal="true" aria-label="Pengaturan">
+  <div class="modal">
+    <h2>Pengaturan</h2>
+    <p class="sub">Brand dan suara bawaan untuk video berikutnya.</p>
+    <div class="field"><label for="setBrand">Brand bawaan</label>
+      <select id="setBrand"><option value="tigoals">Tigoals Livescore</option><option value="score808">Score808</option><option value="candil">Candil Sports</option></select>
+    </div>
+    <div class="field" style="margin-top:14px"><label for="setLang">Bahasa naskah bawaan</label>
+      <select id="setLang"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select>
+    </div>
+    <div class="btn-row"><button class="btn blue grow" id="btnApplySettings" type="button">Terapkan</button><button class="btn" type="button" data-close>Tutup</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var state={step:1,type:"preview",lang:"id",style:"presenter",mode:"single",voice:"ardi",
+  matches:[],selected:null,variant:0,history:[],pkgTitles:[]};
+var BRANDS={
+  tigoals:{name:"Tigoals Livescore",short:"Tigoals",url:"https://tigoals.candil.eu.org/",tag:"#Tigoals"},
+  score808:{name:"Score808",short:"Score808",url:"https://idn28.score808.eu.org/",tag:"#Score808"},
+  candil:{name:"Candil Sports",short:"Candil Sports",url:"https://www.youtube.com/channel/UC9ys_plQC5pZYPDDQJgYRDg",tag:"#CandilSports"}
+};
+var DAYS_ID=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+var MON_ID=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+var MON_ID_S=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+var DAYS_EN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var MON_EN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var MON_EN_S=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}
+function pad(n){return String(n).padStart(2,"0")}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function pick(arr,seed){return arr[seed%arr.length]}
+
+/* ---------- tanggal & kick-off (WIB) ---------- */
+function jakartaToday(){
+  var p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  return p;
+}
+function partsFromInstant(ms){
+  var d=new Date(ms);
+  var f=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false,weekday:"short"});
+  var o={};f.formatToParts(d).forEach(function(x){o[x.type]=x.value});
+  var wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(o.weekday);
+  return{y:+o.year,m:+o.month,d:+o.day,hh:(+o.hour)%24,mm:+o.minute,wd:wd};
+}
+function partsFromInput(v){
+  var m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(v||"");
+  if(!m)return null;
+  var y=+m[1],mo=+m[2],d=+m[3];
+  return{y:y,m:mo,d:d,hh:+m[4],mm:+m[5],wd:new Date(Date.UTC(y,mo-1,d)).getUTCDay()};
+}
+function inputFromParts(p){return p.y+"-"+pad(p.m)+"-"+pad(p.d)+"T"+pad(p.hh)+":"+pad(p.mm)}
+function uploadParts(p){
+  var t=new Date(Date.UTC(p.y,p.m-1,p.d,p.hh,p.mm-20));
+  return{y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate(),hh:t.getUTCHours(),mm:t.getUTCMinutes(),wd:t.getUTCDay()};
+}
+function matchData(){
+  var p=partsFromInput($("kickoffInput").value);
+  return{
+    home:$("homeTeam").value.trim(),away:$("awayTeam").value.trim(),
+    league:$("leagueName").value.trim(),
+    hs:$("homeScore").value===""?null:+$("homeScore").value,
+    as:$("awayScore").value===""?null:+$("awayScore").value,
+    extra:$("extraData").value.trim(),parts:p
+  };
+}
+function cleanLeague(name,lang){
+  var t=String(name||"").replace(/\s+/g," ").trim();
+  if(t.indexOf(":")>-1){
+    var seg=t.split(":");var country=seg[0].trim(),league=seg.slice(1).join(":").trim();
+    if(country.toLowerCase()==="indonesia")return lang==="en"?"Indonesia "+league:league+" Indonesia";
+    return league||country;
+  }
+  return t||(lang==="en"?"football":"sepak bola");
+}
+function spokenTeam(name){
+  return String(name||"").replace(/\s*\([^)]*\)/g,"").replace(/\s+/g," ").trim();
+}
+function whenText(p,lang){
+  if(!p)return lang==="en"?"at the kick-off time shown on screen":"pada jam kick-off yang tertera di layar";
+  if(lang==="en"){
+    var h12=p.hh%12||12,ap=p.hh<12?"AM":"PM";
+    return "on "+DAYS_EN[p.wd]+", "+MON_EN[p.m-1]+" "+p.d+", "+p.y+", at "+h12+":"+pad(p.mm)+" "+ap+" Western Indonesia Time";
+  }
+  return "pada hari "+DAYS_ID[p.wd]+", "+p.d+" "+MON_ID[p.m-1]+" "+p.y+", pukul "+pad(p.hh)+"."+pad(p.mm)+" WIB";
+}
+function dateShort(p,lang){
+  if(!p)return"";
+  return lang==="en"?MON_EN_S[p.m-1]+" "+p.d+", "+p.y:p.d+" "+MON_ID_S[p.m-1]+" "+p.y;
+}
+function timeWib(p){return p?pad(p.hh)+":"+pad(p.mm)+" WIB":"--:-- WIB"}
+
+/* ---------- decoder MessagePack ringkas ---------- */
+function decodeMsgPack(buf){
+  var dv=new DataView(buf),u8=new Uint8Array(buf),pos=0,td=new TextDecoder();
+  function read(n){var b=u8.subarray(pos,pos+n);pos+=n;return b}
+  function str(n){return td.decode(read(n))}
+  function arr(n){var a=[];for(var i=0;i<n;i++)a.push(decode());return a}
+  function map(n){var o={};for(var i=0;i<n;i++){var k=decode();o[k]=decode()}return o}
+  function decode(){
+    var b=u8[pos++];
+    if(b<=0x7f)return b;
+    if(b>=0xe0)return b-256;
+    if(b>=0x80&&b<=0x8f)return map(b&0x0f);
+    if(b>=0x90&&b<=0x9f)return arr(b&0x0f);
+    if(b>=0xa0&&b<=0xbf)return str(b&0x1f);
+    switch(b){
+      case 0xc0:return null;case 0xc2:return false;case 0xc3:return true;
+      case 0xc4:return read(u8[pos++]);
+      case 0xc5:{var n5=dv.getUint16(pos);pos+=2;return read(n5)}
+      case 0xc6:{var n6=dv.getUint32(pos);pos+=4;return read(n6)}
+      case 0xc7:{var n7=u8[pos++];pos++;return read(n7)}
+      case 0xc8:{var n8=dv.getUint16(pos);pos+=2;pos++;return read(n8)}
+      case 0xc9:{var n9=dv.getUint32(pos);pos+=4;pos++;return read(n9)}
+      case 0xca:{var f=dv.getFloat32(pos);pos+=4;return f}
+      case 0xcb:{var dd=dv.getFloat64(pos);pos+=8;return dd}
+      case 0xcc:return u8[pos++];
+      case 0xcd:{var a=dv.getUint16(pos);pos+=2;return a}
+      case 0xce:{var c=dv.getUint32(pos);pos+=4;return c}
+      case 0xcf:{var e=Number(dv.getBigUint64(pos));pos+=8;return e}
+      case 0xd0:{var g=dv.getInt8(pos);pos+=1;return g}
+      case 0xd1:{var h=dv.getInt16(pos);pos+=2;return h}
+      case 0xd2:{var i=dv.getInt32(pos);pos+=4;return i}
+      case 0xd3:{var j=Number(dv.getBigInt64(pos));pos+=8;return j}
+      case 0xd4:pos++;return read(1);
+      case 0xd5:pos++;return read(2);
+      case 0xd6:pos++;return read(4);
+      case 0xd7:pos++;return read(8);
+      case 0xd8:pos++;return read(16);
+      case 0xd9:return str(u8[pos++]);
+      case 0xda:{var k=dv.getUint16(pos);pos+=2;return str(k)}
+      case 0xdb:{var l=dv.getUint32(pos);pos+=4;return str(l)}
+      case 0xdc:{var m2=dv.getUint16(pos);pos+=2;return arr(m2)}
+      case 0xdd:{var n2=dv.getUint32(pos);pos+=4;return arr(n2)}
+      case 0xde:{var o2=dv.getUint16(pos);pos+=2;return map(o2)}
+      case 0xdf:{var p2=dv.getUint32(pos);pos+=4;return map(p2)}
+    }
+    throw new Error("Format data API tidak dikenal");
+  }
+  return decode();
+}
+
+/* ---------- muat pertandingan dari API ---------- */
+function isIndonesiaLiga1(m){
+  var l=String(m.leagueEn||"").toLowerCase();
+  return l.indexOf("indonesia")>-1&&(l.indexOf("liga 1")>-1||l.indexOf("super league")>-1);
+}
+function loadMatches(){
+  var date=$("matchDate").value||jakartaToday();
+  var btn=$("btnLoad");btn.disabled=true;btn.textContent="Memuat…";
+  $("apiStatus").className="status-line";
+  $("apiStatus").textContent="Mengambil jadwal "+date+" dari API…";
+  var url="https://dapiab.aifvfjuf56juh.cfd/api/score/schedules?date="+date+"&lang=4&timezone=7&_t="+Date.now();
+  fetch(url).then(function(r){
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    return r.arrayBuffer();
+  }).then(function(buf){
+    var data=decodeMsgPack(buf);
+    var list=(data&&data.matchList)||[];
+    state.matches=list.filter(function(m){return m.homeName&&m.awayName}).sort(function(a,b){
+      var ia=isIndonesiaLiga1(a)?0:1,ib=isIndonesiaLiga1(b)?0:1;
+      if(ia!==ib)return ia-ib;
+      var la=[1,2,3].indexOf(+a.state)>-1?0:1,lb=[1,2,3].indexOf(+b.state)>-1?0:1;
+      if(la!==lb)return la-lb;
+      return (+a.matchTime_t||0)-(+b.matchTime_t||0);
+    });
+    renderMatches();
+    $("apiStatus").textContent=state.matches.length+" pertandingan termuat untuk "+date+". Indonesia Liga 1 tampil paling atas, laga yang sedang berjalan berikutnya. Klik satu pertandingan untuk memilihnya.";
+  }).catch(function(e){
+    state.matches=[];renderMatches();
+    $("apiStatus").className="status-line err";
+    $("apiStatus").textContent="API tidak bisa diakses ("+e.message+"). Tidak masalah — isi pertandingan secara manual di bawah, semua langkah tetap bisa jalan.";
+  }).then(function(){btn.disabled=false;btn.textContent="Muat pertandingan"});
+}
+function statusBadge(m){
+  var s=+m.state;
+  if(s===1||s===2||s===3)return '<span class="badge live">LIVE '+(m.homeScore||0)+"-"+(m.awayScore||0)+"</span>";
+  if(s===-1)return '<span class="badge ft">FT '+(m.homeScore||0)+"-"+(m.awayScore||0)+"</span>";
+  return '<span class="badge">VS</span>';
+}
+function renderMatches(){
+  var q=$("matchSearch").value.trim().toLowerCase();
+  var list=state.matches.filter(function(m){
+    if(!q)return true;
+    return (m.homeName+" "+m.awayName+" "+(m.leagueEn||"")).toLowerCase().indexOf(q)>-1;
+  });
+  var box=$("matchList");
+  if(!list.length){
+    box.innerHTML='<p class="status-line" style="margin:4px 0">'+(state.matches.length?"Tidak ada pertandingan yang cocok dengan pencarian. Coba kata kunci lain.":"Daftar pertandingan kosong. Isi manual di bawah ini.")+"</p>";
+    return;
+  }
+  var shown=list.slice(0,80);
+  box.innerHTML=shown.map(function(m,i){
+    var p=m.matchTime_t?partsFromInstant(+m.matchTime_t):null;
+    var sel=state.selected&&String(state.selected.matchId)===String(m.matchId);
+    return '<button type="button" class="match-item" role="option" aria-pressed="'+!!sel+'" data-idx="'+state.matches.indexOf(m)+'">'+
+      '<span class="when"><b>'+(p?pad(p.hh)+":"+pad(p.mm):"--:--")+'</b><span>WIB</span></span>'+
+      '<span class="teams"><b>'+esc(m.homeName)+" vs "+esc(m.awayName)+"</b><span>"+esc(m.leagueEn||"")+(p?" • "+DAYS_ID[p.wd]+", "+p.d+" "+MON_ID_S[p.m-1]:"")+"</span></span>"+
+      statusBadge(m)+"</button>";
+  }).join("")+(list.length>80?'<p class="status-line">Menampilkan 80 dari '+list.length+' pertandingan. Gunakan pencarian nama tim atau liga untuk mempersempit.</p>':"");
+  Array.prototype.forEach.call(box.querySelectorAll(".match-item"),function(el){
+    el.addEventListener("click",function(){selectMatch(state.matches[+el.dataset.idx])});
+  });
+}
+function selectMatch(m){
+  if(!m)return;
+  state.selected=m;
+  $("homeTeam").value=m.homeName||"";
+  $("awayTeam").value=m.awayName||"";
+  $("leagueName").value=m.leagueEn||"";
+  if(m.matchTime_t)$("kickoffInput").value=inputFromParts(partsFromInstant(+m.matchTime_t));
+  if(+m.state===-1){$("homeScore").value=m.homeScore||0;$("awayScore").value=m.awayScore||0;setType("hasil")}
+  else{$("homeScore").value="";$("awayScore").value=""}
+  renderMatches();updateSelected();updateUploadTime();
+  toast("Terpilih: "+m.homeName+" vs "+m.awayName);
+}
+function updateSelected(){
+  var d=matchData();
+  if(d.home&&d.away){
+    $("selTitle").textContent=d.home+" vs "+d.away;
+    $("selMeta").textContent=(d.league?cleanLeague(d.league,"id")+" • ":"")+(d.parts?DAYS_ID[d.parts.wd]+", "+dateShort(d.parts,"id")+" • kick-off "+timeWib(d.parts):"jam kick-off belum diisi");
+  }else{
+    $("selTitle").textContent="Belum dipilih";
+    $("selMeta").textContent="Klik salah satu pertandingan di atas, atau isi manual di bawah.";
+  }
+}
+
+/* ---------- generator naskah ---------- */
+function buildScript(){
+  var d=matchData();
+  if(!d.home||!d.away){toast("Pilih pertandingan atau isi nama kedua tim dulu ya.");gotoStep(1);return null}
+  var lang=state.lang,brand=BRANDS[$("brandSel").value];
+  var home=spokenTeam(d.home),away=spokenTeam(d.away);
+  var league=cleanLeague(d.league,lang);
+  var when=whenText(d.parts,lang);
+  var seed=hash(home+away+state.type+state.style+lang)+state.variant*7;
+  var hasScore=d.hs!==null&&d.as!==null;
+  var extraLines=d.extra?d.extra.split(/\n+/).map(function(s){return s.trim()}).filter(Boolean):[];
+  var styleOpen={
+    id:{presenter:["Selamat datang di "+brand.name+".","Halo pemirsa, bersama saya di "+brand.name+"."],
+        santai:["Nah, ini dia yang ditunggu-tunggu.","Siap-siap ya, ada laga seru yang sayang kalau kelewatan."],
+        dongeng:["Ada sebuah cerita yang akan ditulis di lapangan hijau.","Di bawah langit pertandingan, dua nama besar akan saling berhadapan."],
+        berita:["Kabar pertandingan untuk Anda.","Informasi jadwal dan preview pertandingan."]},
+    en:{presenter:["Welcome to "+brand.name+".","Hello football fans, you are with "+brand.name+"."],
+        santai:["Alright, this is the one you have been waiting for.","Get ready, because a big match is coming up."],
+        dongeng:["A new story is about to be written on the pitch.","Under the stadium lights, two proud names are set to collide."],
+        berita:["Match news for you.","Fixture and match preview update."]}
+  };
+  var open=pick(styleOpen[lang][state.style],seed);
+  var hook,schedule,context,keys=[],closing,prediction,cta;
+  if(lang==="id"){
+    var hooks={
+      preview:["Satu pertandingan, dua tim, dan sembilan puluh menit yang bisa mengubah segalanya. "+home+" menjamu "+away+" di "+league+", dan pertanyaannya sederhana: siapa yang pulang dengan kepala tegak?",
+               "Dua tim, satu lapangan, dan gengsi yang jadi rebutan selama sembilan puluh menit. "+home+" berhadapan dengan "+away+" di "+league+". Siapa yang lebih siap?"],
+      jadwal:["Catat baik-baik jadwalnya, karena pertandingan ini sayang sekali kalau sampai terlewat. "+home+" menghadapi "+away+" di "+league+".",
+              "Satu jadwal yang wajib masuk daftar tontonan Anda: "+home+" melawan "+away+" di "+league+"."],
+      hasil:[hasScore?("Skor akhir "+d.hs+"-"+d.as+" untuk "+home+" melawan "+away+" di "+league+". Angka itu terlihat sederhana, tetapi ceritanya jauh lebih seru dari sekadar skor.")
+                      :("Pertandingan "+home+" melawan "+away+" di "+league+" sudah selesai, dan ada banyak cerita menarik dari laga ini.")],
+      klasemen:["Peta persaingan "+league+" makin panas, dan pertandingan "+home+" melawan "+away+" bisa mengubah urutan di tabel.",
+                "Setiap poin sekarang terasa seperti emas di "+league+", termasuk saat "+home+" menjamu "+away+"."],
+      fakta:["Ada fakta menarik di balik pertemuan "+home+" dan "+away+" di "+league+" yang mungkin belum Anda ketahui.",
+             "Sebelum "+home+" dan "+away+" bertemu di "+league+", ada beberapa hal unik yang layak Anda dengar."]
+    };
+    hook=open+" "+pick(hooks[state.type],seed+1);
+    schedule="Pertandingan ini digelar "+when+". "+home+" bertindak sebagai tuan rumah, sementara "+away+" datang sebagai tim tamu yang tentu tidak ingin pulang dengan tangan kosong.";
+    context="Di "+league+", setiap pertandingan punya tekanannya sendiri. Dukungan suporter tuan rumah bisa menjadi pemain kedua belas, tetapi tim tamu yang disiplin sering kali justru mencuri momen di saat yang tidak terduga.";
+    keys=[
+      "Kunci pertama ada di lini tengah. Siapa yang berani menguasai bola lebih lama, dialah yang mengatur tempo pertandingan.",
+      "Kunci berikutnya adalah keberanian mengambil keputusan di sepertiga akhir. Satu umpan terobosan atau satu tembakan tepat sasaran bisa menjadi pembeda.",
+      "Lini pertahanan kedua tim juga akan diuji. Kesalahan kecil di area sendiri adalah hadiah terbesar untuk lawan.",
+      "Bola mati bisa menjadi jalan pintas menuju gol, jadi konsentrasi saat sepak pojok dan tendangan bebas sangat menentukan.",
+      "Faktor kebugaran tidak kalah penting. Di menit-menit akhir, tim yang lebih segar biasanya lebih berani menekan.",
+      "Duel di sisi sayap layak diperhatikan, karena dari sanalah peluang-peluang berbahaya sering lahir.",
+      "Mental bertanding juga berbicara. Tim yang tetap tenang setelah kebobolan atau setelah unggul biasanya lebih dekat dengan kemenangan.",
+      "Pergantian pemain dari bangku cadangan bisa mengubah arah laga, terutama bila dilakukan pada waktu yang tepat."
+    ];
+    if(extraLines.length)keys=extraLines.map(function(s){return /[.!?]$/.test(s)?s:s+"."}).concat(keys);
+    closing="Jadi, jangan hanya menunggu hasil akhirnya. Nikmati prosesnya, perhatikan detail-detail kecilnya, dan rasakan sendiri ketegangannya dari menit pertama sampai peluit panjang.";
+    if(state.type==="hasil"){
+      prediction=hasScore?("Hasil akhirnya, "+home+" "+d.hs+", "+away+" "+d.as+". Menurut Anda, apakah skor ini adil untuk jalannya pertandingan? Tulis pendapat Anda di kolom komentar.")
+                          :"Menurut Anda, siapa yang tampil paling meyakinkan di pertandingan ini? Tulis pendapat Anda di kolom komentar.";
+    }else{
+      var hs=1+(seed%2),as2=seed%2;
+      prediction="Dan sekarang prediksi saya, yang sengaja saya simpan sampai akhir: "+home+" menang tipis "+hs+"-"+as2+" atas "+away+", dengan gol penentu yang lahir di babak kedua. Setuju atau punya prediksi lain? Tulis skor versi Anda di kolom komentar.";
+    }
+    cta="Pantau jadwal, skor langsung, dan hasil pertandingan lainnya di "+brand.name+". Jangan lupa ikuti halaman ini dan bagikan video ini ke teman nonton Anda.";
+  }else{
+    var hooksEn={
+      preview:["One match, two teams, and ninety minutes that can change everything. "+home+" host "+away+" in the "+league+", and the question is simple: who walks away with their heads held high?",
+               "Two teams, one pitch, and pride on the line for ninety minutes. "+home+" take on "+away+" in the "+league+". Who is better prepared?"],
+      jadwal:["Mark this fixture in your calendar, because it is one you do not want to miss. "+home+" face "+away+" in the "+league+".",
+              "Here is a fixture that belongs on your watch list: "+home+" against "+away+" in the "+league+"."],
+      hasil:[hasScore?("It finished "+home+" "+d.hs+", "+away+" "+d.as+" in the "+league+". The scoreline looks simple, but the story behind it is far more interesting.")
+                      :("The match between "+home+" and "+away+" in the "+league+" is over, and there is plenty to talk about.")],
+      klasemen:["The race in the "+league+" is heating up, and "+home+" against "+away+" could shake up the table.",
+                "Every point feels priceless in the "+league+" right now, including when "+home+" host "+away+"."],
+      fakta:["There is an interesting story behind the meeting of "+home+" and "+away+" in the "+league+" that you might not know yet.",
+             "Before "+home+" and "+away+" meet in the "+league+", here are a few things worth hearing."]
+    };
+    hook=open+" "+pick(hooksEn[state.type],seed+1);
+    schedule="This match takes place "+when+". "+home+" play at home, while "+away+" arrive as the visiting side with no intention of leaving empty-handed.";
+    context="In the "+league+", every match carries its own pressure. The home crowd can act as a twelfth player, yet a disciplined away side often steals the moment when nobody expects it.";
+    keys=[
+      "The first key is the midfield battle. Whoever controls possession longer will dictate the tempo of the match.",
+      "The next key is courage in the final third. One through ball or one shot on target can make all the difference.",
+      "Both defences will be tested, because one small mistake in your own box is the greatest gift you can give an opponent.",
+      "Set pieces can be a shortcut to a goal, so concentration at corners and free kicks will matter enormously.",
+      "Fitness plays its part too. In the closing minutes, the fresher team is usually the braver one.",
+      "Keep an eye on the wide areas, where dangerous chances so often begin.",
+      "Mentality speaks as well. The team that stays calm after conceding or after taking the lead is usually closer to victory.",
+      "Substitutions from the bench can change the direction of a match, especially when they come at the right moment."
+    ];
+    if(extraLines.length)keys=extraLines.map(function(s){return /[.!?]$/.test(s)?s:s+"."}).concat(keys);
+    closing="So do not just wait for the final result. Enjoy the process, watch the small details, and feel the tension from the first minute until the final whistle.";
+    if(state.type==="hasil"){
+      prediction=hasScore?("The final score: "+home+" "+d.hs+", "+away+" "+d.as+". Do you think that scoreline was fair? Tell us in the comments.")
+                          :"Who impressed you most in this match? Tell us in the comments.";
+    }else{
+      var hsE=1+(seed%2),asE=seed%2;
+      prediction="And now my prediction, saved until the very end: "+home+" edge it "+hsE+"-"+asE+" against "+away+", with the decisive goal arriving in the second half. Agree, or do you see it differently? Drop your score prediction in the comments.";
+    }
+    cta="Follow fixtures, live scores, and results on "+brand.name+". Follow this page and share this video with your matchday friends.";
+  }
+  var dur=+$("durationSel").value;
+  var parts=state.mode==="series"?+$("partsCount").value:1;
+  var targetWords=Math.round(dur*parts*(lang==="id"?2.15:2.5));
+  var sentences=[hook,schedule,context];
+  var ki=seed%keys.length,guard=0;
+  function wordCount(a){return a.join(" ").split(/\s+/).filter(Boolean).length}
+  while(wordCount(sentences)+wordCount([closing,prediction,cta])<targetWords&&guard<keys.length*2){
+    sentences.push(keys[ki%keys.length]);ki++;guard++;
+  }
+  sentences.push(closing,prediction,cta);
+  var full=sentences.join(" ");
+  if(parts===1)return full;
+  var all=full.match(/[^.!?]+[.!?]+/g)||[full];
+  var per=Math.ceil(all.length/parts),out=[];
+  for(var i=0;i<parts;i++){
+    var chunk=all.slice(i*per,(i+1)*per).join(" ").trim();
+    if(!chunk)continue;
+    var head=lang==="id"?"=== BAGIAN "+(i+1)+" DARI "+parts+" ===":"=== PART "+(i+1)+" OF "+parts+" ===";
+    var tail="";
+    if(i<parts-1)tail=lang==="id"?" Bersambung ke bagian berikutnya, jangan ke mana-mana.":" To be continued in the next part, stay with us.";
+    out.push(head+"\n"+chunk+tail);
+  }
+  return out.join("\n\n");
+}
+function scriptStats(){
+  var t=$("scriptText").value.trim();
+  var words=t?t.split(/\s+/).filter(Boolean).length:0;
+  var wpm=state.lang==="id"?129:150;
+  var sec=Math.round(words/wpm*60);
+  var durTxt=sec>=60?Math.floor(sec/60)+" menit "+pad(sec%60)+" detik":sec+" detik";
+  var lower=t.toLowerCase();
+  var checks=[
+    {ok:words>0,label:words+" kata"},
+    {ok:words>0,label:"≈ "+durTxt+" narasi"},
+    {ok:/prediksi|prediction|hasil akhir|final score/.test(lower),label:"Prediksi/penutup di akhir"},
+    {ok:lower.indexOf("hari ini")<0&&lower.indexOf("besok")<0&&lower.indexOf("today")<0&&lower.indexOf("tomorrow")<0,label:"Aman dijadwalkan"},
+    {ok:lower.indexOf("streaming")<0&&lower.indexOf("full match")<0&&lower.indexOf("highlights")<0,label:"Tanpa janji siaran"}
+  ];
+  $("scriptMeta").innerHTML=checks.map(function(c){return '<span class="meta'+(c.ok?" ok":"")+'">'+(c.ok?"✓ ":"")+esc(c.label)+"</span>"}).join("");
+}
+function writeScript(){
+  var s=buildScript();
+  if(s===null)return;
+  $("scriptText").value=s;scriptStats();
+  toast("Naskah selesai ditulis. Silakan diedit bila perlu.");
+}
+
+/* ---------- narasi speechSynthesis ---------- */
+var VOICES={ardi:{lang:"id-ID",hint:["ardi","indonesia","bahasa"]},gadis:{lang:"id-ID",hint:["gadis","indonesia","bahasa"]},
+            guy:{lang:"en-US",hint:["guy","english (united states)","en-us"]},jenny:{lang:"en-US",hint:["jenny","aria","english (united states)","en-us"]}};
+function pickVoice(){
+  var cfg=VOICES[state.voice];
+  var vs=window.speechSynthesis?speechSynthesis.getVoices():[];
+  var byHint=vs.filter(function(v){return cfg.hint.some(function(h){return v.name.toLowerCase().indexOf(h)>-1})});
+  var byLang=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf(cfg.lang.toLowerCase())===0});
+  return byHint[0]||byLang[0]||null;
+}
+function playNarration(){
+  var t=$("scriptText").value.replace(/===.*?===/g," ").replace(/\s+/g," ").trim();
+  if(!t){toast("Naskahnya masih kosong. Tulis naskah dulu di langkah 2.");gotoStep(2);return}
+  if(!("speechSynthesis" in window)){$("voiceStatus").textContent="Browser ini tidak mendukung speechSynthesis. Unduh naskah .txt dan pakai suara Ardi/Gadis/Guy/Jenny di tools video.";return}
+  speechSynthesis.cancel();
+  var cfg=VOICES[state.voice],voice=pickVoice();
+  var chunks=t.match(/[^.!?]+[.!?]+/g)||[t];
+  chunks.forEach(function(c,i){
+    var u=new SpeechSynthesisUtterance(c.trim());
+    u.lang=cfg.lang;u.rate=parseFloat($("rateRange").value);
+    if(voice)u.voice=voice;
+    if(i===chunks.length-1)u.onend=function(){$("voiceStatus").textContent="Narasi selesai diputar."};
+    speechSynthesis.speak(u);
+  });
+  $("voiceStatus").textContent="Memutar narasi"+(voice?" dengan suara "+voice.name:" (suara bawaan browser untuk "+cfg.lang+")")+"…";
+}
+
+/* ---------- paket upload ---------- */
+function hashtagify(name){return "#"+String(name).replace(/[^A-Za-z0-9 ]/g,"").split(/\s+/).filter(Boolean).map(function(w){return w.charAt(0).toUpperCase()+w.slice(1)}).join("")}
+function buildPackage(){
+  var d=matchData();
+  if(!d.home||!d.away){toast("Pilih pertandingan atau isi nama kedua tim dulu ya.");gotoStep(1);return}
+  var lang=state.lang,brand=BRANDS[$("brandSel").value];
+  var home=spokenTeam(d.home),away=spokenTeam(d.away),league=cleanLeague(d.league,lang);
+  var when=whenText(d.parts,lang),ds=dateShort(d.parts,lang),tw=timeWib(d.parts);
+  var hasScore=d.hs!==null&&d.as!==null;
+  var titles;
+  if(lang==="id"){
+    titles=state.type==="hasil"&&hasScore?[
+      "Hasil "+home+" vs "+away+" "+d.hs+"-"+d.as+" | "+league+" "+ds,
+      home+" "+d.hs+"-"+d.as+" "+away+", Ringkasan Hasil "+league,
+      "Skor Akhir "+home+" vs "+away+" di "+league+", Siapa Paling Meyakinkan?"]
+    :[
+      home+" vs "+away+" | Jadwal "+league+" "+ds+", Kick-off "+tw+", Prediksi Skor",
+      "Preview "+home+" vs "+away+" di "+league+", "+ds+" Pukul "+tw.replace(" WIB","")+" WIB",
+      home+" Ditantang "+away+" di "+league+", Siapa yang Menang? Prediksi di Akhir Video"];
+  }else{
+    titles=state.type==="hasil"&&hasScore?[
+      home+" vs "+away+" Result "+d.hs+"-"+d.as+" | "+league+" "+ds,
+      home+" "+d.hs+"-"+d.as+" "+away+", "+league+" Result Recap",
+      "Full-Time Score "+home+" vs "+away+" in the "+league]
+    :[
+      home+" vs "+away+" | "+league+" Fixture "+ds+", Kick-off "+tw+", Score Prediction",
+      home+" vs "+away+" Preview, "+league+" "+ds+" at "+tw.replace(" WIB","")+" WIB",
+      home+" Face "+away+" in the "+league+", Who Wins? Prediction at the End"];
+  }
+  state.pkgTitles=titles;
+  $("altTitles").innerHTML=titles.map(function(t,i){
+    return '<button type="button" class="alt-title" data-t="'+i+'">'+esc(t)+"<small>"+t.length+" karakter"+(i===0?" • rekomendasi":"")+"</small></button>";
+  }).join("");
+  Array.prototype.forEach.call($("altTitles").querySelectorAll(".alt-title"),function(el){
+    el.addEventListener("click",function(){$("pkgTitle").value=state.pkgTitles[+el.dataset.t];titleCount()});
+  });
+  $("pkgTitle").value=titles[0];titleCount();
+  var script=$("scriptText").value.replace(/===.*?===/g," ").replace(/\s+/g," ").trim();
+  var intro=script?(script.match(/[^.!?]+[.!?]+/g)||[]).slice(0,2).join(" ").trim():"";
+  var tags=[home+" vs "+away,home,away,league,"jadwal bola","skor langsung","prediksi skor",brand.short,
+            "sepak bola","football","livescore",home+" "+away].join(", ");
+  var hashtags=[hashtagify(league.replace(/^(Liga|Premier|Serie|La|Bundesliga)/,"$1")),hashtagify(home),hashtagify(away),brand.tag,"#SepakBola","#JadwalBola"].join(" ");
+  if(lang==="en")hashtags=[hashtagify(league),hashtagify(home),hashtagify(away),brand.tag,"#Football","#MatchPreview"].join(" ");
+  $("pkgTags").value=tags;
+  $("pkgHashtag").value=hashtags;
+  if(lang==="id"){
+    $("pkgDesc").value=(intro?intro+"\n\n":"")+
+      "Pertandingan "+home+" melawan "+away+" di "+league+" digelar "+when+".\n\n"+
+      "Di video ini kita bahas jadwal, kunci pertandingan, dan prediksi skor yang sengaja disimpan sampai akhir. Tulis prediksi Anda di kolom komentar.\n\n"+
+      "Pantau jadwal, skor langsung, dan hasil pertandingan lainnya di "+brand.name+": "+brand.url+"\n\n"+
+      hashtags+"\n\nKonten preview dan diskusi sepak bola, bukan siaran pertandingan.";
+    $("capFb").value=home+" vs "+away+" di "+league+", "+when+".\n\nSiapa yang Anda jagokan? Prediksi saya ada di akhir video, tulis skor versi Anda di komentar ya.\n\nJadwal dan skor langsung: "+brand.url+"\n"+hashtags;
+    $("capIg").value=home+" vs "+away+"\n"+league+" • "+ds+" • "+tw+"\n\nPrediksi skor saya simpan sampai akhir video. Anda jagokan siapa?\n\n"+hashtags;
+    $("capX").value=(home+" vs "+away+" | "+league+", "+ds+" "+tw+". Siapa yang menang? Prediksi saya di akhir video. "+brand.tag+" "+hashtagify(home)).slice(0,280);
+    $("capYt").value="Prediksi skor Anda untuk "+home+" vs "+away+" berapa? Tulis di komentar, prediksi saya ada di akhir video. Jadwal dan skor langsung di "+brand.name+": "+brand.url;
+  }else{
+    $("pkgDesc").value=(intro?intro+"\n\n":"")+
+      home+" take on "+away+" in the "+league+" "+when+".\n\n"+
+      "In this video we look at the fixture, the key battles, and a score prediction saved until the very end. Share your prediction in the comments.\n\n"+
+      "Follow fixtures, live scores, and results on "+brand.name+": "+brand.url+"\n\n"+
+      hashtags+"\n\nFootball preview and discussion content, not a match broadcast.";
+    $("capFb").value=home+" vs "+away+" in the "+league+", "+when+".\n\nWho are you backing? My prediction is at the end of the video, drop your score in the comments.\n\nFixtures and live scores: "+brand.url+"\n"+hashtags;
+    $("capIg").value=home+" vs "+away+"\n"+league+" • "+ds+" • "+tw+"\n\nMy score prediction is saved until the end. Who are you backing?\n\n"+hashtags;
+    $("capX").value=(home+" vs "+away+" | "+league+", "+ds+" "+tw+". Who wins? My prediction is at the end of the video. "+brand.tag+" "+hashtagify(home)).slice(0,280);
+    $("capYt").value="What is your score prediction for "+home+" vs "+away+"? Tell us in the comments, mine is at the end of the video. Fixtures and live scores on "+brand.name+": "+brand.url;
+  }
+  xCount();updateUploadTime();
+  toast("Paket upload siap. Tinggal copy satu per satu.");
+}
+function titleCount(){$("titleCount").textContent=$("pkgTitle").value.length+" karakter"}
+function xCount(){$("xCount").textContent=$("capX").value.length+"/280"}
+function updateUploadTime(){
+  var d=matchData();
+  if(!d.parts){$("uploadClock").textContent="--:--";$("uploadDate").textContent="Pilih pertandingan dulu di langkah Ide.";return}
+  var up=uploadParts(d.parts);
+  $("uploadClock").textContent=pad(up.hh)+":"+pad(up.mm);
+  $("uploadDate").textContent=DAYS_ID[up.wd]+", "+dateShort(up,"id")+" WIB (kick-off "+timeWib(d.parts)+")";
+}
+
+/* ---------- copy & unduh ---------- */
+function copyText(text,label){
+  function done(){toast((label||"Teks")+" tersalin.")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){fallback()});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done()}catch(e){toast("Gagal menyalin, salin manual ya.")}
+    document.body.removeChild(ta);
+  }
+}
+function downloadScript(){
+  var t=$("scriptText").value.trim();
+  if(!t){toast("Naskahnya masih kosong.");return}
+  var d=matchData();
+  var name=((d.home||"match")+"-vs-"+(d.away||"")).toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-naskah.txt";
+  var blob=new Blob([t],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  toast("Naskah diunduh: "+name);
+}
+
+/* ---------- proyek: simpan, riwayat, baru ---------- */
+function snapshot(){
+  return{home:$("homeTeam").value,away:$("awayTeam").value,league:$("leagueName").value,
+    kickoff:$("kickoffInput").value,hs:$("homeScore").value,as:$("awayScore").value,
+    extra:$("extraData").value,type:state.type,lang:state.lang,style:state.style,mode:state.mode,
+    parts:$("partsCount").value,duration:$("durationSel").value,brand:$("brandSel").value,
+    voice:state.voice,script:$("scriptText").value,
+    pkg:{title:$("pkgTitle").value,desc:$("pkgDesc").value,tags:$("pkgTags").value,hashtag:$("pkgHashtag").value,
+         fb:$("capFb").value,ig:$("capIg").value,x:$("capX").value,yt:$("capYt").value},
+    savedAt:new Date()};
+}
+function applySnapshot(s){
+  $("homeTeam").value=s.home;$("awayTeam").value=s.away;$("leagueName").value=s.league;
+  $("kickoffInput").value=s.kickoff;$("homeScore").value=s.hs;$("awayScore").value=s.as;
+  $("extraData").value=s.extra;$("partsCount").value=s.parts;$("durationSel").value=s.duration;
+  $("brandSel").value=s.brand;$("scriptText").value=s.script;
+  $("pkgTitle").value=s.pkg.title;$("pkgDesc").value=s.pkg.desc;$("pkgTags").value=s.pkg.tags;
+  $("pkgHashtag").value=s.pkg.hashtag;$("capFb").value=s.pkg.fb;$("capIg").value=s.pkg.ig;
+  $("capX").value=s.pkg.x;$("capYt").value=s.pkg.yt;
+  setType(s.type);setLang(s.lang);setStyle(s.style);setMode(s.mode);setVoice(s.voice);
+  state.selected=null;renderMatches();updateSelected();updateUploadTime();scriptStats();titleCount();xCount();totalDur();
+}
+function saveProject(){
+  var d=matchData();
+  if(!d.home||!d.away){toast("Isi pertandingan dulu sebelum menyimpan.");gotoStep(1);return}
+  state.history.unshift(snapshot());
+  toast("Proyek "+d.home+" vs "+d.away+" tersimpan di Riwayat.");
+}
+function renderHistory(){
+  var box=$("historyList");
+  if(!state.history.length){box.innerHTML='<p class="status-line">Belum ada proyek tersimpan. Tekan tombol Simpan untuk menyimpan proyek yang sedang dibuat.</p>';return}
+  box.innerHTML=state.history.map(function(s,i){
+    var t=s.savedAt.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+    return '<div class="hist-item"><div class="info"><b>'+esc(s.home)+" vs "+esc(s.away)+"</b><span>"+esc(cleanLeague(s.league,"id"))+" • disimpan "+t+" • "+(s.lang==="id"?"Indonesia":"English")+'</span></div>'+
+      '<button class="copy-btn" type="button" data-open="'+i+'">Buka</button>'+
+      '<button class="copy-btn" type="button" data-del="'+i+'" aria-label="Hapus proyek">Hapus</button></div>';
+  }).join("");
+  Array.prototype.forEach.call(box.querySelectorAll("[data-open]"),function(el){
+    el.addEventListener("click",function(){applySnapshot(state.history[+el.dataset.open]);closeModals();gotoStep(2);toast("Proyek dibuka kembali.")});
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-del]"),function(el){
+    el.addEventListener("click",function(){state.history.splice(+el.dataset.del,1);renderHistory()});
+  });
+}
+function newVideo(){
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  state.selected=null;state.variant=0;
+  ["homeTeam","awayTeam","leagueName","kickoffInput","homeScore","awayScore","extraData","scriptText",
+   "pkgTitle","pkgDesc","pkgTags","pkgHashtag","capFb","capIg","capX","capYt"].forEach(function(id){$(id).value=""});
+  $("altTitles").innerHTML="";
+  renderMatches();updateSelected();updateUploadTime();scriptStats();titleCount();xCount();
+  gotoStep(1);toast("Siap bikin video baru. Pilih pertandingannya.");
+}
+
+/* ---------- navigasi langkah & pilihan ---------- */
+function gotoStep(n){
+  state.step=n;
+  [1,2,3,4].forEach(function(i){
+    $("panel"+i).classList.toggle("active",i===n);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".step-btn"),function(b){
+    var s=+b.dataset.step;
+    b.classList.toggle("active",s===n);
+    b.classList.toggle("done",s<n);
+    b.querySelector(".num").textContent=s<n?"✓":s;
+  });
+  if(n===4&&!$("pkgTitle").value&&$("homeTeam").value)buildPackage();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function pressGroup(selector,attr,value){
+  Array.prototype.forEach.call(document.querySelectorAll(selector),function(el){
+    el.setAttribute("aria-pressed",String(el.dataset[attr]===value));
+  });
+}
+function setType(v){state.type=v;pressGroup("#typeGrid .type-card","type",v)}
+function setLang(v){state.lang=v;pressGroup("#langChips .chip","lang",v);
+  setVoice(v==="id"?(state.voice==="gadis"?"gadis":"ardi"):(state.voice==="jenny"?"jenny":"guy"));scriptStats()}
+function setStyle(v){state.style=v;pressGroup("#styleGrid .type-card","style",v)}
+function setMode(v){state.mode=v;pressGroup("#modeChips .chip","mode",v);$("partsField").hidden=v!=="series";totalDur()}
+function setVoice(v){state.voice=v;pressGroup("#voiceGrid .type-card","voice",v)}
+function totalDur(){
+  var dur=+$("durationSel").value,parts=state.mode==="series"?+$("partsCount").value:1,total=dur*parts;
+  $("totalDur").value=(total>=60?Math.floor(total/60)+" menit"+(total%60?" "+(total%60)+" detik":""):total+" detik")+(parts>1?" ("+parts+" bagian)":"");
+}
+function closeModals(){Array.prototype.forEach.call(document.querySelectorAll(".modal-back"),function(m){m.classList.remove("open")})}
+
+/* ---------- wiring ---------- */
+document.addEventListener("DOMContentLoaded",function(){
+  $("matchDate").value=jakartaToday();
+  Array.prototype.forEach.call(document.querySelectorAll(".step-btn"),function(b){
+    b.addEventListener("click",function(){gotoStep(+b.dataset.step)});
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"),function(b){
+    b.addEventListener("click",function(){
+      var n=+b.dataset.goto;
+      if(n===2&&!$("homeTeam").value.trim()){toast("Pilih pertandingan atau isi nama tim dulu ya.");return}
+      if(n===3&&!$("scriptText").value.trim())writeScript();
+      gotoStep(n);
+    });
+  });
+  $("btnLoad").addEventListener("click",loadMatches);
+  $("matchDate").addEventListener("change",loadMatches);
+  $("matchSearch").addEventListener("input",renderMatches);
+  ["homeTeam","awayTeam","leagueName","kickoffInput"].forEach(function(id){
+    $(id).addEventListener("input",function(){updateSelected();updateUploadTime()});
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#typeGrid .type-card"),function(el){
+    el.addEventListener("click",function(){setType(el.dataset.type)});
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#langChips .chip"),function(el){
+    el.addEventListener("click",function(){setLang(el.dataset.lang);toast(el.dataset.lang==="id"?"Bahasa naskah: Indonesia":"Script language: English")});
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#styleGrid .type-card"),function(el){
+    el.addEventListener("click",function(){setStyle(el.dataset.style)});
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#modeChips .chip"),function(el){
+    el.addEventListener("click",function(){setMode(el.dataset.mode)});
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#voiceGrid .type-card"),function(el){
+    el.addEventListener("click",function(){setVoice(el.dataset.voice)});
+  });
+  $("durationSel").addEventListener("change",totalDur);
+  $("partsCount").addEventListener("change",totalDur);
+  $("btnWrite").addEventListener("click",writeScript);
+  $("btnRegen").addEventListener("click",function(){state.variant++;writeScript()});
+  $("scriptText").addEventListener("input",scriptStats);
+  $("btnCopyScript").addEventListener("click",function(){copyText($("scriptText").value,"Naskah")});
+  $("btnCopyScript2").addEventListener("click",function(){copyText($("scriptText").value,"Naskah")});
+  $("btnPlay").addEventListener("click",playNarration);
+  $("btnPause").addEventListener("click",function(){
+    if(!("speechSynthesis" in window))return;
+    if(speechSynthesis.paused){speechSynthesis.resume();$("voiceStatus").textContent="Narasi dilanjutkan."}
+    else if(speechSynthesis.speaking){speechSynthesis.pause();$("voiceStatus").textContent="Narasi dijeda."}
+  });
+  $("btnStop").addEventListener("click",function(){
+    if("speechSynthesis" in window)speechSynthesis.cancel();
+    $("voiceStatus").textContent="Narasi dihentikan.";
+  });
+  $("rateRange").addEventListener("input",function(){
+    var v=parseFloat(this.value);
+    $("rateLabel").textContent=v.toFixed(2)+"×"+(v===1?" natural":"");
+  });
+  $("btnDownload").addEventListener("click",downloadScript);
+  $("btnPackage").addEventListener("click",buildPackage);
+  $("pkgTitle").addEventListener("input",titleCount);
+  $("capX").addEventListener("input",xCount);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"),function(el){
+    el.addEventListener("click",function(){copyText($(el.dataset.copy).value,"Teks")});
+  });
+  $("btnCopyJam").addEventListener("click",function(){
+    var d=matchData();if(!d.parts){toast("Pilih pertandingan dulu ya.");return}
+    var up=uploadParts(d.parts);
+    copyText(pad(up.hh)+":"+pad(up.mm),"Jam upload "+pad(up.hh)+":"+pad(up.mm));
+  });
+  $("btnCopyAll").addEventListener("click",function(){
+    var all="JUDUL:\n"+$("pkgTitle").value+"\n\nDESKRIPSI:\n"+$("pkgDesc").value+
+      "\n\nTAGS:\n"+$("pkgTags").value+"\n\nHASHTAG:\n"+$("pkgHashtag").value+
+      "\n\nCAPTION FACEBOOK:\n"+$("capFb").value+"\n\nCAPTION INSTAGRAM:\n"+$("capIg").value+
+      "\n\nCAPTION X:\n"+$("capX").value+"\n\nCAPTION YOUTUBE:\n"+$("capYt").value+
+      "\n\nJAM UPLOAD: "+$("uploadClock").textContent+" WIB";
+    copyText(all,"Semua paket upload");
+  });
+  $("btnSave").addEventListener("click",saveProject);
+  $("btnSave2").addEventListener("click",saveProject);
+  $("btnNew").addEventListener("click",newVideo);
+  $("btnHistory").addEventListener("click",function(){renderHistory();$("historyModal").classList.add("open")});
+  $("btnSettings").addEventListener("click",function(){
+    $("setBrand").value=$("brandSel").value;$("setLang").value=state.lang;
+    $("settingsModal").classList.add("open");
+  });
+  $("btnApplySettings").addEventListener("click",function(){
+    $("brandSel").value=$("setBrand").value;setLang($("setLang").value);closeModals();
+    toast("Pengaturan diterapkan.");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-close]"),function(el){
+    el.addEventListener("click",closeModals);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".modal-back"),function(m){
+    m.addEventListener("click",function(e){if(e.target===m)closeModals()});
+  });
+  $("btnFull").addEventListener("click",function(){
+    if(document.fullscreenElement)document.exitFullscreen();
+    else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){toast("Layar penuh tidak tersedia di tampilan ini.")});
+  });
+  totalDur();scriptStats();updateSelected();updateUploadTime();
+  loadMatches();
+});
+</script>
+</body>
+</html>
