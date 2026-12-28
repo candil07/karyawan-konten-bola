@@ -396,7 +396,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
   .gallery-item:has(details.gpkg[open]){grid-template-columns:1fr}
 }
 
-/* navigasi 4 halaman: Buat Video | Buat Gambar | Video Jadi | Gambar Jadi (v28-13) */
+/* navigasi 4 halaman: Buat Video | Buat Gambar | Video Jadi | Gambar Jadi (v28-14) */
 .main-nav button{padding:9px 11px;font-size:13.5px;white-space:nowrap}
 .toolbar-in{gap:6px}
 .tool-btn{padding:8px 9px;white-space:nowrap}
@@ -414,6 +414,20 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
 #pageGambar #img-previewCanvas{max-width:100%!important}
 #pageGambar .img-panel .img-tpl-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:820px){#pageGambar .img-panel .img-tpl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* template profesional: kartu pratinjau mini (v28-14) */
+#pageGambar .img-tpl-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#pageGambar .img-tpl-count{font-size:12px;font-weight:800;color:var(--muted)}
+#pageGambar .img-tpl-hint{margin:0 0 10px;color:var(--muted);font-size:12.5px;line-height:1.45}
+#pageGambar .img-tpl{position:relative;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s,transform .15s}
+#pageGambar .img-tpl:hover{border-color:#9db9e8}
+#pageGambar .img-tpl:focus-visible{outline:3px solid rgba(22,99,255,.45);outline-offset:2px}
+#pageGambar .img-tpl[aria-pressed="true"]{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,99,255,.20),0 8px 18px rgba(10,31,68,.14)}
+#pageGambar .img-tpl-mini{display:block;width:100%;height:auto;aspect-ratio:4/5;background:#0a1f44}
+#pageGambar .img-tpl .img-tname{padding:8px 10px 1px;font-size:13px;line-height:1.25}
+#pageGambar .img-tpl .img-tdesc{display:block;padding:0 10px 9px;font-size:11px;line-height:1.35;color:var(--muted)}
+#pageGambar .img-tpl .img-tcheck{position:absolute;top:8px;right:8px;display:none;align-items:center;gap:4px;background:var(--blue);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;box-shadow:0 4px 12px rgba(10,31,68,.35)}
+#pageGambar .img-tpl[aria-pressed="true"] .img-tcheck{display:inline-flex}
+@media(prefers-reduced-motion:reduce){#pageGambar .img-tpl{transition:none}}
 
 /* ===== gaya Buat Gambar (ter-scope #pageGambar) ===== */#pageGambar{color-scheme:light;--bg:#eef2f7;--panel:#fff;--ink:#0f1c2e;--muted:#5b6b80;--line:#dbe4ef;--navy:#0a1f44;--blue:#1663ff;--red:#e5484d;--gold:#f5b301;--green:#0e9f6e;--radius:16px;--shadow:0 10px 30px rgba(10,31,68,.10)}#pageGambar *{box-sizing:border-box}#pageGambar{-webkit-text-size-adjust:100%}#pageGambar{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}#pageGambar button, #pageGambar input, #pageGambar select, #pageGambar textarea{font:inherit}#pageGambar button{cursor:pointer}#pageGambar .img-wrap{max-width:1180px;margin:0 auto;padding:14px 14px 150px}#pageGambar .img-topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:4px 0 14px}#pageGambar .img-brandline{display:flex;align-items:center;gap:10px;min-width:0}#pageGambar .img-brandmark{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,var(--navy),var(--blue));color:#fff;display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:900;font-size:19px;flex:0 0 auto}#pageGambar .img-brandline h1{font-family:Archivo,sans-serif;font-size:21px;line-height:1.15;margin:0}#pageGambar .img-brandline p{margin:1px 0 0;color:var(--muted);font-size:12.5px}#pageGambar .img-nav{display:flex;gap:8px;flex-wrap:wrap}#pageGambar .img-nav button{min-height:44px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700}#pageGambar .img-nav button[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}#pageGambar .img-nav .img-count{background:var(--gold);color:#231a00;border-radius:999px;padding:0 8px;margin-left:6px;font-size:12.5px}#pageGambar .img-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}#pageGambar .img-panel h2{font-family:Archivo,sans-serif;font-size:18px;margin:0 0 4px}#pageGambar .img-panel .img-sub{color:var(--muted);margin:0 0 14px;font-size:13.5px}#pageGambar .img-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}#pageGambar .img-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media(max-width:820px){#pageGambar .img-grid2, #pageGambar .img-grid3{grid-template-columns:1fr}}#pageGambar .img-field label{display:block;font-weight:700;font-size:13px;margin-bottom:5px}#pageGambar .img-field input, #pageGambar .img-field select, #pageGambar .img-field textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:11px;padding:9px 12px;background:#fbfcfe;color:var(--ink)}#pageGambar .img-field textarea{min-height:64px;resize:vertical}#pageGambar .img-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}#pageGambar .img-row .img-field{flex:1 1 150px}#pageGambar .img-btn{min-height:46px;border:0;border-radius:12px;padding:11px 20px;font-weight:800;background:var(--blue);color:#fff}#pageGambar .img-btn.img-gold{background:var(--gold);color:#231a00}#pageGambar .img-btn.img-navy{background:var(--navy)}#pageGambar .img-btn.img-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}#pageGambar .img-btn.img-danger{background:#fff;color:var(--red);border:1px solid #f3c2c4}#pageGambar .img-btn:disabled{opacity:.45;cursor:not-allowed}#pageGambar .img-btn.img-small{min-height:40px;padding:8px 14px;font-size:13.5px}#pageGambar .img-status{color:var(--muted);font-size:13.5px;margin:10px 0 0}#pageGambar .img-status.img-err{color:#b42318}#pageGambar .img-chips{display:flex;gap:8px;flex-wrap:wrap}#pageGambar .img-chip{min-height:42px;border:1px solid var(--line);background:#fbfcfe;border-radius:999px;padding:8px 15px;font-weight:700;color:var(--ink)}#pageGambar .img-chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}#pageGambar .img-chip small{display:block;font-weight:500;font-size:11px;opacity:.75}#pageGambar .img-group-label{font-weight:800;font-size:13px;margin:16px 0 8px}#pageGambar .img-group-label:first-child{margin-top:0}#pageGambar .img-tpl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -432,7 +446,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-13</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-14</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -905,14 +919,14 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
 </main>
 
 
-<!-- ============ HALAMAN: BUAT GAMBAR + GAMBAR JADI (gabungan v28-13) ============ -->
+<!-- ============ HALAMAN: BUAT GAMBAR + GAMBAR JADI (gabungan v28-14) ============ -->
 <main id="pageGambar" hidden>
 <div class="img-wrap">
 
   
   <section class="hero">
     <h1>Pilih pertandingan, tekan buat, <span class="hl">gambar jadi</span></h1>
-    <p>Gambar Jadwal / Preview, Hasil, Klasemen tervalidasi, dan TV Live Realistis dengan badge LIVE + watermark #RealisticSimulation&amp;Recreation. Banyak template profesional, ukuran Portrait / Story / Landscape / Square, brand Score808 / Tigoals / Candil, English atau Indonesia — caption anti-spam siap copy, hasil dan paket captionnya tersimpan di Gambar Jadi.</p>
+    <p>Gambar Jadwal / Preview, Hasil, Klasemen tervalidasi, dan TV Live Realistis dengan badge LIVE + watermark #RealisticSimulation&amp;Recreation. 12 template profesional dengan pratinjau mini, ukuran Portrait / Story / Landscape / Square, brand Score808 / Tigoals / Candil, English atau Indonesia — caption anti-spam siap copy, hasil dan paket captionnya tersimpan di Gambar Jadi.</p>
     <div class="hero-tags"><span>1 · Pilih pertandingan (bisa banyak sekaligus)</span><span>2 · Buat gambar + caption</span><span>3 · Unduh PNG / ZIP di Gambar Jadi</span></div>
   </section>
 
@@ -992,8 +1006,12 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
           <p class="img-status" id="img-standStatus" role="status" aria-live="polite"></p>
           <p class="img-hint">Klasemen hanya digambar dari data yang lolos validasi (poin, selisih gol, dan jumlah main konsisten). Tabel yang kosong, basi, atau tidak masuk akal otomatis tidak ditampilkan.</p>
         </div>
-        <div class="img-group-label">Template</div>
-        <div class="img-tpl-grid" id="img-tplGrid"></div>
+        <div class="img-tpl-head">
+          <div class="img-group-label">Template profesional</div>
+          <span class="img-tpl-count" id="img-tplCount"></span>
+        </div>
+        <p class="img-tpl-hint">Klik kartu template — pratinjau besar langsung berubah. Berlaku untuk Jadwal, Hasil, Klasemen, dan TV Live Realistis, di semua ukuran.</p>
+        <div class="img-tpl-grid" id="img-tplGrid" role="group" aria-label="Pilihan template profesional"></div>
         <div class="img-group-label">Ukuran</div>
         <div class="img-chips" id="img-sizeChips">
           <button type="button" class="img-chip" data-size="portrait" aria-pressed="true">Portrait<small>1080 × 1350</small></button>
@@ -1074,7 +1092,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
 <div class="img-toast" id="img-toast" role="status" aria-live="polite"></div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-13</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-14</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -1766,7 +1784,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-13";
+var APP_VERSION="v28-14";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Suara utama pria English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Suara utama wanita English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."}
@@ -5657,7 +5675,7 @@ document.addEventListener("DOMContentLoaded",function(){
 });
 </script>
 <script>
-/* ================= Buat Gambar (gabungan Karyawan Gambar Bola, v28-13) ================= */
+/* ================= Buat Gambar (gabungan Karyawan Gambar Bola, v28-14) ================= */
 (function(){
 
 "use strict";
@@ -5732,14 +5750,18 @@ var SIZES={
   square:{w:1080,h:1080,label:"Square"}
 };
 var THEMES={
-  broadcast:{label:"Broadcast TV",bg1:"#0a1f44",bg2:"#123a7d",accent:"#e5484d",accent2:"#f5b301",card:"#ffffff",cardText:"#0f1c2e",text:"#ffffff",muted:"#b9cbe8",line:"rgba(255,255,255,.16)",dark:true},
-  neon:{label:"Neon Glow",bg1:"#120826",bg2:"#2b1055",accent:"#22d3ee",accent2:"#f472b6",card:"#1b1038",cardText:"#ffffff",text:"#ffffff",muted:"#c4b5fd",line:"rgba(255,255,255,.18)",dark:true},
-  clean:{label:"Clean Light",bg1:"#f7fafc",bg2:"#e6eef7",accent:"#0e9f6e",accent2:"#f5b301",card:"#ffffff",cardText:"#0f1c2e",text:"#0f1c2e",muted:"#5b6b80",line:"rgba(15,28,46,.12)",dark:false},
-  navyGold:{label:"Navy Gold",bg1:"#071630",bg2:"#0d2a57",accent:"#f5b301",accent2:"#e5484d",card:"#0e2c5c",cardText:"#ffffff",text:"#ffffff",muted:"#c9d6ee",line:"rgba(245,179,1,.28)",dark:true},
-  emerald:{label:"Emerald",bg1:"#04382a",bg2:"#0a6b4a",accent:"#f5b301",accent2:"#ffffff",card:"#ffffff",cardText:"#07382a",text:"#ffffff",muted:"#bfe8d8",line:"rgba(255,255,255,.18)",dark:true},
-  crimson:{label:"Crimson Night",bg1:"#1a0508",bg2:"#5c0f16",accent:"#f5b301",accent2:"#ffffff",card:"#ffffff",cardText:"#2a0a0e",text:"#ffffff",muted:"#f3c2c4",line:"rgba(255,255,255,.18)",dark:true},
-  sunset:{label:"Sunset",bg1:"#2b1055",bg2:"#b23a48",accent:"#ffb703",accent2:"#ffffff",card:"#ffffff",cardText:"#33102b",text:"#ffffff",muted:"#ffd9c9",line:"rgba(255,255,255,.2)",dark:true},
-  mono:{label:"Mono Minimal",bg1:"#101114",bg2:"#23252b",accent:"#ffffff",accent2:"#f5b301",card:"#ffffff",cardText:"#101114",text:"#ffffff",muted:"#b8bcc6",line:"rgba(255,255,255,.18)",dark:true}
+  broadcast:{label:"Broadcast TV",desc:"Navy siaran TV, merah-kuning",style:"broadcast",bg1:"#0a1f44",bg2:"#123a7d",accent:"#e5484d",accent2:"#f5b301",card:"#ffffff",cardText:"#0f1c2e",text:"#ffffff",muted:"#b9cbe8",line:"rgba(255,255,255,.16)",dark:true},
+  tvlive:{label:"TV Live Realistis",desc:"Scoreboard TV + badge LIVE",style:"tv",bg1:"#06182e",bg2:"#0a2a4a",accent:"#e5484d",accent2:"#f5b301",card:"#ffffff",cardText:"#0f1c2e",text:"#ffffff",muted:"#b9cbe8",line:"rgba(255,255,255,.18)",dark:true},
+  neon:{label:"Neon Glow",desc:"Ungu gelap, cyan-pink menyala",style:"neon",bg1:"#120826",bg2:"#2b1055",accent:"#22d3ee",accent2:"#f472b6",card:"#1b1038",cardText:"#ffffff",text:"#ffffff",muted:"#c4b5fd",line:"rgba(255,255,255,.18)",dark:true},
+  clean:{label:"Minimal Clean",desc:"Terang, bersih, teks sedikit",style:"clean",bg1:"#f7fafc",bg2:"#e6eef7",accent:"#0e9f6e",accent2:"#f5b301",card:"#ffffff",cardText:"#0f1c2e",text:"#0f1c2e",muted:"#5b6b80",line:"rgba(15,28,46,.12)",dark:false},
+  stadion:{label:"Stadion Gelap",desc:"Lampu stadion + garis lapangan",style:"stadium",bg1:"#04140d",bg2:"#0a3524",accent:"#22c55e",accent2:"#f5b301",card:"#ffffff",cardText:"#06281b",text:"#ffffff",muted:"#bfe8d8",line:"rgba(255,255,255,.18)",dark:true},
+  navyGold:{label:"Emas Premium",desc:"Navy elegan, aksen emas",style:"gold",bg1:"#071630",bg2:"#0d2a57",accent:"#f5b301",accent2:"#e5484d",card:"#0e2c5c",cardText:"#ffffff",text:"#ffffff",muted:"#c9d6ee",line:"rgba(245,179,1,.28)",dark:true},
+  crimson:{label:"Merah Sport",desc:"Merah berani ala poster laga",style:"sport",bg1:"#1a0508",bg2:"#7a1220",accent:"#f5b301",accent2:"#ffffff",card:"#ffffff",cardText:"#2a0a0e",text:"#ffffff",muted:"#f3c2c4",line:"rgba(255,255,255,.18)",dark:true},
+  galaxy:{label:"Ungu Galaxy",desc:"Ungu antariksa bertabur bintang",style:"galaxy",bg1:"#150833",bg2:"#3b1470",accent:"#a78bfa",accent2:"#22d3ee",card:"#ffffff",cardText:"#22104d",text:"#ffffff",muted:"#d6c9f5",line:"rgba(255,255,255,.18)",dark:true},
+  tosca:{label:"Tosca Fresh",desc:"Tosca segar, gelombang halus",style:"wave",bg1:"#03333a",bg2:"#0a7d8c",accent:"#2dd4bf",accent2:"#f5b301",card:"#ffffff",cardText:"#04333a",text:"#ffffff",muted:"#bdeef2",line:"rgba(255,255,255,.2)",dark:true},
+  emerald:{label:"Emerald Hijau",desc:"Hijau lapangan, aksen emas",style:"stadium",bg1:"#04382a",bg2:"#0a6b4a",accent:"#f5b301",accent2:"#ffffff",card:"#ffffff",cardText:"#07382a",text:"#ffffff",muted:"#bfe8d8",line:"rgba(255,255,255,.18)",dark:true},
+  sunset:{label:"Sunset Oranye",desc:"Gradasi senja hangat",style:"sunset",bg1:"#2b1055",bg2:"#b23a48",accent:"#ffb703",accent2:"#ffffff",card:"#ffffff",cardText:"#33102b",text:"#ffffff",muted:"#ffd9c9",line:"rgba(255,255,255,.2)",dark:true},
+  mono:{label:"Mono Minimal",desc:"Hitam-putih tegas dan rapi",style:"mono",bg1:"#101114",bg2:"#23252b",accent:"#ffffff",accent2:"#f5b301",card:"#ffffff",cardText:"#101114",text:"#ffffff",muted:"#b8bcc6",line:"rgba(255,255,255,.18)",dark:true}
 };
 var TYPE_LABELS={
   preview:{en:"MATCH PREVIEW",id:"JADWAL PERTANDINGAN",file:"Preview"},
@@ -6728,24 +6750,97 @@ function fitFontSize(ctx,text,weight,maxSize,maxWidth){
   while(ctx.measureText(text).width>maxWidth&&size>18){size-=4;setFont(ctx,weight,size)}
   return size;
 }
+function accentText(th){
+  /* teks di atas warna aksen: aksen terang memakai teks gelap agar terbaca */
+  return ["#f5b301","#ffb703","#ffffff","#22d3ee","#2dd4bf","#a78bfa","#22c55e"].indexOf(th.accent)>-1?"#14202e":"#ffffff";
+}
 function drawBg(ctx,W,H,th){
-  var g=ctx.createLinearGradient(0,0,W,H);
-  g.addColorStop(0,th.bg1);g.addColorStop(1,th.bg2);
-  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   var u=Math.min(W,H)/1080;
+  var g=ctx.createLinearGradient(0,0,W*0.35,H);
+  g.addColorStop(0,th.bg2);g.addColorStop(0.55,th.bg1);g.addColorStop(1,th.bg1);
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   ctx.save();
+  /* cahaya lembut dari atas, tidak silau */
+  var glow=ctx.createRadialGradient(W/2,-H*0.12,0,W/2,-H*0.12,H*0.75);
+  glow.addColorStop(0,th.dark?"rgba(255,255,255,.20)":"rgba(255,255,255,.65)");
+  glow.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+  var style=th.style||"broadcast";
   ctx.strokeStyle=th.line;ctx.lineWidth=2*u;
-  [[W*0.92,H*0.06,300],[W*0.05,H*0.94,340],[W*0.5,H*1.12,520]].forEach(function(c){
-    ctx.beginPath();ctx.arc(c[0],c[1],c[2]*u,0,Math.PI*2);ctx.stroke();
-    ctx.beginPath();ctx.arc(c[0],c[1],c[2]*0.68*u,0,Math.PI*2);ctx.stroke();
-  });
-  ctx.globalAlpha=0.5;
-  ctx.fillStyle=th.accent;
-  ctx.beginPath();
-  ctx.moveTo(0,H);ctx.lineTo(W*0.34,H);ctx.lineTo(W*0.18,H*0.82);ctx.lineTo(0,H*0.9);
-  ctx.closePath();ctx.fill();
-  ctx.globalAlpha=0.85;ctx.fillStyle=th.accent2;
-  ctx.fillRect(0,H-14*u,W,14*u);
+  if(style==="stadium"||style==="tv"){
+    /* lampu stadion + garis lapangan di bawah */
+    [[W*0.10,H*0.07],[W*0.90,H*0.07]].forEach(function(pt){
+      var rg=ctx.createRadialGradient(pt[0],pt[1],0,pt[0],pt[1],430*u);
+      rg.addColorStop(0,"rgba(255,255,255,.42)");rg.addColorStop(1,"rgba(255,255,255,0)");
+      ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
+    });
+    ctx.strokeStyle=th.dark?"rgba(255,255,255,.22)":"rgba(15,28,46,.16)";ctx.lineWidth=3*u;
+    ctx.beginPath();ctx.ellipse(W/2,H*1.04,W*0.64,H*0.34,0,Math.PI,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,H*0.90);ctx.lineTo(W,H*0.90);ctx.stroke();
+    ctx.beginPath();ctx.arc(W/2,H*0.90,120*u,Math.PI,Math.PI*2);ctx.stroke();
+  }else if(style==="galaxy"||style==="neon"){
+    /* bintang / titik cahaya deterministik */
+    for(var i=0;i<90;i++){
+      var sx=((Math.sin(i*127.1)*43758.5453)%1+1)%1*W;
+      var sy=((Math.sin(i*311.7)*12543.123)%1+1)%1*H;
+      var sr=(i%5===0?3.2:1.8)*u;
+      ctx.globalAlpha=0.25+((i*37)%60)/100;
+      ctx.fillStyle=i%7===0?th.accent:"#ffffff";
+      ctx.beginPath();ctx.arc(sx,sy,sr,0,Math.PI*2);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ctx.strokeStyle=th.accent;ctx.globalAlpha=0.35;ctx.lineWidth=3*u;
+    ctx.beginPath();ctx.arc(W*0.94,H*0.05,300*u,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.arc(W*0.04,H*0.96,340*u,0,Math.PI*2);ctx.stroke();
+    ctx.globalAlpha=1;
+  }else if(style==="wave"){
+    ctx.strokeStyle=th.accent;ctx.globalAlpha=0.30;ctx.lineWidth=4*u;
+    for(var wv=0;wv<4;wv++){
+      ctx.beginPath();
+      for(var x=0;x<=W;x+=24*u){
+        var y=H*(0.82+wv*0.045)+Math.sin(x/(190*u)+wv*1.3)*26*u;
+        if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+  }else if(style==="sport"||style==="broadcast"){
+    /* sapuan diagonal sport di sudut */
+    ctx.globalAlpha=0.16;ctx.fillStyle=th.accent;
+    ctx.beginPath();ctx.moveTo(W*0.62,0);ctx.lineTo(W,0);ctx.lineTo(W,H*0.30);ctx.lineTo(W*0.86,H*0.30);ctx.closePath();ctx.fill();
+    ctx.globalAlpha=0.10;ctx.fillStyle=th.accent2;
+    ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(W*0.36,H);ctx.lineTo(W*0.20,H*0.84);ctx.lineTo(0,H*0.92);ctx.closePath();ctx.fill();
+    ctx.globalAlpha=1;
+    ctx.strokeStyle=th.line;ctx.lineWidth=2*u;
+    ctx.beginPath();ctx.arc(W*0.06,H*0.96,320*u,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.arc(W*0.06,H*0.96,215*u,0,Math.PI*2);ctx.stroke();
+  }else if(style==="gold"){
+    /* bingkai emas tipis premium */
+    ctx.strokeStyle="rgba(245,179,1,.55)";ctx.lineWidth=3*u;
+    ctx.strokeRect(34*u,34*u,W-68*u,H-68*u);
+    ctx.strokeStyle="rgba(245,179,1,.22)";ctx.lineWidth=2*u;
+    ctx.strokeRect(48*u,48*u,W-96*u,H-96*u);
+  }else if(style==="clean"||style==="mono"){
+    /* titik halus, sangat bersih */
+    ctx.fillStyle=th.dark?"rgba(255,255,255,.10)":"rgba(15,28,46,.08)";
+    for(var dx=0;dx<7;dx++)for(var dy=0;dy<5;dy++){
+      ctx.beginPath();ctx.arc(W-70*u-dx*34*u,180*u+dy*34*u,4*u,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.arc(70*u+dx*34*u,H-210*u+dy*34*u,4*u,0,Math.PI*2);ctx.fill();
+    }
+  }else if(style==="sunset"){
+    var sun=ctx.createRadialGradient(W*0.82,H*0.16,0,W*0.82,H*0.16,460*u);
+    sun.addColorStop(0,"rgba(255,183,3,.55)");sun.addColorStop(1,"rgba(255,183,3,0)");
+    ctx.fillStyle=sun;ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle="rgba(255,255,255,.20)";ctx.lineWidth=2*u;
+    ctx.beginPath();ctx.arc(W*0.05,H*0.95,330*u,0,Math.PI*2);ctx.stroke();
+  }
+  /* vignette bawah halus + garis aksen penutup */
+  var vg=ctx.createLinearGradient(0,H*0.72,0,H);
+  vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,th.dark?"rgba(0,0,0,.30)":"rgba(15,28,46,.08)");
+  ctx.fillStyle=vg;ctx.fillRect(0,H*0.72,W,H*0.28);
+  ctx.globalAlpha=0.95;ctx.fillStyle=th.accent2;
+  ctx.fillRect(0,H-12*u,W,12*u);
+  ctx.globalAlpha=1;
   ctx.restore();
 }
 function drawLogoBox(ctx,img,name,cx,cy,size,th){
@@ -6792,8 +6887,7 @@ function drawHeaderFooter(ctx,W,H,th,brand,typeLabel){
   var bw=ctx.measureText(brand.name).width+56*u;
   rr(ctx,margin,margin,bw,64*u,32*u);
   ctx.fillStyle=th.accent;ctx.fill();
-  ctx.fillStyle=th.dark||th.accent==="#ffffff"?"#ffffff":th.text;
-  if(th.accent==="#f5b301"||th.accent==="#ffb703"||th.accent==="#ffffff")ctx.fillStyle="#1c1400";
+  ctx.fillStyle=accentText(th);
   ctx.textAlign="center";
   ctx.fillText(brand.name,margin+bw/2,margin+34*u);
   setFont(ctx,800,32*u);
@@ -6826,34 +6920,68 @@ function drawHeaderFooter(ctx,W,H,th,brand,typeLabel){
   ctx.fillText(q,fx+34*u+lw+74*u,fy+2*u);
   ctx.restore();
 }
+function drawTeamName(ctx,name,cx,cy,maxW,u,landscape){
+  var nm=String(name||"").toUpperCase();
+  var maxSize=landscape?54*u:60*u;
+  var size=fitFontSize(ctx,nm,900,maxSize,maxW);
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  if(size>=42*u||nm.indexOf(" ")<0){
+    setFont(ctx,900,size);
+    ctx.fillText(nm,cx,cy);
+    return;
+  }
+  /* nama panjang: dua baris seimbang, huruf tetap besar terbaca */
+  var words=nm.split(" "),best=null;
+  for(var i=1;i<words.length;i++){
+    var a=words.slice(0,i).join(" "),b=words.slice(i).join(" ");
+    var s2=Math.min(fitFontSize(ctx,a,900,maxSize,maxW),fitFontSize(ctx,b,900,maxSize,maxW));
+    if(!best||s2>best.size)best={a:a,b:b,size:s2};
+  }
+  setFont(ctx,900,best.size);
+  ctx.fillText(best.a,cx,cy-best.size*0.56);
+  ctx.fillText(best.b,cx,cy+best.size*0.56);
+}
 function drawMatchImage(ctx,W,H,o){
   var th=o.theme,m=o.match,brand=o.brand,lang=o.lang;
-  var u=Math.min(W,H)/1080,landscape=W>H,story=H/W>1.5;
+  var u=Math.min(W,H)/1080,landscape=W>H,story=H/W>1.5,square=!landscape&&!story&&H/W<1.1;
   drawBg(ctx,W,H,th);
   drawHeaderFooter(ctx,W,H,th,brand,TYPE_LABELS[o.type][lang]);
   var league=cleanLeague(m.league,lang).toUpperCase();
-  var topY=landscape?196*u:(story?300*u:250*u);
-  drawLogoBox(ctx,o.logos.league,cleanLeague(m.league,lang),W/2,topY,landscape?104*u:132*u,th);
+  var topY=landscape?198*u:(story?340*u:(square?208*u:242*u));
+  drawLogoBox(ctx,o.logos.league,cleanLeague(m.league,lang),W/2,topY,landscape?106*u:(square?118*u:134*u),th);
   ctx.save();
   ctx.fillStyle=th.text;ctx.textAlign="center";ctx.textBaseline="middle";
-  var ls=fitFontSize(ctx,league,900,landscape?54*u:62*u,W-180*u);
+  var leagueY=topY+(landscape?98*u:(square?104*u:122*u));
+  var ls=fitFontSize(ctx,league,900,landscape?56*u:64*u,W-170*u);
   setFont(ctx,900,ls);
-  ctx.fillText(league,W/2,topY+(landscape?96*u:118*u));
+  ctx.fillText(league,W/2,leagueY);
+  /* garis pemisah hierarki kompetisi */
+  var divY=leagueY+52*u,divW=Math.min(300*u,W*0.34);
+  ctx.strokeStyle=th.line;ctx.lineWidth=2*u;
+  ctx.beginPath();ctx.moveTo(W/2-divW/2,divY);ctx.lineTo(W/2-26*u,divY);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(W/2+26*u,divY);ctx.lineTo(W/2+divW/2,divY);ctx.stroke();
+  ctx.fillStyle=th.accent;
+  ctx.beginPath();ctx.arc(W/2,divY,7*u,0,Math.PI*2);ctx.fill();
   ctx.restore();
   var cardW=landscape?W-260*u:W-128*u;
-  var cardH=landscape?430*u:(story?760*u:600*u);
+  var cardH=landscape?430*u:(story?820*u:(square?470*u:600*u));
   var cardX=(W-cardW)/2;
-  var cardY=landscape?H*0.34:(story?H*0.30:H*0.31);
+  var cardY=landscape?H*0.345:(story?640*u:(square?378*u:432*u));
   ctx.save();
-  ctx.shadowColor="rgba(0,0,0,.3)";ctx.shadowBlur=44*u;ctx.shadowOffsetY=16*u;
-  rr(ctx,cardX,cardY,cardW,cardH,44*u);
+  ctx.shadowColor="rgba(0,0,0,.32)";ctx.shadowBlur=48*u;ctx.shadowOffsetY=18*u;
+  rr(ctx,cardX,cardY,cardW,cardH,46*u);
   ctx.fillStyle=th.card;ctx.fill();
   ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
-  ctx.fillStyle=th.accent;
-  rr(ctx,cardX,cardY+cardH-16*u,cardW,16*u,8*u);ctx.fill();
+  ctx.clip();
+  var sheen=ctx.createLinearGradient(cardX,cardY,cardX,cardY+cardH);
+  sheen.addColorStop(0,th.dark&&th.card!=="#ffffff"?"rgba(255,255,255,.10)":"rgba(255,255,255,.55)");
+  sheen.addColorStop(0.45,"rgba(255,255,255,0)");
+  ctx.fillStyle=sheen;ctx.fillRect(cardX,cardY,cardW,cardH*0.55);
+  ctx.fillStyle=th.accent;ctx.fillRect(cardX,cardY,cardW,12*u);
+  ctx.fillStyle=th.accent2;ctx.fillRect(cardX,cardY+cardH-14*u,cardW,14*u);
   ctx.restore();
-  var logoSize=landscape?250*u:(story?330*u:300*u);
-  var logoY=cardY+cardH*0.40;
+  var logoSize=landscape?252*u:(story?340*u:(square?258*u:304*u));
+  var logoY=cardY+cardH*0.39;
   var homeX=W/2-cardW*0.28,awayX=W/2+cardW*0.28;
   drawLogoBox(ctx,o.logos.home,m.home,homeX,logoY,logoSize,th);
   drawLogoBox(ctx,o.logos.away,m.away,awayX,logoY,logoSize,th);
@@ -6862,152 +6990,161 @@ function drawMatchImage(ctx,W,H,o){
   var hasScore=(o.type==="result"||isLive(m)||isFinished(m))&&m.hs!=null&&m.as!=null;
   if(hasScore){
     var score=(m.hs||0)+" - "+(m.as||0);
-    var ss=fitFontSize(ctx,score,900,landscape?150*u:170*u,cardW*0.34);
+    var ss=fitFontSize(ctx,score,900,landscape?152*u:174*u,cardW*0.34);
     setFont(ctx,900,ss);
     ctx.fillStyle=th.cardText;
-    ctx.fillText(score,W/2,logoY);
-    drawPill(ctx,W/2,logoY+ss*0.78,isFinished(m)?(lang==="en"?"FULL TIME":"SELESAI"):"LIVE",th.accent,th.accent==="#f5b301"||th.accent==="#ffb703"?"#1c1400":"#ffffff",34*u);
+    ctx.fillText(score,W/2,logoY-8*u);
+    ctx.fillStyle=th.accent;
+    rr(ctx,W/2-52*u,logoY+ss*0.42,104*u,9*u,5*u);ctx.fill();
+    drawPill(ctx,W/2,logoY+ss*0.42+52*u,isFinished(m)?(lang==="en"?"FULL TIME":"SELESAI"):"LIVE",th.accent,accentText(th),33*u);
   }else{
-    var vsW=landscape?190*u:210*u,vsH=landscape?120*u:132*u;
-    rr(ctx,W/2-vsW/2,logoY-vsH/2,vsW,vsH,30*u);
+    var vsR=landscape?76*u:84*u;
+    ctx.beginPath();ctx.arc(W/2,logoY,vsR,0,Math.PI*2);
     ctx.fillStyle=th.accent;ctx.fill();
-    ctx.fillStyle=th.accent==="#f5b301"||th.accent==="#ffb703"||th.accent==="#ffffff"?"#1c1400":"#ffffff";
-    setFont(ctx,900,landscape?76*u:84*u);
+    ctx.lineWidth=6*u;ctx.strokeStyle=th.card;ctx.stroke();
+    ctx.beginPath();ctx.arc(W/2,logoY,vsR-13*u,0,Math.PI*2);
+    ctx.lineWidth=2.5*u;ctx.strokeStyle=accentText(th)==="#ffffff"?"rgba(255,255,255,.55)":"rgba(20,32,46,.35)";ctx.stroke();
+    ctx.fillStyle=accentText(th);
+    setFont(ctx,900,landscape?72*u:80*u);
     ctx.fillText("VS",W/2,logoY+4*u);
   }
-  var nameY=cardY+cardH*0.80;
-  [ [m.home,homeX],[m.away,awayX] ].forEach(function(pair){
-    var nm=pair[0].toUpperCase();
-    var ns=fitFontSize(ctx,nm,900,landscape?52*u:58*u,cardW*0.40);
-    setFont(ctx,900,ns);
-    ctx.fillStyle=th.cardText;
-    ctx.fillText(nm,pair[1],nameY);
-  });
+  var nameY=cardY+cardH*0.815;
+  ctx.fillStyle=th.cardText;
+  drawTeamName(ctx,m.home,homeX,nameY,cardW*0.41,u,landscape);
+  drawTeamName(ctx,m.away,awayX,nameY,cardW*0.41,u,landscape);
   ctx.restore();
-  var dateY=cardY+cardH+(landscape?74*u:92*u);
-  drawPill(ctx,W/2,dateY,whenText(m.timeMs,lang),th.dark?"rgba(10,20,40,.72)":"#0a1f44","#ffffff",landscape?38*u:42*u);
+  var dateY=cardY+cardH+(landscape?76*u:(square?58*u:94*u));
+  drawPill(ctx,W/2,dateY,whenText(m.timeMs,lang),th.dark?"rgba(8,18,36,.78)":"#0a1f44","#ffffff",landscape?39*u:(square?37*u:43*u));
   if(story){
     ctx.save();
     ctx.fillStyle=th.muted;ctx.textAlign="center";ctx.textBaseline="middle";
-    setFont(ctx,700,36*u);
-    ctx.fillText(lang==="en"?"Follow "+brand.title+" for fixtures, results & standings":"Ikuti "+brand.title+" untuk jadwal, hasil & klasemen",W/2,dateY+96*u);
+    setFont(ctx,700,37*u);
+    ctx.fillText(lang==="en"?"Follow "+brand.title+" for fixtures, results & standings":"Ikuti "+brand.title+" untuk jadwal, hasil & klasemen",W/2,dateY+104*u);
     ctx.restore();
   }
 }
 function drawTvLiveImage(ctx,W,H,o){
-  var m=o.match,brand=o.brand,lang=o.lang;
-  var u=Math.min(W,H)/1080,landscape=W>H;
-  var g=ctx.createLinearGradient(0,0,0,H);
-  g.addColorStop(0,"#06182e");g.addColorStop(0.55,"#0a2a4a");g.addColorStop(1,"#06351f");
-  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  var th=o.theme,m=o.match,brand=o.brand,lang=o.lang;
+  var u=Math.min(W,H)/1080,landscape=W>H,story=H/W>1.5,square=!landscape&&!story&&H/W<1.1;
+  /* latar mengikuti template terpilih, tetap nuansa siaran stadion */
+  drawBg(ctx,W,H,th);
   ctx.save();
-  /* lampu stadion + garis lapangan */
-  [[W*0.12,H*0.10],[W*0.88,H*0.10]].forEach(function(p){
-    var rg=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],420*u);
-    rg.addColorStop(0,"rgba(255,255,255,.5)");rg.addColorStop(1,"rgba(255,255,255,0)");
+  [[W*0.12,H*0.09],[W*0.88,H*0.09]].forEach(function(pt){
+    var rg=ctx.createRadialGradient(pt[0],pt[1],0,pt[0],pt[1],420*u);
+    rg.addColorStop(0,th.dark?"rgba(255,255,255,.34)":"rgba(255,255,255,.5)");rg.addColorStop(1,"rgba(255,255,255,0)");
     ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
   });
-  ctx.strokeStyle="rgba(255,255,255,.28)";ctx.lineWidth=4*u;
-  ctx.beginPath();ctx.ellipse(W/2,H*1.02,W*0.62,H*0.34,0,Math.PI,Math.PI*2);ctx.stroke();
-  ctx.beginPath();ctx.moveTo(0,H*0.86);ctx.lineTo(W,H*0.86);ctx.stroke();
-  for(var i=0;i<8;i++){
-    if(i%2)continue;
-    ctx.fillStyle="rgba(255,255,255,.045)";
-    ctx.fillRect(W*i/8,H*0.86,W/8,H*0.14);
+  if(th.style!=="stadium"&&th.style!=="tv"){
+    ctx.strokeStyle=th.dark?"rgba(255,255,255,.20)":"rgba(15,28,46,.14)";ctx.lineWidth=3*u;
+    ctx.beginPath();ctx.ellipse(W/2,H*1.03,W*0.62,H*0.32,0,Math.PI,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,H*0.90);ctx.lineTo(W,H*0.90);ctx.stroke();
   }
   ctx.restore();
   var margin=56*u;
-  /* badge LIVE */
+  var badgeLabel=o.type==="tvlive"?"LIVE":(o.type==="result"?(lang==="en"?"FULL TIME":"HASIL"):(lang==="en"?"PREVIEW":"JADWAL"));
   ctx.save();
-  var liveW=210*u,liveH=72*u;
+  setFont(ctx,900,44*u);
+  var liveH=72*u;
+  var liveW=ctx.measureText(badgeLabel).width+(o.type==="tvlive"?118*u:64*u);
   rr(ctx,margin,margin,liveW,liveH,16*u);
-  ctx.fillStyle="#e5484d";ctx.fill();
-  ctx.fillStyle="#ffffff";
-  ctx.beginPath();ctx.arc(margin+44*u,margin+liveH/2,15*u,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=o.type==="tvlive"?"#e5484d":th.accent;ctx.fill();
+  ctx.fillStyle=o.type==="tvlive"?"#ffffff":accentText(th);
+  if(o.type==="tvlive"){
+    ctx.beginPath();ctx.arc(margin+42*u,margin+liveH/2,14*u,0,Math.PI*2);ctx.fill();
+  }
   ctx.textAlign="center";ctx.textBaseline="middle";
-  setFont(ctx,900,46*u);
-  ctx.fillText("LIVE",margin+liveW/2+22*u,margin+liveH/2+2*u);
+  ctx.fillText(badgeLabel,margin+liveW/2+(o.type==="tvlive"?24*u:0),margin+liveH/2+2*u);
   /* brand kanan atas */
   setFont(ctx,900,38*u);
   var bw=ctx.measureText(brand.name).width+52*u;
   rr(ctx,W-margin-bw,margin,bw,liveH,16*u);
-  ctx.fillStyle="rgba(6,18,36,.78)";ctx.fill();
-  ctx.strokeStyle="rgba(255,255,255,.35)";ctx.lineWidth=2*u;ctx.stroke();
-  ctx.fillStyle="#ffffff";
+  ctx.fillStyle=th.dark?"rgba(6,18,36,.72)":"rgba(255,255,255,.82)";ctx.fill();
+  ctx.strokeStyle=th.line;ctx.lineWidth=2*u;ctx.stroke();
+  ctx.fillStyle=th.text;
   ctx.fillText(brand.name,W-margin-bw/2,margin+liveH/2+2*u);
-  /* watermark */
+  /* watermark kecil di area aman, tidak menutupi isi */
+  setFont(ctx,700,27*u);
+  var wm="#RealisticSimulation&Recreation";
+  var wmW=ctx.measureText(wm).width+40*u;
+  rr(ctx,margin,margin+liveH+18*u,wmW,44*u,22*u);
+  ctx.fillStyle=th.dark?"rgba(0,0,0,.38)":"rgba(255,255,255,.72)";ctx.fill();
+  ctx.fillStyle=th.dark?"rgba(255,255,255,.92)":"#33475e";
   ctx.textAlign="left";
-  setFont(ctx,700,30*u);
-  ctx.fillStyle="rgba(255,255,255,.88)";
-  ctx.fillText("#RealisticSimulation&Recreation",margin,margin+liveH+42*u);
+  ctx.fillText(wm,margin+20*u,margin+liveH+41*u);
   ctx.restore();
-  /* logo kompetisi tengah */
+  /* kompetisi */
   var league=cleanLeague(m.league,lang);
-  drawLogoBox(ctx,o.logos.league,league,W/2,landscape?H*0.30:H*0.27,landscape?150*u:190*u,null);
+  var leagueY=landscape?248*u:(story?560*u:(square?268*u:336*u));
+  drawLogoBox(ctx,o.logos.league,league,W/2,leagueY,landscape?148*u:(story?210*u:(square?150*u:186*u)),th);
   ctx.save();
-  ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.textBaseline="middle";
-  var ls=fitFontSize(ctx,league.toUpperCase(),900,54*u,W-220*u);
+  ctx.fillStyle=th.text;ctx.textAlign="center";ctx.textBaseline="middle";
+  var ls=fitFontSize(ctx,league.toUpperCase(),900,58*u,W-200*u);
   setFont(ctx,900,ls);
-  ctx.fillText(league.toUpperCase(),W/2,(landscape?H*0.30:H*0.27)+(landscape?126*u:150*u));
+  var leagueTextY=leagueY+(landscape?124*u:(story?168*u:(square?126*u:152*u)));
+  ctx.fillText(league.toUpperCase(),W/2,leagueTextY);
   ctx.restore();
-  /* scoreboard bar ala siaran TV */
+  /* judul pertandingan */
   var barW=landscape?W-220*u:W-112*u;
-  var barH=landscape?190*u:230*u;
+  var barH=landscape?232*u:(story?420*u:(square?252*u:340*u));
   var barX=(W-barW)/2;
-  var barY=H-barH-(landscape?210*u:300*u);
+  var barY=landscape?536*u:(story?1030*u:(square?556*u:688*u));
   ctx.save();
-  ctx.shadowColor="rgba(0,0,0,.45)";ctx.shadowBlur=36*u;ctx.shadowOffsetY=12*u;
-  rr(ctx,barX,barY,barW,barH,26*u);
-  ctx.fillStyle="rgba(7,17,33,.94)";ctx.fill();
+  ctx.fillStyle=th.text;ctx.textAlign="center";ctx.textBaseline="middle";
+  var title=m.home+" vs "+m.away;
+  var ts=fitFontSize(ctx,title,900,landscape?50*u:56*u,W-160*u);
+  setFont(ctx,900,ts);
+  ctx.fillText(title,W/2,barY-58*u);
+  ctx.restore();
+  /* scoreboard bar ala siaran TV: logo besar, skor/VS, status */
+  ctx.save();
+  ctx.shadowColor="rgba(0,0,0,.45)";ctx.shadowBlur=40*u;ctx.shadowOffsetY=14*u;
+  rr(ctx,barX,barY,barW,barH,28*u);
+  ctx.fillStyle="rgba(7,17,33,.95)";ctx.fill();
   ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
-  ctx.fillStyle="#e5484d";ctx.fillRect(barX,barY,14*u,barH);
-  ctx.fillStyle="#f5b301";ctx.fillRect(barX+barW-14*u,barY,14*u,barH);
+  ctx.clip();
+  ctx.fillStyle=th.accent;ctx.fillRect(barX,barY,16*u,barH);
+  ctx.fillStyle=th.accent2;ctx.fillRect(barX+barW-16*u,barY,16*u,barH);
+  var sheen=ctx.createLinearGradient(barX,barY,barX,barY+barH);
+  sheen.addColorStop(0,"rgba(255,255,255,.14)");sheen.addColorStop(0.5,"rgba(255,255,255,0)");
+  ctx.fillStyle=sheen;ctx.fillRect(barX,barY,barW,barH*0.55);
   ctx.restore();
   var midY=barY+barH/2;
-  var logoS=landscape?118*u:132*u;
-  var homeLogoX=barX+barW*0.16,awayLogoX=barX+barW*0.84;
-  drawLogoBox(ctx,o.logos.home,m.home,homeLogoX,midY-14*u,logoS,null);
-  drawLogoBox(ctx,o.logos.away,m.away,awayLogoX,midY-14*u,logoS,null);
+  var logoS=landscape?146*u:(story?224*u:(square?148*u:196*u));
+  var homeLogoX=barX+barW*0.17,awayLogoX=barX+barW*0.83;
+  drawLogoBox(ctx,o.logos.home,m.home,homeLogoX,midY-24*u,logoS,th);
+  drawLogoBox(ctx,o.logos.away,m.away,awayLogoX,midY-24*u,logoS,th);
   ctx.save();
   ctx.textAlign="center";ctx.textBaseline="middle";
   ctx.fillStyle="#ffffff";
-  setFont(ctx,900,40*u);
-  ctx.fillText(teamCode(m.home),homeLogoX,midY+logoS*0.72);
-  ctx.fillText(teamCode(m.away),awayLogoX,midY+logoS*0.72);
-  var hs=m.hs==null?0:m.hs,as=m.as==null?0:m.as;
-  var score=hs+" - "+as;
-  var ss=fitFontSize(ctx,score,900,landscape?128*u:140*u,barW*0.34);
+  setFont(ctx,900,42*u);
+  ctx.fillText(teamCode(m.home),homeLogoX,barY+barH-36*u);
+  ctx.fillText(teamCode(m.away),awayLogoX,barY+barH-36*u);
+  var showScore=o.type!=="preview";
+  var center=showScore?((m.hs==null?0:m.hs)+" - "+(m.as==null?0:m.as)):"VS";
+  var ss=fitFontSize(ctx,center,900,landscape?132*u:(story?190*u:168*u),barW*0.34);
   setFont(ctx,900,ss);
-  ctx.fillText(score,W/2,midY-16*u);
-  var status=isFinished(m)?(lang==="en"?"FULL TIME":"SELESAI"):isLive(m)?"LIVE":whenText(m.timeMs,lang);
-  drawPill(ctx,W/2,midY+barH*0.34,status,"#e5484d","#ffffff",30*u);
-  ctx.restore();
-  /* nama tim + jadwal di atas bar */
-  ctx.save();
-  ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.textBaseline="middle";
-  var title=m.home+" vs "+m.away;
-  var ts=fitFontSize(ctx,title,800,44*u,W-180*u);
-  setFont(ctx,800,ts);
-  ctx.fillText(title,W/2,barY-52*u);
+  ctx.fillText(center,W/2,midY-34*u);
+  ctx.fillStyle=th.accent;
+  rr(ctx,W/2-52*u,midY-34*u+ss*0.46,104*u,9*u,5*u);ctx.fill();
+  var status=o.type==="result"?(lang==="en"?"FULL TIME":"SELESAI")
+    :o.type==="tvlive"?(isFinished(m)?(lang==="en"?"FULL TIME":"SELESAI"):isLive(m)?"LIVE":whenText(m.timeMs,lang))
+    :whenText(m.timeMs,lang);
+  drawPill(ctx,W/2,midY+barH*0.34,status,"#e5484d","#ffffff",status.length>18?29*u:33*u);
   ctx.restore();
   /* subtitle kecil */
   var sub=lang==="en"
-    ? league+" • "+whenText(m.timeMs,lang)+" • Follow "+brand.title
-    : league+" • "+whenText(m.timeMs,lang)+" • Ikuti "+brand.title;
+    ?"Follow "+brand.title+" for fixtures, results & standings"
+    :"Ikuti "+brand.title+" untuk jadwal, hasil & klasemen";
   ctx.save();
   setFont(ctx,600,30*u);
   var sw=Math.min(ctx.measureText(sub).width+64*u,W-96*u);
-  rr(ctx,(W-sw)/2,H-(landscape?150*u:196*u),sw,58*u,14*u);
-  ctx.fillStyle="rgba(0,0,0,.72)";ctx.fill();
+  var subY=barY+barH+(landscape?72*u:(story?110*u:(square?62*u:92*u)));
+  rr(ctx,(W-sw)/2,subY-29*u,sw,58*u,14*u);
+  ctx.fillStyle="rgba(0,0,0,.66)";ctx.fill();
   ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.textBaseline="middle";
   var sfs=fitFontSize(ctx,sub,600,30*u,sw-44*u);
   setFont(ctx,600,sfs);
-  ctx.fillText(sub,W/2,H-(landscape?150*u:196*u)+30*u);
-  ctx.restore();
-  /* footer pencarian */
-  var th={accent:"#e5484d",dark:true,text:"#ffffff",muted:"#b9cbe8",line:"rgba(255,255,255,.2)"};
-  ctx.save();
-  ctx.translate(0,0);
+  ctx.fillText(sub,W/2,subY+1*u);
   ctx.restore();
   drawSearchFooter(ctx,W,H,u);
 }
@@ -7038,6 +7175,14 @@ function drawStandingsImage(ctx,W,H,o){
   var u=Math.min(W,H)/1080,landscape=W>H;
   drawBg(ctx,W,H,th);
   drawHeaderFooter(ctx,W,H,th,brand,TYPE_LABELS.standings[lang]);
+  if(o.themeKey==="tvlive"){
+    ctx.save();
+    setFont(ctx,700,25*u);
+    ctx.fillStyle=th.dark?"rgba(255,255,255,.85)":"rgba(15,28,46,.7)";
+    ctx.textAlign="left";ctx.textBaseline="middle";
+    ctx.fillText("#RealisticSimulation&Recreation",64*u,162*u);
+    ctx.restore();
+  }
   var league=cleanLeague(o.standLeague,lang);
   var titleY=landscape?210*u:252*u;
   drawLogoBox(ctx,o.logos.league,league,W/2,titleY-(landscape?58*u:70*u),landscape?96*u:118*u,th);
@@ -7079,6 +7224,8 @@ function drawStandingsImage(ctx,W,H,o){
   rr(ctx,marginX,tableTop,W-marginX*2,headH+rowH*perCol+18*u,34*u);
   ctx.fillStyle=th.card;ctx.fill();
   ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  ctx.clip();
+  ctx.fillStyle=th.accent;ctx.fillRect(marginX,tableTop,W-marginX*2,headH);
   ctx.restore();
   var cols=lang==="en"?["#","TEAM","P","W","D","L","GD","PTS"]:["#","TIM","M","M","S","K","SG","POIN"];
   for(var c=0;c<(twoCol?2:1);c++){
@@ -7088,7 +7235,7 @@ function drawStandingsImage(ctx,W,H,o){
     ctx.save();
     ctx.textBaseline="middle";
     setFont(ctx,800,Math.min(30*u,rowH*0.42));
-    ctx.fillStyle=th.accent==="#ffffff"?"#101114":th.accent;
+    ctx.fillStyle=accentText(th);
     ctx.textAlign="center";
     ctx.fillText(cols[0],colX[0]+w0*0.05,tableTop+headH/2);
     ctx.textAlign="left";
@@ -7104,7 +7251,7 @@ function drawStandingsImage(ctx,W,H,o){
       var y=tableTop+headH+i*rowH;
       ctx.save();
       if(i%2===0){
-        ctx.fillStyle=th.dark?"rgba(255,255,255,.05)":"rgba(15,28,46,.045)";
+        ctx.fillStyle=th.card==="#ffffff"?"rgba(15,28,46,.05)":"rgba(255,255,255,.06)";
         ctx.fillRect(x0-10*u,y,w0+20*u,rowH);
       }
       if(r.rank<=4){ctx.fillStyle=th.accent;ctx.fillRect(x0-10*u,y+6*u,7*u,rowH-12*u)}
@@ -7129,7 +7276,7 @@ function drawStandingsImage(ctx,W,H,o){
       vals.forEach(function(v,vi){
         ctx.textAlign="center";
         setFont(ctx,vi===5?900:700,Math.min(36*u,rowH*0.5));
-        ctx.fillStyle=vi===5?th.cardText:(th.dark?"#d7e2f2":"#40536b");
+        ctx.fillStyle=vi===5?th.cardText:(th.card==="#ffffff"?"#40536b":"#d7e2f2");
         ctx.fillText(String(v),(colX[vi+1]+colX[vi+2])/2+w0*0.035,y+rowH/2);
       });
       ctx.restore();
@@ -7298,20 +7445,24 @@ function prepareLogos(m,type,rows){
     return{home:imgs[0],away:imgs[1],league:imgs[2]};
   });
 }
-function renderToCanvas(canvas,m,type,opts,logos){
-  var size=SIZES[opts.size];
-  canvas.width=size.w;canvas.height=size.h;
+function drawToCanvasWH(canvas,w,h,m,type,opts,logos){
+  canvas.width=w;canvas.height=h;
   var ctx=canvas.getContext("2d");
   var o={
-    match:m,type:type,theme:THEMES[opts.theme],brand:BRANDS[opts.brand],lang:opts.lang,
+    match:m,type:type,theme:THEMES[opts.theme]||THEMES.broadcast,themeKey:opts.theme,
+    brand:BRANDS[opts.brand],lang:opts.lang,
     logos:logos||{},rows:opts.rows||[],standLeague:opts.standLeague||standLeagueName(),
     standError:opts.standError||""
   };
-  if(type==="standings")drawStandingsImage(ctx,size.w,size.h,o);
-  else if(!m)drawPlaceholder(ctx,size.w,size.h,o);
-  else if(type==="tvlive")drawTvLiveImage(ctx,size.w,size.h,o);
-  else drawMatchImage(ctx,size.w,size.h,o);
+  if(type==="standings")drawStandingsImage(ctx,w,h,o);
+  else if(!m)drawPlaceholder(ctx,w,h,o);
+  else if(type==="tvlive"||opts.theme==="tvlive")drawTvLiveImage(ctx,w,h,o);
+  else drawMatchImage(ctx,w,h,o);
   return canvas;
+}
+function renderToCanvas(canvas,m,type,opts,logos){
+  var size=SIZES[opts.size];
+  return drawToCanvasWH(canvas,size.w,size.h,m,type,opts,logos);
 }
 var previewToken=0;
 function refreshPreview(){
@@ -7325,10 +7476,14 @@ function refreshPreview(){
   var rows=type==="standings"?standRowsShown():[];
   var opts={size:state.size,theme:state.theme,brand:state.brand,lang:state.lang,rows:rows,standLeague:standLeagueName(),standError:state.standData?state.standData.error:""};
   /* gambar cepat tanpa logo dulu, lalu sempurnakan setelah logo termuat */
+  lastLogos={};
   renderToCanvas(canvas,m,type,opts,{});
+  renderTemplateMinis();
   prepareLogos(m,type,rows).then(function(logos){
     if(token!==previewToken)return;
+    lastLogos=logos||{};
     renderToCanvas(canvas,m,type,opts,logos);
+    renderTemplateMinis();
     if(m&&type!=="standings"){
       var got=[logos.home?"logo kandang":"",logos.away?"logo tandang":"",logos.league?"logo kompetisi":""].filter(Boolean);
       $("img-logoStatus").textContent=got.length===3
@@ -7594,12 +7749,41 @@ function chipGroup(id,attr,fn){
     });
   });
 }
+var lastLogos={};
+function miniPreviewMatch(){
+  if(state.selected)return state.selected;
+  var t=Date.now()+86400000;
+  return{
+    id:"",leagueId:"",league:"Indonesia: Liga 1",
+    home:state.lang==="en"?"Home Team":"Tim Kandang",
+    away:state.lang==="en"?"Away Team":"Tim Tamu",
+    homeId:"",awayId:"",homeLogo:"",awayLogo:"",leagueLogo:"",
+    timeMs:t,state:(state.type==="result"||state.type==="tvlive")?-1:0,
+    hs:2,as:1,homeRank:"",awayRank:"",_date:""
+  };
+}
+function renderTemplateMinis(){
+  var grid=$("img-tplGrid");
+  if(!grid)return;
+  var rows=state.type==="standings"?standRowsShown():[];
+  var miniType=(state.type==="standings"&&rows.length)?"standings":(state.type==="standings"?"preview":state.type);
+  var m=miniPreviewMatch();
+  Array.prototype.forEach.call(grid.querySelectorAll("canvas[data-mini]"),function(cv){
+    var opts={theme:cv.dataset.mini,brand:state.brand,lang:state.lang,rows:rows,standLeague:standLeagueName()};
+    drawToCanvasWH(cv,540,675,m,miniType,opts,lastLogos);
+  });
+}
 function buildTemplateGrid(){
-  $("img-tplGrid").innerHTML=Object.keys(THEMES).map(function(key){
+  var keys=Object.keys(THEMES);
+  var count=$("img-tplCount");
+  if(count)count.textContent=keys.length+" template";
+  $("img-tplGrid").innerHTML=keys.map(function(key){
     var th=THEMES[key];
-    return '<button type="button" class="img-tpl" data-theme="'+key+'" aria-pressed="'+(key===state.theme)+'">'
-      +'<span class="img-swatch" style="background:linear-gradient(135deg,'+th.bg1+","+th.bg2+");color:"+th.text+'">VS <span style="color:'+th.accent+'">●</span></span>'
-      +'<span class="img-tname">'+esc(th.label)+"</span></button>";
+    return '<button type="button" class="img-tpl" data-theme="'+key+'" aria-pressed="'+(key===state.theme)+'" aria-label="Template '+esc(th.label)+'">'
+      +'<canvas class="img-tpl-mini" data-mini="'+key+'" width="540" height="675" aria-hidden="true"></canvas>'
+      +'<span class="img-tcheck">\u2713 Dipakai</span>'
+      +'<span class="img-tname">'+esc(th.label)+"</span>"
+      +'<span class="img-tdesc">'+esc(th.desc||"")+"</span></button>";
   }).join("");
   Array.prototype.forEach.call($("img-tplGrid").querySelectorAll("[data-theme]"),function(el){
     el.addEventListener("click",function(){
@@ -7610,6 +7794,7 @@ function buildTemplateGrid(){
       refreshPreview();
     });
   });
+  renderTemplateMinis();
 }
 function init(){
   $("img-startDate").value=jakartaTodayStr(-1);
