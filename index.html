@@ -446,7 +446,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-14</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-15</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -501,7 +501,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
             <option value="7">7 hari</option>
           </select>
         </div>
-        <div class="field"><label for="leagueFilter">Filter liga</label><select id="leagueFilter"><option value="">Semua liga</option></select></div>
+        <div class="field"><label for="leagueFilter">Filter liga (A–Z)</label><select id="leagueFilter"><option value="">Semua liga</option></select></div>
         <div class="field"><label for="matchSearch">Cari nama tim / liga</label><input type="search" id="matchSearch" placeholder="Contoh: Persib, Liga 1, Premier League…" autocomplete="off"></div>
         <button class="btn blue" id="btnLoad" type="button">Muat pertandingan</button>
       </div>
@@ -950,7 +950,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
             <option value="7">7 hari</option>
           </select>
         </div>
-        <div class="img-field" style="flex:2 1 220px"><label for="img-leagueFilter">Filter liga</label>
+        <div class="img-field" style="flex:2 1 220px"><label for="img-leagueFilter">Filter liga (A–Z)</label>
           <select id="img-leagueFilter"><option value="">Semua liga</option></select>
         </div>
         <div class="img-field" style="flex:2 1 220px"><label for="img-matchSearch">Cari tim / liga</label>
@@ -1000,7 +1000,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
           <div class="img-group-label">Kompetisi klasemen</div>
           <div class="img-row">
             <div class="img-field" style="flex:2 1 220px"><label for="img-standSearch">Cari nama liga</label><input type="search" id="img-standSearch" placeholder="cth: Indonesia, Inggris, Spanyol…"></div>
-            <div class="img-field" style="flex:2 1 220px"><label for="img-standLeague">Liga</label><select id="img-standLeague"></select></div>
+            <div class="img-field" style="flex:2 1 220px"><label for="img-standLeague">Liga (A–Z)</label><select id="img-standLeague"></select></div>
             <button type="button" class="img-btn img-ghost" id="img-btnStandReload">Muat ulang</button>
           </div>
           <p class="img-status" id="img-standStatus" role="status" aria-live="polite"></p>
@@ -1092,7 +1092,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
 <div class="img-toast" id="img-toast" role="status" aria-live="polite"></div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-14</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-15</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -1480,12 +1480,9 @@ function populateLeagueFilter(){
     if(!counts[lg]){counts[lg]=0;order.push(lg)}
     counts[lg]++;
   });
-  order.sort(function(a,b){
-    var ia=isIndonesiaLiga1({leagueEn:a})?0:1,ib=isIndonesiaLiga1({leagueEn:b})?0:1;
-    if(ia!==ib)return ia-ib;
-    if(counts[b]!==counts[a])return counts[b]-counts[a];
-    return a<b?-1:1;
-  });
+  /* Daftar liga urut abjad A-Z murni agar mudah dicari (v28-15);
+     pertandingan di dalam liga tetap urut jadwal terdekat. */
+  order.sort(function(a,b){return a.localeCompare(b,"id",{numeric:true,sensitivity:"base"})});
   sel.innerHTML='<option value="">Semua liga ('+state.matches.length+' pertandingan)</option>'
     +order.map(function(lg){
       return '<option value="'+esc(lg)+'">'+esc(lg)+" ("+counts[lg]+")</option>";
@@ -1784,7 +1781,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-14";
+var APP_VERSION="v28-15";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Suara utama pria English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Suara utama wanita English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."}
@@ -5971,12 +5968,9 @@ function populateLeagueFilter(){
     if(!counts[m.league]){counts[m.league]=0;order.push(m.league)}
     counts[m.league]++;
   });
-  order.sort(function(a,b){
-    var ia=isIndonesiaLiga1League(a)?0:1,ib=isIndonesiaLiga1League(b)?0:1;
-    if(ia!==ib)return ia-ib;
-    if(counts[b]!==counts[a])return counts[b]-counts[a];
-    return a<b?-1:1;
-  });
+  /* Daftar liga urut abjad A-Z murni agar mudah dicari (v28-15);
+     pertandingan di dalam liga tetap urut jadwal terdekat. */
+  order.sort(function(a,b){return a.localeCompare(b,"id",{numeric:true,sensitivity:"base"})});
   sel.innerHTML='<option value="">Semua liga ('+state.matches.length+' pertandingan)</option>'
     +order.map(function(lg){return '<option value="'+esc(lg)+'">'+esc(lg)+" ("+counts[lg]+")</option>"}).join("");
   if(prev&&counts[prev])sel.value=prev;
@@ -6475,12 +6469,7 @@ function standLeagueOptions(){
     byLeague[m.leagueId].count++;
   });
   Object.keys(byLeague).filter(function(id){return byLeague[id].count>=2})
-    .sort(function(a,b){
-      var ai=/indonesia/i.test(byLeague[a].name)?0:1,bi=/indonesia/i.test(byLeague[b].name)?0:1;
-      if(ai!==bi)return ai-bi;
-      if(byLeague[b].count!==byLeague[a].count)return byLeague[b].count-byLeague[a].count;
-      return byLeague[a].name<byLeague[b].name?-1:1;
-    }).slice(0,80).forEach(function(id){
+    .forEach(function(id){
       opts.push({key:"agg:"+id,leagueId:id,name:byLeague[id].name,label:byLeague[id].name,source:"agg"});
     });
   opts.forEach(function(o){
@@ -6488,6 +6477,8 @@ function standLeagueOptions(){
       if(state.matches[i].leagueId===o.leagueId){o.name=state.matches[i].league;o.label=o.name;break}
     }
   });
+  /* Pilihan liga klasemen + hasil pencarian liga urut abjad A-Z (v28-15). */
+  opts.sort(function(a,b){return a.label.localeCompare(b.label,"id",{numeric:true,sensitivity:"base"})});
   return opts;
 }
 function standOption(){
