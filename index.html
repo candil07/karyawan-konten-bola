@@ -446,7 +446,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-15</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-16</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -1092,7 +1092,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
 <div class="img-toast" id="img-toast" role="status" aria-live="polite"></div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-15</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-16</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -1136,7 +1136,7 @@ var state={step:1,page:"buat",galleryAll:[],galleryPlayUrl:"",type:"preview",lan
   vformat:"vertical",vstyle:"broadcast",bg:"auto",music:"none",subtitle:true,outro:true,bgMedia:null,musicPreview:null,vImages:{home:null,away:null,comp:null},vImageKey:"",
   vPlaying:false,vRaf:0,vRendering:false,vLogoPromise:null,vCancel:false,vBlobUrl:"",vFileName:""};
 var BRANDS={
-  tigoals:{name:"Tigoals Livescore",short:"Tigoals",url:"https://tigoals.candil.eu.org/",tag:"#Tigoals"},
+  tigoals:{name:"Tigoals Livescore",short:"Tigoals",url:"",tag:"#Tigoals"},
   score808:{name:"Score808",short:"Score808",url:"https://idn28.score808.eu.org/",tag:"#Score808"},
   candil:{name:"Candil Sports",short:"Candil Sports",url:"https://www.youtube.com/channel/UC9ys_plQC5pZYPDDQJgYRDg",tag:"#CandilSports"}
 };
@@ -1781,7 +1781,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-15";
+var APP_VERSION="v28-16";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Suara utama pria English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Suara utama wanita English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."}
@@ -2618,11 +2618,43 @@ function speakDevice(text,label,notice){
 }
 
 /* ---------- paket upload ---------- */
+/* Caption/paket tidak memakai URL Tigoals (v28-16): brand Tigoals memakai
+   CTA pencarian "Tigoals Candil" tanpa URL. Paket lama yang tersimpan di
+   galeri dibersihkan saat dimuat/disalin agar link lama tidak ikut terkirim
+   dan tidak meninggalkan baris kosong atau tanda titik dua menggantung. */
+function cleanCaptionText(text){
+  if(typeof text!=="string")return text;
+  var out=text
+    .replace(/Pantau jadwal, skor langsung, dan hasil pertandingan lainnya di Tigoals Livescore:\s*https?:\/\/tigoals\.candil\.eu\.org\/?/gi,
+      "Cari Tigoals Candil untuk jadwal, skor langsung, dan hasil pertandingan lainnya.")
+    .replace(/Jadwal dan skor langsung di Tigoals Livescore:\s*https?:\/\/tigoals\.candil\.eu\.org\/?/gi,
+      "Cari Tigoals Candil untuk jadwal dan skor langsung.")
+    .replace(/Jadwal dan skor langsung:\s*https?:\/\/tigoals\.candil\.eu\.org\/?/gi,
+      "Cari Tigoals Candil untuk jadwal dan skor langsung.")
+    .replace(/Follow fixtures, live scores, and results on Tigoals Livescore:\s*https?:\/\/tigoals\.candil\.eu\.org\/?/gi,
+      "Search Tigoals Candil for fixtures, live scores, and results.")
+    .replace(/Fixtures and live scores on Tigoals Livescore:\s*https?:\/\/tigoals\.candil\.eu\.org\/?/gi,
+      "Search Tigoals Candil for fixtures and live scores.")
+    .replace(/Fixtures and live scores:\s*https?:\/\/tigoals\.candil\.eu\.org\/?/gi,
+      "Search Tigoals Candil for fixtures and live scores.")
+    .replace(/\s*https?:\/\/tigoals\.candil\.eu\.org\/?/gi,"")
+    .replace(/[ \t]+\n/g,"\n")
+    .replace(/\n{3,}/g,"\n\n");
+  return out.trim();
+}
+function cleanPackage(pkg){
+  if(!pkg)return pkg;
+  ["title","desc","tags","hashtag","fb","ig","x","yt"].forEach(function(k){
+    if(typeof pkg[k]==="string")pkg[k]=cleanCaptionText(pkg[k]);
+  });
+  if(Array.isArray(pkg.titles))pkg.titles=pkg.titles.map(cleanCaptionText);
+  return pkg;
+}
 function hashtagify(name){return "#"+String(name).replace(/[^A-Za-z0-9 ]/g,"").split(/\s+/).filter(Boolean).map(function(w){return w.charAt(0).toUpperCase()+w.slice(1)}).join("")}
 function buildPackageData(){
   var d=matchData();
   if(!d.home||!d.away)return null;
-  var lang=state.lang,brand=BRANDS[$("brandSel").value];
+  var lang=state.lang,brandKey=$("brandSel").value,brand=BRANDS[brandKey];
   var home=spokenTeam(d.home),away=spokenTeam(d.away),league=cleanLeague(d.league,lang);
   var when=whenText(d.parts,lang),ds=dateShort(d.parts,lang),tw=timeWib(d.parts);
   var hasScore=d.hs!==null&&d.as!==null;
@@ -2657,26 +2689,46 @@ function buildPackageData(){
     ?[hashtagify(league),hashtagify(home),hashtagify(away),brand.tag,"#Football","#MatchPreview"].join(" ")
     :[hashtagify(league),hashtagify(home),hashtagify(away),brand.tag,"#SepakBola","#JadwalBola"].join(" ");
   var desc,fb,ig,x,yt;
+  var ctaDesc,ctaFb,ctaYt;
+  if(brandKey==="tigoals"||!brand.url){
+    if(lang==="id"){
+      ctaDesc="Cari Tigoals Candil untuk jadwal, skor langsung, dan hasil pertandingan lainnya.";
+      ctaFb="Cari Tigoals Candil untuk jadwal dan skor langsung.";
+      ctaYt="Cari Tigoals Candil untuk jadwal dan skor langsung.";
+    }else{
+      ctaDesc="Search Tigoals Candil for fixtures, live scores, and results.";
+      ctaFb="Search Tigoals Candil for fixtures and live scores.";
+      ctaYt="Search Tigoals Candil for fixtures and live scores.";
+    }
+  }else if(lang==="id"){
+    ctaDesc="Pantau jadwal, skor langsung, dan hasil pertandingan lainnya di "+brand.name+": "+brand.url;
+    ctaFb="Jadwal dan skor langsung: "+brand.url;
+    ctaYt="Jadwal dan skor langsung di "+brand.name+": "+brand.url;
+  }else{
+    ctaDesc="Follow fixtures, live scores, and results on "+brand.name+": "+brand.url;
+    ctaFb="Fixtures and live scores: "+brand.url;
+    ctaYt="Fixtures and live scores on "+brand.name+": "+brand.url;
+  }
   if(lang==="id"){
     desc=(intro?intro+"\n\n":"")+
       "Pertandingan "+home+" melawan "+away+" di "+league+" digelar "+when+".\n\n"+
       "Di video ini kita bahas jadwal, kunci pertandingan, dan prediksi skor yang sengaja disimpan sampai akhir. Tulis prediksi Anda di kolom komentar.\n\n"+
-      "Pantau jadwal, skor langsung, dan hasil pertandingan lainnya di "+brand.name+": "+brand.url+"\n\n"+
+      ctaDesc+"\n\n"+
       hashtags+"\n\nKonten preview dan diskusi sepak bola, bukan siaran pertandingan.";
-    fb=home+" vs "+away+" di "+league+", "+when+".\n\nSiapa yang Anda jagokan? Prediksi saya ada di akhir video, tulis skor versi Anda di komentar ya.\n\nJadwal dan skor langsung: "+brand.url+"\n"+hashtags;
+    fb=home+" vs "+away+" di "+league+", "+when+".\n\nSiapa yang Anda jagokan? Prediksi saya ada di akhir video, tulis skor versi Anda di komentar ya.\n\n"+ctaFb+"\n"+hashtags;
     ig=home+" vs "+away+"\n"+league+" • "+ds+" • "+tw+"\n\nPrediksi skor saya simpan sampai akhir video. Anda jagokan siapa?\n\n"+hashtags;
     x=(home+" vs "+away+" | "+league+", "+ds+" "+tw+". Siapa yang menang? Prediksi saya di akhir video. "+brand.tag+" "+hashtagify(home)).slice(0,280);
-    yt="Prediksi skor Anda untuk "+home+" vs "+away+" berapa? Tulis di komentar, prediksi saya ada di akhir video. Jadwal dan skor langsung di "+brand.name+": "+brand.url;
+    yt="Prediksi skor Anda untuk "+home+" vs "+away+" berapa? Tulis di komentar, prediksi saya ada di akhir video. "+ctaYt;
   }else{
     desc=(intro?intro+"\n\n":"")+
       home+" take on "+away+" in the "+league+" "+when+".\n\n"+
       "In this video we look at the fixture, the key battles, and a score prediction saved until the very end. Share your prediction in the comments.\n\n"+
-      "Follow fixtures, live scores, and results on "+brand.name+": "+brand.url+"\n\n"+
+      ctaDesc+"\n\n"+
       hashtags+"\n\nFootball preview and discussion content, not a match broadcast.";
-    fb=home+" vs "+away+" in the "+league+", "+when+".\n\nWho are you backing? My prediction is at the end of the video, drop your score in the comments.\n\nFixtures and live scores: "+brand.url+"\n"+hashtags;
+    fb=home+" vs "+away+" in the "+league+", "+when+".\n\nWho are you backing? My prediction is at the end of the video, drop your score in the comments.\n\n"+ctaFb+"\n"+hashtags;
     ig=home+" vs "+away+"\n"+league+" • "+ds+" • "+tw+"\n\nMy score prediction is saved until the end. Who are you backing?\n\n"+hashtags;
     x=(home+" vs "+away+" | "+league+", "+ds+" "+tw+". Who wins? My prediction is at the end of the video. "+brand.tag+" "+hashtagify(home)).slice(0,280);
-    yt="What is your score prediction for "+home+" vs "+away+"? Tell us in the comments, mine is at the end of the video. Fixtures and live scores on "+brand.name+": "+brand.url;
+    yt="What is your score prediction for "+home+" vs "+away+"? Tell us in the comments, mine is at the end of the video. "+ctaYt;
   }
   var up=d.parts?uploadParts(d.parts):null;
   return{
@@ -2691,6 +2743,7 @@ function buildPackageData(){
 }
 function packageAllText(pkg){
   if(!pkg)return "";
+  pkg=cleanPackage(pkg);
   return "TITLE:\n"+pkg.title+"\n\nDESCRIPTION:\n"+pkg.desc+
     "\n\nTAGS:\n"+pkg.tags+"\n\nHASHTAGS:\n"+pkg.hashtag+
     "\n\nFACEBOOK CAPTION:\n"+pkg.fb+"\n\nINSTAGRAM CAPTION:\n"+pkg.ig+
@@ -5246,7 +5299,7 @@ function renderGalleryList(keepStatus){
   Array.prototype.forEach.call($("galleryList").querySelectorAll("[data-gcopy]"),function(el){
     el.addEventListener("click",function(){
       var parts=el.dataset.gcopy.split("|"),it=galleryItem(parts[0]);
-      if(it&&it.pkg)copyText(it.pkg[parts[1]]||"","Teks paket upload");
+      if(it&&it.pkg)copyText(cleanCaptionText(it.pkg[parts[1]]||""),"Teks paket upload");
     });
   });
   Array.prototype.forEach.call($("galleryList").querySelectorAll("[data-gcopyjam]"),function(el){
@@ -5276,7 +5329,7 @@ function renderGalleryList(keepStatus){
 }
 function renderGallery(keepStatus){
   galleryTx("readonly",function(store){return store.getAll()}).then(function(items){
-    state.galleryAll=(items||[]).sort(function(a,b){return b.createdAt-a.createdAt});
+    state.galleryAll=(items||[]).map(function(it){if(it&&it.pkg)it.pkg=cleanPackage(it.pkg);return it}).sort(function(a,b){return b.createdAt-a.createdAt});
     updateGalleryCounts(state.galleryAll.length);
     renderGalleryList(keepStatus);
   }).catch(function(e){
