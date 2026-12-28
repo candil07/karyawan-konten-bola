@@ -325,7 +325,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-7</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-8</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -353,7 +353,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
   <section class="hero">
     <h1>Bikin video bola sepuasnya — <span class="hl">Tanpa API Key</span></h1>
     <p>Centang banyak pertandingan sekaligus, tekan satu tombol, dan semua video dibuat berurutan otomatis: naskah English, suara pria atau wanita, subtitle, lalu tersimpan di galeri lengkap dengan paket uploadnya. Semua dari satu halaman ini.</p>
-    <div class="hero-tags"><span>Jadwal 3 hari sekaligus, semua laga tampil tanpa batas</span><span>Multi video: centang banyak laga lintas hari, satu tombol</span><span>English untuk target global (Indonesia tetap ada)</span><span>Suara utama pria &amp; wanita, langsung jalan</span><span>Paket upload tersimpan di galeri video</span><span>8 gaya scoreboard, background &amp; musik pilihan</span><span>Versi v28-7 — jadwal terdekat dulu, logo tim &amp; kompetisi diperbaiki</span></div>
+    <div class="hero-tags"><span>Jadwal 3 hari sekaligus, semua laga tampil tanpa batas</span><span>Multi video: centang banyak laga lintas hari, satu tombol</span><span>English untuk target global (Indonesia tetap ada)</span><span>Suara utama pria &amp; wanita, langsung jalan</span><span>Paket upload tersimpan di galeri video</span><span>8 gaya scoreboard, background &amp; musik pilihan</span><span>Versi v28-8 — outro Google Search “Tigoals Candil” di akhir setiap video</span></div>
   </section>
 
   <nav class="stepper" aria-label="Langkah pembuatan konten">
@@ -619,7 +619,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
       <div class="v-opt1">
         <div class="card">
           <h2>Buat video bersuara</h2>
-          <p class="sub">Satu tombol saja: naskah English dibuat otomatis, suara utama pria/wanita dibuatkan, lalu digabung masuk ke dalam satu file video lengkap dengan subtitle yang mengikuti suara. Untuk banyak pertandingan sekaligus, centang di langkah Ide lalu tekan “Buat Semua Video” di kartu antrean bawah. Gaya scoreboard, background, dan musik di sini berlaku untuk semua video dan semuanya pilihan — tanpa mengubah apa pun pun video tetap jadi.</p>
+          <p class="sub">Satu tombol saja: naskah English dibuat otomatis, suara utama pria/wanita dibuatkan, lalu digabung masuk ke dalam satu file video lengkap dengan subtitle yang mengikuti suara. Untuk banyak pertandingan sekaligus, centang di langkah Ide lalu tekan “Buat Semua Video” di kartu antrean bawah. Gaya scoreboard, background, dan musik di sini berlaku untuk semua video dan semuanya pilihan — tanpa mengubah apa pun pun video tetap jadi, lengkap dengan outro Google Search “Tigoals Candil” di akhir (bisa dimatikan di bawah).</p>
           <h3>Format video</h3>
           <div class="type-grid" id="videoFormatGrid">
             <button class="type-card" type="button" data-vformat="vertical" aria-pressed="true"><b>Vertikal 1080 × 1920</b><span>Shorts, Reels, TikTok.</span></button>
@@ -641,6 +641,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
           <div class="btn-row">
             <button class="btn" id="btnPreviewVideo" type="button">▶ Preview animasi</button>
             <button class="btn" id="btnPreviewNarasi" type="button">▶ Preview + suara</button>
+            <button class="btn" id="btnPreviewOutro" type="button">▶ Preview outro</button>
             <button class="btn" id="btnStopPreview" type="button">Berhenti</button>
           </div>
           <p class="logo-status onlight" id="logoStatusPreview" aria-live="polite"></p>
@@ -681,6 +682,13 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
           </div>
           <p class="hint">Teks yang sedang diucapkan tampil besar di bawah video dan kata yang sudah terucap berubah warna, dari hook sampai prediksi di akhir.</p>
 
+          <h3>Outro penutup — Google Search “Tigoals Candil”</h3>
+          <div class="chips" id="outroChips">
+            <button class="chip" type="button" data-outro="on" aria-pressed="true">Outro nyala</button>
+            <button class="chip" type="button" data-outro="off" aria-pressed="false">Outro mati</button>
+          </div>
+          <p class="hint">Layar penutup ±3 detik setelah narasi selesai: teks “Tigoals Candil” terketik di kotak pencarian, ada ajakan subscribe/ikuti, suara outro mengikuti bahasa terpilih dan subtitle outro tampil. Berlaku untuk horizontal &amp; vertikal, semua gaya scoreboard, video tunggal maupun antrean multi video. Tekan “Preview outro” di pratinjau untuk melihatnya.</p>
+
           <div class="grid2" style="margin-top:16px">
             <div class="field"><label for="videoVoiceSel">Suara narasi di dalam video</label>
               <select id="videoVoiceSel"></select>
@@ -693,7 +701,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
           <div class="meta-row" id="videoMeta"></div>
           <div class="queue-card" id="queueCard" style="margin:16px 0 0">
             <h3 style="margin-top:0">Multi video — antrean pertandingan</h3>
-            <p class="hint" style="margin:0" id="queueHint">Belum ada pertandingan dicentang. Centang beberapa pertandingan di langkah Ide, lalu kembali ke sini dan tekan Buat Semua Video. Video dibuat satu per satu otomatis: naskah → suara → render → simpan ke galeri beserta paket uploadnya.</p>
+            <p class="hint" style="margin:0" id="queueHint">Belum ada pertandingan dicentang. Centang beberapa pertandingan di langkah Ide, lalu kembali ke sini dan tekan Buat Semua Video. Video dibuat satu per satu otomatis: naskah → suara → render (termasuk outro “Tigoals Candil” bila nyala) → simpan ke galeri beserta paket uploadnya.</p>
             <div class="queue-list" id="queueList"></div>
             <div class="btn-row">
               <button class="btn blue big grow" id="btnMakeAll" type="button" disabled>▶ Buat Semua Video</button>
@@ -827,7 +835,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
   </div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-7</span> — konten preview, jadwal, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-8</span> — konten preview, jadwal, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -868,7 +876,7 @@ var state={step:1,page:"buat",galleryAll:[],galleryPlayUrl:"",type:"preview",lan
   uploadedLogos:{home:null,away:null,comp:null},uploadedVoice:null,uploadedMusic:null,
   audioCtx:null,renderDur:0,renderSources:[],galleryUrls:[],
   matches:[],selected:null,variant:0,history:[],pkgTitles:[],
-  vformat:"vertical",vstyle:"broadcast",bg:"auto",music:"none",subtitle:true,bgMedia:null,musicPreview:null,vImages:{home:null,away:null,comp:null},vImageKey:"",
+  vformat:"vertical",vstyle:"broadcast",bg:"auto",music:"none",subtitle:true,outro:true,bgMedia:null,musicPreview:null,vImages:{home:null,away:null,comp:null},vImageKey:"",
   vPlaying:false,vRaf:0,vRendering:false,vLogoPromise:null,vCancel:false,vBlobUrl:"",vFileName:""};
 var BRANDS={
   tigoals:{name:"Tigoals Livescore",short:"Tigoals",url:"https://tigoals.candil.eu.org/",tag:"#Tigoals"},
@@ -1215,13 +1223,13 @@ function updateCheckedUI(){
   var hint=$("queueHint"),ql=$("queueList"),btn=$("btnMakeAll"),qs=$("queueStatus");
   if(!hint||!ql||!btn)return;
   if(!n){
-    hint.textContent="Belum ada pertandingan dicentang. Centang beberapa pertandingan di langkah Ide, lalu kembali ke sini dan tekan Buat Semua Video. Video dibuat satu per satu otomatis: naskah → suara → render → simpan ke galeri beserta paket uploadnya.";
+    hint.textContent="Belum ada pertandingan dicentang. Centang beberapa pertandingan di langkah Ide, lalu kembali ke sini dan tekan Buat Semua Video. Video dibuat satu per satu otomatis: naskah → suara → render (termasuk outro “Tigoals Candil” bila nyala) → simpan ke galeri beserta paket uploadnya.";
     ql.innerHTML="";btn.disabled=true;btn.textContent="▶ Buat Semua Video";
     if(qs&&!state.queueRunning)qs.textContent="Antrean kosong.";
     return;
   }
   var est=Math.max(1,Math.round(n*(+$("durationSel").value+25)/60));
-  hint.textContent=n+" video akan dibuat berurutan mulai dari jadwal terdekat, dengan gaya, format, background, musik, subtitle, dan suara yang sama seperti pilihan di halaman ini. Perkiraan total ±"+est+" menit (render berjalan real-time mengikuti durasi suara). Jangan pindah tab selama antrean berjalan; satu video gagal tidak menghentikan antrean.";
+  hint.textContent=n+" video akan dibuat berurutan mulai dari jadwal terdekat, dengan gaya, format, background, musik, subtitle, outro, dan suara yang sama seperti pilihan di halaman ini. Perkiraan total ±"+est+" menit (render berjalan real-time mengikuti durasi suara). Jangan pindah tab selama antrean berjalan; satu video gagal tidak menghentikan antrean.";
   ql.innerHTML=list.map(function(m,i){
     var st=state.queueResults&&state.queueResults[matchKey(m)];
     return '<span class="'+(st?st:"")+'">'+(i+1)+". "+esc(m.homeName)+" vs "+esc(m.awayName)+(st==="done"?" ✓":st==="fail"?" ✗":st==="now"?" …":"")+"</span>";
@@ -1401,7 +1409,8 @@ function scriptStats(){
     {ok:words>0,label:"≈ "+durTxt+" narasi"},
     {ok:/prediksi|prediction|hasil akhir|final score/.test(lower),label:"Prediksi/penutup di akhir"},
     {ok:lower.indexOf("hari ini")<0&&lower.indexOf("besok")<0&&lower.indexOf("today")<0&&lower.indexOf("tomorrow")<0,label:"Aman dijadwalkan"},
-    {ok:lower.indexOf("streaming")<0&&lower.indexOf("full match")<0&&lower.indexOf("highlights")<0,label:"Tanpa janji siaran"}
+    {ok:lower.indexOf("streaming")<0&&lower.indexOf("full match")<0&&lower.indexOf("highlights")<0,label:"Tanpa janji siaran"},
+    {ok:state.outro,label:state.outro?"Outro Tigoals Candil (suara + subtitle)":"Outro mati"}
   ];
   $("scriptMeta").innerHTML=checks.map(function(c){return '<span class="meta'+(c.ok?" ok":"")+'">'+(c.ok?"✓ ":"")+esc(c.label)+"</span>"}).join("");
 }
@@ -1425,7 +1434,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-7";
+var APP_VERSION="v28-8";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Suara utama pria English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Suara utama wanita English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."}
@@ -1981,6 +1990,18 @@ function backupSynthesize(text,lang,onProgress,voiceId){
 /* Rantai suara v28-5: suara utama pria/wanita LANGSUNG dipakai sebagai
    jalur pertama (terbukti jalan). Suara tambahan Edge TTS hanya bila dipilih
    sendiri; bila gagal, otomatis kembali ke suara utama segender. */
+/* ---------- outro Google Search "Tigoals Candil" ---------- */
+function outroText(lang){
+  return (lang||state.lang)==="id"
+    ?"Cari Tigoals Candil di Google untuk update bola lainnya."
+    :"Search Tigoals Candil on Google for more football updates.";
+}
+function outroSeconds(){return state.lang==="id"?4.0:3.6}
+function scriptWithOutro(text){
+  if(!state.outro)return text;
+  var t=String(text||"").trim();
+  return t?t+" "+outroText():outroText();
+}
 function synthesizeVoice(text,lang,onProgress,voiceId,onFallback){
   var cfg=voiceCfgById(voiceId);
   if(!cfg)return Promise.reject(new Error("voice tidak dikenal: "+voiceId));
@@ -2011,7 +2032,7 @@ function synthesizeVoice(text,lang,onProgress,voiceId,onFallback){
 function narrationBlob(onProgress,voiceId,onFallback){
   if(!ensureScript())return Promise.reject(new Error("naskah belum ada"));
   var chosenVoiceId=voiceId||currentVoiceId();
-  var text=$("scriptText").value;
+  var text=scriptWithOutro($("scriptText").value);
   var key=chosenVoiceId+"|"+state.lang+"|"+$("rateRange").value+"|"+$("pitchRange").value+"|"+hash(text);
   if(state.ttsCache&&state.ttsCache.key===key&&state.ttsCache.voiceId===chosenVoiceId){
     if(state.ttsCache.source==="backup"&&state.ttsCache.edgeError&&onFallback)onFallback(state.ttsCache.edgeError,voiceCfgById(chosenVoiceId));
@@ -2113,7 +2134,7 @@ function playNarration(){
   if(!ensureScript()){toast("Pilih pertandingan dulu ya.");gotoStep(1);return}
   var cfg=currentVoiceCfg();
   if(state.voiceMode==="device"){
-    speakDevice($("scriptText").value,"Narasi suara perangkat cadangan",
+    speakDevice(scriptWithOutro($("scriptText").value),"Narasi suara perangkat cadangan",
       "Mode suara perangkat cadangan aktif, jadi ini bukan suara pilihan "+voiceLabel(cfg)+". Klik kartu "+cfg.label+" untuk kembali ke suara pilihan. ");
     return;
   }
@@ -2127,7 +2148,7 @@ function playNarration(){
   }).then(function(cache){
     return playEdgeAudio(cache.url,"Narasi",cfg,null,cache.label);
   }).catch(function(e){
-    speakDevice($("scriptText").value,"Narasi suara perangkat cadangan",
+    speakDevice(scriptWithOutro($("scriptText").value),"Narasi suara perangkat cadangan",
       "Suara online gagal dibuat ("+(e&&e.message?e.message:e)+"). Yang terdengar sekarang suara perangkat cadangan, bukan suara pilihan "+cfg.label+". Untuk video, coba lagi atau pakai suara sendiri di Pengaturan lanjutan langkah 5. ");
   });
 }
@@ -3045,6 +3066,7 @@ function videoDuration(){
   var sel=$("videoDurSel")?$("videoDurSel").value:"auto";
   if(sel!=="auto")return +sel;
   var words=$("scriptText").value.trim().split(/\s+/).filter(Boolean).length;
+  if(state.outro)words+=outroText().split(/\s+/).length;
   var wpm=state.lang==="id"?129:150;
   var est=words?Math.ceil(words/wpm*60):+$("durationSel").value;
   return Math.max(15,Math.min(180,est));
@@ -3293,6 +3315,12 @@ function setSubtitle(on){
   if(!state.vPlaying&&!state.vRendering)drawVideoFrame(1.4);
   scheduleMinis();refreshVideoMeta();
 }
+function setOutro(on){
+  state.outro=!!on;
+  pressGroup("#outroChips .chip","outro",on?"on":"off");
+  if(!state.vPlaying&&!state.vRendering)drawVideoFrame(1.4);
+  refreshVideoMeta();scriptStats();
+}
 function subtitleSegments(dur){
   var t=$("scriptText").value.replace(/===.*?===/g," ").replace(/\s+/g," ").trim();
   if(!t){
@@ -3307,12 +3335,19 @@ function subtitleSegments(dur){
     for(var i=0;i<words.length;i+=9)raw.push(words.slice(i,i+9));
   });
   var total=raw.reduce(function(a,w){return a+w.length},0)||1;
+  var outroDur=state.outro?Math.min(outroSeconds(),dur*0.35):0;
+  var mainDur=dur-outroDur;
   var at=0;
-  return raw.map(function(words){
-    var span=dur*words.length/total;
+  var segs=raw.map(function(words){
+    var span=mainDur*words.length/total;
     var seg={words:words,text:words.join(" "),start:at,end:at+span};
     at+=span;return seg;
   });
+  if(state.outro&&outroDur>0){
+    var ow=outroText().replace(/\.$/,"").split(/\s+/);
+    segs.push({words:ow,text:outroText(),start:mainDur,end:dur,outro:true});
+  }
+  return segs;
 }
 
 function drawBackground(ctx,W,H,theme,t,progress,vert){
@@ -3441,6 +3476,201 @@ function drawSubtitle(ctx,seg,local,W,H,vert,theme,stage){
   });
   ctx.restore();
 }
+
+/* Layar penutup outro: kotak pencarian generik (tanpa logo Google resmi),
+   teks "Tigoals Candil" terketik, saran pencarian, ajakan subscribe/ikuti. */
+function drawOutro(ctx,W,H,vert,theme,t,seg,segLocal,lang,progress,home,away){
+  var bgLight=drawBackground(ctx,W,H,theme,t,progress,vert);
+  var onBg=bgLight?"#10233f":"#ffffff";
+  var onBgMuted=bgLight?"#46617f":"rgba(255,255,255,.80)";
+  var id=lang==="id";
+  var segDur=Math.max(0.1,seg.end-seg.start);
+  var lt=segLocal*segDur;
+  var enter=easeOut(lt/0.45);
+  var cardW=vert?952:1320,cardH=vert?880:560;
+  var cardX=(W-cardW)/2,cardY=vert?430:104;
+  var pad=vert?64:64;
+  ctx.save();
+  ctx.globalAlpha=enter;
+  ctx.translate(0,(1-enter)*52);
+  /* label atas + konteks pertandingan (vertikal) */
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  if(vert&&home&&away){
+    var pillTxt=(home+"  vs  "+away).toUpperCase();
+    ctx.font="800 30px 'Plus Jakarta Sans',sans-serif";
+    var pillW=Math.min(W-128,ctx.measureText(pillTxt).width+72);
+    ctx.fillStyle=bgLight?"rgba(16,35,63,.10)":"rgba(255,255,255,.16)";
+    rr(ctx,W/2-pillW/2,196,pillW,68,34);ctx.fill();
+    ctx.fillStyle=onBg;
+    fitFont(ctx,pillTxt,pillW-56,"800",30,20,"'Plus Jakarta Sans',sans-serif");
+    ctx.fillText(pillTxt,W/2,231);
+  }
+  ctx.fillStyle=onBgMuted;
+  ctx.font="800 "+(vert?32:28)+"px 'Plus Jakarta Sans',sans-serif";
+  ctx.fillText(id?"TEMUKAN KAMI DI GOOGLE":"FIND US ON GOOGLE",W/2,cardY-(vert?56:44));
+  /* kartu putih ala halaman pencarian */
+  ctx.shadowColor="rgba(0,0,0,.38)";ctx.shadowBlur=54;ctx.shadowOffsetY=22;
+  ctx.fillStyle="#ffffff";
+  rr(ctx,cardX,cardY,cardW,cardH,vert?44:36);ctx.fill();
+  ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  ctx.lineWidth=5;ctx.strokeStyle=theme.accent;
+  rr(ctx,cardX+3,cardY+3,cardW-6,cardH-6,vert?44:36);ctx.stroke();
+  /* logo/teks Tigoals Candil */
+  var logoS=vert?118:84,logoX=cardX+pad,logoY=cardY+(vert?64:48);
+  var lg=ctx.createLinearGradient(logoX,logoY,logoX+logoS,logoY+logoS);
+  lg.addColorStop(0,"#1677ff");lg.addColorStop(1,"#0a2a5e");
+  ctx.fillStyle=lg;rr(ctx,logoX,logoY,logoS,logoS,logoS*0.26);ctx.fill();
+  var bcx=logoX+logoS/2,bcy=logoY+logoS/2,br=logoS*0.32;
+  ctx.strokeStyle="#ffffff";ctx.lineWidth=Math.max(4,logoS*0.045);
+  ctx.beginPath();ctx.arc(bcx,bcy,br,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle="#ffffff";ctx.beginPath();
+  for(var pi=0;pi<5;pi++){
+    var pa=-Math.PI/2+pi*Math.PI*2/5;
+    var px=bcx+Math.cos(pa)*br*0.42,py=bcy+Math.sin(pa)*br*0.42;
+    if(pi===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+  }
+  ctx.closePath();ctx.fill();
+  ctx.lineWidth=Math.max(3,logoS*0.032);
+  for(var si2=0;si2<5;si2++){
+    var sa=-Math.PI/2+si2*Math.PI*2/5;
+    ctx.beginPath();
+    ctx.moveTo(bcx+Math.cos(sa)*br*0.42,bcy+Math.sin(sa)*br*0.42);
+    ctx.lineTo(bcx+Math.cos(sa)*br,bcy+Math.sin(sa)*br);
+    ctx.stroke();
+  }
+  var nameX=logoX+logoS+30;
+  ctx.textAlign="left";
+  var nameSize=fitFont(ctx,"Tigoals Candil",cardX+cardW-pad-nameX,"800",vert?66:56,34,"Sora,'Plus Jakarta Sans',sans-serif");
+  ctx.fillStyle="#0b57c9";
+  ctx.fillText("Tigoals",nameX,bcy-(vert?26:20));
+  var tw=ctx.measureText("Tigoals").width;
+  ctx.fillStyle="#10233f";
+  ctx.fillText(" Candil",nameX+tw,bcy-(vert?26:20));
+  ctx.fillStyle="#5b6f8c";
+  fitFont(ctx,id?"Jadwal, skor langsung & preview pertandingan":"Football fixtures, live scores & match previews",
+    cardX+cardW-pad-nameX,"700",vert?31:27,19,"'Plus Jakarta Sans',sans-serif");
+  ctx.fillText(id?"Jadwal, skor langsung & preview pertandingan":"Football fixtures, live scores & match previews",
+    nameX,bcy+(vert?34:30));
+  /* kotak pencarian + teks terketik */
+  var sbX=cardX+pad,sbW=cardW-pad*2,sbH=vert?138:92;
+  var sbY=cardY+(vert?268:176);
+  ctx.shadowColor="rgba(16,55,120,.16)";ctx.shadowBlur=26;ctx.shadowOffsetY=8;
+  ctx.fillStyle="#ffffff";rr(ctx,sbX,sbY,sbW,sbH,sbH/2);ctx.fill();
+  ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  ctx.lineWidth=3;ctx.strokeStyle="#c9d9ef";
+  rr(ctx,sbX+2,sbY+2,sbW-4,sbH-4,sbH/2);ctx.stroke();
+  var magX=sbX+(vert?66:56),magY=sbY+sbH/2,magR=vert?24:19;
+  ctx.strokeStyle="#5b6f8c";ctx.lineWidth=vert?8:6;ctx.lineCap="round";
+  ctx.beginPath();ctx.arc(magX,magY,magR,0,Math.PI*2);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(magX+magR*0.72,magY+magR*0.72);
+  ctx.lineTo(magX+magR*1.55,magY+magR*1.55);ctx.stroke();
+  var query="Tigoals Candil";
+  var typed=Math.floor(clamp((lt-0.35)/1.25,0,1)*query.length);
+  if(lt>=1.6)typed=query.length;
+  var shown=query.slice(0,typed);
+  ctx.fillStyle="#10233f";ctx.textAlign="left";
+  ctx.font="800 "+(vert?54:46)+"px 'Plus Jakarta Sans',sans-serif";
+  var tx=sbX+(vert?128:108);
+  ctx.fillText(shown,tx,magY+2);
+  var caretX=tx+ctx.measureText(shown).width+8;
+  if(lt<1.6||Math.floor(t*2)%2===0){
+    ctx.fillStyle="#1677ff";
+    ctx.fillRect(caretX,magY-(vert?34:28),5,vert?68:56);
+  }
+  /* tombol cari */
+  var btnW=vert?196:188,btnH=sbH-24,btnX=sbX+sbW-btnW-12,btnY=sbY+12;
+  var pulse=lt>1.6?1+0.035*Math.sin((lt-1.6)*6):1;
+  ctx.save();
+  ctx.translate(btnX+btnW/2,btnY+btnH/2);ctx.scale(pulse,pulse);
+  ctx.translate(-(btnX+btnW/2),-(btnY+btnH/2));
+  ctx.fillStyle=theme.accent;rr(ctx,btnX,btnY,btnW,btnH,btnH/2);ctx.fill();
+  ctx.fillStyle=theme.headerText&&theme.id==="broadcast"?"#3d2c00":"#ffffff";
+  if(theme.id==="emas"||theme.id==="stadion")ctx.fillStyle="#241a00";
+  ctx.textAlign="center";
+  ctx.font="800 "+(vert?38:34)+"px 'Plus Jakarta Sans',sans-serif";
+  ctx.fillText(id?"Cari":"Search",btnX+btnW/2,btnY+btnH/2+2);
+  ctx.restore();
+  /* saran pencarian */
+  var sugA=easeOut((lt-1.65)/0.4);
+  if(sugA>0){
+    var sugg=id?["tigoals candil — jadwal & jam kick-off pertandingan",
+                 "tigoals candil livescore — skor & hasil pertandingan"]
+               :["tigoals candil — match fixtures & kick-off times",
+                 "tigoals candil livescore — scores & results"];
+    var rowH=vert?98:60,rowGap=vert?16:10;
+    var rowY=sbY+sbH+(vert?32:20);
+    ctx.save();ctx.globalAlpha=enter*sugA;ctx.translate(0,(1-sugA)*24);
+    sugg.forEach(function(txt,i){
+      var y=rowY+i*(rowH+rowGap);
+      ctx.fillStyle=i===0?"#e8f1ff":"#f4f9ff";
+      rr(ctx,sbX,y,sbW,rowH,vert?24:18);ctx.fill();
+      if(i===0){ctx.lineWidth=3;ctx.strokeStyle=theme.accent;rr(ctx,sbX+2,y+2,sbW-4,rowH-4,vert?24:18);ctx.stroke()}
+      ctx.strokeStyle="#8aa3c2";ctx.lineWidth=5;
+      var mx=sbX+52,my=y+rowH/2;
+      ctx.beginPath();ctx.arc(mx,my,15,0,Math.PI*2);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(mx+11,my+11);ctx.lineTo(mx+24,my+24);ctx.stroke();
+      ctx.fillStyle="#33475f";ctx.textAlign="left";
+      fitFont(ctx,txt,sbW-140,"700",vert?37:32,21,"'Plus Jakarta Sans',sans-serif");
+      ctx.fillText(txt,sbX+96,my+2);
+    });
+    ctx.restore();
+  }
+  /* ajakan subscribe / ikuti */
+  var subB=clamp((lt-2.15)/0.45,0,1);
+  var subScale=0.85+0.15*easeOut(subB)+Math.sin(subB*Math.PI)*0.04;
+  var subY=cardY+cardH-(vert?168:118),subH=vert?104:72;
+  ctx.save();
+  ctx.globalAlpha=enter*(0.25+0.75*subB);
+  ctx.translate(W/2,subY+subH/2);ctx.scale(subScale,subScale);
+  ctx.translate(-W/2,-(subY+subH/2));
+  var bellCx=sbX+subH/2,bellCy=subY+subH/2;
+  ctx.fillStyle="#ffe3e3";
+  ctx.beginPath();ctx.arc(bellCx,bellCy,subH/2,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle="#c81e1e";ctx.fillStyle="#c81e1e";ctx.lineWidth=6;ctx.lineCap="round";
+  var br2=subH*0.24;
+  ctx.beginPath();ctx.arc(bellCx,bellCy-br2*0.35,br2,Math.PI,0);ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(bellCx-br2,bellCy-br2*0.35);ctx.lineTo(bellCx-br2*1.25,bellCy+br2*0.95);
+  ctx.lineTo(bellCx+br2*1.25,bellCy+br2*0.95);ctx.lineTo(bellCx+br2,bellCy-br2*0.35);
+  ctx.stroke();
+  ctx.beginPath();ctx.arc(bellCx,bellCy+br2*1.45,br2*0.32,0,Math.PI*2);ctx.fill();
+  var subBtnW=vert?300:280;
+  ctx.fillStyle="#10233f";ctx.textAlign="left";
+  var subTxt=id?"Ikuti untuk video pertandingan berikutnya":"Subscribe for the next match video";
+  var subMaxW=sbW-subH-subBtnW-56;
+  ctx.font="800 "+(vert?38:33)+"px 'Plus Jakarta Sans',sans-serif";
+  var subLines=wrapLines(ctx,subTxt,subMaxW);
+  if(subLines.length>1){
+    ctx.font="800 "+(vert?36:31)+"px 'Plus Jakarta Sans',sans-serif";
+    subLines=wrapLines(ctx,subTxt,subMaxW).slice(0,2);
+    subLines.forEach(function(ln,i){
+      ctx.fillText(ln,sbX+subH+26,bellCy+(i-(subLines.length-1)/2)*(vert?44:38)+2);
+    });
+  }else{
+    ctx.fillText(subTxt,sbX+subH+26,bellCy+2);
+  }
+  ctx.fillStyle="#e5484d";
+  rr(ctx,sbX+sbW-subBtnW,subY,subBtnW,subH,subH/2);ctx.fill();
+  ctx.fillStyle="#ffffff";ctx.textAlign="center";
+  ctx.font="800 "+(vert?38:33)+"px 'Plus Jakarta Sans',sans-serif";
+  ctx.fillText(id?"IKUTI":"SUBSCRIBE",sbX+sbW-subBtnW/2,bellCy+2);
+  ctx.restore();
+  /* footer kecil di bawah kartu */
+  ctx.fillStyle=onBgMuted;ctx.textAlign="center";
+  ctx.font="700 "+(vert?31:27)+"px 'Plus Jakarta Sans',sans-serif";
+  ctx.fillText(id?"Tigoals Candil — update bola setiap hari pertandingan"
+                 :"Tigoals Candil — football updates every matchday",
+    W/2,cardY+cardH+(vert?64:52));
+  ctx.restore();
+  /* subtitle outro selalu tampil */
+  drawSubtitle(ctx,seg,segLocal,W,H,vert,theme,2);
+  /* progress */
+  var pagePad=vert?64:96;
+  ctx.fillStyle=bgLight?"rgba(16,35,63,.18)":"rgba(255,255,255,.24)";
+  rr(ctx,pagePad,H-(vert?48:40),W-pagePad*2,12,6);ctx.fill();
+  ctx.fillStyle=theme.gold;
+  if(progress>0){rr(ctx,pagePad,H-(vert?48:40),Math.max(12,(W-pagePad*2)*progress),12,6);ctx.fill()}
+}
 function drawVideoFrame(t,targetCanvas){
   var canvas=targetCanvas||$("videoCanvas");if(!canvas)return;
   var vert=state.vformat==="vertical";
@@ -3470,6 +3700,11 @@ function drawVideoFrame(t,targetCanvas){
     klasemen:lang==="en"?"LEAGUE TABLE":"KLASEMEN",
     fakta:lang==="en"?"MATCH FACTS":"FAKTA PERTANDINGAN"}[state.type];
 
+  if(seg.outro){
+    drawOutro(ctx,W,H,vert,theme,t,seg,segLocal,lang,progress,home,away);
+    ctx.restore();
+    return;
+  }
   var bgLight=drawBackground(ctx,W,H,theme,t,progress,vert);
   var onBg=bgLight?"#10233f":"#ffffff";
   var onBgMuted=bgLight?"#46617f":"rgba(255,255,255,.78)";
@@ -3720,6 +3955,7 @@ function refreshVideoMeta(){
       '<span class="meta">Background: '+esc(bgCfg().name)+'</span>'+
       '<span class="meta">Musik: '+esc(musicCfg().name)+'</span>'+
       '<span class="meta '+(state.subtitle?"ok":"")+'">Subtitle '+(state.subtitle?"nyala ("+segs.length+" potongan)":"mati")+'</span>'+
+      '<span class="meta '+(state.outro?"ok":"")+'">Outro '+(state.outro?"Tigoals Candil nyala":"mati")+'</span>'+
       '<span class="meta '+(canRecord?"ok":"")+'">'+(canRecord?(mime.indexOf("mp4")>-1?"Output MP4":"Output WebM"):"Render tidak didukung")+'</span>'+
       '<span class="meta ok">Suara masuk ke file video</span>';
   }
@@ -3741,16 +3977,18 @@ function stopPreview(silent){
   stopPreviewMusic();pauseBgVideo();
   if(!silent)$("videoStatus").textContent="Preview dihentikan.";
 }
-function playPreview(withNarration){
+function playPreview(withNarration,startAt){
   if(state.vRendering)return;
   if(!ensureVideoReady())return;
   stopPreview(true);stopNarration();
-  var dur=videoDuration(),elapsed=0,lastTs=null;
+  var dur=videoDuration(),elapsed=startAt||0,lastTs=null;
   state.vPlaying=true;
   playBgVideo();startPreviewMusic(dur);
-  $("videoStatus").textContent=withNarration
+  $("videoStatus").textContent=startAt
+    ?"Memutar preview outro ±"+Math.round(outroSeconds())+" detik: \u201C"+outroText()+"\u201D"
+    :(withNarration
     ?"Membuat suara "+voiceLabel(currentVoiceCfg())+" untuk preview. Suara yang sama ini masuk ke file video."
-    :"Memutar preview animasi "+dur+" detik…";
+    :"Memutar preview animasi "+dur+" detik…");
   function frame(now){
     if(!state.vPlaying)return;
     if(lastTs!==null)elapsed+=Math.min(now-lastTs,50)/1000;
@@ -3763,6 +4001,12 @@ function playPreview(withNarration){
   }
   state.vRaf=requestAnimationFrame(frame);
   if(withNarration)playNarration();
+}
+function playPreviewOutro(){
+  if(!state.outro){toast("Outro sedang mati. Nyalakan dulu pilihan Outro di bawah subtitle.");return}
+  if(!ensureVideoReady())return;
+  var dur=videoDuration();
+  playPreview(false,Math.max(0,dur-outroSeconds()-0.05));
 }
 /* ---------- buat video bersuara: suara + canvas -> satu file ---------- */
 function getAudioCtx(){
@@ -3844,6 +4088,7 @@ function makeVoicedVideo(opts){
       if(opts.queue&&state.queueStop)throw new Error("dihentikan sebelum render");
       btn.textContent="Merender video bersuara…";queueStage("merender video bersuara…");
       return new Promise(function(resolve,reject){
+        opts.uploadedVoice=!!useUploaded;
         renderWithAudio(buffer,chosenLabel,null,function(err,info){
           if(err)reject(err);else resolve(info);
         },opts);
@@ -3959,7 +4204,8 @@ function renderWithAudio(buffer,voiceLabel,retryMime,onDone,opts){
     toast("Render video belum didukung browser ini.");
     resetMakeButton();if(onDone)onDone(new Error("render video tidak didukung browser ini"));return;
   }
-  var dur=buffer?buffer.duration+0.8:videoDuration();
+  var outroHold=(state.outro&&buffer&&opts.uploadedVoice)?Math.max(0,outroSeconds()-0.8):0;
+  var dur=buffer?buffer.duration+0.8+outroHold:videoDuration();
   state.renderDur=dur;
   var ext=mime.indexOf("mp4")>-1?"mp4":"webm";
   var d=matchData();
@@ -4034,7 +4280,7 @@ function renderWithAudio(buffer,voiceLabel,retryMime,onDone,opts){
       title:(d.home||"")+" vs "+(d.away||""),league:cleanLeague(d.league,state.lang),
       format:state.vformat,duration:dur,voice:voiceLabel,createdAt:Date.now(),lang:state.lang,
       pkg:pkg,
-      styleName:styleCfg().name,bgName:bgCfg().name,musicName:musicCfg().name,subtitle:state.subtitle})
+      styleName:styleCfg().name,bgName:bgCfg().name,musicName:musicCfg().name,subtitle:state.subtitle,outro:state.outro})
     .then(function(){if(onDone)onDone(null,{fileName:fileName})})
     .catch(function(e){if(onDone)onDone(e)});
   };
@@ -4052,7 +4298,7 @@ function renderWithAudio(buffer,voiceLabel,retryMime,onDone,opts){
     $("renderBar").style.width=pct+"%";
     $("videoStatus").textContent=(buffer?"Merender video bersuara":"Merender video tanpa suara")+": "+
       Math.floor(pct)+"% ("+Math.min(Math.ceil(t),Math.ceil(dur))+" dari "+Math.ceil(dur)+" detik, sisa ~"+
-      Math.max(0,Math.ceil(dur-t))+" detik). Gaya "+styleCfg().name+(state.subtitle?", subtitle nyala":"")+". Jangan pindah tab.";
+      Math.max(0,Math.ceil(dur-t))+" detik). Gaya "+styleCfg().name+(state.subtitle?", subtitle nyala":"")+(state.outro&&t>=dur-outroSeconds()?", outro Tigoals Candil":"")+". Jangan pindah tab.";
     if(state.queueRunning&&state.queueCtx){
       queueStage("merender "+Math.floor(pct)+"% (sisa ~"+Math.max(0,Math.ceil(dur-t))+" detik)…");
       $("queueBar").style.width=Math.round(((state.queueCtx.idx-1)+0.3+0.7*clamp(t/dur,0,1))/state.queueCtx.total*100)+"%";
@@ -4402,7 +4648,7 @@ function renderGalleryList(keepStatus){
       '<div class="ginfo"><b>'+esc(it.title)+"</b><span>"+esc(it.league||"")+"<br>"+
       (it.format==="vertical"?"Vertikal 1080\u00d71920":"Horizontal 1920\u00d71080")+" \u2022 "+ext+" \u2022 "+fmtDur(it.duration)+" \u2022 "+fmtSize(it.blob.size)+"<br>"+
       "Suara: "+esc(it.voice||"-")+
-      (it.styleName?"<br>Gaya: "+esc(it.styleName)+" \u2022 Subtitle "+(it.subtitle?"nyala":"mati")+" \u2022 Musik: "+esc(it.musicName||"Tanpa musik"):"")+
+      (it.styleName?"<br>Gaya: "+esc(it.styleName)+" \u2022 Subtitle "+(it.subtitle?"nyala":"mati")+" \u2022 Musik: "+esc(it.musicName||"Tanpa musik")+(it.outro===true?" \u2022 Outro Tigoals Candil":it.outro===false?" \u2022 Tanpa outro":""):"")+
       "<br>Dibuat "+tgl+(it.lang?" \u2022 "+(it.lang==="en"?"English":"Indonesia"):"")+"</span>"+
       '<div class="btn-row">'+
       '<button class="btn" type="button" data-gplay="'+it.id+'">Putar</button>'+
@@ -4479,7 +4725,7 @@ function snapshot(){
     extra:$("extraData").value,type:state.type,lang:state.lang,style:state.style,mode:state.mode,
     parts:$("partsCount").value,duration:$("durationSel").value,brand:$("brandSel").value,
     edgeVoice:state.edgeVoice,voiceProvider:state.voiceProvider,backupGender:state.backupGender,voiceMode:state.voiceMode,scriptKey:state.scriptKey,
-    vstyle:state.vstyle,bg:state.bg,music:state.music,subtitle:state.subtitle,vformat:state.vformat,
+    vstyle:state.vstyle,bg:state.bg,music:state.music,subtitle:state.subtitle,outro:state.outro,vformat:state.vformat,
     deviceVoice:(function(){var v=selectedDeviceVoice();return v?{key:deviceVoiceKey(v),name:v.name,lang:v.lang}:null})(),
     rate:$("rateRange").value,pitch:$("pitchRange").value,
     logos:{home:state.uploadedLogos.home?state.uploadedLogos.home.dataUrl:"",
@@ -4514,6 +4760,7 @@ function applySnapshot(s){
   setBg(s.bg==="upload"&&!state.bgMedia?"auto":(s.bg||"auto"));
   setMusic(s.music==="upload"&&!state.uploadedMusic?"none":(s.music||"none"));
   setSubtitle(s.subtitle!==false);
+  setOutro(s.outro!==false);
   renderEdgeVoices();if(state.deviceVoices.length)renderDeviceVoices();
   state.selected=null;state.vImageKey="";state.vLogoPromise=null;
   renderMatches();updateSelected();updateUploadTime();scriptStats();titleCount();xCount();totalDur();
@@ -4760,6 +5007,7 @@ document.addEventListener("DOMContentLoaded",function(){
   $("videoVoiceSel").addEventListener("change",function(){setVoiceChoice(this.value);toast("Suara video: "+currentVoiceCfg().label)});
   $("btnPreviewVideo").addEventListener("click",function(){playPreview(false)});
   $("btnPreviewNarasi").addEventListener("click",function(){playPreview(true)});
+  $("btnPreviewOutro").addEventListener("click",playPreviewOutro);
   $("btnStopPreview").addEventListener("click",function(){
     stopPreview(false);stopNarration();
   });
@@ -4768,7 +5016,7 @@ document.addEventListener("DOMContentLoaded",function(){
   $("btnRenderSilent").addEventListener("click",renderSilent);
   $("btnRenderSilent2").addEventListener("click",renderSilent);
   $("btnPreviewDevice").addEventListener("click",function(){
-    if(ensureScript())speakDevice($("scriptText").value,"Pratinjau suara perangkat cadangan",
+    if(ensureScript())speakDevice(scriptWithOutro($("scriptText").value),"Pratinjau suara perangkat cadangan",
       "Ini suara perangkat cadangan, bukan suara pilihan "+voiceLabel(currentVoiceCfg())+". ");
     gotoStep(3);
   });
@@ -4781,6 +5029,12 @@ document.addEventListener("DOMContentLoaded",function(){
   $("bgFile").addEventListener("change",function(){handleBgFile(this.files[0])});
   $("btnClearBg").addEventListener("click",clearBg);
   $("btnTestMusic").addEventListener("click",toggleMusicPreview);
+  Array.prototype.forEach.call(document.querySelectorAll("#outroChips .chip"),function(el){
+    el.addEventListener("click",function(){
+      setOutro(el.dataset.outro==="on");
+      toast(state.outro?"Outro Tigoals Candil nyala di akhir setiap video.":"Outro dimatikan.");
+    });
+  });
   Array.prototype.forEach.call(document.querySelectorAll("#subtitleChips .chip"),function(el){
     el.addEventListener("click",function(){
       setSubtitle(el.dataset.subtitle==="on");
