@@ -128,6 +128,8 @@ textarea.script{min-height:320px;font-size:15.5px;line-height:1.75}
 .range-row{display:flex;align-items:center;gap:12px}
 .range-row input[type=range]{flex:1;accent-color:var(--blue);min-height:40px}
 .voice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tech-detail{font-size:11.5px;color:var(--muted);line-height:1.55;margin:6px 0 0;word-break:break-word}
+.version-badge{display:inline-block;background:var(--blue-soft);color:var(--blue-dark);border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800;vertical-align:1px}
 .note{background:#fff8e1;border:1px solid #ffe1a1;border-radius:14px;padding:13px 15px;font-size:13px;line-height:1.6;color:#6b5200}
 .note.blue{background:var(--blue-soft);border-color:#c3dbff;color:var(--navy)}
 
@@ -268,7 +270,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola</b><span>Score808 • Tigoals • Candil Sports</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-2</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
     </div>
     <button class="tool-btn" id="btnHistory" type="button" aria-label="Riwayat proyek">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5M12 7v5l3 2"/></svg><span class="lbl">Riwayat</span>
@@ -292,7 +294,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
   <section class="hero">
     <h1>Bikin video bola sepuasnya — <span class="hl">Tanpa API Key</span></h1>
     <p>Pilih pertandingan, naskahnya dituliskan dengan hook di awal dan prediksi ditahan sampai akhir, dengarkan narasinya, render videonya, lalu ambil paket upload siap copy. Semua dari satu halaman ini.</p>
-    <div class="hero-tags"><span>Ide → Naskah → Narasi → Paket Upload → Video</span><span>Video bersuara + subtitle sekali klik</span><span>8 gaya scoreboard, background &amp; musik pilihan</span><span>Bahasa Indonesia &amp; English</span><span>Jadwal upload otomatis</span></div>
+    <div class="hero-tags"><span>Ide → Naskah → Narasi → Paket Upload → Video</span><span>Video bersuara + subtitle sekali klik</span><span>8 gaya scoreboard, background &amp; musik pilihan</span><span>Bahasa Indonesia &amp; English</span><span>Jadwal upload otomatis</span><span>Versi v28-2 — suara cadangan otomatis bila suara utama gagal</span></div>
   </section>
 
   <nav class="stepper" aria-label="Langkah pembuatan konten">
@@ -418,7 +420,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
   <section class="panel" id="panel3">
     <div class="card">
       <h2>Dengarkan narasi</h2>
-      <p class="sub">Suara neural human dibuat otomatis, tanpa API key dan tanpa upload apa pun. Suara yang sama ini yang masuk ke dalam file video di langkah 5. Langkah ini pilihan saja — video bisa langsung dibuat dari langkah 5.</p>
+      <p class="sub">Suara neural human dibuat otomatis, tanpa API key dan tanpa upload apa pun. Suara yang sama ini yang masuk ke dalam file video di langkah 5. Bila suara utama gagal dibuat di jaringan Anda, website otomatis memakai suara cadangan online dengan gender yang sama (pria tetap pria, wanita tetap wanita) — video tetap jadi bersuara, tidak berhenti bisu. Langkah ini pilihan saja — video bisa langsung dibuat dari langkah 5.</p>
       <h3>Pilihan suara</h3>
       <div class="voice-grid" id="edgeVoiceGrid"></div>
       <p class="status-line" id="voiceNow">Suara terpilih: Ardi — Pria Indonesia (id-ID-ArdiNeural).</p>
@@ -532,7 +534,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
       <div class="v-opt1">
         <div class="card">
           <h2>Buat video bersuara</h2>
-          <p class="sub">Satu tombol saja di bawah: naskah dibuat otomatis, suara human dibuatkan, lalu digabung masuk ke dalam satu file video lengkap dengan subtitle yang mengikuti suara. Gaya scoreboard, background, dan musik di sini semuanya pilihan — tanpa mengubah apa pun pun video tetap jadi.</p>
+          <p class="sub">Satu tombol saja di bawah: naskah dibuat otomatis, suara human dibuatkan (bila suara utama gagal, otomatis diganti suara cadangan online segender), lalu digabung masuk ke dalam satu file video lengkap dengan subtitle yang mengikuti suara. Gaya scoreboard, background, dan musik di sini semuanya pilihan — tanpa mengubah apa pun pun video tetap jadi.</p>
           <h3>Format video</h3>
           <div class="type-grid" id="videoFormatGrid">
             <button class="type-card" type="button" data-vformat="vertical" aria-pressed="true"><b>Vertikal 1080 × 1920</b><span>Shorts, Reels, TikTok.</span></button>
@@ -609,8 +611,9 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
           </div>
           <div class="render-progress" aria-hidden="true"><i id="renderBar"></i></div>
           <p class="status-line" id="videoStatus">Siap. Pilih pertandingan, lalu tekan Buat Video Bersuara.</p>
+          <p class="tech-detail" id="voiceTechDetail" hidden></p>
           <div class="note" id="voiceFallbackRow" hidden>
-            <b>Suara online gagal dibuat.</b> <span id="voiceFallbackDetail"></span> Video belum dibuat agar tidak bisu diam-diam. Coba lagi, atau dengarkan pratinjau memakai suara perangkat cadangan (bukan suara pilihan, jadi bisa terdengar sama untuk semua pilihan), atau render tanpa suara bila memang mau.
+            <b>Suara utama dan suara cadangan online sama-sama gagal dibuat.</b> <span id="voiceFallbackDetail"></span> Video belum dibuat agar tidak bisu diam-diam. Coba lagi, atau dengarkan pratinjau memakai suara perangkat cadangan (bukan suara pilihan, jadi bisa terdengar sama untuk semua pilihan), atau render tanpa suara bila memang mau.
             <div class="btn-row">
               <button class="btn" id="btnRetryVoice" type="button">Coba buat suara lagi</button>
               <button class="btn" id="btnPreviewDevice" type="button">Pratinjau suara perangkat</button>
@@ -677,7 +680,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
     </div>
   </section>
 
-  <footer>Karyawan Konten Bola — konten preview, jadwal, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+  <footer>Karyawan Konten Bola <span class="version-badge">v28-2</span> — konten preview, jadwal, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
 </main>
 
 <!-- modal riwayat -->
@@ -1103,14 +1106,23 @@ function writeScript(){
 }
 
 /* ---------- suara: Edge TTS neural + cadangan perangkat ---------- */
+var APP_VERSION="v28-2";
 var EDGE_VOICES=[
-  {id:"id-ID-ArdiNeural",label:"Ardi — Pria Indonesia",lang:"id-ID",desc:"Suara neural Indonesia, tegas dan natural."},
-  {id:"id-ID-GadisNeural",label:"Gadis — Wanita Indonesia",lang:"id-ID",desc:"Suara neural Indonesia, jernih dan ramah."},
-  {id:"en-US-GuyNeural",label:"Guy — Male English US",lang:"en-US",desc:"Natural US English male voice."},
-  {id:"en-US-JennyNeural",label:"Jenny — Female English US",lang:"en-US",desc:"Natural US English female voice."},
-  {id:"en-GB-RyanNeural",label:"Ryan — Male English UK",lang:"en-GB",desc:"Natural British English male voice."},
-  {id:"en-GB-SoniaNeural",label:"Sonia — Female English UK",lang:"en-GB",desc:"Natural British English female voice."}
+  {id:"id-ID-ArdiNeural",label:"Ardi — Pria Indonesia",lang:"id-ID",gender:"pria",backupVoice:"en_us_006",desc:"Suara neural Indonesia, tegas dan natural."},
+  {id:"id-ID-GadisNeural",label:"Gadis — Wanita Indonesia",lang:"id-ID",gender:"wanita",backupVoice:"en_us_001",desc:"Suara neural Indonesia, jernih dan ramah."},
+  {id:"en-US-GuyNeural",label:"Guy — Male English US",lang:"en-US",gender:"pria",backupVoice:"en_us_006",desc:"Natural US English male voice."},
+  {id:"en-US-JennyNeural",label:"Jenny — Female English US",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",desc:"Natural US English female voice."},
+  {id:"en-GB-RyanNeural",label:"Ryan — Male English UK",lang:"en-GB",gender:"pria",backupVoice:"en_us_006",desc:"Natural British English male voice."},
+  {id:"en-GB-SoniaNeural",label:"Sonia — Female English UK",lang:"en-GB",gender:"wanita",backupVoice:"en_us_001",desc:"Natural British English female voice."}
 ];
+function backupVoiceLabel(cfg){
+  if(!cfg)return "suara cadangan online";
+  return "suara cadangan online "+cfg.gender+" (pengganti "+cfg.label+")";
+}
+function backupVoiceNote(cfg){
+  return "Aksennya mungkin tidak se-Indonesia "+(cfg?cfg.label.split(" — ")[0]:"suara utama")+
+    ", dan slider kecepatan/nada tidak berlaku di suara cadangan.";
+}
 function edgeVoiceCfg(id){return EDGE_VOICES.filter(function(v){return v.id===(id||state.edgeVoice)})[0]||null}
 function voiceLabel(cfg){return cfg?cfg.label+" ("+cfg.id+")":"suara tidak dikenal"}
 function renderEdgeVoices(){
@@ -1132,11 +1144,11 @@ function updateVoiceStatusLine(){
   var el=$("voiceNow");
   if(el)el.textContent=state.voiceMode==="device"
     ?"Pratinjau memakai suara perangkat cadangan (bukan suara pilihan). Video tetap memakai suara pilihan "+voiceLabel(cfg)+" yang masuk ke file."
-    :"Suara terpilih: "+voiceLabel(cfg)+". Suara ini yang masuk ke file video.";
+    :"Suara terpilih: "+voiceLabel(cfg)+". Suara ini yang masuk ke file video. Bila suara utama gagal, otomatis diganti "+backupVoiceLabel(cfg)+".";
   var vs=$("videoVoiceStatus");
   if(vs)vs.textContent=state.uploadedVoice
     ?"Suara: terpasang dari file Anda ("+state.uploadedVoice.name+") dan masuk ke file video."
-    :"Suara: "+voiceLabel(cfg)+" dibuat otomatis dan masuk ke file video. Durasi video mengikuti suara.";
+    :"Suara: "+voiceLabel(cfg)+" dibuat otomatis dan masuk ke file video. Bila gagal, otomatis memakai "+backupVoiceLabel(cfg)+". Durasi video mengikuti suara.";
 }
 function setEdgeVoice(id){
   var cfg=edgeVoiceCfg(id);
@@ -1426,8 +1438,8 @@ function edgeSynthesizeChunk(ssmlInner,voiceId,attempt){
     var target=edgeAttemptUrl(attempt||0);
     var ws,parts=[],bytes=0,done=false,stage="handshake",lastPath="",closeInfo="";
     var timer=setTimeout(function(){
-      finish(new Error("timeout 45 detik di tahap "+stage+" ("+target.label+", audio diterima "+bytes+" byte"+(lastPath?", frame terakhir "+lastPath:"")+")"));
-    },45000);
+      finish(new Error("timeout 25 detik di tahap "+stage+" ("+target.label+", audio diterima "+bytes+" byte"+(lastPath?", frame terakhir "+lastPath:"")+")"));
+    },25000);
     function finish(err,val){
       if(done)return;done=true;clearTimeout(timer);
       try{if(ws)ws.close()}catch(e){}
@@ -1530,16 +1542,158 @@ function edgeSynthesize(text,lang,onProgress,voiceId){
   }
   return next();
 }
-function narrationBlob(onProgress,voiceId){
+/* ---------- suara cadangan online (otomatis bila suara utama gagal) ----------
+   POST https://ottsy.weilbyte.dev/api/generation {"text","voice"} ->
+   {"success":true,"data":"<base64 MP3>"}, CORS *, teruji 2026-12-28:
+   en_us_006 (pria) & en_us_001 (wanita) sukses untuk teks Indonesia.
+   Teks dipecah per kalimat / maks ±200 karakter, MP3 digabung berurutan. */
+function backupChunks(text,lang){
+  var sentences=speechSentences(text,lang).map(function(sn){return sn.text});
+  var pieces=[];
+  sentences.forEach(function(sn){
+    var rest=sn;
+    while(rest.length>200){
+      var cut=rest.lastIndexOf(", ",200);
+      if(cut<80)cut=rest.lastIndexOf(" ",200);
+      if(cut<80)cut=200;
+      pieces.push(rest.slice(0,cut).trim());
+      rest=rest.slice(cut).trim();
+    }
+    if(rest)pieces.push(rest);
+  });
+  var chunks=[],cur="";
+  pieces.forEach(function(piece){
+    if(cur&&cur.length+piece.length+1>200){chunks.push(cur);cur=""}
+    cur=cur?cur+" "+piece:piece;
+  });
+  if(cur)chunks.push(cur);
+  return chunks;
+}
+function base64ToBlob(b64){
+  var clean=String(b64||"").replace(/\s+/g,"");
+  if(clean.length<200)throw new Error("data audio cadangan kosong/terlalu pendek ("+clean.length+" karakter)");
+  var bin=atob(clean),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new Blob([bytes],{type:"audio/mpeg"});
+}
+function backupChunkOnce(chunk,backupVoice){
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort()},40000):null;
+  return fetch("https://ottsy.weilbyte.dev/api/generation",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({text:chunk,voice:backupVoice}),
+    signal:ctrl?ctrl.signal:undefined
+  }).then(function(r){
+    if(timer)clearTimeout(timer);
+    return r.text().then(function(body){
+      var j=null;try{j=JSON.parse(body)}catch(e){}
+      if(!r.ok)throw new Error("HTTP "+r.status+(body?": "+body.slice(0,140):""));
+      if(!j||j.success!==true||!j.data)throw new Error("respons cadangan tidak berisi audio: "+body.slice(0,140));
+      return base64ToBlob(j.data);
+    });
+  }).catch(function(e){
+    if(timer)clearTimeout(timer);
+    if(e&&e.name==="AbortError")throw new Error("timeout 40 detik ke layanan suara cadangan");
+    throw e;
+  });
+}
+function backupSynthesize(text,lang,onProgress,voiceId){
+  var cfg=edgeVoiceCfg(voiceId);
+  if(!cfg)return Promise.reject(new Error("voice tidak dikenal: "+voiceId));
+  var chunks=backupChunks(text,lang);
+  if(!chunks.length)return Promise.reject(new Error("naskah kosong"));
+  var blobs=new Array(chunks.length),done=0,nextIdx=0;
+  function worker(){
+    if(nextIdx>=chunks.length)return Promise.resolve();
+    var idx=nextIdx++;
+    function attempt(n){
+      return backupChunkOnce(chunks[idx],cfg.backupVoice).catch(function(e){
+        if(n>=1)throw new Error("potongan cadangan "+(idx+1)+"/"+chunks.length+" gagal: "+(e&&e.message?e.message:e));
+        if(onProgress)onProgress(done+1,chunks.length,1,"backup");
+        return new Promise(function(res){setTimeout(res,900)}).then(function(){return attempt(n+1)});
+      });
+    }
+    return attempt(0).then(function(blob){
+      blobs[idx]=blob;done++;
+      if(onProgress)onProgress(done,chunks.length,0,"backup");
+      return worker();
+    });
+  }
+  var workers=[];
+  for(var w=0;w<Math.min(3,chunks.length);w++)workers.push(worker());
+  return Promise.all(workers).then(function(){
+    return {blob:new Blob(blobs,{type:"audio/mpeg"}),parts:blobs};
+  });
+}
+/* Rantai suara: Edge TTS dulu; gagal -> OTOMATIS suara cadangan online
+   segender, tanpa pengguna menekan apa pun. Hasil jujur dilabeli. */
+function synthesizeVoice(text,lang,onProgress,voiceId,onFallback){
+  var cfg=edgeVoiceCfg(voiceId);
+  if(!cfg)return Promise.reject(new Error("voice tidak dikenal: "+voiceId));
+  return edgeSynthesize(text,lang,function(i,n,retry){
+    if(onProgress)onProgress(i,n,retry,"edge");
+  },voiceId).then(function(blob){
+    return {blob:blob,parts:[blob],source:"edge",label:voiceLabel(cfg),edgeError:""};
+  }).catch(function(edgeErr){
+    var detail=(edgeErr&&edgeErr.message?edgeErr.message:String(edgeErr));
+    if(onFallback)onFallback(detail,cfg);
+    return backupSynthesize(text,lang,onProgress,voiceId).then(function(res){
+      return {blob:res.blob,parts:res.parts,source:"backup",
+        label:backupVoiceLabel(cfg),edgeError:detail};
+    }).catch(function(backupErr){
+      throw new Error("Suara utama gagal: "+detail+
+        " | Suara cadangan online ("+cfg.gender+") juga gagal: "+
+        (backupErr&&backupErr.message?backupErr.message:String(backupErr)));
+    });
+  });
+}
+function narrationBlob(onProgress,voiceId,onFallback){
   if(!ensureScript())return Promise.reject(new Error("naskah belum ada"));
   var chosenVoiceId=voiceId||state.edgeVoice;
   var text=$("scriptText").value;
   var key=chosenVoiceId+"|"+state.lang+"|"+$("rateRange").value+"|"+$("pitchRange").value+"|"+hash(text);
-  if(state.ttsCache&&state.ttsCache.key===key&&state.ttsCache.voiceId===chosenVoiceId)return Promise.resolve(state.ttsCache);
-  return edgeSynthesize(text,state.lang,onProgress,chosenVoiceId).then(function(blob){
+  if(state.ttsCache&&state.ttsCache.key===key&&state.ttsCache.voiceId===chosenVoiceId){
+    if(state.ttsCache.source==="backup"&&onFallback)onFallback(state.ttsCache.edgeError,edgeVoiceCfg(chosenVoiceId));
+    return Promise.resolve(state.ttsCache);
+  }
+  return synthesizeVoice(text,state.lang,onProgress,chosenVoiceId,onFallback).then(function(res){
     if(state.ttsCache&&state.ttsCache.url)URL.revokeObjectURL(state.ttsCache.url);
-    state.ttsCache={key:key,voiceId:chosenVoiceId,blob:blob,url:URL.createObjectURL(blob)};
+    state.ttsCache={key:key,voiceId:chosenVoiceId,blob:res.blob,parts:res.parts,
+      source:res.source,label:res.label,edgeError:res.edgeError,url:URL.createObjectURL(res.blob)};
     return state.ttsCache;
+  });
+}
+/* MP3 cadangan per potongan didekode satu-satu lalu disambung, agar durasi
+   video mengikuti seluruh suara (bukan hanya potongan pertama). */
+function decodeVoiceParts(cache){
+  var parts=(cache&&cache.parts&&cache.parts.length)?cache.parts:[cache.blob];
+  if(parts.length===1)return parts[0].arrayBuffer().then(decodeAudio);
+  var buffers=[];
+  function next(i){
+    if(i>=parts.length)return Promise.resolve(buffers);
+    return parts[i].arrayBuffer().then(decodeAudio).then(function(b){
+      buffers.push(b);return next(i+1);
+    });
+  }
+  return next(0).then(function(bufs){
+    var total=0;bufs.forEach(function(b){total+=b.duration});
+    var OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+    if(!OC){
+      var ctx=getAudioCtx(),rate=ctx.sampleRate;
+      var out=ctx.createBuffer(1,Math.ceil(total*rate),rate),ch=out.getChannelData(0),off=0;
+      bufs.forEach(function(b){
+        var d=b.getChannelData(0),step=b.sampleRate/rate;
+        for(var i=0;i<Math.floor(d.length/step)&&off<ch.length;i++)ch[off++]=d[Math.floor(i*step)];
+      });
+      return out;
+    }
+    var off2=new OC(1,Math.ceil(total*44100),44100),at=0;
+    bufs.forEach(function(b){
+      var src=off2.createBufferSource();src.buffer=b;src.connect(off2.destination);
+      src.start(at);at+=b.duration;
+    });
+    return off2.startRendering();
   });
 }
 
@@ -1551,14 +1705,14 @@ function stopNarration(){
   try{narrationAudio.pause();narrationAudio.removeAttribute("src");narrationAudio.load()}catch(e){}
   if("speechSynthesis" in window)speechSynthesis.cancel();
 }
-function playEdgeAudio(url,label,cfg,onDone){
+function playEdgeAudio(url,label,cfg,onDone,displayLabel){
   stopNarration();
   var token=state.speechToken;
   narrationAudio.src=url;
-  narrationAudio.onended=function(){if(token===state.speechToken){$("voiceStatus").textContent=label+" selesai diputar dengan suara "+voiceLabel(cfg)+".";if(onDone)onDone()}};
+  narrationAudio.onended=function(){if(token===state.speechToken){$("voiceStatus").textContent=label+" selesai diputar dengan suara "+(displayLabel||voiceLabel(cfg))+".";if(onDone)onDone()}};
   narrationAudio.onerror=function(){if(token===state.speechToken)$("voiceStatus").textContent=label+" gagal diputar di browser ini."};
   return narrationAudio.play().then(function(){
-    $("voiceStatus").textContent="Memutar "+label+" dengan suara "+voiceLabel(cfg)+"…";
+    $("voiceStatus").textContent="Memutar "+label+" dengan suara "+(displayLabel||voiceLabel(cfg))+"…";
   });
 }
 function sampleText(lang,cfg){
@@ -1581,14 +1735,18 @@ function testVoice(){
     return;
   }
   $("voiceStatus").textContent="Membuat suara "+voiceLabel(cfg)+"…";
-  edgeSynthesize(sampleText(lang,cfg),lang,function(i,n,retry){
-    $("voiceStatus").textContent="Membuat suara "+voiceLabel(cfg)+" (potongan "+i+"/"+n+")"+(retry?" — percobaan ulang "+retry+" dengan token segar":"")+"…";
-  },cfg.id).then(function(blob){
-    var url=URL.createObjectURL(blob);
-    return playEdgeAudio(url,"Tes suara",cfg).then(function(){setTimeout(function(){URL.revokeObjectURL(url)},60000)});
+  synthesizeVoice(sampleText(lang,cfg),lang,function(i,n,retry,phase){
+    $("voiceStatus").textContent=phase==="backup"
+      ?"Suara utama gagal, memakai "+backupVoiceLabel(cfg)+"… (potongan "+i+"/"+n+")"+(retry?" — percobaan ulang":"")
+      :"Membuat suara "+voiceLabel(cfg)+" (potongan "+i+"/"+n+")"+(retry?" — percobaan ulang "+retry+" dengan token segar":"")+"…";
+  },cfg.id,function(detail){
+    $("voiceStatus").textContent="Suara utama gagal, memakai "+backupVoiceLabel(cfg)+"… "+backupVoiceNote(cfg)+" Detail teknis suara utama: "+detail;
+  }).then(function(res){
+    var url=URL.createObjectURL(res.blob);
+    return playEdgeAudio(url,"Tes suara",cfg,null,res.label).then(function(){setTimeout(function(){URL.revokeObjectURL(url)},60000)});
   }).catch(function(e){
     speakDevice(sampleText(lang,cfg),"Tes suara perangkat cadangan",
-      "Suara online "+voiceLabel(cfg)+" gagal dibuat ("+(e&&e.message?e.message:e)+"). Yang terdengar sekarang suara perangkat cadangan, bukan suara pilihan "+cfg.label+", jadi semua pilihan bisa terdengar sama. ");
+      "Suara utama dan suara cadangan online gagal dibuat ("+(e&&e.message?e.message:e)+"). Yang terdengar sekarang suara perangkat cadangan, bukan suara pilihan "+cfg.label+", jadi semua pilihan bisa terdengar sama. ");
   });
 }
 function playNarration(){
@@ -1600,13 +1758,17 @@ function playNarration(){
     return;
   }
   $("voiceStatus").textContent="Membuat suara "+voiceLabel(cfg)+"…";
-  narrationBlob(function(i,n,retry){
-    $("voiceStatus").textContent="Membuat suara "+voiceLabel(cfg)+" (potongan "+i+"/"+n+")"+(retry?" — percobaan ulang "+retry+" dengan token segar":"")+"…";
-  },cfg.id).then(function(cache){
-    return playEdgeAudio(cache.url,"Narasi",cfg);
+  narrationBlob(function(i,n,retry,phase){
+    $("voiceStatus").textContent=phase==="backup"
+      ?"Suara utama gagal, memakai "+backupVoiceLabel(cfg)+"… (potongan "+i+"/"+n+")"+(retry?" — percobaan ulang":"")
+      :"Membuat suara "+voiceLabel(cfg)+" (potongan "+i+"/"+n+")"+(retry?" — percobaan ulang "+retry+" dengan token segar":"")+"…";
+  },cfg.id,function(detail){
+    $("voiceStatus").textContent="Suara utama gagal, memakai "+backupVoiceLabel(cfg)+"… "+backupVoiceNote(cfg)+" Detail teknis suara utama: "+detail;
+  }).then(function(cache){
+    return playEdgeAudio(cache.url,"Narasi",cfg,null,cache.label);
   }).catch(function(e){
     speakDevice($("scriptText").value,"Narasi suara perangkat cadangan",
-      "Suara online "+voiceLabel(cfg)+" gagal dibuat ("+(e&&e.message?e.message:e)+"). Yang terdengar sekarang suara perangkat cadangan, bukan suara pilihan "+cfg.label+", jadi semua pilihan bisa terdengar sama. Untuk video, coba lagi atau pakai suara sendiri di Pengaturan lanjutan langkah 5. ");
+      "Suara utama dan suara cadangan online gagal dibuat ("+(e&&e.message?e.message:e)+"). Yang terdengar sekarang suara perangkat cadangan, bukan suara pilihan "+cfg.label+", jadi semua pilihan bisa terdengar sama. Untuk video, coba lagi atau pakai suara sendiri di Pengaturan lanjutan langkah 5. ");
   });
 }
 
@@ -2728,6 +2890,7 @@ function makeVoicedVideo(){
   if(!ensureVideoReady())return;
   stopPreview(true);stopNarration();
   $("voiceFallbackRow").hidden=true;
+  var td0=$("voiceTechDetail");if(td0){td0.hidden=true;td0.textContent=""}
   var btn=$("btnMakeVideo");btn.disabled=true;btn.textContent="Membuat suara…";
   $("renderBar").style.width="12%";
   var chosenLabel,bufferPromise,cfg=edgeVoiceCfg();
@@ -2740,10 +2903,26 @@ function makeVoicedVideo(){
   }else{
     chosenLabel=voiceLabel(cfg);
     $("videoStatus").textContent="Membuat suara "+chosenLabel+"…";
-    bufferPromise=narrationBlob(function(i,n,retry){
-      $("videoStatus").textContent="Membuat suara "+chosenLabel+" (potongan "+i+"/"+n+")"+(retry?" — percobaan ulang "+retry+" dengan token segar":"")+"…";
+    bufferPromise=narrationBlob(function(i,n,retry,phase){
+      if(phase==="backup"){
+        $("videoStatus").textContent="Suara utama gagal, memakai "+backupVoiceLabel(cfg)+"… (potongan "+i+"/"+n+")"+(retry?" — percobaan ulang":"")+" Video tetap dibuat bersuara.";
+      }else{
+        $("videoStatus").textContent="Membuat suara "+voiceLabel(cfg)+" (potongan "+i+"/"+n+")"+(retry?" — percobaan ulang "+retry+" dengan token segar":"")+"…";
+      }
       $("renderBar").style.width=(8+Math.round(i/n*22))+"%";
-    },cfg.id).then(function(cache){return cache.blob.arrayBuffer()}).then(decodeAudio);
+    },cfg.id,function(detail){
+      chosenLabel=backupVoiceLabel(cfg);
+      $("videoStatus").textContent="Suara utama gagal, memakai "+backupVoiceLabel(cfg)+"… "+backupVoiceNote(cfg)+" Video tetap dibuat bersuara, tanpa perlu menekan apa pun lagi.";
+      var td=$("voiceTechDetail");
+      if(td){td.hidden=false;td.textContent="Detail teknis kegagalan suara utama ("+APP_VERSION+"): "+detail}
+    }).then(function(cache){
+      chosenLabel=cache.label||chosenLabel;
+      if(cache.source==="backup"){
+        var td=$("voiceTechDetail");
+        if(td&&cache.edgeError){td.hidden=false;td.textContent="Detail teknis kegagalan suara utama ("+APP_VERSION+"): "+cache.edgeError+" — video memakai "+cache.label+". "+backupVoiceNote(cfg)}
+      }
+      return decodeVoiceParts(cache);
+    });
   }
   bufferPromise.then(function(buffer){
     btn.textContent="Merender video bersuara…";
@@ -2752,7 +2931,8 @@ function makeVoicedVideo(){
     btn.disabled=false;btn.textContent="▶ Buat Video Bersuara";
     $("renderBar").style.width="0%";
     var detail=(e&&e.message?e.message:String(e));
-    $("videoStatus").textContent="Suara "+chosenLabel+" gagal dibuat. Detail teknis: "+detail+". Video belum dibuat agar tidak bisu.";
+    $("videoStatus").textContent="Suara utama dan suara cadangan online gagal dibuat. Detail teknis: "+detail+". Video belum dibuat agar tidak bisu.";
+    var td2=$("voiceTechDetail");if(td2){td2.hidden=false;td2.textContent="Detail teknis ("+APP_VERSION+"): "+detail}
     var fd=$("voiceFallbackDetail");
     if(fd)fd.textContent="Detail teknis: "+detail+".";
     $("voiceFallbackRow").hidden=false;
