@@ -136,6 +136,8 @@ textarea.script{min-height:320px;font-size:15.5px;line-height:1.75}
 .meta-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .meta{background:var(--blue-soft);color:var(--navy);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800}
 .meta.ok{background:#e6f6ee;color:#067647}
+.file-name-preview{background:#f2f6fd;border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin:0 0 4px;font-size:12.5px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+.file-name-preview b{color:var(--navy);font-weight:800}
 .range-row{display:flex;align-items:center;gap:12px}
 .range-row input[type=range]{flex:1;accent-color:var(--blue);min-height:40px}
 .voice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -365,7 +367,7 @@ details.advanced{border-style:solid;background:#f7faff}
 .g-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .g-league{display:inline-flex;background:var(--blue-soft);color:var(--blue-dark);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
 .g-date{font-size:12px;color:var(--muted);font-weight:700;margin-left:auto}
-.gallery-item .g-title{font-family:Sora,sans-serif;font-size:17.5px;line-height:1.35;color:var(--ink)}
+.gallery-item .g-title{font-family:Sora,sans-serif;font-size:17.5px;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
 .g-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .g-meta span{display:inline-flex;margin:0;background:#f2f6fd;border:1px solid var(--line);color:var(--navy);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;line-height:1.4}
 .g-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
@@ -402,7 +404,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-10</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-11</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -722,6 +724,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
             </div>
           </div>
           <div class="meta-row" id="videoMeta"></div>
+          <p class="file-name-preview" id="videoFileNamePreview">Nama file output muncul setelah pertandingan dipilih.</p>
           <div class="queue-card" id="queueCard" style="margin:16px 0 0">
             <h3 style="margin-top:0">Multi video — antrean pertandingan</h3>
             <p class="hint" style="margin:0" id="queueHint">Belum ada pertandingan dicentang. Centang beberapa pertandingan di langkah 1 (Pilih Pertandingan), lalu kembali ke sini dan tekan Buat Semua Video. Video dibuat satu per satu otomatis: naskah → suara → render (termasuk outro “Tigoals Candil” bila nyala) → simpan ke galeri beserta paket uploadnya.</p>
@@ -871,7 +874,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
   </div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-10</span> — konten preview, jadwal, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-11</span> — konten preview, jadwal, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -990,6 +993,99 @@ function dateShort(p,lang){
   return lang==="en"?MON_EN_S[p.m-1]+" "+p.d+", "+p.y:p.d+" "+MON_ID_S[p.m-1]+" "+p.y;
 }
 function timeWib(p){return p?pad(p.hh)+":"+pad(p.mm)+" WIB":"--:-- WIB"}
+
+/* ---------- nama file output video (v28-11) ----------
+   Satu format SEO untuk video tunggal, antrean multi video, dan unduhan
+   galeri Video Jadi: Tim-vs-Tim-Kompetisi-Tanggal-Jenis[-Shorts]-Tigoals-Candil
+   Contoh English horizontal:
+   Arema-FC-vs-Persita-Liga-1-Indonesia-28-December-2026-Preview-Tigoals-Candil.mp4
+   Format vertikal menambah penanda Shorts sebelum brand. Bulan dan kata
+   jenis mengikuti bahasa terpilih; ekstensi mengikuti hasil render
+   sebenarnya (.mp4/.webm). Judul kartu galeri = nama file tanpa ekstensi. */
+function fileNameWord(w){
+  if(/^\d+$/.test(w))return w;
+  if(/^(fc|afc|cf|sc|ac|as|us|nycfc|u\d{2})$/i.test(w))return w.toUpperCase();
+  if(/^[A-Z0-9]{2,4}$/.test(w)&&/[A-Z]/.test(w))return w; /* FC, PSIS, U23 tetap kapital; AREMA jadi Arema */
+  if(/^[A-Z]+$/.test(w))return w.charAt(0)+w.slice(1).toLowerCase();
+  return w.charAt(0).toUpperCase()+w.slice(1);
+}
+function fileNameWords(s){
+  var t=String(s||"");
+  if(t.normalize)t=t.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  t=t.replace(/['\u2019]/g,"").replace(/&/g," ");
+  var words=t.split(/[^A-Za-z0-9]+/).filter(Boolean).map(fileNameWord);
+  return words.filter(function(w,i){return i===0||w!==words[i-1]});
+}
+function leagueForFileName(raw){
+  var t=String(raw||"").replace(/\s+/g," ").trim();
+  if(!t)return "";
+  if(t.indexOf(":")>-1){
+    var seg=t.split(":"),country=seg[0].trim(),league=seg.slice(1).join(":").trim();
+    if(country.toLowerCase()==="indonesia")
+      return /indonesia$/i.test(league)?league:league+" Indonesia";
+    return league||country;
+  }
+  return t;
+}
+function videoFileBase(d,lang,format,type){
+  lang=lang||state.lang;format=format||state.vformat;type=type||state.type;
+  var home=fileNameWords(spokenTeam(d.home)||"Home");
+  var away=fileNameWords(spokenTeam(d.away)||"Away");
+  var league=fileNameWords(leagueForFileName(d.league));
+  var date=d.parts?[String(d.parts.d),(lang==="en"?MON_EN:MON_ID)[d.parts.m-1],String(d.parts.y)]:[];
+  var kind={preview:["Preview"],
+    jadwal:lang==="en"?["Fixture"]:["Jadwal"],
+    hasil:lang==="en"?["Result"]:["Hasil"],
+    klasemen:lang==="en"?["Standings"]:["Klasemen"],
+    fakta:lang==="en"?["Match","Facts"]:["Fakta","Pertandingan"]}[type]||["Preview"];
+  var score=(type==="hasil"&&d.hs!==null&&d.hs!==undefined&&d.as!==null&&d.as!==undefined)
+    ?[String(d.hs),String(d.as)]:[];
+  var suffix=date.concat(kind).concat(format==="vertical"?["Shorts"]:[]).concat(["Tigoals","Candil"]);
+  function build(){return home.concat(["vs"]).concat(away).concat(score).concat(league).concat(suffix).join("-")}
+  var MAX=100,base=build();
+  /* tidak terlalu panjang: pangkas kata liga dulu, lalu kata ekor nama tim,
+     tanggal/jenis/Shorts/brand selalu utuh */
+  while(base.length>MAX&&league.length>2){league.pop();base=build()}
+  while(base.length>MAX&&(home.length>2||away.length>2)){
+    if(away.length>2&&(home.length<=2||away.join("-").length>home.join("-").length))away.pop();
+    else home.pop();
+    base=build();
+  }
+  while(base.length>MAX&&league.length>1){league.pop();base=build()}
+  while(base.length>MAX&&(home.length>1||away.length>1)){
+    if(away.length>1&&(home.length<=1||away.join("-").length>home.join("-").length))away.pop();
+    else home.pop();
+    base=build();
+  }
+  if(base.length>MAX){
+    var suf=suffix.join("-"),cut=base.slice(0,MAX-suf.length-1),li=cut.lastIndexOf("-");
+    if(li>20)cut=cut.slice(0,li);
+    base=cut.replace(/-+$/,"")+"-"+suf;
+  }
+  return base;
+}
+function videoFileName(d,ext,lang,format,type){
+  ext=String(ext||"mp4").toLowerCase().replace(/^\./,"");
+  if(ext!=="mp4"&&ext!=="webm")ext="mp4";
+  return videoFileBase(d,lang,format,type)+"."+ext;
+}
+function plannedVideoFileName(){
+  var d=matchData();
+  if(!d.home||!d.away)return "";
+  var mime=(typeof videoMime==="function")?videoMime():null;
+  return videoFileName(d,(mime&&mime.indexOf("webm")>-1)?"webm":"mp4");
+}
+function updateFileNamePreview(){
+  var el=$("videoFileNamePreview");if(!el)return;
+  var name=plannedVideoFileName();
+  el.innerHTML=name?"Nama file output: <b>"+esc(name)+"</b>"
+    :"Nama file output muncul setelah pertandingan dipilih.";
+}
+function galleryTitle(it){
+  var fn=String((it&&it.fileName)||"").trim();
+  if(fn)return fn.replace(/\.(mp4|webm)$/i,"");
+  return (it&&it.title)||"Video";
+}
 
 /* ---------- decoder MessagePack ringkas ---------- */
 function decodeMsgPack(buf){
@@ -1285,7 +1381,7 @@ function selectMatch(m,silent){
   else{$("homeScore").value="";$("awayScore").value="";if(state.type==="hasil")setType("preview")}
   state.scriptKey="";
   loadVideoLogos();
-  renderMatches();updateSelected();updateUploadTime();
+  renderMatches();updateSelected();updateUploadTime();updateFileNamePreview();
   if(!silent)toast("Terpilih: "+m.homeName+" vs "+m.awayName);
 }
 function updateSelected(){
@@ -1470,7 +1566,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-10";
+var APP_VERSION="v28-11";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Suara utama pria English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Suara utama wanita English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."}
@@ -3955,6 +4051,7 @@ function ensureVideoReady(){
   return true;
 }
 function refreshVideoMeta(){
+  updateFileNamePreview();
   var d=matchData(),dur=videoDuration();
   var res=state.vformat==="vertical"?"1080 × 1920":"1920 × 1080";
   var info=$("videoInfo");
@@ -4179,7 +4276,7 @@ function makeAllVideos(){
     $("queueStatus").textContent="Video "+(i+1)+" dari "+list.length+" — "+name+": menulis naskah "+(state.lang==="en"?"English":"Indonesia")+"…";
     $("queueBar").style.width=Math.round(i/list.length*100)+"%";
     makeVoicedVideo({queue:true}).then(function(info){
-      done.push(name);state.queueResults[matchKey(m)]="done";
+      done.push((info&&info.fileName)||name);state.queueResults[matchKey(m)]="done";
     }).catch(function(e){
       var msg=(e&&e.message?e.message:String(e));
       if(state.queueStop&&/dihentikan|dibatalkan/.test(msg)){
@@ -4231,8 +4328,7 @@ function renderWithAudio(buffer,voiceLabel,retryMime,onDone,opts){
   state.renderDur=dur;
   var ext=mime.indexOf("mp4")>-1?"mp4":"webm";
   var d=matchData();
-  var fileName=((d.home||"match")+"-vs-"+(d.away||"")).toLowerCase().replace(/[^a-z0-9]+/g,"-")+
-    "-"+state.vformat+"."+ext;
+  var fileName=videoFileName(d,ext);
   var stream=canvas.captureStream(30);
   var ctx=null,sources=[];
   if(buffer||hasMusic){
@@ -4299,7 +4395,7 @@ function renderWithAudio(buffer,voiceLabel,retryMime,onDone,opts){
     }
     showVideoResult(blob,fileName,ext,dur,voiceLabel,opts);
     saveToGallery({blob:blob,fileName:fileName,mime:blob.type,thumb:thumb,
-      title:(d.home||"")+" vs "+(d.away||""),league:cleanLeague(d.league,state.lang),
+      title:galleryTitle({fileName:fileName}),league:cleanLeague(d.league,state.lang),
       format:state.vformat,duration:dur,voice:voiceLabel,createdAt:Date.now(),lang:state.lang,
       pkg:pkg,
       styleName:styleCfg().name,bgName:bgCfg().name,musicName:musicCfg().name,subtitle:state.subtitle,outro:state.outro})
@@ -4624,7 +4720,7 @@ function playGalleryItem(it){
   state.galleryPlayUrl=URL.createObjectURL(it.blob);
   var v=$("galleryPlayer");v.src=state.galleryPlayUrl;
   $("galleryPlayerStage").classList.toggle("horizontal",it.format!=="vertical");
-  $("galleryPlayerTitle").textContent=it.title;
+  $("galleryPlayerTitle").textContent=galleryTitle(it);
   $("galleryPlayerMeta").textContent=it.fileName+" \u2022 "+fmtSize(it.blob.size)+" \u2022 "+fmtDur(it.duration)+
     " \u2022 suara: "+(it.voice||"-")+(it.league?" \u2022 "+it.league:"");
   var dl=$("galleryPlayerDownload");dl.href=state.galleryPlayUrl;dl.download=it.fileName;
@@ -4645,7 +4741,7 @@ function renderGalleryList(keepStatus){
   });
   items.sort(function(a,b){
     if(sort==="oldest")return a.createdAt-b.createdAt;
-    if(sort==="title")return String(a.title||"").localeCompare(String(b.title||""));
+    if(sort==="title")return galleryTitle(a).localeCompare(galleryTitle(b));
     return b.createdAt-a.createdAt;
   });
   state.galleryUrls.forEach(function(u){URL.revokeObjectURL(u)});
@@ -4664,14 +4760,15 @@ function renderGalleryList(keepStatus){
     var url=URL.createObjectURL(it.blob);state.galleryUrls.push(url);
     var tgl=new Date(it.createdAt).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
     var ext=(it.fileName.split(".").pop()||"").toUpperCase();
-    return '<div class="gallery-item"><button class="thumb" type="button" data-gplay="'+it.id+'" aria-label="Putar '+esc(it.title)+'">'+
-      (it.thumb?'<img alt="Thumbnail '+esc(it.title)+'" src="'+it.thumb+'">':'<span class="thumb-fallback">'+esc(it.title)+"</span>")+
+    var gTitle=galleryTitle(it);
+    return '<div class="gallery-item"><button class="thumb" type="button" data-gplay="'+it.id+'" aria-label="Putar '+esc(gTitle)+'">'+
+      (it.thumb?'<img alt="Thumbnail '+esc(gTitle)+'" src="'+it.thumb+'">':'<span class="thumb-fallback">'+esc(gTitle)+"</span>")+
       '<span class="thumb-shade" aria-hidden="true"></span>'+
       '<span class="g-badge g-badge-fmt">'+(it.format==="vertical"?"VERTIKAL 9:16":"HORIZONTAL 16:9")+"</span>"+
       '<span class="g-badge g-badge-dur">'+fmtDur(it.duration)+"</span>"+
       '<span class="play-ico" aria-hidden="true"><i>\u25B6</i></span></button>'+
       '<div class="ginfo"><div class="g-top"><span class="g-league">'+esc(it.league||"Pertandingan")+'</span><span class="g-date">'+tgl+"</span></div>"+
-      '<b class="g-title">'+esc(it.title)+"</b>"+
+      '<b class="g-title">'+esc(gTitle)+"</b>"+
       '<div class="g-meta"><span>'+ext+" \u2022 "+fmtSize(it.blob.size)+"</span>"+
       "<span>Suara: "+esc(it.voice||"-")+"</span>"+
       (it.lang?"<span>"+(it.lang==="en"?"English":"Indonesia")+"</span>":"")+
@@ -4797,7 +4894,7 @@ function applySnapshot(s){
   renderEdgeVoices();if(state.deviceVoices.length)renderDeviceVoices();
   state.selected=null;state.vImageKey="";state.vLogoPromise=null;
   renderMatches();updateSelected();updateUploadTime();scriptStats();titleCount();xCount();totalDur();
-  loadVideoLogos();
+  loadVideoLogos();updateFileNamePreview();
 }
 function saveProject(){
   var d=matchData();
@@ -4872,11 +4969,11 @@ function pressGroup(selector,attr,value){
     el.setAttribute("aria-pressed",String(el.dataset[attr]===value));
   });
 }
-function setType(v){state.type=v;pressGroup("#typeGrid .type-card","type",v)}
+function setType(v){state.type=v;pressGroup("#typeGrid .type-card","type",v);updateFileNamePreview()}
 function setLang(v){state.lang=v;pressGroup("#langChips .chip","lang",v);pressGroup("#langChips2 .chip","lang",v);
   /* pilihan voice tidak diubah otomatis saat bahasa naskah diganti */
   renderEdgeVoices();
-  scriptStats()}
+  scriptStats();updateFileNamePreview()}
 function setStyle(v){state.style=v;pressGroup("#styleGrid .type-card","style",v)}
 function setMode(v){state.mode=v;pressGroup("#modeChips .chip","mode",v);$("partsField").hidden=v!=="series";totalDur()}
 function totalDur(){
@@ -4935,9 +5032,9 @@ document.addEventListener("DOMContentLoaded",function(){
   $("matchRange").addEventListener("change",loadMatches);
   $("leagueFilter").addEventListener("change",renderMatches);
   $("matchSearch").addEventListener("input",renderMatches);
-  ["homeTeam","awayTeam","leagueName","kickoffInput"].forEach(function(id){
+  ["homeTeam","awayTeam","leagueName","kickoffInput","homeScore","awayScore"].forEach(function(id){
     $(id).addEventListener("input",function(){
-      updateSelected();updateUploadTime();
+      updateSelected();updateUploadTime();updateFileNamePreview();
       if(id!=="kickoffInput")scheduleLogoRefresh();
     });
   });
