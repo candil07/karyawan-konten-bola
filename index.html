@@ -451,19 +451,26 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
 details.gpkg{margin-top:0;border:0;background:transparent;border-radius:18px;padding:0}
 details.gpkg:not([open]) summary{display:none}
 details.gpkg[open]{margin-top:16px;border:1.5px solid #b9cff0;background:#f4f8ff;box-shadow:0 16px 38px rgba(10,42,94,.14);overflow:hidden}
-details.gpkg summary.gpkg-sum{display:flex;align-items:center;gap:13px;padding:16px 18px;cursor:pointer;list-style:none;color:#fff;background:linear-gradient(115deg,#061a3d 0%,#0a2a5e 52%,#0b57c9 100%);min-height:0}
+/* header paket lebar rapi (v28-22): ikon kiri, judul + subjudul masing-masing
+   satu baris, badge SIAP SALIN di kanan, tanpa lingkaran chevron kosong.
+   Selektor sengaja lebih spesifik dari aturan lama .gallery-item span yang
+   membuat teks header sempit bertumpuk dan berwarna muted. */
+.gallery-item.pkg-open{grid-column:1/-1;display:block}
+.gallery-item.pkg-open:hover{transform:none}
+.gallery-item.pkg-open .thumb{display:block;width:min(680px,calc(100% - 36px));margin:18px auto 0;aspect-ratio:16/9;height:auto;min-height:0;border-radius:16px;box-shadow:0 14px 34px rgba(6,26,61,.28)}
+.gallery-item.is-vertical.pkg-open .thumb{width:min(320px,calc(100% - 36px));aspect-ratio:9/16}
+@media(max-width:760px){.gallery-item.pkg-open .thumb{width:calc(100% - 28px);margin-top:14px}}
+details.gpkg{width:100%}
+details.gpkg summary.gpkg-sum{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;padding:15px 18px;cursor:pointer;list-style:none;color:#fff;background:linear-gradient(115deg,#061a3d 0%,#0a2a5e 52%,#0b57c9 100%);min-height:0}
 details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
-.gpkg-ico{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:var(--yellow);color:#3d2c00;display:grid;place-items:center}
-.gpkg-ico svg{width:21px;height:21px}
-.gpkg-sum-text{flex:1;min-width:0}
-.gpkg-sum-text b{display:block;font-family:Sora,sans-serif;font-size:17px;line-height:1.25}
-.gpkg-sum-text small{display:block;color:#bcd7ff;font-size:12.5px;font-weight:600;margin-top:2px;line-height:1.4}
-.gpkg-ready{flex:0 0 auto;background:rgba(14,159,110,.22);border:1px solid rgba(94,234,190,.55);color:#a7f3d0;border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:800;letter-spacing:.04em}
-.gpkg-chev{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;transition:transform .25s ease}
-.gpkg-chev svg{width:17px;height:17px}
-details.gpkg[open] .gpkg-chev{transform:rotate(180deg)}
-@media(prefers-reduced-motion:reduce){.gpkg-chev{transition:none}}
-@media(max-width:560px){.gpkg-ready{display:none}details.gpkg summary.gpkg-sum{padding:14px 15px}.gpkg-sum-text b{font-size:15.5px}}
+.gallery-item details.gpkg summary.gpkg-sum span{margin:0;color:inherit;font-size:inherit;line-height:inherit}
+.gallery-item details.gpkg summary.gpkg-sum .gpkg-ico{width:44px;height:44px;flex:0 0 44px;border-radius:13px;background:var(--yellow);color:#3d2c00;display:grid;place-items:center}
+.gpkg-ico svg{width:22px;height:22px;display:block}
+.gallery-item details.gpkg summary.gpkg-sum .gpkg-sum-text{flex:1 1 auto;min-width:0;display:block}
+.gpkg-sum-text b{display:block;font-family:Sora,sans-serif;font-size:17.5px;line-height:1.25;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gpkg-sum-text small{display:block;color:#bcd7ff;font-size:12.5px;font-weight:600;margin-top:2px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gallery-item details.gpkg summary.gpkg-sum .gpkg-ready{flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;background:rgba(14,159,110,.22);border:1px solid rgba(94,234,190,.55);color:#a7f3d0;border-radius:999px;padding:6px 13px;font-size:11.5px;font-weight:800;letter-spacing:.04em;white-space:nowrap;line-height:1.2}
+@media(max-width:560px){details.gpkg summary.gpkg-sum{gap:11px;padding:13px 14px}.gallery-item details.gpkg summary.gpkg-sum .gpkg-ico{width:38px;height:38px;flex-basis:38px;border-radius:11px}.gpkg-sum-text b{font-size:15.5px}.gpkg-sum-text small{font-size:11.5px}.gallery-item details.gpkg summary.gpkg-sum .gpkg-ready{padding:5px 10px;font-size:10.5px}}
 .gpkg-body{padding:18px}
 @media(max-width:560px){.gpkg-body{padding:14px}}
 /* jadwal upload ringkas elegan */
@@ -515,13 +522,10 @@ details.gpkg[open] .gpkg-chev{transform:rotate(180deg)}
 #pageGambar .img-pkg-sum::-webkit-details-marker{display:none}
 #pageGambar .img-pkg-ico{width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:var(--gold);color:#231a00;display:grid;place-items:center}
 #pageGambar .img-pkg-ico svg{width:18px;height:18px}
-#pageGambar .img-pkg-sum-text{flex:1;min-width:0}
-#pageGambar .img-pkg-sum-text b{display:block;font-family:Archivo,sans-serif;font-size:15px;line-height:1.25}
-#pageGambar .img-pkg-sum-text small{display:block;color:#bcd7ff;font-size:11.5px;font-weight:600;margin-top:1px}
-#pageGambar .img-pkg-chev{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;transition:transform .25s ease}
-#pageGambar .img-pkg-chev svg{width:15px;height:15px}
-#pageGambar details.img-pkg[open] .img-pkg-chev{transform:rotate(180deg)}
-@media(prefers-reduced-motion:reduce){#pageGambar .img-pkg-chev{transition:none}}
+#pageGambar .img-pkg-sum-text{flex:1 1 auto;min-width:0}
+#pageGambar .img-pkg-sum-text b{display:block;font-family:Archivo,sans-serif;font-size:15px;line-height:1.25;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pageGambar .img-pkg-sum-text small{display:block;color:#bcd7ff;font-size:11.5px;font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pageGambar .img-pkg-ready{flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;background:rgba(14,159,110,.22);border:1px solid rgba(94,234,190,.55);color:#a7f3d0;border-radius:999px;padding:5px 11px;font-size:10.5px;font-weight:800;letter-spacing:.04em;white-space:nowrap;line-height:1.2}
 #pageGambar .img-pkg-body{padding:14px;display:grid;gap:12px}
 #pageGambar .img-capfield{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 13px 13px;box-shadow:0 4px 14px rgba(10,31,68,.05)}
 #pageGambar .img-caphead{display:flex;align-items:center;gap:8px;margin-bottom:9px}
@@ -551,7 +555,7 @@ details.gpkg[open] .gpkg-chev{transform:rotate(180deg)}
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-21</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-22</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -802,7 +806,7 @@ details.gpkg[open] .gpkg-chev{transform:rotate(180deg)}
           </div>
           <p class="hint" style="margin:10px 0 0">Long Video render-nya real-time mengikuti suara (±3,5–4 menit per video, multi video juga bisa). Selama render jangan tutup tab-nya; pindah tab sebentar sekarang tetap jalan, background dan subtitle tidak berhenti di tengah.</p>
           <h3>Tampilan scoreboard</h3>
-          <p class="hint" style="margin:0 0 10px">Sembilan gaya profesional untuk vertikal maupun horizontal. Khusus <b>TV Live Realistis</b> horizontal (termasuk Horizontal Long Video) scoreboard-nya satu bar siaran TV di tengah bawah: logo dan nama tim kandang di kiri, kompetisi, VS/skor, jam pertandingan berjalan di tengah, logo dan nama tim tandang di kanan, ikon LIVE, watermark #RealisticSimulation&amp;Recreation, subtitle kecil di bawah bar, dan background terlihat hidup — video background sendiri tetap bergerak terlihat, background bawaan bergerak halus dengan cahaya dan partikel. Gaya horizontal lainnya seperti biasa: kartu scoreboard klasik di tengah. Ukuran sedang agar background tetap terlihat. Klik satu gaya, pratinjau besar langsung berubah, dan gaya itu yang dipakai persis di file video.</p>
+          <p class="hint" style="margin:0 0 10px">Sembilan gaya profesional untuk vertikal maupun horizontal. Khusus <b>TV Live Realistis</b> horizontal (termasuk Horizontal Long Video) scoreboard-nya satu bar siaran TV di tengah bawah: logo dan nama tim kandang di kiri, logo dan nama tim tandang di kanan, bagian tengahnya bertingkat — logo dan nama kompetisi paling atas, tanggal/jam kick-off di bawahnya, lalu VS/skor yang bersih di dalam bar dengan jam pertandingan berjalan di bawahnya, ikon LIVE, watermark #RealisticSimulation&amp;Recreation, subtitle kecil di bawah bar, dan background terlihat hidup — video background sendiri tetap bergerak terlihat, background bawaan bergerak halus dengan cahaya dan partikel. Gaya horizontal lainnya seperti biasa: kartu scoreboard klasik di tengah. Ukuran sedang agar background tetap terlihat. Klik satu gaya, pratinjau besar langsung berubah, dan gaya itu yang dipakai persis di file video.</p>
           <div class="style-grid" id="videoStyleGrid"></div>
           <p class="status-line" id="styleNow">Gaya terpilih: Broadcast TV.</p>
         </div>
@@ -1200,7 +1204,7 @@ details.gpkg[open] .gpkg-chev{transform:rotate(180deg)}
 <div class="img-toast" id="img-toast" role="status" aria-live="polite"></div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-21</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-22</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -2225,7 +2229,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-21";
+var APP_VERSION="v28-22";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Suara utama pria English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Suara utama wanita English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."}
@@ -4675,20 +4679,24 @@ function drawSubtitle(ctx,seg,local,W,H,vert,theme,stage){
   ctx.restore();
 }
 
-/* ---------- Bar TV Live Realistis horizontal (v28-20) ----------
+/* ---------- Bar TV Live Realistis horizontal (v28-20, tengah bertingkat v28-22) ----------
    KHUSUS gaya TV Live Realistis horizontal (biasa maupun Long Video):
    satu bar siaran TV di tengah bawah layar, susunan kiri-kanan (bukan
-   atas-bawah): logo + nama tim kandang di kiri, logo kompetisi + nama
-   kompetisi, VS/skor, chip jam laga + babak + jadwal di tengah, logo +
-   nama tim tandang di kanan. Logo yang dipakai hanya logo yang sudah
-   ada (kandang, tandang, kompetisi) — tidak ada logo tambahan/ganda.
-   Ukuran sedang (1580×192 dari 1920×1080) agar background tetap
-   terlihat luas dan hidup, bar berhenti 20px di atas kotak subtitle.
-   Gaya horizontal lain TIDAK memakai bar ini; mereka kembali ke kartu
-   scoreboard klasik seperti sebelumnya (lihat drawVideoFrame). */
+   atas-bawah): logo + nama tim kandang di kiri, logo + nama tim tandang
+   di kanan. Bagian tengah TIDAK lagi menumpuk di dalam bar, melainkan
+   bertingkat naik ke atas bar: paling atas logo + nama kompetisi, di
+   bawahnya tanggal/jam kick-off, lalu di dalam bar VS/skor yang bersih
+   dan lega dengan chip jam laga + babak kecil di bawahnya. Logo yang
+   dipakai hanya logo yang sudah ada (kandang, tandang, kompetisi) —
+   tidak ada logo tambahan/ganda. Ukuran sedang (bar 1580×208 dari
+   1920×1080, menara tengah sempit 560px) agar background custom tetap
+   terlihat luas dan hidup, bar berhenti 20px di atas kotak subtitle
+   sehingga subtitle tidak tertutup. Gaya horizontal lain TIDAK memakai
+   bar ini; mereka kembali ke kartu scoreboard klasik seperti
+   sebelumnya (lihat drawVideoFrame). */
 function drawHorizontalScoreBar(ctx,o){
   var W=o.W,H=o.H,theme=o.theme;
-  var barW=1580,barH=192,barX=(W-barW)/2;
+  var barW=1580,barH=208,barX=(W-barW)/2;
   var subtitleTop=o.smallSubtitle?H-116-76:H-168-64;
   var barY=subtitleTop-20-barH;
   var cy=barY+barH/2;
@@ -4806,54 +4814,98 @@ function drawHorizontalScoreBar(ctx,o){
     ctx.fillStyle=logoColors(o.away)[0];
     rr(ctx,barX+barW-188-76,cy+56,76,6,3);ctx.fill();
   }
-  /* tengah: logo + nama kompetisi, VS/skor, jadwal (jam laga untuk TV) */
-  var leagueTxt=o.league.toUpperCase();
-  fitFont(ctx,leagueTxt,262,"800",27,18,"Sora,'Plus Jakarta Sans',sans-serif");
-  var leagueW=ctx.measureText(leagueTxt).width;
-  var compTotal=48+14+leagueW,compX=W/2-compTotal/2;
-  drawLogoBadge(ctx,effectiveLogoImg("comp"),compX+24,barY+36,48,
-    teamCode(o.league),o.league,theme.gold);
-  ctx.fillStyle=cardText;ctx.textAlign="left";ctx.textBaseline="middle";
-  ctx.fillText(leagueTxt,compX+62,barY+38,262);
-  var centerTxt=o.hasScore?o.hs+" - "+o.as:"VS";
-  var pillW=236,pillH=76,pillY=barY+102-pillH/2;
-  ctx.fillStyle=centerBg;rr(ctx,W/2-pillW/2,pillY,pillW,pillH,24);ctx.fill();
-  if(o.tv||theme.layout==="glass"||theme.layout==="premium"){
-    ctx.lineWidth=4;ctx.strokeStyle=o.tv?theme.gold:theme.gold;
-    rr(ctx,W/2-pillW/2,pillY,pillW,pillH,24);ctx.stroke();
-  }
-  ctx.fillStyle=centerText;ctx.textAlign="center";
-  fitFont(ctx,centerTxt,pillW-32,"800",58,36,"Sora,'Plus Jakarta Sans',sans-serif");
-  ctx.fillText(centerTxt,W/2,barY+104);
+  /* tengah bertingkat (v28-22): menara sempit naik di atas bar —
+     tingkat 1 (paling atas) logo + nama kompetisi, tingkat 2 tanggal/
+     jam kick-off, tingkat 3 VS/skor bersih dan lega di dalam bar,
+     chip jam laga + babak kecil di bawah VS. Tidak ada lagi tiga
+     baris dijejalkan di zona tengah bar. */
   var tvParts=o.tv?String(o.bottomTxt).split("  •  "):null;
+  var dateLine=(tvParts&&tvParts.length>=3)?tvParts.slice(2).join("  •  "):o.bottomTxt;
+  var towerW=560,towerX=W/2-towerW/2,towerH=142,towerY=barY-136;
+  var towerBottom=towerY+towerH; /* menyatu 6px ke tepi atas bar */
+  function towerPath(){
+    ctx.beginPath();
+    ctx.moveTo(towerX,towerBottom);
+    ctx.lineTo(towerX,towerY+20);
+    ctx.arcTo(towerX,towerY,towerX+20,towerY,20);
+    ctx.lineTo(towerX+towerW-20,towerY);
+    ctx.arcTo(towerX+towerW,towerY,towerX+towerW,towerY+20,20);
+    ctx.lineTo(towerX+towerW,towerBottom);
+    ctx.closePath();
+  }
+  ctx.save();
+  ctx.shadowColor="rgba(0,0,0,.42)";ctx.shadowBlur=36;ctx.shadowOffsetY=10;
+  if(state.bg==="upload"&&state.bgMedia)ctx.globalAlpha=o.enter*0.92;
+  ctx.fillStyle=cardFill;towerPath();ctx.fill();
+  ctx.globalAlpha=o.enter;
+  ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  towerPath();ctx.clip();
+  var tStripe=ctx.createLinearGradient(towerX,0,towerX+towerW,0);
+  tStripe.addColorStop(0,theme.accent);tStripe.addColorStop(.55,theme.accent2);tStripe.addColorStop(1,theme.gold);
+  ctx.fillStyle=tStripe;ctx.fillRect(towerX,towerY,towerW,8);
+  ctx.fillStyle="rgba(255,255,255,.045)";
+  ctx.fillRect(towerX,towerY+8,towerW,74);
+  ctx.restore();
+  /* garis tepi menara tanpa garis bawah (menyatu dengan bar) */
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(towerX,towerBottom);
+  ctx.lineTo(towerX,towerY+20);
+  ctx.arcTo(towerX,towerY,towerX+20,towerY,20);
+  ctx.lineTo(towerX+towerW-20,towerY);
+  ctx.arcTo(towerX+towerW,towerY,towerX+towerW,towerY+20,20);
+  ctx.lineTo(towerX+towerW,towerBottom);
+  ctx.lineWidth=3;ctx.strokeStyle=border;ctx.stroke();
+  ctx.restore();
+  /* tingkat 1: logo + nama kompetisi */
+  var leagueTxt=o.league.toUpperCase();
+  fitFont(ctx,leagueTxt,430,"800",31,20,"Sora,'Plus Jakarta Sans',sans-serif");
+  var leagueW=ctx.measureText(leagueTxt).width;
+  var compTotal=54+16+leagueW,compX=W/2-compTotal/2;
+  ctx.save();ctx.globalAlpha=o.enter*Math.max(.25,pop);
+  drawLogoBadge(ctx,effectiveLogoImg("comp"),compX+27,towerY+45,54*(.86+.14*pop),
+    teamCode(o.league),o.league,theme.gold);
+  ctx.restore();
+  ctx.fillStyle=cardText;ctx.textAlign="left";ctx.textBaseline="middle";
+  fitFont(ctx,leagueTxt,430,"800",31,20,"Sora,'Plus Jakarta Sans',sans-serif");
+  ctx.fillText(leagueTxt,compX+70,towerY+47,430);
+  /* pemisah antar tingkat */
+  ctx.globalAlpha=.28;ctx.fillStyle=muted;
+  ctx.fillRect(towerX+40,towerY+82,towerW-80,2);
+  ctx.globalAlpha=o.enter;
+  /* tingkat 2: tanggal + jam kick-off */
+  ctx.fillStyle=theme.gold;ctx.textAlign="center";ctx.textBaseline="middle";
+  fitFont(ctx,dateLine,towerW-64,"800",27,19,"'Plus Jakarta Sans',sans-serif");
+  ctx.fillText(dateLine,W/2,towerY+112,towerW-64);
+  /* tingkat 3: VS/skor bersih di dalam bar */
+  var centerTxt=o.hasScore?o.hs+" - "+o.as:"VS";
+  var pillW=272,pillH=92,pillY=barY+82-pillH/2;
+  ctx.fillStyle=centerBg;rr(ctx,W/2-pillW/2,pillY,pillW,pillH,26);ctx.fill();
+  ctx.lineWidth=4;ctx.strokeStyle=theme.gold;
+  rr(ctx,W/2-pillW/2,pillY,pillW,pillH,26);ctx.stroke();
+  ctx.fillStyle=centerText;ctx.textAlign="center";ctx.textBaseline="middle";
+  fitFont(ctx,centerTxt,pillW-36,"800",64,38,"Sora,'Plus Jakarta Sans',sans-serif");
+  ctx.fillText(centerTxt,W/2,barY+84);
   if(tvParts&&tvParts.length>=3){
-    /* baris bawah tengah ala TV: chip jam laga merah + babak + jadwal */
-    var clockTxt=tvParts[0],halfTxt=tvParts[1],dateTxt2=tvParts.slice(2).join("  •  ");
-    ctx.font="800 24px 'Plus Jakarta Sans',sans-serif";
+    /* di bawah VS: chip jam laga merah + babak saja (tanggal sudah
+       naik ke tingkat 2, tidak diulang di sini) */
+    var clockTxt=tvParts[0],halfTxt=tvParts[1];
+    ctx.font="800 25px 'Plus Jakarta Sans',sans-serif";
     var halfW=ctx.measureText(halfTxt).width;
-    fitFont(ctx,dateTxt2,320,"700",23,16,"'Plus Jakarta Sans',sans-serif");
-    var dateW2=Math.min(320,ctx.measureText(dateTxt2).width);
-    var chipW=124,gap=16,groupW=chipW+gap+halfW+gap+dateW2;
-    var gx=W/2-groupW/2,gy=barY+162;
-    var cg2=ctx.createLinearGradient(gx,gy-18,gx,gy+18);
+    var chipW=128,gap=16,groupW=chipW+gap+halfW;
+    var gx=W/2-groupW/2,gy=barY+170;
+    var cg2=ctx.createLinearGradient(gx,gy-19,gx,gy+19);
     cg2.addColorStop(0,"#f43f4e");cg2.addColorStop(1,"#c8102e");
-    ctx.fillStyle=cg2;rr(ctx,gx,gy-18,chipW,36,9);ctx.fill();
+    ctx.fillStyle=cg2;rr(ctx,gx,gy-19,chipW,38,10);ctx.fill();
     ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.textBaseline="middle";
-    ctx.font="800 25px Sora,'Plus Jakarta Sans',sans-serif";
+    ctx.font="800 26px Sora,'Plus Jakarta Sans',sans-serif";
     ctx.fillText(clockTxt,gx+chipW/2,gy+2);
     ctx.fillStyle=theme.gold;ctx.textAlign="left";
-    ctx.font="800 24px 'Plus Jakarta Sans',sans-serif";
+    ctx.font="800 25px 'Plus Jakarta Sans',sans-serif";
     ctx.fillText(halfTxt,gx+chipW+gap,gy+2);
-    ctx.fillStyle=muted;
-    fitFont(ctx,dateTxt2,320,"700",23,16,"'Plus Jakarta Sans',sans-serif");
-    ctx.fillText(dateTxt2,gx+chipW+gap+halfW+gap,gy+2,320);
-  }else{
-    ctx.fillStyle=muted;ctx.textAlign="center";
-    fitFont(ctx,o.bottomTxt,600,"700",25,17,"'Plus Jakarta Sans',sans-serif");
-    ctx.fillText(o.bottomTxt,W/2,barY+166,600);
   }
   ctx.restore();
-  return {x:barX,y:barY,w:barW,h:barH};
+  return {x:barX,y:barY,w:barW,h:barH,towerTop:towerY};
 }
 
 /* ---------- TV Live Realistis (v28-12): scorebug siaran TV asli ----------
@@ -4974,12 +5026,14 @@ function drawTvLiveFrame(ctx,o){
       :DAYS_ID[o.d.parts.wd]+", "+o.d.parts.d+" "+MON_ID[o.d.parts.m-1]+" "+o.d.parts.y+"  •  Pukul "+pad(o.d.parts.hh)+"."+pad(o.d.parts.mm)+" WIB")
     :(o.lang==="en"?"Kick-off time on screen":"Jam kick-off tertera di layar");
 
-  /* horizontal (v28-20): KHUSUS TV Live Realistis — satu bar tengah
-     bawah kiri-kanan memakai logo yang sudah ada saja, tanpa logo
-     tambahan di tengah layar dan tanpa scorebug dua baris atas-bawah.
-     Jam laga + babak + jadwal di tengah bar, strap tahapan lower-third
-     kecil di atas bar, subtitle kecil tetap di bawah bar. Background
-     di belakangnya hidup (lihat drawBackground alive). */
+  /* horizontal (v28-20, tengah bertingkat v28-22): KHUSUS TV Live
+     Realistis — satu bar tengah bawah kiri-kanan memakai logo yang
+     sudah ada saja, tanpa logo tambahan di tengah layar dan tanpa
+     scorebug dua baris atas-bawah. Tengahnya bertingkat: logo + nama
+     kompetisi paling atas, tanggal/jam kick-off di bawahnya, VS/skor
+     bersih di dalam bar. Strap tahapan lower-third kecil di kiri atas
+     bar (tidak menabrak menara tengah), subtitle kecil tetap di bawah
+     bar. Background di belakangnya hidup (drawBackground alive). */
   if(!vert){
     var tvBar=drawHorizontalScoreBar(ctx,{W:W,H:H,theme:theme,t:t,enter:enter,
       pop:easeOut((t-.18)/.7),tv:true,smallSubtitle:true,
@@ -5006,7 +5060,9 @@ function drawTvLiveFrame(ctx,o){
       ctx.restore();
       drawSubtitle(ctx,o.seg,o.segLocal,W,H,vert,theme,o.stage);
     }else{
-      var tvCapW=1240,tvCapH=112,tvCapX=tvBar.x,tvCapY=tvBar.y-20-tvCapH;
+      /* kotak narasi (subtitle mati) di atas menara tengah bertingkat,
+         tidak menutupi logo kompetisi/tanggal/VS */
+      var tvCapW=1240,tvCapH=112,tvCapX=tvBar.x,tvCapY=(tvBar.towerTop||tvBar.y)-18-tvCapH;
       var tvCapEnter=easeOut(o.segLocal/.16);
       ctx.save();ctx.globalAlpha=.3+.7*tvCapEnter;
       ctx.fillStyle="rgba(4,14,28,.80)";rr(ctx,tvCapX,tvCapY,tvCapW,tvCapH,16);ctx.fill();
@@ -6524,7 +6580,7 @@ function flashCopied(el){
 function gpkgSummary(sub){
   return '<summary class="gpkg-sum"><span class="gpkg-ico">'+ICON_PKG+'</span>'+
     '<span class="gpkg-sum-text"><b>Paket Upload</b><small>'+sub+'</small></span>'+
-    '<span class="gpkg-ready">SIAP SALIN</span><span class="gpkg-chev">'+ICON_CHEV+"</span></summary>";
+    '<span class="gpkg-ready">SIAP SALIN</span></summary>';
 }
 function galleryPkgHTML(it){
   var pkg=it.pkg;
@@ -6649,6 +6705,7 @@ function renderGalleryList(keepStatus){
       var card=el.closest(".gallery-item"),det=card?card.querySelector("details.gpkg"):null;
       if(!det)return;
       det.open=!det.open;
+      card.classList.toggle("pkg-open",det.open);
       el.textContent=det.open?"Tutup Paket":"Paket Upload";
       if(det.open)card.scrollIntoView({behavior:"smooth",block:"start"});
     });
@@ -6656,6 +6713,7 @@ function renderGalleryList(keepStatus){
   Array.prototype.forEach.call($("galleryList").querySelectorAll("details.gpkg"),function(det){
     det.addEventListener("toggle",function(){
       var card=det.closest(".gallery-item"),btn=card?card.querySelector("[data-gpkgbtn]"):null;
+      if(card)card.classList.toggle("pkg-open",det.open);
       if(btn)btn.textContent=det.open?"Tutup Paket":"Paket Upload";
     });
   });
@@ -9036,7 +9094,7 @@ function renderGallery(){
       +"</div>"
       +'<details class="img-pkg"><summary class="img-pkg-sum"><span class="img-pkg-ico">'+ICO_PKG+'</span>'
       +'<span class="img-pkg-sum-text"><b>Paket Caption</b><small>Facebook, Instagram, TikTok, X &amp; YouTube — siap salin</small></span>'
-      +'<span class="img-pkg-chev">'+ICO_CHEV+'</span></summary>'
+      +'<span class="img-pkg-ready">SIAP SALIN</span></summary>'
       +'<div class="img-pkg-body">'+caps
       +'<button type="button" class="img-copyall" data-copyallcap="'+item.id+'"><span class="ca-ico">'+ICO_COPY+'</span>'
       +'<span><b>Salin Semua Caption</b><small>Semua platform sekaligus</small></span></button>'
