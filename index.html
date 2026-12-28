@@ -99,10 +99,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .type-card[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft);box-shadow:0 8px 18px rgba(22,119,255,.15)}
 
 /* match list */
-.match-tools{display:grid;grid-template-columns:190px 1fr auto;gap:10px;align-items:end}
+.match-tools{display:grid;grid-template-columns:170px 150px 1fr 1fr auto;gap:10px;align-items:end}
 .status-line{font-size:13px;color:var(--muted);font-weight:600;margin:12px 0 10px;line-height:1.5}
 .status-line.err{color:var(--red)}
-.match-list{display:grid;gap:9px;max-height:430px;overflow:auto;padding-right:2px}
+.match-count{font-size:13px;color:var(--navy);font-weight:800;margin:10px 0 0}
+.match-list{display:grid;gap:9px;max-height:560px;overflow:auto;padding-right:2px;margin-top:10px}
+.match-day{position:sticky;top:0;z-index:2;background:var(--navy);color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:800;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.match-day span{color:#bcd7ff;font-weight:700}
 .match-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fbfdff;border:1.5px solid var(--line);border-radius:15px;padding:12px 14px;min-height:64px;color:var(--ink)}
 .match-item:hover{border-color:var(--blue)}
 .match-item[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft)}
@@ -300,7 +303,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-4</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-5</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
     </div>
     <button class="tool-btn" id="btnHistory" type="button" aria-label="Riwayat proyek">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5M12 7v5l3 2"/></svg><span class="lbl">Riwayat</span>
@@ -324,7 +327,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
   <section class="hero">
     <h1>Bikin video bola sepuasnya — <span class="hl">Tanpa API Key</span></h1>
     <p>Centang banyak pertandingan sekaligus, tekan satu tombol, dan semua video dibuat berurutan otomatis: naskah English, suara pria atau wanita, subtitle, lalu tersimpan di galeri lengkap dengan paket uploadnya. Semua dari satu halaman ini.</p>
-    <div class="hero-tags"><span>Multi video: centang banyak laga, satu tombol</span><span>English untuk target global (Indonesia tetap ada)</span><span>Suara utama pria &amp; wanita, langsung jalan</span><span>Paket upload tersimpan di galeri video</span><span>8 gaya scoreboard, background &amp; musik pilihan</span><span>Versi v28-4 — multi video + paket upload di galeri</span></div>
+    <div class="hero-tags"><span>Jadwal 3 hari sekaligus, semua laga tampil tanpa batas</span><span>Multi video: centang banyak laga lintas hari, satu tombol</span><span>English untuk target global (Indonesia tetap ada)</span><span>Suara utama pria &amp; wanita, langsung jalan</span><span>Paket upload tersimpan di galeri video</span><span>8 gaya scoreboard, background &amp; musik pilihan</span><span>Versi v28-5 — jadwal multi-hari lengkap + logo CDN baru</span></div>
   </section>
 
   <nav class="stepper" aria-label="Langkah pembuatan konten">
@@ -339,22 +342,33 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
   <section class="panel active" id="panel1">
     <div class="card">
       <h2>Pilih pertandingan</h2>
-      <p class="sub">Centang banyak pertandingan untuk dibuatkan video sekaligus (multi video), atau klik satu pertandingan untuk pratinjau tunggal. Pertandingan Indonesia Liga 1 selalu tampil paling atas. Kalau API sedang tidak bisa diakses, isi manual di bawahnya.</p>
+      <p class="sub">Jadwal dimuat beberapa hari sekaligus — bawaan 3 hari (hari ini, besok, lusa) — dan <b>semua pertandingan ditampilkan tanpa batas jumlah</b>, urut jam kick-off, dikelompokkan per hari. Centang banyak pertandingan lintas hari untuk multi video, atau klik satu pertandingan untuk pratinjau tunggal. Pakai filter liga / pencarian untuk mempersempit. Kalau API sedang tidak bisa diakses, isi manual di bawahnya.</p>
       <div class="match-tools">
-        <div class="field"><label for="matchDate">Tanggal pertandingan</label><input type="date" id="matchDate"></div>
+        <div class="field"><label for="matchDate">Mulai tanggal</label><input type="date" id="matchDate"></div>
+        <div class="field"><label for="matchRange">Rentang jadwal</label>
+          <select id="matchRange">
+            <option value="1">1 hari</option>
+            <option value="2">2 hari</option>
+            <option value="3" selected>3 hari (hari ini + besok + lusa)</option>
+            <option value="5">5 hari</option>
+            <option value="7">7 hari</option>
+          </select>
+        </div>
+        <div class="field"><label for="leagueFilter">Filter liga</label><select id="leagueFilter"><option value="">Semua liga</option></select></div>
         <div class="field"><label for="matchSearch">Cari nama tim / liga</label><input type="search" id="matchSearch" placeholder="Contoh: Persib, Liga 1, Premier League…" autocomplete="off"></div>
         <button class="btn blue" id="btnLoad" type="button">Muat pertandingan</button>
       </div>
       <p class="status-line" id="apiStatus">Menyiapkan daftar pertandingan…</p>
+      <p class="match-count" id="matchCount" aria-live="polite"></p>
       <div class="multi-bar" id="multiBar">
         <b id="checkedCount">0 pertandingan dicentang</b>
-        <button class="btn" id="btnCheckAll" type="button">Pilih semua hari ini</button>
+        <button class="btn" id="btnCheckAll" type="button">Pilih semua tampil</button>
         <button class="btn" id="btnCheckLeague" type="button">Pilih liga terpilih</button>
         <button class="btn" id="btnClearChecked" type="button">Hapus pilihan</button>
         <span class="spacer"></span>
         <button class="btn yellow" id="btnGoQueue" type="button" disabled>Buat video dari pilihan →</button>
       </div>
-      <p class="hint">Tips: cari nama liga dulu (mis. “Premier League”), lalu “Pilih semua hari ini” hanya mencentang hasil pencarian itu. Gaya scoreboard, format, background, musik, dan subtitle yang dipilih di langkah Video berlaku untuk semua video dalam antrean.</p>
+      <p class="hint">Tips: pilih filter liga atau cari nama tim/liga dulu (mis. “Premier League”), lalu “Pilih semua tampil” hanya mencentang hasil filter itu — termasuk lintas hari dalam rentang yang dimuat. Centangan tidak hilang saat ganti filter/pencarian. Gaya scoreboard, format, background, musik, dan subtitle yang dipilih di langkah Video berlaku untuk semua video dalam antrean.</p>
       <div class="match-list" id="matchList" role="listbox" aria-label="Daftar pertandingan"></div>
       <div class="selected-box" id="selectedBox">
         <div class="sel-logos" id="selLogos"></div>
@@ -736,7 +750,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
     </div>
   </section>
 
-  <footer>Karyawan Konten Bola <span class="version-badge">v28-4</span> — konten preview, jadwal, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+  <footer>Karyawan Konten Bola <span class="version-badge">v28-5</span> — konten preview, jadwal, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
 </main>
 
 <!-- modal riwayat -->
@@ -912,32 +926,132 @@ function isIndonesiaLiga1(m){
   var l=String(m.leagueEn||"").toLowerCase();
   return l.indexOf("indonesia")>-1&&(l.indexOf("liga 1")>-1||l.indexOf("super league")>-1);
 }
-function loadMatches(){
-  var date=$("matchDate").value||jakartaToday();
-  var btn=$("btnLoad");btn.disabled=true;btn.textContent="Memuat…";
-  $("apiStatus").className="status-line";
-  $("apiStatus").textContent="Mengambil jadwal "+date+" dari API…";
+function addDaysStr(dateStr,n){
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr||"");
+  var base=m?Date.UTC(+m[1],+m[2]-1,+m[3]):Date.now();
+  var t=new Date(base+n*86400000);
+  return t.getUTCFullYear()+"-"+pad(t.getUTCMonth()+1)+"-"+pad(t.getUTCDate());
+}
+function dateLabelId(dateStr){
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr||"");
+  if(!m)return dateStr||"";
+  var wd=new Date(Date.UTC(+m[1],+m[2]-1,+m[3])).getUTCDay();
+  return DAYS_ID[wd]+", "+(+m[3])+" "+MON_ID_S[+m[2]-1]+" "+m[1];
+}
+function matchDayKey(m){
+  if(m.matchTime_t){
+    var p=partsFromInstant(+m.matchTime_t);
+    return p.y+"-"+pad(p.m)+"-"+pad(p.d);
+  }
+  return m._date||"";
+}
+var loadMatchesToken=0;
+function fetchSchedulesDay(date){
+  /* Parameter date WAJIB pertama (lang/timezone sebelum date kena 403). */
   var url="https://dapiab.aifvfjuf56juh.cfd/api/score/schedules?date="+date+"&lang=4&timezone=7&_t="+Date.now();
-  fetch(url).then(function(r){
+  var opts={};
+  try{
+    if(typeof AbortController!=="undefined"){
+      var ctl=new AbortController();opts.signal=ctl.signal;
+      setTimeout(function(){try{ctl.abort()}catch(e){}},20000);
+    }
+  }catch(e){}
+  return fetch(url,opts).then(function(r){
     if(!r.ok)throw new Error("HTTP "+r.status);
     return r.arrayBuffer();
   }).then(function(buf){
     var data=decodeMsgPack(buf);
     var list=(data&&data.matchList)||[];
-    state.matches=list.filter(function(m){return m.homeName&&m.awayName}).sort(function(a,b){
-      var ia=isIndonesiaLiga1(a)?0:1,ib=isIndonesiaLiga1(b)?0:1;
-      if(ia!==ib)return ia-ib;
-      var la=[1,2,3].indexOf(+a.state)>-1?0:1,lb=[1,2,3].indexOf(+b.state)>-1?0:1;
-      if(la!==lb)return la-lb;
-      return (+a.matchTime_t||0)-(+b.matchTime_t||0);
-    });
-    renderMatches();
-    $("apiStatus").textContent=state.matches.length+" pertandingan termuat untuk "+date+". Centang beberapa pertandingan untuk multi video, atau klik satu untuk pratinjau.";
+    return{date:date,list:list.filter(function(m){return m.homeName&&m.awayName}),error:""};
   }).catch(function(e){
-    state.matches=[];renderMatches();
+    /* Satu hari gagal tidak menggagalkan hari lain. */
+    return{date:date,list:[],error:(e&&e.message)||"gagal"};
+  });
+}
+function loadMatches(){
+  var start=$("matchDate").value||jakartaToday();
+  var range=parseInt(($("matchRange")&&$("matchRange").value)||"3",10);
+  if(!(range>=1))range=3;
+  if(range>7)range=7;
+  var dates=[];
+  for(var i=0;i<range;i++)dates.push(addDaysStr(start,i));
+  var token=++loadMatchesToken;
+  var btn=$("btnLoad");btn.disabled=true;btn.textContent="Memuat…";
+  $("apiStatus").className="status-line";
+  $("apiStatus").textContent="Mengambil jadwal "+range+" hari ("+dateLabelId(dates[0])+" s/d "+dateLabelId(dates[dates.length-1])+") dari API…";
+  Promise.all(dates.map(fetchSchedulesDay)).then(function(results){
+    if(token!==loadMatchesToken)return; /* hasil muatan lama diabaikan */
+    var seen={},all=[],perDay=[],failed=[];
+    results.forEach(function(res){
+      if(res.error)failed.push(res.date);
+      var added=0;
+      res.list.forEach(function(m){
+        var key=matchKey(m);
+        if(seen[key])return; /* laga yang sama tidak tampil dobel lintas hari */
+        seen[key]=1;
+        m._date=res.date;
+        all.push(m);added++;
+      });
+      perDay.push(dateLabelId(res.date)+": "+added);
+    });
+    /* Urut murni jam kick-off, semua ditampilkan tanpa batas jumlah. */
+    all.sort(function(a,b){
+      var dt=(+a.matchTime_t||0)-(+b.matchTime_t||0);
+      if(dt)return dt;
+      var la=String(a.leagueEn||""),lb=String(b.leagueEn||"");
+      if(la!==lb)return la<lb?-1:1;
+      return String(a.homeName)<String(b.homeName)?-1:1;
+    });
+    state.matches=all;
+    populateLeagueFilter();
+    renderMatches();
+    if(!all.length&&failed.length===dates.length){
+      $("apiStatus").className="status-line err";
+      $("apiStatus").textContent="API tidak bisa diakses untuk semua tanggal ("+dates.join(", ")+"). Tidak masalah — isi pertandingan secara manual di bawah, semua langkah tetap bisa jalan.";
+    }else{
+      $("apiStatus").className="status-line";
+      $("apiStatus").textContent=all.length+" pertandingan termuat dari "+dates.length+" hari ("+perDay.join(" • ")+"). Semua ditampilkan tanpa batas, urut kick-off. Centang beberapa pertandingan lintas hari untuk multi video, atau klik satu untuk pratinjau."
+        +(failed.length?" Catatan: jadwal "+failed.map(dateLabelId).join(", ")+" gagal diambil, hari lain tetap tampil.":"");
+    }
+  }).catch(function(e){
+    if(token!==loadMatchesToken)return;
+    state.matches=[];populateLeagueFilter();renderMatches();
     $("apiStatus").className="status-line err";
     $("apiStatus").textContent="API tidak bisa diakses ("+e.message+"). Tidak masalah — isi pertandingan secara manual di bawah, semua langkah tetap bisa jalan.";
-  }).then(function(){btn.disabled=false;btn.textContent="Muat pertandingan"});
+  }).then(function(){
+    if(token===loadMatchesToken){btn.disabled=false;btn.textContent="Muat pertandingan"}
+  });
+}
+function populateLeagueFilter(){
+  var sel=$("leagueFilter");
+  if(!sel)return;
+  var prev=sel.value,counts={},order=[];
+  state.matches.forEach(function(m){
+    var lg=m.leagueEn||"";
+    if(!lg)return;
+    if(!counts[lg]){counts[lg]=0;order.push(lg)}
+    counts[lg]++;
+  });
+  order.sort(function(a,b){
+    var ia=isIndonesiaLiga1({leagueEn:a})?0:1,ib=isIndonesiaLiga1({leagueEn:b})?0:1;
+    if(ia!==ib)return ia-ib;
+    if(counts[b]!==counts[a])return counts[b]-counts[a];
+    return a<b?-1:1;
+  });
+  sel.innerHTML='<option value="">Semua liga ('+state.matches.length+' pertandingan)</option>'
+    +order.map(function(lg){
+      return '<option value="'+esc(lg)+'">'+esc(lg)+" ("+counts[lg]+")</option>";
+    }).join("");
+  if(prev&&counts[prev])sel.value=prev;
+}
+function filteredMatches(){
+  var q=$("matchSearch").value.trim().toLowerCase();
+  var lg=$("leagueFilter")?$("leagueFilter").value:"";
+  return state.matches.filter(function(m){
+    if(lg&&(m.leagueEn||"")!==lg)return false;
+    if(!q)return true;
+    return (m.homeName+" "+m.awayName+" "+(m.leagueEn||"")).toLowerCase().indexOf(q)>-1;
+  });
 }
 function statusBadge(m){
   var s=+m.state;
@@ -946,29 +1060,41 @@ function statusBadge(m){
   return '<span class="badge">VS</span>';
 }
 function renderMatches(){
-  var q=$("matchSearch").value.trim().toLowerCase();
-  var list=state.matches.filter(function(m){
-    if(!q)return true;
-    return (m.homeName+" "+m.awayName+" "+(m.leagueEn||"")).toLowerCase().indexOf(q)>-1;
-  });
+  var list=filteredMatches();
   var box=$("matchList");
+  var countEl=$("matchCount");
+  if(countEl){
+    countEl.textContent=state.matches.length
+      ?"Menampilkan "+list.length+" dari "+state.matches.length+" pertandingan termuat (semua, tanpa batas jumlah)."
+      :"";
+  }
   if(!list.length){
-    box.innerHTML='<p class="status-line" style="margin:4px 0">'+(state.matches.length?"Tidak ada pertandingan yang cocok dengan pencarian. Coba kata kunci lain.":"Daftar pertandingan kosong. Isi manual di bawah ini.")+"</p>";
+    box.innerHTML='<p class="status-line" style="margin:4px 0">'+(state.matches.length?"Tidak ada pertandingan yang cocok dengan filter liga / pencarian. Coba kata kunci atau liga lain.":"Daftar pertandingan kosong. Isi manual di bawah ini.")+"</p>";
+    updateCheckedUI();
     return;
   }
-  var shown=list.slice(0,80);
-  box.innerHTML=shown.map(function(m,i){
+  var dayCounts={};
+  list.forEach(function(m){var k=matchDayKey(m);dayCounts[k]=(dayCounts[k]||0)+1});
+  var lastDay=null;
+  /* SEMUA hasil filter dirender — tidak ada potongan 80 lagi. Logo dimuat
+     malas (IntersectionObserver) jadi daftar panjang tetap ringan. */
+  box.innerHTML=list.map(function(m){
     var p=m.matchTime_t?partsFromInstant(+m.matchTime_t):null;
     var sel=state.selected&&String(state.selected.matchId)===String(m.matchId);
     var chk=!!state.checked[matchKey(m)];
-    return '<div class="match-item'+(chk?" checked":"")+'" data-idx="'+state.matches.indexOf(m)+'">'+
+    var day=matchDayKey(m),head="";
+    if(day!==lastDay){
+      lastDay=day;
+      head='<div class="match-day"><span style="color:#fff">'+esc(dateLabelId(day))+'</span><span>'+dayCounts[day]+' pertandingan</span></div>';
+    }
+    return head+'<div class="match-item'+(chk?" checked":"")+'" data-idx="'+state.matches.indexOf(m)+'">'+
       '<label class="match-check" title="Centang untuk multi video"><input type="checkbox" data-check="'+state.matches.indexOf(m)+'"'+(chk?" checked":"")+' aria-label="Pilih '+esc(m.homeName)+" vs "+esc(m.awayName)+' untuk multi video"></label>'+
       '<button type="button" class="match-main" role="option" aria-pressed="'+!!sel+'" data-main="'+state.matches.indexOf(m)+'">'+
       '<span class="when"><b>'+(p?pad(p.hh)+":"+pad(p.mm):"--:--")+'</b><span>WIB</span></span>'+
       '<span class="match-logos">'+logoBadgeHTML(m.homeName,m.homeLogoUrl||m.homeLogo,"logo-sm")+logoBadgeHTML(m.awayName,m.awayLogoUrl||m.awayLogo,"logo-sm")+'</span>'+
       '<span class="teams"><b>'+esc(m.homeName)+" vs "+esc(m.awayName)+"</b><span>"+esc(m.leagueEn||"")+(p?" • "+DAYS_ID[p.wd]+", "+p.d+" "+MON_ID_S[p.m-1]:"")+"</span></span>"+
       statusBadge(m)+"</button></div>";
-  }).join("")+(list.length>80?'<p class="status-line">Menampilkan 80 dari '+list.length+' pertandingan. Gunakan pencarian nama tim atau liga untuk mempersempit.</p>':"");
+  }).join("");
   attachLogoImgs(box);
   Array.prototype.forEach.call(box.querySelectorAll("[data-main]"),function(el){
     el.addEventListener("click",function(){selectMatch(state.matches[+el.dataset.main])});
@@ -1207,7 +1333,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-4";
+var APP_VERSION="v28-5";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Suara utama pria English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Suara utama wanita English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."}
@@ -1760,7 +1886,7 @@ function backupSynthesize(text,lang,onProgress,voiceId){
     return {blob:new Blob(blobs,{type:"audio/mpeg"}),parts:blobs};
   });
 }
-/* Rantai suara v28-4: suara utama pria/wanita LANGSUNG dipakai sebagai
+/* Rantai suara v28-5: suara utama pria/wanita LANGSUNG dipakai sebagai
    jalur pertama (terbukti jalan). Suara tambahan Edge TTS hanya bila dipilih
    sendiri; bila gagal, otomatis kembali ke suara utama segender. */
 function synthesizeVoice(text,lang,onProgress,voiceId,onFallback){
@@ -2156,10 +2282,14 @@ function copyText(text,label){
 
 /* ---------- output video (canvas + MediaRecorder) ---------- */
 /* ---------- logo: CDN API -> TheSportsDB -> badge inisial / upload sendiri ----------
-   Rantai logo asli (v28-4):
-   1) Logo CDN API pertandingan (fixLogoUrl, kedua host win007/titan007).
-      CDN ini hanya mengizinkan domain tigoals/score808, jadi dari domain lain
-      (mis. GitHub Pages) gambarnya ditolak — itu sebabnya dulu logo tidak muncul.
+   Rantai logo asli (v28-5):
+   1) Logo CDN API pertandingan lewat fixLogoUrl versi Jalur (CDN baru
+      cfcdn.dimg85fkj.cfd; host tim zq.win007.com dan host kompetisi
+      zq.titan007.com sama-sama ditangani). CDN ini hanya mengizinkan domain
+      tertentu (tigoals/score808 Jalur) — dari domain lain (mis. GitHub Pages)
+      gambarnya ditolak 403, jadi rantai cadangan di bawah wajib tetap jalan
+      dan logo tidak pernah kosong. Bila Jalur update domain ke domain yang
+      diizinkan, jalur pertama ini langsung menampilkan logo asli API.
    2) TheSportsDB (API publik gratis, CORS terbuka): searchteams untuk tim,
       lookupleague/search_all_leagues untuk kompetisi. Hasil di-cache per nama
       (memori + localStorage) dan pencarian dibatasi antrean + timeout singkat
@@ -2171,21 +2301,41 @@ function copyText(text,label){
    canvas menjadi "tainted" dan MediaRecorder gagal merekam. Di HTML biasa
    badge aslinya tampil langsung tanpa proxy. */
 var TSDB_API="https://www.thesportsdb.com/api/v1/json/123/";
-function fixLogoUrl(url){
-  if(!url)return "";
-  var u=String(url).trim();
-  if(/^\/\//.test(u))u="https:"+u;
-  u=u.replace(/^https?:\/\/zq\.win007\.com\//,"https://cfcdn.aifvfjuf56juh.cfd/zqwin007/")
-     .replace(/^https?:\/\/zq\.titan007\.com\//,"https://cfcdn.aifvfjuf56juh.cfd/zqwin007/");
-  return u;
+function fixLogoUrl(url) {
+  if (!url) return '';
+  var u = String(url).trim();
+  /* Sudah URL CDN baru yang benar: jangan ditempel prefix lagi. */
+  if (/^https:\/\/cfcdn\.dimg85fkj\.cfd\//.test(u)) return u;
+  /* URL https asing (bukan host logo API) dibiarkan apa adanya. */
+  if (/^https?:\/\//.test(u) && !/zq\.(win007|titan007)\.com/.test(u) && u.indexOf('cfcdn.dimg85fkj.cfd') < 0) {
+    return u.replace(/^http:/, 'https:');
+  }
+  /* Bersihkan prefix CDN yang terduplikasi di depan URL host logo. */
+  u = u.replace(/^https?:\/\/cfcdn\.dimg85fkj\.cfd(?=https?:\/\/)/, '');
+  return u
+    .replace('http//zq.win007.com', 'zqwin007')
+    .replace('http://zq.win007.com', 'zqwin007')
+    .replace('https://zq.win007.com', 'zqwin007')
+    .replace('//zq.win007.com', 'zqwin007')
+    .replace('http//zq.titan007.com', 'zqtitan007')
+    .replace('http://zq.titan007.com', 'zqtitan007')
+    .replace('https://zq.titan007.com', 'zqtitan007')
+    .replace('//zq.titan007.com', 'zqtitan007')
+    .replace('cfcdn.dimg85fkj.cfdhttp', 'cfcdn.dimg85fkj.cfd')
+    .replace(/^\/?/, 'https://cfcdn.dimg85fkj.cfd/');
 }
 function logoUrlChain(raw){
   if(!raw)return [];
   var u=String(raw).trim();
-  if(/^\/\//.test(u))u="https:"+u;
+  /* Jalur pertama: CDN baru Jalur (fixLogoUrl di atas). */
   var list=[fixLogoUrl(u)];
-  if(/zq\.titan007\.com/.test(u))list.push(u.replace(/^https?:\/\/zq\.titan007\.com\//,"https://cfcdn.aifvfjuf56juh.cfd/zqtitan007/"));
-  list.push(u.replace(/^http:/,"https:"));
+  /* Logo kompetisi (titan007): coba juga segmen zqwin007 di CDN yang sama. */
+  if(/zq\.titan007\.com/.test(u))list.push(list[0].replace("/zqtitan007/","/zqwin007/"));
+  /* CDN lama sebagai cadangan berikutnya, lalu URL asli host logo. */
+  list.push(list[0].replace("cfcdn.dimg85fkj.cfd","cfcdn.aifvfjuf56juh.cfd"));
+  if(/zq\.titan007\.com/.test(u))list.push(list[0].replace("cfcdn.dimg85fkj.cfd","cfcdn.aifvfjuf56juh.cfd").replace("/zqtitan007/","/zqwin007/"));
+  var orig=/^\/\//.test(u)?"https:"+u:u.replace(/^http:/,"https:");
+  if(/^https?:\/\//.test(orig))list.push(orig);
   return list.filter(function(x,i){return x&&list.indexOf(x)===i});
 }
 function weservUrl(url,w){
@@ -4236,19 +4386,16 @@ document.addEventListener("DOMContentLoaded",function(){
   });
   $("btnLoad").addEventListener("click",loadMatches);
   $("btnCheckAll").addEventListener("click",function(){
-    var q=$("matchSearch").value.trim().toLowerCase();
-    var list=state.matches.filter(function(m){
-      return !q||(m.homeName+" "+m.awayName+" "+(m.leagueEn||"")).toLowerCase().indexOf(q)>-1;
-    });
+    /* Semua yang tampil (filter liga + pencarian), lintas hari dalam rentang. */
+    var list=filteredMatches();
     list.forEach(function(m){state.checked[matchKey(m)]=m});
     renderMatches();
     toast(list.length+" pertandingan dicentang untuk multi video.");
   });
   $("btnCheckLeague").addEventListener("click",function(){
-    var league=state.selected?state.selected.leagueEn:"";
+    var league=($("leagueFilter")&&$("leagueFilter").value)||(state.selected?state.selected.leagueEn:"");
     if(!league&&state.matches.length){
-      var q=$("matchSearch").value.trim().toLowerCase();
-      var first=state.matches.filter(function(m){return !q||(m.leagueEn||"").toLowerCase().indexOf(q)>-1})[0];
+      var first=filteredMatches()[0];
       league=first?first.leagueEn:"";
     }
     if(!league){toast("Klik satu pertandingan dulu untuk memilih liganya.");return}
@@ -4268,6 +4415,8 @@ document.addEventListener("DOMContentLoaded",function(){
   $("btnMakeAll").addEventListener("click",makeAllVideos);
   $("btnStopQueue").addEventListener("click",stopQueue);
   $("matchDate").addEventListener("change",loadMatches);
+  $("matchRange").addEventListener("change",loadMatches);
+  $("leagueFilter").addEventListener("change",renderMatches);
   $("matchSearch").addEventListener("input",renderMatches);
   ["homeTeam","awayTeam","leagueName","kickoffInput"].forEach(function(id){
     $(id).addEventListener("input",function(){
