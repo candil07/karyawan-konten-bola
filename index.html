@@ -610,7 +610,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
           <div class="render-progress" aria-hidden="true"><i id="renderBar"></i></div>
           <p class="status-line" id="videoStatus">Siap. Pilih pertandingan, lalu tekan Buat Video Bersuara.</p>
           <div class="note" id="voiceFallbackRow" hidden>
-            <b>Suara online gagal dibuat di jaringan ini.</b> Video belum dibuat agar tidak bisu diam-diam. Coba lagi, atau dengarkan pratinjau memakai suara perangkat, atau render tanpa suara bila memang mau.
+            <b>Suara online gagal dibuat.</b> <span id="voiceFallbackDetail"></span> Video belum dibuat agar tidak bisu diam-diam. Coba lagi, atau dengarkan pratinjau memakai suara perangkat cadangan (bukan suara pilihan, jadi bisa terdengar sama untuk semua pilihan), atau render tanpa suara bila memang mau.
             <div class="btn-row">
               <button class="btn" id="btnRetryVoice" type="button">Coba buat suara lagi</button>
               <button class="btn" id="btnPreviewDevice" type="button">Pratinjau suara perangkat</button>
@@ -1111,7 +1111,8 @@ var EDGE_VOICES=[
   {id:"en-GB-RyanNeural",label:"Ryan — Male English UK",lang:"en-GB",desc:"Natural British English male voice."},
   {id:"en-GB-SoniaNeural",label:"Sonia — Female English UK",lang:"en-GB",desc:"Natural British English female voice."}
 ];
-function edgeVoiceCfg(){return EDGE_VOICES.filter(function(v){return v.id===state.edgeVoice})[0]||EDGE_VOICES[0]}
+function edgeVoiceCfg(id){return EDGE_VOICES.filter(function(v){return v.id===(id||state.edgeVoice)})[0]||null}
+function voiceLabel(cfg){return cfg?cfg.label+" ("+cfg.id+")":"suara tidak dikenal"}
 function renderEdgeVoices(){
   $("edgeVoiceGrid").innerHTML=EDGE_VOICES.map(function(v){
     return '<button class="type-card" type="button" data-edgevoice="'+v.id+'" aria-pressed="'+(v.id===state.edgeVoice&&state.voiceMode==="edge")+'"><b>'+esc(v.label)+"</b><span>"+esc(v.desc)+"</span><span class=\"rec-badge\">"+v.id+"</span></button>";
@@ -1130,19 +1131,27 @@ function updateVoiceStatusLine(){
   var cfg=edgeVoiceCfg();
   var el=$("voiceNow");
   if(el)el.textContent=state.voiceMode==="device"
-    ?"Pratinjau memakai suara perangkat. Video tetap memakai suara "+cfg.label+" ("+cfg.id+") yang masuk ke file."
-    :"Suara terpilih: "+cfg.label+" ("+cfg.id+"). Suara ini yang masuk ke file video.";
+    ?"Pratinjau memakai suara perangkat cadangan (bukan suara pilihan). Video tetap memakai suara pilihan "+voiceLabel(cfg)+" yang masuk ke file."
+    :"Suara terpilih: "+voiceLabel(cfg)+". Suara ini yang masuk ke file video.";
   var vs=$("videoVoiceStatus");
   if(vs)vs.textContent=state.uploadedVoice
     ?"Suara: terpasang dari file Anda ("+state.uploadedVoice.name+") dan masuk ke file video."
-    :"Suara: "+cfg.label+" dibuat otomatis dan masuk ke file video. Durasi video mengikuti suara.";
+    :"Suara: "+voiceLabel(cfg)+" dibuat otomatis dan masuk ke file video. Durasi video mengikuti suara.";
 }
 function setEdgeVoice(id){
-  var cfg=EDGE_VOICES.filter(function(v){return v.id===id})[0];
+  var cfg=edgeVoiceCfg(id);
   if(!cfg)return;
+  var changed=state.edgeVoice!==id;
   state.edgeVoice=id;state.voiceMode="edge";
   state.edgeVoiceByLang[cfg.lang.slice(0,2)]=id;
+  if(changed){
+    /* ganti voice = audio lama tidak boleh terpakai lagi */
+    if(state.ttsCache&&state.ttsCache.url)URL.revokeObjectURL(state.ttsCache.url);
+    state.ttsCache=null;
+    if(typeof stopNarration==="function")stopNarration();
+  }
   renderEdgeVoices();
+  if(typeof renderDeviceVoices==="function"&&state.deviceVoices.length)renderDeviceVoices();
 }
 
 /* angka -> kata agar dibacakan wajar */
@@ -1245,88 +1254,291 @@ function edgeTimestamp(){
   return days[d.getUTCDay()]+" "+mons[d.getUTCMonth()]+" "+pad(d.getUTCDate())+" "+d.getUTCFullYear()+" "+
     pad(d.getUTCHours())+":"+pad(d.getUTCMinutes())+":"+pad(d.getUTCSeconds())+" GMT+0000 (Coordinated Universal Time)";
 }
-function secMsGec(){
-  if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest))return Promise.resolve("");
-  var ticks=Math.floor(Date.now()/1000)+11644473600;
-  ticks-=ticks%300; ticks*=10000000;
-  var data=new TextEncoder().encode(String(ticks)+EDGE_TOKEN);
-  return crypto.subtle.digest("SHA-256",data).then(function(buf){
-    return Array.prototype.map.call(new Uint8Array(buf),function(b){return pad(b.toString(16))}).join("").toUpperCase();
-  }).catch(function(){return ""});
+/* Sec-MS-GEC v2 (format yang diwajibkan endpoint sejak Okt 2026, sama seperti
+   edge-tts 7.3): token "<16 hex>-<64 hex>" dari ticks Windows yang dibulatkan
+   ke bawah ke kelipatan 5 menit + TrustedClientToken, dihitung murni di
+   browser tanpa crypto.subtle agar jalan di semua konteks. */
+var EDGE_GEC_VERSION="2-143.0.3650.75";
+var GEC_SHA256_INITIAL=[0x6A09E667,0xBB67AE85,0x3C6EF372,0xA54FF53A,0x510E527F,0x9B05688C,0x1F83D9AB,0x5BE0CD19];
+var GEC_SHA256_STATE=[0xFD9FBEA2,0x91243CE7,0xBE499094,0xCD2E1E0A,0x6C006F49,0x04BD35AB,0xFEB0A7E4,0x03EFFBD2];
+var GEC_SHA256_SCHEDULE=[0xEB24BF9E,0x1558691F,0xA0C09EE2,0x0CFA32BA,0xA622EE8C,0xD1DD9491,0xC0DD25A0,0xF9E70AB6,0xF0C31573,0x7058CE4E,0x7188E606,0x00E5AB33,0xD258B060,0x72766564];
+var GEC_SHA256_K=[0x428A2F98,0x71374491,0xB5C0FBCF,0xE9B5DBA5,0x3956C25B,0x59F111F1,0x923F82A4,0xAB1C5ED5,0xD807AA98,0x12835B01,0x243185BE,0x550C7DC3,0x72BE5D74,0x80DEB1FE,0x9BDC06A7,0xC19BF174,0xE49B69C1,0xEFBE4786,0x0FC19DC6,0x240CA1CC,0x2DE92C6F,0x4A7484AA,0x5CB0A9DC,0x76F988DA,0x983E5152,0xA831C66D,0xB00327C8,0xBF597FC7,0xC6E00BF3,0xD5A79147,0x06CA6351,0x14292967,0x27B70A85,0x2E1B2138,0x4D2C6DFC,0x53380D13,0x650A7354,0x766A0ABB,0x81C2C92E,0x92722C85,0xA2BFE8A1,0xA81A664B,0xC24B8B70,0xC76C51A3,0xD192E819,0xD6990624,0xF40E3585,0x106AA070,0x19A4C116,0x1E376C08,0x2748774C,0x34B0BCB5,0x391C0CB3,0x4ED8AA4A,0x5B9CCA4F,0x682E6FF3,0x748F82EE,0x78A5636F,0x84C87814,0x8CC70208,0x90BEFFFA,0xA4506CEB,0xBEF9A3F7,0xC67178F2];
+var GEC_SHA256_BLOCK_K=GEC_SHA256_K.slice();GEC_SHA256_BLOCK_K[14]=0xC9DC06A7;
+var GEC_CS64_COEFF=[[0xE82E91B1,0xB32700D0],[0x44DE24C6,0x88DFF51D],[0x3BEB65BC,0x29514038],[0xC89C5933,0xB328CBDF],[0x8D1EC211,0xD405B4D5],[0x314EF5D5,0x26E55F3C],[0xE92491B1,0x607801C6],[0xF0A5B9D5,0x82B2C1FB],[0x06064CF3,0xFA51A3DA],[0xDA79FA60,0x207CC464],[0xBED20560,0x3C3C74F3],[0x89F9C9F8,0xD2D14B61],[0x35FA38C6,0xBB04A2C1],[0xCB49E3C6,0xC5626167]];
+function gecRol16(v){return ((v<<16)|(v>>>16))>>>0}
+function gecSigma0(v){return (((v>>>7)|(v<<25))^((v>>>18)|(v<<14))^(v>>>3))>>>0}
+function gecSigma1(v){return (((v>>>17)|(v<<15))^((v>>>19)|(v<<13))^(v>>>10))>>>0}
+function gecCh(x,y,z){return (z^(x&(y^z)))>>>0}
+function gecMaj(x,y,z){return ((x&y)|(z&(x|y)))>>>0}
+function gecBigSigmaE(x){return (((x>>>6)|(x<<26))^((x>>>11)|(x<<21))^((x>>>25)|(x<<7)))>>>0}
+function gecBigSigmaA(x){return (((x>>>2)|(x<<30))^((x>>>13)|(x<<19))^((x>>>22)|(x<<10)))>>>0}
+function gecRounds(state,words,first,constants){
+  var a=state[0],b=state[1],c=state[2],d=state[3],e=state[4],f=state[5],g=state[6],h=state[7];
+  for(var i=first;i<64;i++){
+    var t1=(h+gecBigSigmaE(e)+gecCh(e,f,g)+constants[i]+words[i])>>>0;
+    var t2=(gecBigSigmaA(a)+gecMaj(a,b,c))>>>0;
+    h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+  }
+  return [a,b,c,d,e,f,g,h];
 }
-function edgeSynthesizeChunk(ssmlInner,voiceId){
-  return secMsGec().then(function(gec){
-    return new Promise(function(resolve,reject){
-      var url="wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken="+EDGE_TOKEN+
-        "&ConnectionId="+uuidHex()+(gec?"&Sec-MS-GEC="+gec+"&Sec-MS-GEC-Version=1-143.0.3650.75":"");
-      var ws,parts=[],done=false;
-      var timer=setTimeout(function(){finish(new Error("timeout"))},45000);
-      function finish(err,val){
-        if(done)return;done=true;clearTimeout(timer);
-        try{if(ws)ws.close()}catch(e){}
-        if(err)reject(err);else resolve(val);
-      }
-      try{ws=new WebSocket(url)}catch(e){finish(e);return}
-      ws.binaryType="arraybuffer";
-      ws.onopen=function(){
-        var ts=edgeTimestamp();
-        ws.send("X-Timestamp:"+ts+"\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n"+
-          '{"context":{"synthesis":{"audio":{"metadataoptions":{"sentenceBoundaryEnabled":"false","wordBoundaryEnabled":"false"},"outputFormat":"audio-24khz-48kbitrate-mono-mp3"}}}}');
-        var cfg=EDGE_VOICES.filter(function(v){return v.id===voiceId})[0]||EDGE_VOICES[0];
-        var ratePct=Math.round((parseFloat($("rateRange").value)-1)*100);
-        var pitchHz=Math.round((parseFloat($("pitchRange").value)-1)*50);
-        var ssml="<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='"+cfg.lang+"'>"+
-          "<voice name='"+voiceId+"'><prosody pitch='"+(pitchHz>=0?"+":"")+pitchHz+"Hz' rate='"+(ratePct>=0?"+":"")+ratePct+"%' volume='+0%'>"+
-          ssmlInner+"</prosody></voice></speak>";
-        ws.send("X-RequestId:"+uuidHex()+"\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:"+ts+"Z\r\nPath:ssml\r\n\r\n"+ssml);
-      };
-      ws.onmessage=function(ev){
-        if(typeof ev.data==="string"){
-          if(ev.data.indexOf("Path:turn.end")>-1){
-            if(parts.length)finish(null,new Blob(parts,{type:"audio/mpeg"}));
-            else finish(new Error("audio kosong"));
-          }
-        }else{
-          var buf=new Uint8Array(ev.data);
-          if(buf.length<2)return;
-          var hlen=(buf[0]<<8)|buf[1];
-          var header=new TextDecoder().decode(buf.subarray(2,2+hlen));
-          if(header.indexOf("Path:audio")>-1&&buf.length>2+hlen)parts.push(buf.subarray(2+hlen));
+function gecExpand(words,first){
+  for(var i=first;i<64;i++){
+    words[i]=(gecSigma1(words[i-2])+words[i-7]+gecSigma0(words[i-15])+words[i-16])>>>0;
+  }
+}
+function gecShaInit(data){
+  var words=[],i;
+  for(i=0;i<16;i++)words.push(0);
+  words[14]=((data[0]<<16)|(data[1]<<8)|data[2])>>>0;
+  words[15]=(((data[3]<<24)|(data[4]<<16)|(data[5]<<8)|data[6])>>>0);
+  for(i=16;i<30;i++){
+    var value=GEC_SHA256_SCHEDULE[i-16];
+    if(i-2>=14){
+      var s1=gecSigma1(words[i-2]);
+      value=(value+(i===16?(s1^0x000B92C0)>>>0:s1))>>>0;
+    }
+    if(i-7>=14)value=(value+words[i-7])>>>0;
+    if(i-15>=14){
+      var s0=gecSigma0(words[i-15]);
+      value=(value+(i===29?(s0^0x059C0B80)>>>0:s0))>>>0;
+    }
+    words.push(value>>>0);
+  }
+  words.push((gecSigma1(words[28])+words[23]+gecSigma0(words[15])+words[14]+0xC9DC06A7-GEC_SHA256_K[14])>>>0);
+  gecExpand(words,31);
+  var working=gecRounds(GEC_SHA256_STATE,words,14,GEC_SHA256_BLOCK_K);
+  var state=[];
+  for(i=0;i<8;i++)state.push((GEC_SHA256_INITIAL[i]+working[i])>>>0);
+  return state;
+}
+function gecShaDigest(data){
+  var length=57+data.length;
+  var padded=data.slice(7);
+  padded.push(0x80);
+  var zeros=(((55-length)%64)+64)%64;
+  for(var i=0;i<zeros;i++)padded.push(0);
+  var bitLen=length*8;
+  for(i=7;i>=0;i--)padded.push(Math.floor(bitLen/Math.pow(2,i*8))%256);
+  var state=gecShaInit(data.slice(0,7));
+  for(var off=0;off<padded.length;off+=64){
+    var words=[];
+    for(i=0;i<16;i++){
+      var j=off+i*4;
+      words.push(((padded[j]<<24)|(padded[j+1]<<16)|(padded[j+2]<<8)|padded[j+3])>>>0);
+    }
+    gecExpand(words,16);
+    var working=gecRounds(state,words,0,GEC_SHA256_K);
+    for(i=0;i<8;i++)state[i]=(state[i]+working[i])>>>0;
+  }
+  var digest=[];
+  state.forEach(function(w){digest.push((w>>>24)&255,(w>>>16)&255,(w>>>8)&255,w&255)});
+  return digest;
+}
+function gecWordsLe4Even(data){
+  var padded=data.slice();
+  while(padded.length%4)padded.push(0);
+  var words=[];
+  for(var i=0;i<padded.length;i+=4){
+    words.push((padded[i]|(padded[i+1]<<8)|(padded[i+2]<<16)|(padded[i+3]<<24))>>>0);
+  }
+  if(words.length%2)words.push(0);
+  return words;
+}
+function gecCs64(data,digest){
+  var keyA=((digest[0]|(digest[1]<<8)|(digest[2]<<16)|(digest[3]<<24))|1)>>>0;
+  var keyB=((digest[4]|(digest[5]<<8)|(digest[6]<<16)|(digest[7]<<24))|1)>>>0;
+  var factors=[Math.imul(keyA,0x82893933)>>>0,Math.imul(keyB,0x82893933)>>>0];
+  var terms=[],offsets=[];
+  GEC_CS64_COEFF.forEach(function(pair,idx){
+    terms.push(Math.imul(pair[0],factors[idx%2])>>>0);
+    offsets.push(pair[1]>>>0);
+  });
+  var input=[0].concat(data);
+  gecWordsLe4Even(input).forEach(function(word,idx){
+    var term=Math.imul(word,idx%2===0?keyA:keyB)>>>0;
+    var offset=Math.imul(gecRol16(word),idx%2===0?0xEF0569FB:0xC31713DB)>>>0;
+    if(idx===0){
+      term=(term+Math.imul(0xF2F90B1A,factors[0]))>>>0;
+      offset=(offset+0x0B1A0000)>>>0;
+    }
+    terms.push(term);offsets.push(offset);
+  });
+  var swapAcc=0,swapLast=0,state=0,acc=0;
+  for(var i=0;i<terms.length;i+=2){
+    var x=terms[i],y=terms[i+1];
+    var t=gecRol16((offsets[i]+x)>>>0);
+    var q=Math.imul(t,0x76F50F34)>>>0;
+    swapAcc=(swapAcc+(Math.imul(gecRol16(q),0xC3EFEA97)+q))>>>0;
+    t=gecRol16((offsets[i+1]+y)>>>0);
+    q=Math.imul(t,0x1881CE3C)>>>0;
+    swapLast=(Math.imul(gecRol16(q),0x35BD1EC9)+q)>>>0;
+    swapAcc=(swapAcc+swapLast)>>>0;
+    state=(Math.imul(state,keyA)+x)>>>0;
+    state=Math.imul(gecRol16(state),0xCF98B111)>>>0;
+    state=Math.imul(gecRol16(state),0x87085B9F)>>>0;
+    state=Math.imul(gecRol16(state),0x12CEB96D)>>>0;
+    state=Math.imul(gecRol16(state),0x257E1D83)>>>0;
+    acc=(acc+state)>>>0;
+    t=(Math.imul(state,keyB)+y)>>>0;
+    t=Math.imul(gecRol16(t),0xA27416F5)>>>0;
+    t=Math.imul(gecRol16(t),0xD38396FF)>>>0;
+    state=Math.imul(gecRol16(Math.imul(gecRol16(t),0x7C932B89)>>>0),0xBFA49F69)>>>0;
+    acc=(acc+state)>>>0;
+  }
+  return [(swapLast^state)>>>0,(swapAcc^acc)>>>0];
+}
+function gecHexUpper(bytes){
+  return bytes.map(function(b){return (b<16?"0":"")+b.toString(16)}).join("").toUpperCase();
+}
+function secMsGecV2FromTicks(ticksStr){
+  var str=ticksStr+EDGE_TOKEN;
+  var data=[];
+  for(var i=0;i<str.length;i++)data.push(str.charCodeAt(i)&255);
+  var digest=gecShaDigest(data);
+  var cs64=gecCs64(data,digest);
+  var cs64Bytes=[];
+  cs64.forEach(function(w){cs64Bytes.push(w&255,(w>>>8)&255,(w>>>16)&255,(w>>>24)&255)});
+  return gecHexUpper(cs64Bytes)+"-"+gecHexUpper(digest);
+}
+function secMsGec(){
+  var sec=Math.floor(Date.now()/1000)+11644473600;
+  sec-=sec%300;
+  return secMsGecV2FromTicks(String(sec)+"0000000");
+}
+function edgeFullVoiceName(voiceId){
+  var m=/^([a-z]{2,})-([A-Z]{2,})-(.+Neural)$/.exec(voiceId);
+  if(!m)return voiceId;
+  return "Microsoft Server Speech Text to Speech Voice ("+m[1]+"-"+m[2]+", "+m[3]+")";
+}
+function edgeAttemptUrl(attempt){
+  var gec=secMsGec();
+  if(attempt>=2){
+    return {label:"endpoint baru api.msedgeservices.com",
+      url:"wss://api.msedgeservices.com/tts/cognitiveservices/websocket/v1?Ocp-Apim-Subscription-Key="+EDGE_TOKEN+
+        "&Sec-MS-GEC="+gec+"&Sec-MS-GEC-Version="+EDGE_GEC_VERSION+"&ConnectionId="+uuidHex()};
+  }
+  return {label:"endpoint speech.platform.bing.com",
+    url:"wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken="+EDGE_TOKEN+
+      "&Sec-MS-GEC="+gec+"&Sec-MS-GEC-Version="+EDGE_GEC_VERSION+"&ConnectionId="+uuidHex()};
+}
+function edgeSynthesizeChunk(ssmlInner,voiceId,attempt){
+  return new Promise(function(resolve,reject){
+    var target=edgeAttemptUrl(attempt||0);
+    var ws,parts=[],bytes=0,done=false,stage="handshake",lastPath="",closeInfo="";
+    var timer=setTimeout(function(){
+      finish(new Error("timeout 45 detik di tahap "+stage+" ("+target.label+", audio diterima "+bytes+" byte"+(lastPath?", frame terakhir "+lastPath:"")+")"));
+    },45000);
+    function finish(err,val){
+      if(done)return;done=true;clearTimeout(timer);
+      try{if(ws)ws.close()}catch(e){}
+      if(err)reject(err);else resolve(val);
+    }
+    try{ws=new WebSocket(target.url)}catch(e){
+      finish(new Error("WebSocket tidak bisa dibuka ("+target.label+"): "+(e&&e.message?e.message:e)));return;
+    }
+    ws.binaryType="arraybuffer";
+    ws.onopen=function(){
+      stage="mengirim speech.config dan SSML";
+      var ts=edgeTimestamp();
+      ws.send("X-Timestamp:"+ts+"\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n"+
+        '{"context":{"synthesis":{"audio":{"metadataoptions":{"sentenceBoundaryEnabled":"false","wordBoundaryEnabled":"false"},"outputFormat":"audio-24khz-48kbitrate-mono-mp3"}}}}\r\n');
+      var cfg=edgeVoiceCfg(voiceId);if(!cfg)throw new Error("voice tidak dikenal: "+voiceId);
+      var ratePct=Math.round((parseFloat($("rateRange").value)-1)*100);
+      var pitchHz=Math.round((parseFloat($("pitchRange").value)-1)*50);
+      var ssml="<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='"+cfg.lang+"'>"+
+        "<voice name='"+edgeFullVoiceName(voiceId)+"'><prosody pitch='"+(pitchHz>=0?"+":"")+pitchHz+"Hz' rate='"+(ratePct>=0?"+":"")+ratePct+"%' volume='+0%'>"+
+        ssmlInner+"</prosody></voice></speak>";
+      ws.send("X-RequestId:"+uuidHex()+"\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:"+ts+"Z\r\nPath:ssml\r\n\r\n"+ssml);
+      stage="menunggu audio";
+    };
+    ws.onmessage=function(ev){
+      if(typeof ev.data==="string"){
+        var m=/Path:([^\r\n]+)/.exec(ev.data);
+        if(m)lastPath=m[1].trim();
+        if(ev.data.indexOf("Path:turn.end")>-1){
+          if(parts.length)finish(null,new Blob(parts,{type:"audio/mpeg"}));
+          else finish(new Error("turn.end tanpa audio ("+target.label+")"));
         }
-      };
-      ws.onerror=function(){finish(new Error("koneksi suara online gagal"))};
-      ws.onclose=function(){if(!done)finish(parts.length?null:new Error("koneksi suara online tertutup"),parts.length?new Blob(parts,{type:"audio/mpeg"}):undefined)};
-    });
+      }else{
+        var buf=new Uint8Array(ev.data);
+        if(buf.length<2)return;
+        var hlen=(buf[0]<<8)|buf[1];
+        if(2+hlen>buf.length)return;
+        var header=new TextDecoder().decode(buf.subarray(2,2+hlen));
+        var hm=/Path:([^\r\n]+)/.exec(header);
+        if(hm)lastPath=hm[1].trim();
+        if(header.indexOf("Path:audio")>-1&&buf.length>2+hlen){
+          parts.push(buf.subarray(2+hlen));
+          bytes+=buf.length-2-hlen;
+          stage="menerima audio";
+        }
+      }
+    };
+    ws.onerror=function(){
+      /* onclose menyusul membawa kode tutup; beri waktu sebentar agar kode itu terbaca */
+      setTimeout(function(){
+        if(!done)finish(new Error("koneksi suara online error di tahap "+stage+" ("+target.label+(closeInfo?", "+closeInfo:"")+")"));
+      },900);
+    };
+    ws.onclose=function(ev){
+      closeInfo="kode tutup "+(ev&&ev.code?ev.code:"?")+(ev&&ev.reason?", alasan: "+ev.reason:"");
+      if(done)return;
+      if(parts.length){finish(null,new Blob(parts,{type:"audio/mpeg"}));return}
+      finish(new Error("koneksi tertutup di tahap "+stage+", "+closeInfo+" ("+target.label+", token Sec-MS-GEC v2)"));
+    };
   });
 }
-function edgeSynthesize(text,lang,onProgress){
+function edgeSynthesize(text,lang,onProgress,voiceId){
+  var chosenVoiceId=voiceId||state.edgeVoice;
+  if(!edgeVoiceCfg(chosenVoiceId))return Promise.reject(new Error("voice tidak dikenal: "+chosenVoiceId));
   var sentences=speechSentences(text,lang);
   if(!sentences.length)return Promise.reject(new Error("naskah kosong"));
-  var chunks=[],cur="",curLen=0;
+  /* teks polos saja di dalam prosody: layanan menolak SSML kustom seperti <break> */
+  var pieces=[];
   sentences.forEach(function(sn){
-    var piece=escXml(sn.text)+' <break time="'+sn.pause+'ms"/> ';
-    if(curLen+piece.length>1100&&cur){chunks.push(cur);cur="";curLen=0}
-    cur+=piece;curLen+=piece.length;
+    var piece=escXml(sn.text);
+    while(piece.length>900){
+      var cut=piece.lastIndexOf(" ",900);
+      if(cut<200)cut=900;
+      pieces.push(piece.slice(0,cut).trim());
+      piece=piece.slice(cut).trim();
+    }
+    if(piece)pieces.push(piece);
+  });
+  var chunks=[],cur="";
+  pieces.forEach(function(piece){
+    if(cur&&cur.length+piece.length+1>900){chunks.push(cur);cur=""}
+    cur=cur?cur+" "+piece:piece;
   });
   if(cur)chunks.push(cur);
   var blobs=[],i=0;
+  function attemptChunk(idx,attempt){
+    return edgeSynthesizeChunk(chunks[idx],chosenVoiceId,attempt).catch(function(e){
+      if(attempt>=2){
+        throw new Error("potongan "+(idx+1)+"/"+chunks.length+" gagal setelah 3 percobaan (token segar tiap percobaan): "+(e&&e.message?e.message:e));
+      }
+      if(onProgress)onProgress(idx+1,chunks.length,attempt+1);
+      return new Promise(function(res){setTimeout(res,attempt===0?600:1400)}).then(function(){
+        return attemptChunk(idx,attempt+1);
+      });
+    });
+  }
   function next(){
     if(i>=chunks.length)return Promise.resolve(new Blob(blobs,{type:"audio/mpeg"}));
-    if(onProgress)onProgress(i+1,chunks.length);
-    return edgeSynthesizeChunk(chunks[i],state.edgeVoice).catch(function(e){
-      return edgeSynthesizeChunk(chunks[i],state.edgeVoice);
-    }).then(function(b){blobs.push(b);i++;return next()});
+    if(onProgress)onProgress(i+1,chunks.length,0);
+    return attemptChunk(i,0).then(function(b){blobs.push(b);i++;return next()});
   }
   return next();
 }
-function narrationBlob(onProgress){
+function narrationBlob(onProgress,voiceId){
   if(!ensureScript())return Promise.reject(new Error("naskah belum ada"));
+  var chosenVoiceId=voiceId||state.edgeVoice;
   var text=$("scriptText").value;
-  var key=hash(text+state.edgeVoice+$("rateRange").value+$("pitchRange").value);
-  if(state.ttsCache&&state.ttsCache.key===key)return Promise.resolve(state.ttsCache);
-  return edgeSynthesize(text,state.lang,onProgress).then(function(blob){
+  var key=chosenVoiceId+"|"+state.lang+"|"+$("rateRange").value+"|"+$("pitchRange").value+"|"+hash(text);
+  if(state.ttsCache&&state.ttsCache.key===key&&state.ttsCache.voiceId===chosenVoiceId)return Promise.resolve(state.ttsCache);
+  return edgeSynthesize(text,state.lang,onProgress,chosenVoiceId).then(function(blob){
     if(state.ttsCache&&state.ttsCache.url)URL.revokeObjectURL(state.ttsCache.url);
-    state.ttsCache={key:key,blob:blob,url:URL.createObjectURL(blob)};
+    state.ttsCache={key:key,voiceId:chosenVoiceId,blob:blob,url:URL.createObjectURL(blob)};
     return state.ttsCache;
   });
 }
@@ -1339,48 +1551,62 @@ function stopNarration(){
   try{narrationAudio.pause();narrationAudio.removeAttribute("src");narrationAudio.load()}catch(e){}
   if("speechSynthesis" in window)speechSynthesis.cancel();
 }
-function playEdgeAudio(url,label,onDone){
+function playEdgeAudio(url,label,cfg,onDone){
   stopNarration();
   var token=state.speechToken;
   narrationAudio.src=url;
-  narrationAudio.onended=function(){if(token===state.speechToken){$("voiceStatus").textContent=label+" selesai diputar.";if(onDone)onDone()}};
+  narrationAudio.onended=function(){if(token===state.speechToken){$("voiceStatus").textContent=label+" selesai diputar dengan suara "+voiceLabel(cfg)+".";if(onDone)onDone()}};
   narrationAudio.onerror=function(){if(token===state.speechToken)$("voiceStatus").textContent=label+" gagal diputar di browser ini."};
   return narrationAudio.play().then(function(){
-    $("voiceStatus").textContent="Memutar "+label+" dengan suara "+edgeVoiceCfg().label+"…";
+    $("voiceStatus").textContent="Memutar "+label+" dengan suara "+voiceLabel(cfg)+"…";
   });
 }
-function sampleText(lang){
+function sampleText(lang,cfg){
   var d=matchData();
+  var name=cfg?cfg.label.split(" — ")[0]:"";
   if(lang==="en"){
     return d.home&&d.away
-      ?"Hello, this is a voice sample. "+spokenTeam(d.home)+" versus "+spokenTeam(d.away)+", kick-off at 19:00 WIB. My score prediction comes at the end of the video."
-      :"Hello, this is a voice sample. A big match kicks off at 19:00 WIB, and my score prediction comes at the end of the video.";
+      ?"Hello, I am "+name+". This is my voice sample. "+spokenTeam(d.home)+" versus "+spokenTeam(d.away)+", kick-off at 19:00 WIB. My score prediction comes at the end of the video."
+      :"Hello, I am "+name+". This is my voice sample. A big match kicks off at 19:00 WIB, and my score prediction comes at the end of the video.";
   }
   return d.home&&d.away
-    ?"Halo, ini contoh suara saya. "+spokenTeam(d.home)+" vs "+spokenTeam(d.away)+", kick-off pukul 19.00 WIB. Prediksi skornya saya simpan untuk akhir video."
-    :"Halo, ini contoh suara saya. Pertandingan seru dimulai pukul 19.00 WIB, dan prediksi skornya saya simpan untuk akhir video.";
+    ?"Halo, saya "+name+". Ini contoh suara saya. "+spokenTeam(d.home)+" vs "+spokenTeam(d.away)+", kick-off pukul 19.00 WIB. Prediksi skornya saya simpan untuk akhir video."
+    :"Halo, saya "+name+". Ini contoh suara saya. Pertandingan seru dimulai pukul 19.00 WIB, dan prediksi skornya saya simpan untuk akhir video.";
 }
 function testVoice(){
   var cfg=edgeVoiceCfg(),lang=cfg.lang.slice(0,2);
-  if(state.voiceMode==="device"){speakDevice(sampleText(state.lang),"Tes suara perangkat");return}
-  $("voiceStatus").textContent="Membuat contoh suara "+cfg.label+"…";
-  edgeSynthesize(sampleText(lang),lang).then(function(blob){
+  if(state.voiceMode==="device"){
+    speakDevice(sampleText(lang,cfg),"Tes suara perangkat cadangan",
+      "Mode suara perangkat cadangan aktif, jadi ini bukan suara pilihan "+voiceLabel(cfg)+". Klik kartu "+cfg.label+" untuk kembali ke suara pilihan. ");
+    return;
+  }
+  $("voiceStatus").textContent="Membuat suara "+voiceLabel(cfg)+"…";
+  edgeSynthesize(sampleText(lang,cfg),lang,function(i,n,retry){
+    $("voiceStatus").textContent="Membuat suara "+voiceLabel(cfg)+" (potongan "+i+"/"+n+")"+(retry?" — percobaan ulang "+retry+" dengan token segar":"")+"…";
+  },cfg.id).then(function(blob){
     var url=URL.createObjectURL(blob);
-    return playEdgeAudio(url,"Tes suara").then(function(){setTimeout(function(){URL.revokeObjectURL(url)},60000)});
-  }).catch(function(){
-    $("voiceStatus").textContent="Suara online gagal dibuat di jaringan ini, jadi tes memakai suara perangkat untuk pratinjau.";
-    speakDevice(sampleText(lang),"Tes suara perangkat");
+    return playEdgeAudio(url,"Tes suara",cfg).then(function(){setTimeout(function(){URL.revokeObjectURL(url)},60000)});
+  }).catch(function(e){
+    speakDevice(sampleText(lang,cfg),"Tes suara perangkat cadangan",
+      "Suara online "+voiceLabel(cfg)+" gagal dibuat ("+(e&&e.message?e.message:e)+"). Yang terdengar sekarang suara perangkat cadangan, bukan suara pilihan "+cfg.label+", jadi semua pilihan bisa terdengar sama. ");
   });
 }
 function playNarration(){
   if(!ensureScript()){toast("Pilih pertandingan dulu ya.");gotoStep(1);return}
-  if(state.voiceMode==="device"){speakDevice($("scriptText").value,"Narasi suara perangkat");return}
-  $("voiceStatus").textContent="Membuat suara "+edgeVoiceCfg().label+"…";
-  narrationBlob(function(i,n){$("voiceStatus").textContent="Membuat suara… bagian "+i+" dari "+n+"."}).then(function(cache){
-    return playEdgeAudio(cache.url,"Narasi");
-  }).catch(function(){
-    $("voiceStatus").textContent="Suara online gagal dibuat di jaringan ini. Pratinjau memakai suara perangkat; untuk video, coba lagi atau pakai suara sendiri di Pengaturan lanjutan langkah 5.";
-    speakDevice($("scriptText").value,"Narasi suara perangkat");
+  var cfg=edgeVoiceCfg();
+  if(state.voiceMode==="device"){
+    speakDevice($("scriptText").value,"Narasi suara perangkat cadangan",
+      "Mode suara perangkat cadangan aktif, jadi ini bukan suara pilihan "+voiceLabel(cfg)+". Klik kartu "+cfg.label+" untuk kembali ke suara pilihan. ");
+    return;
+  }
+  $("voiceStatus").textContent="Membuat suara "+voiceLabel(cfg)+"…";
+  narrationBlob(function(i,n,retry){
+    $("voiceStatus").textContent="Membuat suara "+voiceLabel(cfg)+" (potongan "+i+"/"+n+")"+(retry?" — percobaan ulang "+retry+" dengan token segar":"")+"…";
+  },cfg.id).then(function(cache){
+    return playEdgeAudio(cache.url,"Narasi",cfg);
+  }).catch(function(e){
+    speakDevice($("scriptText").value,"Narasi suara perangkat cadangan",
+      "Suara online "+voiceLabel(cfg)+" gagal dibuat ("+(e&&e.message?e.message:e)+"). Yang terdengar sekarang suara perangkat cadangan, bukan suara pilihan "+cfg.label+", jadi semua pilihan bisa terdengar sama. Untuk video, coba lagi atau pakai suara sendiri di Pengaturan lanjutan langkah 5. ");
   });
 }
 
@@ -1476,7 +1702,7 @@ function selectedDeviceVoice(){
   if(list.length)return list[0];
   return state.deviceVoices.slice().sort(function(a,b){return voiceScore(b)-voiceScore(a)})[0]||null;
 }
-function speakDevice(text,label){
+function speakDevice(text,label,notice){
   if(!("speechSynthesis" in window)){$("voiceStatus").textContent="Browser ini tidak mendukung suara perangkat.";return}
   stopNarration();
   var token=state.speechToken,voice=selectedDeviceVoice();
@@ -1484,11 +1710,11 @@ function speakDevice(text,label){
   var sentences=speechSentences(text,lang==="en"?"en":"id");
   if(!sentences.length)return;
   var i=0;
-  $("voiceStatus").textContent="Memutar "+label+(voice?" dengan suara "+voice.name+" ("+voice.lang+")":"")+"…";
+  $("voiceStatus").textContent=(notice||"")+"Memutar "+label+(voice?" dengan suara perangkat "+voice.name+" ("+voice.lang+")":"")+"…";
   function next(){
     if(token!==state.speechToken)return;
     if(state.speechPaused){setTimeout(next,250);return}
-    if(i>=sentences.length){$("voiceStatus").textContent=label+" selesai diputar.";return}
+    if(i>=sentences.length){$("voiceStatus").textContent=(notice||"")+label+" selesai diputar.";return}
     var sn=sentences[i++];
     var u=new SpeechSynthesisUtterance(sn.text);
     if(voice){u.voice=voice;u.lang=voice.lang}
@@ -2460,7 +2686,7 @@ function playPreview(withNarration){
   state.vPlaying=true;
   playBgVideo();startPreviewMusic(dur);
   $("videoStatus").textContent=withNarration
-    ?"Memutar preview bersama suara "+edgeVoiceCfg().label+". Suara yang sama ini masuk ke file video."
+    ?"Membuat suara "+voiceLabel(edgeVoiceCfg())+" untuk preview. Suara yang sama ini masuk ke file video."
     :"Memutar preview animasi "+dur+" detik…";
   function frame(now){
     if(!state.vPlaying)return;
@@ -2504,28 +2730,31 @@ function makeVoicedVideo(){
   $("voiceFallbackRow").hidden=true;
   var btn=$("btnMakeVideo");btn.disabled=true;btn.textContent="Membuat suara…";
   $("renderBar").style.width="12%";
-  var voiceLabel,bufferPromise;
+  var chosenLabel,bufferPromise,cfg=edgeVoiceCfg();
   if(state.uploadedVoice){
-    voiceLabel="suara sendiri ("+state.uploadedVoice.name+")";
+    chosenLabel="suara sendiri ("+state.uploadedVoice.name+")";
     $("videoStatus").textContent="Menyiapkan suara sendiri…";
     bufferPromise=state.uploadedVoice.buffer
       ?Promise.resolve(state.uploadedVoice.buffer)
       :decodeAudio(state.uploadedVoice.arrayBuffer);
   }else{
-    voiceLabel=edgeVoiceCfg().label;
-    $("videoStatus").textContent="Membuat suara "+voiceLabel+"…";
-    bufferPromise=narrationBlob(function(i,n){
-      $("videoStatus").textContent="Membuat suara "+voiceLabel+"… bagian "+i+" dari "+n+".";
+    chosenLabel=voiceLabel(cfg);
+    $("videoStatus").textContent="Membuat suara "+chosenLabel+"…";
+    bufferPromise=narrationBlob(function(i,n,retry){
+      $("videoStatus").textContent="Membuat suara "+chosenLabel+" (potongan "+i+"/"+n+")"+(retry?" — percobaan ulang "+retry+" dengan token segar":"")+"…";
       $("renderBar").style.width=(8+Math.round(i/n*22))+"%";
-    }).then(function(cache){return cache.blob.arrayBuffer()}).then(decodeAudio);
+    },cfg.id).then(function(cache){return cache.blob.arrayBuffer()}).then(decodeAudio);
   }
   bufferPromise.then(function(buffer){
     btn.textContent="Merender video bersuara…";
-    renderWithAudio(buffer,voiceLabel);
+    renderWithAudio(buffer,chosenLabel);
   }).catch(function(e){
     btn.disabled=false;btn.textContent="▶ Buat Video Bersuara";
     $("renderBar").style.width="0%";
-    $("videoStatus").textContent="Suara gagal dibuat di jaringan ini ("+(e&&e.message?e.message:e)+"), jadi video belum dibuat agar tidak bisu.";
+    var detail=(e&&e.message?e.message:String(e));
+    $("videoStatus").textContent="Suara "+chosenLabel+" gagal dibuat. Detail teknis: "+detail+". Video belum dibuat agar tidak bisu.";
+    var fd=$("voiceFallbackDetail");
+    if(fd)fd.textContent="Detail teknis: "+detail+".";
     $("voiceFallbackRow").hidden=false;
   });
 }
@@ -3076,9 +3305,8 @@ function pressGroup(selector,attr,value){
 }
 function setType(v){state.type=v;pressGroup("#typeGrid .type-card","type",v)}
 function setLang(v){state.lang=v;pressGroup("#langChips .chip","lang",v);
-  var want=state.edgeVoiceByLang[v];
-  if(want&&edgeVoiceCfg().lang.slice(0,2)!==v)setEdgeVoice(want);
-  else renderEdgeVoices();
+  /* pilihan voice tidak diubah otomatis saat bahasa naskah diganti */
+  renderEdgeVoices();
   scriptStats()}
 function setStyle(v){state.style=v;pressGroup("#styleGrid .type-card","style",v)}
 function setMode(v){state.mode=v;pressGroup("#modeChips .chip","mode",v);$("partsField").hidden=v!=="series";totalDur()}
@@ -3216,7 +3444,8 @@ document.addEventListener("DOMContentLoaded",function(){
   $("btnRenderSilent").addEventListener("click",renderSilent);
   $("btnRenderSilent2").addEventListener("click",renderSilent);
   $("btnPreviewDevice").addEventListener("click",function(){
-    if(ensureScript())speakDevice($("scriptText").value,"Pratinjau suara perangkat");
+    if(ensureScript())speakDevice($("scriptText").value,"Pratinjau suara perangkat cadangan",
+      "Ini suara perangkat cadangan, bukan suara pilihan "+voiceLabel(edgeVoiceCfg())+", jadi bisa terdengar sama untuk semua pilihan. ");
     gotoStep(3);
   });
   $("btnCancelRender").addEventListener("click",function(){state.vCancel=true});
