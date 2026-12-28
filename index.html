@@ -404,7 +404,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-11</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-12</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -651,7 +651,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
             <button class="type-card" type="button" data-vformat="horizontal" aria-pressed="false"><b>Horizontal 1920 × 1080</b><span>YouTube / Facebook landscape.</span></button>
           </div>
           <h3>Tampilan scoreboard</h3>
-          <p class="hint" style="margin:0 0 10px">Delapan gaya profesional untuk vertikal maupun horizontal. Klik satu gaya, pratinjau besar langsung berubah, dan gaya itu yang dipakai persis di file video.</p>
+          <p class="hint" style="margin:0 0 10px">Sembilan gaya profesional untuk vertikal maupun horizontal, termasuk <b>TV Live Realistis</b> ala siaran pertandingan asli di TV: scorebug kiri bawah, ikon LIVE, jam pertandingan berjalan, watermark #RealisticSimulation&amp;Recreation, dan subtitle kecil. Klik satu gaya, pratinjau besar langsung berubah, dan gaya itu yang dipakai persis di file video.</p>
           <div class="style-grid" id="videoStyleGrid"></div>
           <p class="status-line" id="styleNow">Gaya terpilih: Broadcast TV.</p>
         </div>
@@ -705,7 +705,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
             <button class="chip" type="button" data-subtitle="on" aria-pressed="true">Subtitle nyala</button>
             <button class="chip" type="button" data-subtitle="off" aria-pressed="false">Subtitle mati</button>
           </div>
-          <p class="hint">Teks yang sedang diucapkan tampil besar di bawah video dan kata yang sudah terucap berubah warna, dari hook sampai prediksi di akhir.</p>
+          <p class="hint">Teks yang sedang diucapkan tampil di bawah video dan kata yang sudah terucap berubah warna, dari hook sampai prediksi di akhir. Khusus gaya TV Live Realistis, subtitlenya kecil ala siaran TV dengan latar semi transparan.</p>
 
           <h3>Outro penutup — Google Search “Tigoals Candil”</h3>
           <div class="chips" id="outroChips">
@@ -874,7 +874,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
   </div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-11</span> — konten preview, jadwal, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-12</span> — konten preview, jadwal, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -1566,7 +1566,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-11";
+var APP_VERSION="v28-12";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Suara utama pria English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Suara utama wanita English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."}
@@ -3260,6 +3260,7 @@ function drawLogoBadge(ctx,img,cx,cy,box,code,name,accent){
 
 /* ---------- gaya scoreboard, background, musik, subtitle ---------- */
 var VIDEO_STYLES=[
+ {id:"tvlive",name:"TV Live Realistis",desc:"Scorebug siaran TV asli: LIVE, jam laga, watermark simulasi, subtitle kecil.",layout:"tvlive",bg:["#03140d","#07301e","#0a4d2e"],pattern:"pitch",card:"rgba(6,18,32,.94)",cardText:"#ffffff",muted:"#b8c7d9",accent:"#e5484d",accent2:"#1677ff",gold:"#ffc531",headerBg:"#e5484d",headerText:"#ffffff",centerBg:"#0a1f3c",centerText:"#ffffff",dateBg:"rgba(255,255,255,.14)",dateText:"#ffffff",radius:18,border:"rgba(255,255,255,.35)",light:false},
  {id:"broadcast",name:"Broadcast TV",desc:"Bar ala siaran televisi, tegas dan rapi.",layout:"bar",bg:["#071a38","#0a2a5e","#0b57c9"],pattern:"diagonal",card:"#ffffff",cardText:"#10233f",muted:"#5b6f8c",accent:"#1677ff",accent2:"#e5484d",gold:"#ffc531",headerBg:"#ffc531",headerText:"#3d2c00",centerBg:"#0a2a5e",centerText:"#ffffff",dateBg:"#e8f1ff",dateText:"#0b57c9",radius:26,border:"rgba(255,255,255,0)",light:false},
  {id:"neon",name:"Neon Glow",desc:"Hitam ungu, cahaya cyan dan magenta.",layout:"glass",bg:["#05010f","#160a33","#2b0a4a"],pattern:"dots",card:"rgba(10,6,32,.90)",cardText:"#ffffff",muted:"#b9a8ff",accent:"#00e5ff",accent2:"#ff2fb3",gold:"#00e5ff",headerBg:"#00e5ff",headerText:"#03222b",centerBg:"#ff2fb3",centerText:"#ffffff",dateBg:"rgba(0,229,255,.16)",dateText:"#a5f3fc",radius:44,border:"#00e5ff",glow:"#00e5ff",light:false},
  {id:"minimal",name:"Minimal Clean",desc:"Putih bersih, tipografi besar, tidak ramai.",layout:"clean",bg:["#f4f7fb","#e8eef6","#d7e5f5"],pattern:"circles",card:"#ffffff",cardText:"#10233f",muted:"#5b6f8c",accent:"#0b57c9",accent2:"#0e9f6e",gold:"#0b57c9",headerBg:"#10233f",headerText:"#ffffff",centerBg:"#eef4ff",centerText:"#0a2a5e",dateBg:"#eef4ff",dateText:"#0b57c9",radius:22,border:"#dbe7f7",light:true},
@@ -3547,24 +3548,26 @@ function drawBackground(ctx,W,H,theme,t,progress,vert){
   return light;
 }
 function drawSubtitle(ctx,seg,local,W,H,vert,theme,stage){
-  var pad=vert?56:110;
-  var boxW=W-pad*2,boxH=vert?238:168;
-  var boxX=pad,boxY=H-boxH-(vert?86:64);
+  /* TV Live Realistis: subtitle kecil ala siaran TV, latar semi transparan */
+  var small=theme.layout==="tvlive";
+  var pad=small?(vert?64:340):(vert?56:110);
+  var boxW=W-pad*2,boxH=small?(vert?148:116):(vert?238:168);
+  var boxX=pad,boxY=H-boxH-(small?(vert?104:76):(vert?86:64));
   var enter=easeOut(local/.10);
   ctx.save();
   ctx.globalAlpha=enter;
-  ctx.translate(0,(1-enter)*30);
-  ctx.shadowColor="rgba(0,0,0,.45)";ctx.shadowBlur=30;ctx.shadowOffsetY=10;
-  ctx.fillStyle="rgba(2,8,24,.84)";
-  rr(ctx,boxX,boxY,boxW,boxH,vert?34:28);ctx.fill();
+  ctx.translate(0,(1-enter)*(small?16:30));
+  ctx.shadowColor="rgba(0,0,0,.45)";ctx.shadowBlur=small?18:30;ctx.shadowOffsetY=small?6:10;
+  ctx.fillStyle=small?"rgba(0,0,0,.58)":"rgba(2,8,24,.84)";
+  rr(ctx,boxX,boxY,boxW,boxH,small?18:(vert?34:28));ctx.fill();
   ctx.shadowColor="transparent";
-  ctx.lineWidth=4;
-  ctx.strokeStyle=stage===2?theme.gold:theme.accent;
-  rr(ctx,boxX,boxY,boxW,boxH,vert?34:28);ctx.stroke();
-  var fontSize=vert?54:46;
-  var maxW=boxW-72;
+  ctx.lineWidth=small?2:4;
+  ctx.strokeStyle=small?"rgba(255,255,255,.38)":(stage===2?theme.gold:theme.accent);
+  rr(ctx,boxX,boxY,boxW,boxH,small?18:(vert?34:28));ctx.stroke();
+  var fontSize=small?(vert?37:34):(vert?54:46);
+  var maxW=boxW-(small?56:72);
   function layout(size){
-    ctx.font="800 "+size+"px 'Plus Jakarta Sans',sans-serif";
+    ctx.font=(small?"700 ":"800 ")+size+"px 'Plus Jakarta Sans',sans-serif";
     var lines=[],cur=[],curW=0,space=ctx.measureText(" ").width;
     seg.words.forEach(function(w,wi){
       var ww=ctx.measureText(w).width;
@@ -3576,12 +3579,12 @@ function drawSubtitle(ctx,seg,local,W,H,vert,theme,stage){
     return lines;
   }
   var lines=layout(fontSize);
-  while(lines.length>3&&fontSize>34){fontSize-=4;lines=layout(fontSize)}
+  while(lines.length>(small?2:3)&&fontSize>(small?26:34)){fontSize-=3;lines=layout(fontSize)}
   var spoken=Math.floor(clamp(local,0,1)*seg.words.length+0.0001);
-  var lineH=fontSize*1.28;
+  var lineH=fontSize*(small?1.32:1.28);
   var startY=boxY+boxH/2-(lines.length*lineH)/2+lineH/2;
   ctx.textAlign="left";ctx.textBaseline="middle";
-  ctx.font="800 "+fontSize+"px 'Plus Jakarta Sans',sans-serif";
+  ctx.font=(small?"700 ":"800 ")+fontSize+"px 'Plus Jakarta Sans',sans-serif";
   var spaceW=ctx.measureText(" ").width;
   lines.forEach(function(line,li){
     var totalW=line.reduce(function(a,x){return a+x.width},0)+spaceW*(line.length-1);
@@ -3593,6 +3596,218 @@ function drawSubtitle(ctx,seg,local,W,H,vert,theme,stage){
     });
   });
   ctx.restore();
+}
+
+/* ---------- TV Live Realistis (v28-12): scorebug siaran TV asli ----------
+   Bar kiri bawah berisi logo, singkatan + nama tim, skor, dan jam
+   pertandingan yang berjalan mengikuti tahapan video (0:00 → 90:00).
+   Ikon LIVE merah berkedip halus di pojok kanan atas, watermark
+   #RealisticSimulation&Recreation kecil dan jelas di bagian atas,
+   subtitle kecil semi transparan di bawah (lihat drawSubtitle).
+   Dipakai sama persis di pratinjau, render tunggal, dan multi video. */
+function drawLiveBadge(ctx,x,y,w,h,t){
+  ctx.save();
+  ctx.shadowColor="rgba(0,0,0,.45)";ctx.shadowBlur=22;ctx.shadowOffsetY=8;
+  var g=ctx.createLinearGradient(x,y,x,y+h);
+  g.addColorStop(0,"#f43f4e");g.addColorStop(1,"#c8102e");
+  ctx.fillStyle=g;rr(ctx,x,y,w,h,14);ctx.fill();
+  ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  ctx.lineWidth=3;ctx.strokeStyle="rgba(255,255,255,.85)";
+  rr(ctx,x+2,y+2,w-4,h-4,12);ctx.stroke();
+  var pulse=.45+.55*Math.abs(Math.sin(t*2.4));
+  ctx.globalAlpha=pulse;
+  ctx.fillStyle="#ffffff";
+  ctx.beginPath();ctx.arc(x+h*.52,y+h/2,h*.17,0,Math.PI*2);ctx.fill();
+  ctx.globalAlpha=1;
+  ctx.fillStyle="#ffffff";ctx.textAlign="left";ctx.textBaseline="middle";
+  ctx.font="800 "+Math.round(h*.52)+"px Sora,'Plus Jakarta Sans',sans-serif";
+  ctx.fillText("LIVE",x+h*.88,y+h/2+2);
+  ctx.restore();
+}
+function drawSimWatermark(ctx,W,vert,topY,topH){
+  var txt="#RealisticSimulation&Recreation";
+  var h=vert?52:topH;
+  var y=vert?topY+topH+28:topY;
+  ctx.save();
+  ctx.font="700 "+(vert?29:27)+"px 'Plus Jakarta Sans',sans-serif";
+  var w=ctx.measureText(txt).width+48;
+  var x=W/2-w/2;
+  ctx.fillStyle="rgba(2,10,22,.62)";
+  rr(ctx,x,y,w,h,h/2);ctx.fill();
+  ctx.lineWidth=2;ctx.strokeStyle="rgba(255,255,255,.38)";
+  rr(ctx,x+1,y+1,w-2,h-2,h/2);ctx.stroke();
+  ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText(txt,W/2,y+h/2+2);
+  ctx.restore();
+}
+function drawTvLiveFrame(ctx,o){
+  var W=o.W,H=o.H,vert=o.vert,theme=o.theme,t=o.t;
+  drawBackground(ctx,W,H,theme,t,o.progress,vert);
+  var pagePad=vert?64:96;
+  var enter=easeOut(t/.8);
+  /* vignette + cahaya lampu stadion agar terasa siaran langsung */
+  var vg=ctx.createLinearGradient(0,0,0,H);
+  vg.addColorStop(0,"rgba(0,0,0,.42)");vg.addColorStop(.32,"rgba(0,0,0,0)");
+  vg.addColorStop(.72,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.55)");
+  ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+  [W*.06,W*.94].forEach(function(fx){
+    var fg=ctx.createRadialGradient(fx,-40,20,fx,-40,vert?560:640);
+    fg.addColorStop(0,"rgba(255,255,255,.30)");fg.addColorStop(1,"rgba(255,255,255,0)");
+    ctx.fillStyle=fg;ctx.fillRect(0,0,W,H*.6);
+  });
+  /* singkatan tim samar di tengah lapangan */
+  ctx.save();
+  ctx.globalAlpha=.10*enter;ctx.fillStyle="#ffffff";
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.font="800 "+(vert?150:180)+"px Sora,'Plus Jakarta Sans',sans-serif";
+  ctx.fillText(teamCode(o.home),W*(vert?.27:.30),H*(vert?.40:.40));
+  ctx.fillText(teamCode(o.away),W*(vert?.73:.70),H*(vert?.40:.40));
+  ctx.restore();
+
+  /* bar atas: brand kiri, watermark tengah, LIVE kanan */
+  var topY=vert?56:44,topH=vert?64:56;
+  ctx.save();ctx.globalAlpha=enter;ctx.translate(0,(1-enter)*-30);
+  var brandW=vert?430:470;
+  ctx.fillStyle="rgba(2,10,22,.66)";rr(ctx,pagePad,topY,brandW,topH,14);ctx.fill();
+  ctx.fillStyle=theme.gold;ctx.fillRect(pagePad,topY,10,topH);
+  ctx.lineWidth=2;ctx.strokeStyle="rgba(255,255,255,.30)";
+  rr(ctx,pagePad+1,topY+1,brandW-2,topH-2,13);ctx.stroke();
+  ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.textBaseline="middle";
+  fitFont(ctx,o.brand.name.toUpperCase(),brandW-52,"800",30,20,"'Plus Jakarta Sans',sans-serif");
+  ctx.fillText(o.brand.name.toUpperCase(),pagePad+brandW/2+6,topY+topH/2+2);
+  var liveW=vert?210:220;
+  drawLiveBadge(ctx,W-pagePad-liveW,topY,liveW,topH,t);
+  drawSimWatermark(ctx,W,vert,topY,topH);
+  ctx.restore();
+
+  /* jam pertandingan berjalan mengikuti tahapan video */
+  var outroDur=o.segs.length&&o.segs[o.segs.length-1].outro
+    ?Math.min(outroSeconds(),o.dur*.35):0;
+  var mainDur=Math.max(1,o.dur-outroDur);
+  var matchSec=clamp(t/mainDur,0,1)*90*60;
+  var mm=Math.min(90,Math.floor(matchSec/60));
+  var ss=mm>=90?0:Math.floor(matchSec%60);
+  var clock=mm+":"+pad(ss);
+  var half=mm<45?(o.lang==="en"?"1ST HALF":"BABAK 1"):(o.lang==="en"?"2ND HALF":"BABAK 2");
+
+  var dateTxt=o.d.parts
+    ?(o.lang==="en"
+      ?DAYS_EN[o.d.parts.wd]+", "+MON_EN[o.d.parts.m-1]+" "+o.d.parts.d+", "+o.d.parts.y+"  •  "+pad(o.d.parts.hh)+":"+pad(o.d.parts.mm)+" WIB"
+      :DAYS_ID[o.d.parts.wd]+", "+o.d.parts.d+" "+MON_ID[o.d.parts.m-1]+" "+o.d.parts.y+"  •  Pukul "+pad(o.d.parts.hh)+"."+pad(o.d.parts.mm)+" WIB")
+    :(o.lang==="en"?"Kick-off time on screen":"Jam kick-off tertera di layar");
+
+  /* tumpukan bawah kiri: strap kompetisi + scorebug + subtitle kecil */
+  var bugW=vert?W-pagePad*2:1040,bugH=vert?224:200,bugX=pagePad;
+  var subtitleTop=H-(vert?148:116)-(vert?104:76);
+  var bugY=subtitleTop-(vert?36:30)-bugH;
+  var strapH=vert?76:68,strapY=bugY-18-strapH;
+
+  ctx.save();
+  ctx.globalAlpha=enter;
+  ctx.translate(-(1-enter)*70,0);
+
+  /* strap kompetisi: logo + nama kompetisi + jadwal */
+  ctx.shadowColor="rgba(0,0,0,.45)";ctx.shadowBlur=26;ctx.shadowOffsetY=10;
+  ctx.fillStyle="rgba(4,14,28,.84)";rr(ctx,bugX,strapY,bugW,strapH,14);ctx.fill();
+  ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  ctx.fillStyle=theme.gold;ctx.fillRect(bugX,strapY,10,strapH);
+  ctx.lineWidth=2;ctx.strokeStyle="rgba(255,255,255,.28)";
+  rr(ctx,bugX+1,strapY+1,bugW-2,strapH-2,13);ctx.stroke();
+  drawLogoBadge(ctx,effectiveLogoImg("comp"),bugX+54,strapY+strapH/2,vert?54:48,
+    teamCode(o.league),o.league,theme.gold);
+  ctx.fillStyle="#ffffff";ctx.textAlign="left";ctx.textBaseline="middle";
+  fitFont(ctx,o.league.toUpperCase(),bugW*.44,"800",vert?33:32,21,"Sora,'Plus Jakarta Sans',sans-serif");
+  ctx.fillText(o.league.toUpperCase(),bugX+96,strapY+strapH/2+2);
+  ctx.fillStyle="rgba(255,255,255,.86)";ctx.textAlign="right";
+  fitFont(ctx,dateTxt,bugW*.40,"700",vert?28:27,19,"'Plus Jakarta Sans',sans-serif");
+  ctx.fillText(dateTxt,bugX+bugW-26,strapY+strapH/2+2);
+
+  /* scorebug dua baris ala TV */
+  ctx.shadowColor="rgba(0,0,0,.55)";ctx.shadowBlur=36;ctx.shadowOffsetY=14;
+  ctx.fillStyle="rgba(6,18,32,.96)";rr(ctx,bugX,bugY,bugW,bugH,18);ctx.fill();
+  ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  ctx.save();
+  rr(ctx,bugX,bugY,bugW,bugH,18);ctx.clip();
+  var minW=vert?172:176,rowX=bugX+minW,rowW=bugW-minW,rowH=bugH/2;
+  var scoreW=112,scoreX=bugX+bugW-scoreW;
+  var rows=[
+    {name:o.home,slot:"home",score:o.d.hs===null?0:o.d.hs,bg:"rgba(8,22,42,.97)"},
+    {name:o.away,slot:"away",score:o.d.as===null?0:o.d.as,bg:"rgba(14,34,62,.97)"}
+  ];
+  rows.forEach(function(row,i){
+    var ry=bugY+i*rowH;
+    ctx.fillStyle=row.bg;ctx.fillRect(rowX,ry,rowW,rowH);
+    if(i===1){ctx.fillStyle="rgba(255,255,255,.16)";ctx.fillRect(rowX,ry,rowW,2)}
+    ctx.fillStyle=logoColors(row.name)[0];
+    ctx.fillRect(rowX,ry,14,rowH);
+    ctx.fillRect(scoreX-6,ry,6,rowH);
+    ctx.fillStyle="#f8fafc";ctx.fillRect(scoreX,ry,scoreW,rowH);
+    ctx.fillStyle="#0a1f3c";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.font="800 "+(vert?58:54)+"px Sora,'Plus Jakarta Sans',sans-serif";
+    ctx.fillText(String(row.score),scoreX+scoreW/2,ry+rowH/2+3);
+  });
+  /* kolom jam pertandingan */
+  var cg=ctx.createLinearGradient(bugX,bugY,bugX,bugY+bugH);
+  cg.addColorStop(0,"#e5484d");cg.addColorStop(1,"#a4133c");
+  ctx.fillStyle=cg;ctx.fillRect(bugX,bugY,minW,bugH);
+  ctx.fillStyle="rgba(255,255,255,.28)";ctx.fillRect(bugX+minW-2,bugY,2,bugH);
+  var topLine=ctx.createLinearGradient(bugX,0,bugX+bugW,0);
+  topLine.addColorStop(0,theme.gold);topLine.addColorStop(.5,"#e5484d");topLine.addColorStop(1,"#1677ff");
+  ctx.fillStyle=topLine;ctx.fillRect(bugX,bugY,bugW,6);
+  ctx.restore();
+  ctx.lineWidth=3;ctx.strokeStyle="rgba(255,255,255,.42)";
+  rr(ctx,bugX+2,bugY+2,bugW-4,bugH-4,16);ctx.stroke();
+  ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.font="800 "+(vert?54:52)+"px Sora,'Plus Jakarta Sans',sans-serif";
+  ctx.fillText(clock,bugX+minW/2,bugY+bugH/2-26);
+  ctx.fillStyle="rgba(255,255,255,.92)";
+  ctx.font="800 24px 'Plus Jakarta Sans',sans-serif";
+  ctx.fillText(half,bugX+minW/2,bugY+bugH/2+34);
+  rows.forEach(function(row,i){
+    var ry=bugY+i*rowH,cy=ry+rowH/2;
+    drawLogoBadge(ctx,effectiveLogoImg(row.slot),rowX+80,cy,vert?78:70,
+      teamCode(row.name),row.name,logoColors(row.name)[0]);
+    var code=teamCode(row.name),codeX=rowX+142;
+    ctx.fillStyle="#ffffff";ctx.textAlign="left";ctx.textBaseline="middle";
+    ctx.font="800 "+(vert?48:46)+"px Sora,'Plus Jakarta Sans',sans-serif";
+    ctx.fillText(code,codeX,cy+2);
+    var nameX=codeX+ctx.measureText(code).width+24;
+    var nameMax=scoreX-30-nameX;
+    if(nameMax>90){
+      ctx.fillStyle="#c7d5e6";
+      fitFont(ctx,row.name.toUpperCase(),nameMax,"700",vert?31:30,21,"'Plus Jakarta Sans',sans-serif");
+      ctx.fillText(row.name.toUpperCase(),nameX,cy+2,nameMax);
+    }
+  });
+  ctx.restore();
+
+  if(state.subtitle){
+    drawSubtitle(ctx,o.seg,o.segLocal,W,H,vert,theme,o.stage);
+  }else{
+    /* subtitle mati: teks tahapan ringkas di atas strap, tetap kecil */
+    var capH=vert?150:112,capY=strapY-capH-18;
+    var capEnter=easeOut(o.segLocal/.16);
+    ctx.save();ctx.globalAlpha=.3+.7*capEnter;
+    ctx.fillStyle="rgba(4,14,28,.80)";rr(ctx,bugX,capY,bugW,capH,16);ctx.fill();
+    ctx.lineWidth=2;ctx.strokeStyle="rgba(255,255,255,.28)";
+    rr(ctx,bugX+1,capY+1,bugW-2,capH-2,15);ctx.stroke();
+    ctx.fillStyle=theme.gold;ctx.textAlign="left";ctx.textBaseline="middle";
+    ctx.font="800 24px 'Plus Jakarta Sans',sans-serif";
+    ctx.fillText(o.stageLabel,bugX+30,capY+34);
+    ctx.fillStyle="#ffffff";ctx.textBaseline="top";
+    var fs=vert?34:32;
+    ctx.font="700 "+fs+"px 'Plus Jakarta Sans',sans-serif";
+    var lines=wrapLines(ctx,o.seg.text,bugW-60);
+    while(lines.length>2&&fs>26){fs-=3;ctx.font="700 "+fs+"px 'Plus Jakarta Sans',sans-serif";lines=wrapLines(ctx,o.seg.text,bugW-60)}
+    lines.slice(0,2).forEach(function(ln,i){ctx.fillText(ln,bugX+30,capY+62+i*(fs*1.3))});
+    ctx.restore();
+  }
+
+  /* progress */
+  ctx.fillStyle="rgba(255,255,255,.24)";
+  rr(ctx,pagePad,H-(vert?48:40),W-pagePad*2,12,6);ctx.fill();
+  ctx.fillStyle=theme.gold;
+  if(o.progress>0){rr(ctx,pagePad,H-(vert?48:40),Math.max(12,(W-pagePad*2)*o.progress),12,6);ctx.fill()}
 }
 
 /* Layar penutup outro: kotak pencarian generik (tanpa logo Google resmi),
@@ -3780,6 +3995,14 @@ function drawOutro(ctx,W,H,vert,theme,t,seg,segLocal,lang,progress,home,away){
                  :"Tigoals Candil — football updates every matchday",
     W/2,cardY+cardH+(vert?64:52));
   ctx.restore();
+  /* TV Live Realistis: LIVE + watermark tetap tampil di outro */
+  if(theme.layout==="tvlive"){
+    ctx.save();ctx.globalAlpha=enter;
+    var oTopY=vert?56:44,oTopH=vert?64:56,oPad=vert?64:96,oLiveW=vert?210:220;
+    drawLiveBadge(ctx,W-oPad-oLiveW,oTopY,oLiveW,oTopH,t);
+    drawSimWatermark(ctx,W,vert,oTopY,oTopH);
+    ctx.restore();
+  }
   /* subtitle outro selalu tampil */
   drawSubtitle(ctx,seg,segLocal,W,H,vert,theme,2);
   /* progress */
@@ -3820,6 +4043,14 @@ function drawVideoFrame(t,targetCanvas){
 
   if(seg.outro){
     drawOutro(ctx,W,H,vert,theme,t,seg,segLocal,lang,progress,home,away);
+    ctx.restore();
+    return;
+  }
+  if(theme.layout==="tvlive"){
+    drawTvLiveFrame(ctx,{W:W,H:H,vert:vert,theme:theme,t:t,progress:progress,
+      seg:seg,segLocal:segLocal,stage:stage,stageLabel:stageLabel,
+      d:d,brand:brand,lang:lang,home:home,away:away,league:league,
+      dur:dur,segs:segs});
     ctx.restore();
     return;
   }
