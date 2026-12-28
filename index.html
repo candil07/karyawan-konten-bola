@@ -146,17 +146,18 @@ textarea.script{min-height:320px;font-size:15.5px;line-height:1.75}
 
 
 /* logo badges */
-.logo-badge{position:relative;display:inline-grid;place-items:center;border-radius:50%;color:#fff;font-weight:800;flex:0 0 auto;overflow:hidden;border:2px solid #fff;box-shadow:0 4px 12px rgba(10,42,94,.25);letter-spacing:.02em}
-.logo-badge img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;opacity:0;transition:opacity .25s;padding:7%}
+.logo-badge{position:relative;display:inline-grid;place-items:center;border-radius:50%;color:#fff;font-weight:800;flex:0 0 auto;overflow:hidden;border:2px solid #fff;box-shadow:0 4px 12px rgba(10,42,94,.25);letter-spacing:.02em;aspect-ratio:1;line-height:1}
+.logo-badge img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#fff;opacity:0;transition:opacity .25s;padding:9%}
 .logo-badge img.loaded{opacity:1}
-.logo-sm{width:34px;height:34px;font-size:10.5px}
-.logo-md{width:54px;height:54px;font-size:15px}
-.logo-lg{width:72px;height:72px;font-size:19px}
-.match-logos{display:flex;align-items:center;flex:0 0 auto}
-.match-logos .logo-badge+.logo-badge{margin-left:-10px}
-.sel-logos{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.logo-sm{width:36px;height:36px;font-size:10.5px}
+.logo-md{width:56px;height:56px;font-size:15px}
+.logo-lg{width:76px;height:76px;font-size:19px}
+.match-logos{display:flex;align-items:center;gap:6px;flex:0 0 auto;padding:2px 0}
+.sel-logos{display:flex;align-items:center;gap:14px;margin-bottom:10px;flex-wrap:wrap}
 .sel-logos .vs{font-family:Sora,sans-serif;font-weight:800;color:#ffc531;font-size:15px}
-.sel-logos .comp{margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:10.5px;font-weight:800;color:#bcd7ff;max-width:130px;overflow-wrap:break-word;line-height:1.35}
+.sel-logos .comp{margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font-size:10.5px;font-weight:800;color:#bcd7ff;max-width:150px;overflow-wrap:break-word;line-height:1.35}
+.logo-status{font-size:11.5px;font-weight:700;line-height:1.55;margin:8px 0 0;color:#bcd7ff}
+.logo-status.onlight{color:var(--muted)}
 
 /* voice */
 .voice-scroll{max-height:330px;overflow:auto;padding:2px}
@@ -227,7 +228,7 @@ details.gpkg summary{font-weight:800;cursor:pointer;color:var(--navy);min-height
 .voice-main-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:560px){.voice-main-grid{grid-template-columns:1fr}}
 .btn.danger.confirm{background:var(--red);border-color:var(--red);color:#fff}
-@media(max-width:760px){.logo-sm{width:30px;height:30px;font-size:9.5px}.match-item{gap:8px;padding:12px 10px}}
+@media(max-width:760px){.logo-sm{width:32px;height:32px;font-size:9.5px}.logo-md{width:48px;height:48px;font-size:13px}.match-item{gap:8px;padding:12px 10px}.match-logos{gap:4px}.sel-logos{gap:10px}}
 
 
 /* pilihan gaya / background / musik video */
@@ -324,7 +325,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-6</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-7</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -352,7 +353,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
   <section class="hero">
     <h1>Bikin video bola sepuasnya — <span class="hl">Tanpa API Key</span></h1>
     <p>Centang banyak pertandingan sekaligus, tekan satu tombol, dan semua video dibuat berurutan otomatis: naskah English, suara pria atau wanita, subtitle, lalu tersimpan di galeri lengkap dengan paket uploadnya. Semua dari satu halaman ini.</p>
-    <div class="hero-tags"><span>Jadwal 3 hari sekaligus, semua laga tampil tanpa batas</span><span>Multi video: centang banyak laga lintas hari, satu tombol</span><span>English untuk target global (Indonesia tetap ada)</span><span>Suara utama pria &amp; wanita, langsung jalan</span><span>Paket upload tersimpan di galeri video</span><span>8 gaya scoreboard, background &amp; musik pilihan</span><span>Versi v28-6 — halaman khusus Video Jadi lebar penuh</span></div>
+    <div class="hero-tags"><span>Jadwal 3 hari sekaligus, semua laga tampil tanpa batas</span><span>Multi video: centang banyak laga lintas hari, satu tombol</span><span>English untuk target global (Indonesia tetap ada)</span><span>Suara utama pria &amp; wanita, langsung jalan</span><span>Paket upload tersimpan di galeri video</span><span>8 gaya scoreboard, background &amp; musik pilihan</span><span>Versi v28-7 — jadwal terdekat dulu, logo tim &amp; kompetisi diperbaiki</span></div>
   </section>
 
   <nav class="stepper" aria-label="Langkah pembuatan konten">
@@ -400,6 +401,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
         <small>PERTANDINGAN TERPILIH</small>
         <b id="selTitle">Belum dipilih</b>
         <span id="selMeta">Klik salah satu pertandingan di atas, atau isi manual di bawah.</span>
+        <p class="logo-status" id="logoStatusSel" aria-live="polite"></p>
       </div>
     </div>
 
@@ -641,7 +643,8 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
             <button class="btn" id="btnPreviewNarasi" type="button">▶ Preview + suara</button>
             <button class="btn" id="btnStopPreview" type="button">Berhenti</button>
           </div>
-          <p class="hint">Subtitle tampil di bagian bawah video mengikuti suara, tanpa menutupi scoreboard. Logo tim dan kompetisi dicari otomatis: pertama dari CDN pertandingan, bila domain ini ditolak lalu dari database logo olahraga publik, dan badge inisial profesional hanya tampil bila keduanya tidak ketemu — tidak akan kosong.</p>
+          <p class="logo-status onlight" id="logoStatusPreview" aria-live="polite"></p>
+          <p class="hint">Subtitle tampil di bagian bawah video mengikuti suara, tanpa menutupi scoreboard. Logo tim dan kompetisi dicari otomatis saat pertandingan dipilih: dari CDN pertandingan dan database logo olahraga publik secara bersamaan, yang berhasil dipakai di pratinjau dan file video. Badge inisial hanya tampil bila logo asli benar-benar tidak ketemu.</p>
         </div>
       </div>
 
@@ -824,7 +827,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
   </div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-6</span> — konten preview, jadwal, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-7</span> — konten preview, jadwal, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -1011,6 +1014,26 @@ function dateLabelId(dateStr){
   var wd=new Date(Date.UTC(+m[1],+m[2]-1,+m[3])).getUTCDay();
   return DAYS_ID[wd]+", "+(+m[3])+" "+MON_ID_S[+m[2]-1]+" "+m[1];
 }
+/* Urutan jadwal terdekat: yang sedang berlangsung dulu, lalu kick-off
+   terdekat yang belum mulai, terakhir yang sudah lewat/selesai (paling
+   baru dulu). Berlaku di daftar, filter, pencarian, dan antrean multi. */
+function matchRank(m,now){
+  var st=+m.state;
+  if(st===1||st===2||st===3)return 0;
+  var t=+m.matchTime_t||0;
+  if(t&&t>=now)return 1;
+  return 2;
+}
+function compareNearest(a,b){
+  var now=Date.now(),ra=matchRank(a,now),rb=matchRank(b,now);
+  if(ra!==rb)return ra-rb;
+  var ta=+a.matchTime_t||0,tb=+b.matchTime_t||0;
+  if(ra===2){if(tb!==ta)return tb-ta}
+  else if(ta!==tb)return ta-tb;
+  var la=String(a.leagueEn||""),lb=String(b.leagueEn||"");
+  if(la!==lb)return la<lb?-1:1;
+  return String(a.homeName)<String(b.homeName)?-1:1;
+}
 function matchDayKey(m){
   if(m.matchTime_t){
     var p=partsFromInstant(+m.matchTime_t);
@@ -1067,14 +1090,8 @@ function loadMatches(){
       });
       perDay.push(dateLabelId(res.date)+": "+added);
     });
-    /* Urut murni jam kick-off, semua ditampilkan tanpa batas jumlah. */
-    all.sort(function(a,b){
-      var dt=(+a.matchTime_t||0)-(+b.matchTime_t||0);
-      if(dt)return dt;
-      var la=String(a.leagueEn||""),lb=String(b.leagueEn||"");
-      if(la!==lb)return la<lb?-1:1;
-      return String(a.homeName)<String(b.homeName)?-1:1;
-    });
+    /* Urut jadwal terdekat dulu, semua ditampilkan tanpa batas jumlah. */
+    all.sort(compareNearest);
     state.matches=all;
     populateLeagueFilter();
     renderMatches();
@@ -1083,7 +1100,7 @@ function loadMatches(){
       $("apiStatus").textContent="API tidak bisa diakses untuk semua tanggal ("+dates.join(", ")+"). Tidak masalah — isi pertandingan secara manual di bawah, semua langkah tetap bisa jalan.";
     }else{
       $("apiStatus").className="status-line";
-      $("apiStatus").textContent=all.length+" pertandingan termuat dari "+dates.length+" hari ("+perDay.join(" • ")+"). Semua ditampilkan tanpa batas, urut kick-off. Centang beberapa pertandingan lintas hari untuk multi video, atau klik satu untuk pratinjau."
+      $("apiStatus").textContent=all.length+" pertandingan termuat dari "+dates.length+" hari ("+perDay.join(" • ")+"). Semua ditampilkan tanpa batas, urut dari jadwal terdekat (yang sudah selesai di bawah). Centang beberapa pertandingan lintas hari untuk multi video, atau klik satu untuk pratinjau."
         +(failed.length?" Catatan: jadwal "+failed.map(dateLabelId).join(", ")+" gagal diambil, hari lain tetap tampil.":"");
     }
   }).catch(function(e){
@@ -1124,7 +1141,7 @@ function filteredMatches(){
     if(lg&&(m.leagueEn||"")!==lg)return false;
     if(!q)return true;
     return (m.homeName+" "+m.awayName+" "+(m.leagueEn||"")).toLowerCase().indexOf(q)>-1;
-  });
+  }).sort(compareNearest);
 }
 function statusBadge(m){
   var s=+m.state;
@@ -1138,7 +1155,7 @@ function renderMatches(){
   var countEl=$("matchCount");
   if(countEl){
     countEl.textContent=state.matches.length
-      ?"Menampilkan "+list.length+" dari "+state.matches.length+" pertandingan termuat (semua, tanpa batas jumlah)."
+      ?"Menampilkan "+list.length+" dari "+state.matches.length+" pertandingan termuat (semua, tanpa batas jumlah), urut dari jadwal terdekat."
       :"";
   }
   if(!list.length){
@@ -1146,8 +1163,8 @@ function renderMatches(){
     updateCheckedUI();
     return;
   }
-  var dayCounts={};
-  list.forEach(function(m){var k=matchDayKey(m);dayCounts[k]=(dayCounts[k]||0)+1});
+  var nowMs=Date.now(),dayCounts={};
+  list.forEach(function(m){var k=matchRank(m,nowMs)+"|"+matchDayKey(m);dayCounts[k]=(dayCounts[k]||0)+1});
   var lastDay=null;
   /* SEMUA hasil filter dirender — tidak ada potongan 80 lagi. Logo dimuat
      malas (IntersectionObserver) jadi daftar panjang tetap ringan. */
@@ -1155,10 +1172,11 @@ function renderMatches(){
     var p=m.matchTime_t?partsFromInstant(+m.matchTime_t):null;
     var sel=state.selected&&String(state.selected.matchId)===String(m.matchId);
     var chk=!!state.checked[matchKey(m)];
-    var day=matchDayKey(m),head="";
-    if(day!==lastDay){
-      lastDay=day;
-      head='<div class="match-day"><span style="color:#fff">'+esc(dateLabelId(day))+'</span><span>'+dayCounts[day]+' pertandingan</span></div>';
+    var day=matchDayKey(m),rank=matchRank(m,nowMs),sec=rank+"|"+day,head="";
+    if(sec!==lastDay){
+      lastDay=sec;
+      var secLabel=(rank===0?"Sedang berlangsung • ":rank===2?"Sudah lewat / selesai • ":"Jadwal terdekat • ")+dateLabelId(day);
+      head='<div class="match-day"><span style="color:#fff">'+esc(secLabel)+'</span><span>'+dayCounts[sec]+' pertandingan</span></div>';
     }
     return head+'<div class="match-item'+(chk?" checked":"")+'" data-idx="'+state.matches.indexOf(m)+'">'+
       '<label class="match-check" title="Centang untuk multi video"><input type="checkbox" data-check="'+state.matches.indexOf(m)+'"'+(chk?" checked":"")+' aria-label="Pilih '+esc(m.homeName)+" vs "+esc(m.awayName)+' untuk multi video"></label>'+
@@ -1185,8 +1203,9 @@ function renderMatches(){
 }
 function matchKey(m){return String(m.matchId||((m.homeName||"")+"|"+(m.awayName||"")+"|"+(m.matchTime_t||"")))}
 function checkedMatches(){
+  /* Antrean multi video mengikuti urutan jadwal terdekat yang sama. */
   return Object.keys(state.checked).map(function(k){return state.checked[k]})
-    .sort(function(a,b){return (+a.matchTime_t||0)-(+b.matchTime_t||0)});
+    .sort(compareNearest);
 }
 function updateCheckedUI(){
   var list=checkedMatches(),n=list.length;
@@ -1202,7 +1221,7 @@ function updateCheckedUI(){
     return;
   }
   var est=Math.max(1,Math.round(n*(+$("durationSel").value+25)/60));
-  hint.textContent=n+" video akan dibuat berurutan dengan gaya, format, background, musik, subtitle, dan suara yang sama seperti pilihan di halaman ini. Perkiraan total ±"+est+" menit (render berjalan real-time mengikuti durasi suara). Jangan pindah tab selama antrean berjalan; satu video gagal tidak menghentikan antrean.";
+  hint.textContent=n+" video akan dibuat berurutan mulai dari jadwal terdekat, dengan gaya, format, background, musik, subtitle, dan suara yang sama seperti pilihan di halaman ini. Perkiraan total ±"+est+" menit (render berjalan real-time mengikuti durasi suara). Jangan pindah tab selama antrean berjalan; satu video gagal tidak menghentikan antrean.";
   ql.innerHTML=list.map(function(m,i){
     var st=state.queueResults&&state.queueResults[matchKey(m)];
     return '<span class="'+(st?st:"")+'">'+(i+1)+". "+esc(m.homeName)+" vs "+esc(m.awayName)+(st==="done"?" ✓":st==="fail"?" ✗":st==="now"?" …":"")+"</span>";
@@ -1235,7 +1254,7 @@ function updateSelected(){
     $("selMeta").textContent="Klik salah satu pertandingan di atas, atau isi manual di bawah.";
   }
   var m=state.selected;
-  if(!d.home&&!d.away){$("selLogos").innerHTML="";$("selLogos").style.display="none";updateSelected._sig="";refreshLogoSlots();return}
+  if(!d.home&&!d.away){$("selLogos").innerHTML="";$("selLogos").style.display="none";updateSelected._sig="";state.logoNames={};state.logoSources={};updateLogoStatus();refreshLogoSlots();return}
   $("selLogos").style.display="";
   var sig=[d.home,d.away,d.league,m?m.matchId:"",state.uploadedLogos.home?"u":"",state.uploadedLogos.away?"u":"",state.uploadedLogos.comp?"u":""].join("|");
   if(sig!==updateSelected._sig){
@@ -1406,7 +1425,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-6";
+var APP_VERSION="v28-7";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Suara utama pria English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Suara utama wanita English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."}
@@ -2354,8 +2373,14 @@ function copyText(text,label){
 }
 
 /* ---------- output video (canvas + MediaRecorder) ---------- */
-/* ---------- logo: CDN API -> TheSportsDB -> badge inisial / upload sendiri ----------
-   Rantai logo asli (v28-5):
+/* ---------- logo: CDN API + TheSportsDB paralel -> badge inisial / upload ----------
+   Rantai logo asli (v28-7):
+   Perbaikan v28-7: sebelumnya logo pertandingan terpilih antre di belakang
+   ratusan pencarian logo daftar pertandingan dan render hanya menunggu 5
+   detik, sehingga logo asli sering belum sampai dan badge inisial yang
+   tampil. Sekarang pencarian pertandingan terpilih selalu melompati antrean
+   daftar, CDN dan database logo dicoba bersamaan, cache negatif lama
+   (kcb-logo-v1) dibuang, dan render menunggu logo lebih lama.
    1) Logo CDN API pertandingan lewat fixLogoUrl versi Jalur (CDN baru
       cfcdn.dimg85fkj.cfd; host tim zq.win007.com dan host kompetisi
       zq.titan007.com sama-sama ditangani). CDN ini hanya mengizinkan domain
@@ -2460,6 +2485,16 @@ function bestNameScore(query,names){
 
 /* ----- cache logo per nama (memori + localStorage) ----- */
 var logoMemCache={},logoInflight={};
+/* Buang cache logo versi lama: cache negatifnya membuat logo yang dulu
+   gagal dicari tidak pernah dicoba lagi di browser Jalur. */
+try{
+  var _oldKeys=[];
+  for(var _ki=0;_ki<localStorage.length;_ki++){
+    var _k=localStorage.key(_ki);
+    if(_k&&_k.indexOf("kcb-logo-v1:")===0)_oldKeys.push(_k);
+  }
+  _oldKeys.forEach(function(k){localStorage.removeItem(k)});
+}catch(e){}
 function logoCacheKey(kind,name){
   if(kind==="league"){
     /* "Indonesia: Liga 1" dan "Liga 1 Indonesia" harus satu kunci cache */
@@ -2471,10 +2506,10 @@ function logoCacheGet(kind,name){
   var key=logoCacheKey(kind,name);
   if(key in logoMemCache)return logoMemCache[key];
   try{
-    var raw=localStorage.getItem("kcb-logo-v1:"+key);
+    var raw=localStorage.getItem("kcb-logo-v2:"+key);
     if(raw){
       var o=JSON.parse(raw),age=Date.now()-(o.t||0);
-      var ttl=o.u?30*24*3600*1000:24*3600*1000;
+      var ttl=o.u?30*24*3600*1000:30*60*1000;
       if(age<ttl){logoMemCache[key]=o.u||"";return logoMemCache[key]}
     }
   }catch(e){}
@@ -2483,7 +2518,7 @@ function logoCacheGet(kind,name){
 function logoCacheSet(kind,name,url){
   var key=logoCacheKey(kind,name);
   logoMemCache[key]=url||"";
-  try{localStorage.setItem("kcb-logo-v1:"+key,JSON.stringify({u:url||"",t:Date.now()}))}catch(e){}
+  try{localStorage.setItem("kcb-logo-v2:"+key,JSON.stringify({u:url||"",t:Date.now()}))}catch(e){}
 }
 
 /* ----- fetch TheSportsDB: timeout singkat + antrean terbatas ----- */
@@ -2506,29 +2541,34 @@ function fetchJsonTimeout(url,ms){
       function(e){if(!done){done=true;clearTimeout(timer);reject(e)}});
   });
 }
-function tsdbFetch(path,priority){
+/* prio adalah objek {v:boolean} supaya pencarian yang sama bisa dinaikkan
+   jadi prioritas di tengah jalan (mis. tim di daftar lalu dipilih). */
+function tsdbFetch(path,prio){
   return new Promise(function(resolve){
-    var job={path:path,resolve:resolve,priority:!!priority,retried:false};
-    if(priority)logoQueue.unshift(job);else logoQueue.push(job);
+    logoQueue.push({path:path,resolve:resolve,prio:prio,retried:false});
     pumpLogoQueue();
   });
 }
 function pumpLogoQueue(){
-  while(logoActive<2&&logoQueue.length){
+  while(logoQueue.length){
+    var idx=-1;
+    for(var i=0;i<logoQueue.length;i++){if(logoQueue[i].prio.v){idx=i;break}}
+    if(idx<0){if(logoActive>=2)break;idx=0}        /* daftar: maks 2 bersamaan */
+    else if(logoActive>=4)break;                  /* terpilih: jalur cepat */
     (function(job){
       logoActive++;
       fetchJsonTimeout(TSDB_API+job.path,6000).then(function(d){
         logoActive--;job.resolve(d);pumpLogoQueue();
       },function(){
         logoActive--;
-        if(job.priority&&!job.retried){
+        if(job.prio.v&&!job.retried){
           /* logo pertandingan terpilih/video: coba sekali lagi, jangan langsung menyerah */
           job.retried=true;
-          setTimeout(function(){logoQueue.unshift(job);pumpLogoQueue()},900);
+          setTimeout(function(){logoQueue.unshift(job);pumpLogoQueue()},700);
         }else job.resolve(null);
         pumpLogoQueue();
       });
-    })(logoQueue.shift());
+    })(logoQueue.splice(idx,1)[0]);
   }
 }
 
@@ -2544,28 +2584,33 @@ var TEAM_ALIASES={
   "persija":"Persija Jakarta","psm":"PSM Makassar","arema":"Arema"
 };
 function teamVariants(name){
-  var base=spokenTeam(name).replace(/\s+/g," ").trim();
+  /* Buang awalan negara/liga ("Indonesia: Arema FC") dan tanda kurung. */
+  var base=spokenTeam(name).replace(/^[^:]{2,30}:\s*/,"").replace(/\s+/g," ").trim();
+  var clean=base.replace(/\b(FC|SC|CF|AFC|Club)\b/gi," ").replace(/\s+/g," ").trim();
   var out=[],seen={};
   function add(v){
     v=String(v||"").replace(/\s+/g," ").trim();
     var k=normLogoName(v);
-    if(v&&k&&!seen[k]&&out.length<4){seen[k]=1;out.push(v)}
+    if(v&&k&&!seen[k]&&out.length<5){seen[k]=1;out.push(v)}
   }
   add(TEAM_ALIASES[normLogoName(base)]);
+  add(TEAM_ALIASES[normLogoName(clean)]);
   add(base);
-  add(base.replace(/\b(FC|SC|CF|AFC|Club)\b/gi," ").replace(/\s+/g," "));
-  add(base.replace(/\s+(U21|U23|II|B)$/i,""));
-  var words=base.split(" ");
+  add(clean);
+  add(clean.replace(/\s+(U21|U23|II|B)$/i,""));
+  var words=clean.split(" ").filter(Boolean);
+  if(words.length>2)add(words.slice(0,2).join(" "));
   if(words.length>1&&words[0].length>=4)add(words[0]);
   return out;
 }
-function searchTeamLogo(name,priority){
+function searchTeamLogo(name,prio){
   var variants=teamVariants(name),best={score:0,url:""},sawData=false,sawNull=false;
   function step(i){
     if(i>=variants.length||best.score>=0.99){
-      return Promise.resolve({url:best.score>=0.6?best.url:"",sawData:sawData&&!sawNull});
+      var ok=best.score>=0.6||(best.firstMatch&&best.score>=0.5);
+      return Promise.resolve({url:ok?best.url:"",sawData:sawData&&!sawNull});
     }
-    return tsdbFetch("searchteams.php?t="+encodeURIComponent(variants[i]),priority).then(function(data){
+    return tsdbFetch("searchteams.php?t="+encodeURIComponent(variants[i]),prio).then(function(data){
       if(!data)sawNull=true;
       var teams=data&&data.teams;
       if(teams&&teams.length){
@@ -2575,7 +2620,8 @@ function searchTeamLogo(name,priority){
           if(t.strSport&&t.strSport!=="Soccer")return;
           var names=[t.strTeam].concat(String(t.strTeamAlternate||"").split(","));
           var score=Math.max(bestNameScore(name,names),bestNameScore(variants[i],names));
-          if(score>best.score)best={score:score,url:t.strBadge};
+          var firstMatch=logoTokens(variants[i])[0]===logoTokens(t.strTeam)[0];
+          if(score>best.score)best={score:score,url:t.strBadge,firstMatch:firstMatch};
         });
       }else if(data)sawData=true;
       if(best.score>=0.85)return{url:best.url,sawData:sawData&&!sawNull};
@@ -2628,13 +2674,13 @@ function leagueBadgeFrom(data){
   if(list&&list.length&&list[0])return list[0].strBadge||list[0].strLogo||"";
   return "";
 }
-function searchLeagueLogo(raw,priority){
+function searchLeagueLogo(raw,prio){
   var parsed=parseLeague(raw);
   var full=normLogoName((parsed.country?parsed.country+" ":"")+parsed.name);
   var display=cleanLeague(raw,"en");
   var sawData=false,sawNull=false;
   function byId(id){
-    return tsdbFetch("lookupleague.php?id="+id,priority).then(function(data){
+    return tsdbFetch("lookupleague.php?id="+id,prio).then(function(data){
       if(data)sawData=true;else sawNull=true;
       return leagueBadgeFrom(data);
     });
@@ -2646,7 +2692,7 @@ function searchLeagueLogo(raw,priority){
       if(m)country=m[1].replace(/\b\w/g,function(c){return c.toUpperCase()});
     }
     if(!country)return Promise.resolve("");
-    return tsdbFetch("search_all_leagues.php?c="+encodeURIComponent(country)+"&s=Soccer",priority)
+    return tsdbFetch("search_all_leagues.php?c="+encodeURIComponent(country)+"&s=Soccer",prio)
       .then(function(data){
         var list=data&&data.countries;
         if(!list||!list.length)return"";
@@ -2664,7 +2710,7 @@ function searchLeagueLogo(raw,priority){
       });
   }
   function byAllLeagues(){
-    return tsdbFetch("all_leagues.php",priority).then(function(data){
+    return tsdbFetch("all_leagues.php",prio).then(function(data){
       var list=data&&data.leagues;
       if(!list||!list.length)return"";
       sawData=true;
@@ -2706,8 +2752,14 @@ function resolveLogo(kind,name,priority){
   var cached=logoCacheGet(kind,name);
   if(cached!==null)return Promise.resolve(cached);
   var key=logoCacheKey(kind,name);
-  if(logoInflight[key])return logoInflight[key];
-  var p=(kind==="league"?searchLeagueLogo(name,priority):searchTeamLogo(name,priority))
+  if(logoInflight[key]){
+    /* Pencarian yang sama sudah jalan dari daftar pertandingan: naikkan
+       jadi prioritas supaya logo terpilih tidak menunggu antrean daftar. */
+    if(priority&&!logoInflight[key].prio.v){logoInflight[key].prio.v=true;pumpLogoQueue()}
+    return logoInflight[key].p;
+  }
+  var prio={v:!!priority};
+  var p=(kind==="league"?searchLeagueLogo(name,prio):searchTeamLogo(name,prio))
     .then(function(res){
       delete logoInflight[key];
       /* kegagalan jaringan tidak di-cache sebagai "tidak ketemu" */
@@ -2717,7 +2769,7 @@ function resolveLogo(kind,name,priority){
       delete logoInflight[key];
       return "";
     });
-  logoInflight[key]=p;
+  logoInflight[key]={p:p,prio:prio};
   return p;
 }
 
@@ -2725,12 +2777,23 @@ function resolveLogo(kind,name,priority){
 function logoBadgeHTML(name,rawUrl,cls,uploaded,kind){
   kind=kind||"team";
   var colors=logoColors(name);
-  var chain=uploaded&&uploaded.dataUrl?[uploaded.dataUrl]:logoUrlChain(rawUrl);
-  if(!uploaded){
+  var chain,rest=[];
+  if(uploaded&&uploaded.dataUrl){chain=[uploaded.dataUrl]}
+  else{
+    var cdn=logoUrlChain(rawUrl);
     var cached=logoCacheGet(kind,name);
-    if(cached&&chain.indexOf(cached)<0)chain.push(cached);
+    if(cached){
+      /* Logo asli yang sudah pernah ketemu: tampilkan langsung, jangan
+         menunggu CDN yang ditolak domain ini lebih dulu. */
+      chain=[cached,weservUrl(cached,256)];
+      rest=cdn;
+    }else{
+      chain=cdn.slice(0,1);
+      rest=cdn.slice(1);
+    }
   }
-  var img='<img alt="" loading="lazy" referrerpolicy="origin" data-chain="'+esc(JSON.stringify(chain))+
+  var img='<img alt="" loading="lazy" decoding="async" referrerpolicy="origin" data-chain="'+esc(JSON.stringify(chain))+
+    '" data-rest="'+esc(JSON.stringify(rest))+
     '" data-kind="'+kind+'" data-name="'+esc(name||"")+'"'+(uploaded?' data-uploaded="1"':"")+">";
   return '<span class="logo-badge '+cls+'" style="background:linear-gradient(145deg,'+colors[0]+","+colors[1]+')" title="'+esc(name||"")+'">'+
     "<span>"+esc(teamCode(name))+"</span>"+img+"</span>";
@@ -2742,28 +2805,36 @@ function attachLogoImgs(root,immediate){
     if(img.dataset.attached)return;
     img.dataset.attached="1";
     function start(){
-      var chain=[];
+      var chain=[],rest=[];
       try{chain=JSON.parse(img.dataset.chain)}catch(e){}
-      var i=0,tsdbTried=false;
+      try{rest=JSON.parse(img.dataset.rest||"[]")}catch(e){}
+      var i=0,tsdbTried=false,timer=0,settled=false;
       function fail(){
         if(!img.parentNode)return;
         img.parentNode.removeChild(img); /* badge inisial tetap tampil */
       }
       function next(){
-        if(!img.parentNode)return;
-        if(i<chain.length){img.src=chain[i++];return}
+        clearTimeout(timer);
+        if(settled||!img.parentNode)return;
+        if(i<chain.length){
+          img.src=chain[i++];
+          /* CDN yang menggantung tidak boleh menghalangi logo database. */
+          timer=setTimeout(next,2600);
+          return;
+        }
         if(!tsdbTried&&!img.dataset.uploaded){
           tsdbTried=true;
           resolveLogo(img.dataset.kind||"team",img.dataset.name||"",!!immediate).then(function(url){
-            if(!img.parentNode)return;
-            if(url&&chain.indexOf(url)<0){chain.push(url);chain.push(weservUrl(url,256));next()}
-            else fail();
+            if(settled||!img.parentNode)return;
+            if(url&&chain.indexOf(url)<0){chain.push(url);chain.push(weservUrl(url,256))}
+            rest.forEach(function(u){if(chain.indexOf(u)<0)chain.push(u)});
+            next();
           });
           return;
         }
         fail();
       }
-      img.onload=function(){img.classList.add("loaded")};
+      img.onload=function(){settled=true;clearTimeout(timer);img.classList.add("loaded")};
       img.onerror=next;
       next();
     }
@@ -2785,7 +2856,7 @@ function attachLogoImgs(root,immediate){
 }
 
 /* ----- logo untuk canvas video ----- */
-function loadLogoImage(urls,done){
+function loadLogoImage(urls,done,msPer){
   var list=urls.filter(Boolean).filter(function(u,i){return urls.indexOf(u)===i});
   function attempt(i){
     if(i>=list.length){done(null);return}
@@ -2794,15 +2865,30 @@ function loadLogoImage(urls,done){
     try{img.referrerPolicy="origin"}catch(e){}
     var timer=setTimeout(function(){
       if(!settled){settled=true;attempt(i+1)}
-    },6000);
+    },msPer||5000);
     img.onload=function(){if(!settled){settled=true;clearTimeout(timer);done(img)}};
     img.onerror=function(){if(!settled){settled=true;clearTimeout(timer);attempt(i+1)}};
     img.src=list[i];
   }
   attempt(0);
 }
-function loadLogoImageP(urls){
-  return new Promise(function(resolve){loadLogoImage(urls,resolve)});
+function loadLogoImageP(urls,msPer){
+  return new Promise(function(resolve){loadLogoImage(urls,resolve,msPer)});
+}
+/* Status jujur sumber logo tiap slot, tampil di kotak terpilih & pratinjau. */
+function updateLogoStatus(){
+  var names=state.logoNames||{},src=state.logoSources||{};
+  var parts=[];
+  [["home","Tim kandang"],["away","Tim tandang"],["comp","Kompetisi"]].forEach(function(sl){
+    var nm=names[sl[0]];
+    if(!nm)return;
+    var label=state.uploadedLogos[sl[0]]?"logo upload sendiri":(src[sl[0]]||"mencari…");
+    parts.push(nm+": "+label);
+  });
+  var txt=parts.length?("Logo — "+parts.join(" • ")):"";
+  ["logoStatusSel","logoStatusPreview"].forEach(function(id){
+    var el=$(id);if(el)el.textContent=txt;
+  });
 }
 function loadVideoLogos(){
   var d=matchData(),m=state.selected;
@@ -2818,6 +2904,9 @@ function loadVideoLogos(){
   if(key===state.vImageKey&&state.vLogoPromise)return state.vLogoPromise;
   state.vImageKey=key;
   state.vImages={home:null,away:null,comp:null};
+  state.logoNames={home:home,away:away,comp:league?cleanLeague(league,"id"):""};
+  state.logoSources={home:"",away:"",comp:""};
+  updateLogoStatus();
   var slots=[
     ["home",home,"team",cdnHome],
     ["away",away,"team",cdnAway],
@@ -2826,19 +2915,38 @@ function loadVideoLogos(){
   var jobs=slots.map(function(sl){
     var slot=sl[0],name=sl[1],kind=sl[2],cdn=sl[3];
     if(!name)return Promise.resolve(null);
-    return loadLogoImageP(logoUrlChain(cdn)).then(function(img){
-      if(img)return img;
-      return resolveLogo(kind,name,true).then(function(url){
-        if(!url)return null;
-        /* weserv dulu: satu-satunya jalur ber-CORS untuk canvas (lihat catatan di atas) */
-        return loadLogoImageP([weservUrl(url,512),url]);
+    var cdnChain=logoUrlChain(cdn);
+    /* CDN utama dan database logo dicoba BERSAMAAN: di domain yang ditolak
+       CDN, logo database tidak lagi menunggu semua varian CDN gagal dulu. */
+    var cdnP=cdnChain.length
+      ?loadLogoImageP([cdnChain[0]],2600).then(function(img){
+         return img?{img:img,source:"logo asli CDN pertandingan"}:null})
+      :Promise.resolve(null);
+    var dbP=resolveLogo(kind,name,true).then(function(url){
+      if(!url)return null;
+      /* weserv dulu: jalur ber-CORS untuk canvas; langsung sebagai cadangan
+         (crossOrigin anonymous: hanya termuat bila server mengizinkan). */
+      return loadLogoImageP([weservUrl(url,512),url],5000).then(function(img){
+        return img?{img:img,source:"logo asli database logo olahraga"}:null;
       });
-    }).then(function(img){
-      if(state.vImageKey!==key)return img;
-      state.vImages[slot]=img;
+    });
+    return cdnP.then(function(found){
+      if(found)return found;
+      return dbP.then(function(found2){
+        if(found2)return found2;
+        if(cdnChain.length<2)return null;
+        return loadLogoImageP(cdnChain.slice(1),3000).then(function(img){
+          return img?{img:img,source:"logo asli CDN pertandingan"}:null;
+        });
+      });
+    }).then(function(found){
+      if(state.vImageKey!==key)return found?found.img:null;
+      state.vImages[slot]=found?found.img:null;
+      state.logoSources[slot]=found?found.source:"badge inisial (logo asli tidak ketemu)";
+      updateLogoStatus();
       refreshLogoSlots();scheduleMinis();
       if(state.step===5&&!state.vPlaying&&!state.vRendering)drawVideoFrame(1.4);
-      return img;
+      return state.vImages[slot];
     });
   });
   state.vLogoPromise=Promise.all(jobs);
@@ -2885,7 +2993,7 @@ function refreshLogoSlots(){
 function setUploadedLogo(slot,dataUrl,name){
   var img=new Image();
   img.onload=function(){
-    state.uploadedLogos[slot]={dataUrl:dataUrl,img:img,name:name||""};
+    state.uploadedLogos[slot]={dataUrl:dataUrl,img:img,name:name||""};updateLogoStatus();
     updateSelected._sig="";updateSelected();refreshLogoSlots();
     if(state.step===5&&!state.vPlaying&&!state.vRendering)drawVideoFrame(1.4);
     scheduleMinis();
@@ -2912,7 +3020,7 @@ function handleLogoFile(slot,file){
   reader.readAsDataURL(file);
 }
 function clearUploadedLogo(slot){
-  state.uploadedLogos[slot]=null;
+  state.uploadedLogos[slot]=null;updateLogoStatus();
   var input={home:"logoFileHome",away:"logoFileAway",comp:"logoFileComp"}[slot];
   if($(input))$(input).value="";
   updateSelected._sig="";updateSelected();refreshLogoSlots();
@@ -2989,7 +3097,7 @@ function drawLogoBadge(ctx,img,cx,cy,box,code,name,accent){
     ctx.restore();
     ctx.lineWidth=Math.max(4,box*0.035);ctx.strokeStyle=accent;
     ctx.beginPath();ctx.arc(cx,cy,box/2-ctx.lineWidth/2,0,Math.PI*2);ctx.stroke();
-    var inner=box*0.78,scale=Math.min(inner/img.width,inner/img.height);
+    var inner=box*0.80,scale=Math.min(inner/img.width,inner/img.height);
     ctx.drawImage(img,cx-img.width*scale/2,cy-img.height*scale/2,img.width*scale,img.height*scale);
   }else{
     var colors=logoColors(name||code);
@@ -3382,11 +3490,11 @@ function drawVideoFrame(t,targetCanvas){
   fitFont(ctx,typeLabel,(vert?380:430)-40,"800",28,18,"'Plus Jakarta Sans',sans-serif");
   ctx.fillText(typeLabel,W-pagePad-(vert?380:430)/2,headY+headH/2+2);
   /* kompetisi */
-  var compY=vert?248:158,compBox=vert?104:82;
+  var compY=vert?244:154,compBox=vert?96:76;
   drawLogoBadge(ctx,effectiveLogoImg("comp"),W/2,compY,compBox,teamCode(league),league,theme.gold);
   ctx.fillStyle=onBg;ctx.textAlign="center";
   fitFont(ctx,league.toUpperCase(),W-pagePad*2,"800",vert?46:42,26,"Sora,'Plus Jakarta Sans',sans-serif");
-  ctx.fillText(league.toUpperCase(),W/2,compY+(vert?96:76));
+  ctx.fillText(league.toUpperCase(),W/2,compY+(vert?88:70));
   ctx.restore();
 
   /* kartu scoreboard */
@@ -3447,9 +3555,9 @@ function drawVideoFrame(t,targetCanvas){
   ctx.fillRect(-160,0,320,cardH);ctx.restore();
   ctx.restore();
 
-  var logoBox=vert?(bar?210:282):(bar?168:212);
+  var logoBox=vert?(bar?200:248):(bar?160:196);
   var logoY=cardY+(vert?(bar?196:238):(bar?142:158));
-  var homeX=cardX+cardW*.235,awayX=cardX+cardW*.765;
+  var homeX=cardX+cardW*(vert?.23:.25),awayX=cardX+cardW*(vert?.77:.75);
   var pop=easeOut((t-.18)/.7);
   ctx.save();ctx.globalAlpha=pop;
   drawLogoBadge(ctx,effectiveLogoImg("home"),homeX,logoY,logoBox*(.8+.2*pop),teamCode(home),home,theme.accent);
@@ -3457,7 +3565,7 @@ function drawVideoFrame(t,targetCanvas){
   ctx.restore();
   var hasScore=d.hs!==null&&d.as!==null;
   var centerTxt=hasScore?d.hs+" - "+d.as:"VS";
-  var cW=vert?256:300,cH=vert?144:132;
+  var cW=vert?232:300,cH=vert?144:132;
   ctx.fillStyle=theme.centerBg;rr(ctx,W/2-cW/2,logoY-cH/2,cW,cH,30);ctx.fill();
   if(theme.layout==="glass"||theme.layout==="premium"){
     ctx.lineWidth=4;ctx.strokeStyle=theme.gold;rr(ctx,W/2-cW/2,logoY-cH/2,cW,cH,30);ctx.stroke();
@@ -3693,7 +3801,7 @@ function makeVoicedVideo(opts){
   var btn=$("btnMakeVideo");btn.disabled=true;btn.textContent="Membuat suara…";
   $("renderBar").style.width="12%";
   var chosenLabel,bufferPromise,cfg=currentVoiceCfg();
-  var logoPromise=waitLogos(5000);
+  var logoPromise=waitLogos(12000);
   var useUploaded=state.uploadedVoice&&!opts.queue;
   if(useUploaded){
     chosenLabel="suara sendiri ("+state.uploadedVoice.name+")";
@@ -3832,7 +3940,7 @@ function renderSilent(){
   stopPreview(true);stopNarration();
   $("voiceFallbackRow").hidden=true;
   $("videoStatus").textContent="Menyiapkan logo tim & kompetisi…";
-  waitLogos(3500).then(function(){renderWithAudio(null,"tanpa suara",null,null,{})});
+  waitLogos(10000).then(function(){renderWithAudio(null,"tanpa suara",null,null,{})});
 }
 function webmMime(withAudio){
   if(typeof MediaRecorder==="undefined")return null;
