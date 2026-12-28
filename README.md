@@ -2,4 +2,4 @@
 
 Alat konten video sepak bola Candil Pro Studio.
 
-Buka index.html di browser. Alur: Ide -> Naskah -> Narasi -> Paket Upload -> Video.
+Buka index.html di browser. Pilih pertandingan, satu tombol Buat Video Bersuara, video jadi terkumpul di galeri Video Jadi.
