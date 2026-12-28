@@ -446,7 +446,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-17</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-18</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -693,7 +693,9 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
           <div class="type-grid" id="videoFormatGrid">
             <button class="type-card" type="button" data-vformat="vertical" aria-pressed="true"><b>Vertikal 1080 × 1920</b><span>Shorts, Reels, TikTok.</span></button>
             <button class="type-card" type="button" data-vformat="horizontal" aria-pressed="false"><b>Horizontal 1920 × 1080</b><span>YouTube / Facebook landscape.</span></button>
+            <button class="type-card" type="button" data-vformat="long" aria-pressed="false"><b>Horizontal Long Video 1920 × 1080</b><span>Di atas 3 menit: naskah panjang jadwal, klasemen tervalidasi, head to head, performa terakhir, kunci laga, prediksi di akhir. Scoreboard kiri-kanan logo dan nama tim besar jelas.</span></button>
           </div>
+          <p class="hint" style="margin:10px 0 0">Long Video render-nya real-time mengikuti suara (±3,5–4 menit per video, multi video juga bisa). Selama render jangan tutup tab-nya; pindah tab sebentar sekarang tetap jalan, background dan subtitle tidak berhenti di tengah.</p>
           <h3>Tampilan scoreboard</h3>
           <p class="hint" style="margin:0 0 10px">Sembilan gaya profesional untuk vertikal maupun horizontal, termasuk <b>TV Live Realistis</b> ala siaran pertandingan asli di TV: scorebug kiri bawah, ikon LIVE, jam pertandingan berjalan, watermark #RealisticSimulation&amp;Recreation, dan subtitle kecil. Klik satu gaya, pratinjau besar langsung berubah, dan gaya itu yang dipakai persis di file video.</p>
           <div class="style-grid" id="videoStyleGrid"></div>
@@ -896,6 +898,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
           <option value="all" selected>Semua format</option>
           <option value="vertical">Vertikal 1080 × 1920</option>
           <option value="horizontal">Horizontal 1920 × 1080</option>
+          <option value="long">Horizontal Long Video (di atas 3 menit)</option>
         </select>
       </div>
       <div class="field"><label for="gallerySort">Urutkan</label>
@@ -1092,7 +1095,7 @@ details.gpkg summary{color:var(--blue-dark);font-size:14px}
 <div class="img-toast" id="img-toast" role="status" aria-live="polite"></div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-17</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-18</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -1132,7 +1135,7 @@ var state={step:1,page:"buat",galleryAll:[],galleryPlayUrl:"",type:"preview",lan
   speechToken:0,speechPaused:false,ttsCache:null,scriptKey:"",
   uploadedLogos:{home:null,away:null,comp:null},uploadedVoice:null,uploadedMusic:null,
   audioCtx:null,renderDur:0,renderSources:[],galleryUrls:[],
-  matches:[],selected:null,variant:0,history:[],pkgTitles:[],
+  matches:[],selected:null,variant:0,history:[],pkgTitles:[],analysisCache:{},analysisInflight:{},
   vformat:"vertical",vstyle:"broadcast",bg:"auto",music:"none",subtitle:true,outro:true,bgMedia:null,musicPreview:null,vImages:{home:null,away:null,comp:null},vImageKey:"",
   vPlaying:false,vRaf:0,vRendering:false,vLogoPromise:null,vCancel:false,vBlobUrl:"",vFileName:""};
 var BRANDS={
@@ -1258,7 +1261,9 @@ function videoFileBase(d,lang,format,type){
     fakta:lang==="en"?["Match","Facts"]:["Fakta","Pertandingan"]}[type]||["Preview"];
   var score=(type==="hasil"&&d.hs!==null&&d.hs!==undefined&&d.as!==null&&d.as!==undefined)
     ?[String(d.hs),String(d.as)]:[];
-  var suffix=date.concat(kind).concat(format==="vertical"?["Shorts"]:[]).concat(["Tigoals","Candil"]);
+  var suffix=date.concat(kind)
+    .concat(format==="vertical"?["Shorts"]:format==="long"?(lang==="en"?["Long","Video"]:["Video","Panjang"]):[])
+    .concat(["Tigoals","Candil"]);
   function build(){return home.concat(["vs"]).concat(away).concat(score).concat(league).concat(suffix).join("-")}
   var MAX=100,base=build();
   /* tidak terlalu panjang: pangkas kata liga dulu, lalu kata ekor nama tim,
@@ -1575,8 +1580,9 @@ function updateCheckedUI(){
     if(qs&&!state.queueRunning)qs.textContent="Antrean kosong.";
     return;
   }
-  var est=Math.max(1,Math.round(n*(+$("durationSel").value+25)/60));
-  hint.textContent=n+" video akan dibuat berurutan mulai dari jadwal terdekat, dengan gaya, format, background, musik, subtitle, outro, dan suara yang sama seperti pilihan di halaman ini. Perkiraan total ±"+est+" menit (render berjalan real-time mengikuti durasi suara). Jangan pindah tab selama antrean berjalan; satu video gagal tidak menghentikan antrean.";
+  var perVideo=state.vformat==="long"?265:+$("durationSel").value+25;
+  var est=Math.max(1,Math.round(n*perVideo/60));
+  hint.textContent=n+" video akan dibuat berurutan mulai dari jadwal terdekat, dengan gaya, format, background, musik, subtitle, outro, dan suara yang sama seperti pilihan di halaman ini. Perkiraan total ±"+est+" menit (render berjalan real-time mengikuti durasi suara). Jangan tutup tab selama antrean berjalan; satu video gagal tidak menghentikan antrean.";
   ql.innerHTML=list.map(function(m,i){
     var st=state.queueResults&&state.queueResults[matchKey(m)];
     return '<span class="'+(st?st:"")+'">'+(i+1)+". "+esc(m.homeName)+" vs "+esc(m.awayName)+(st==="done"?" ✓":st==="fail"?" ✗":st==="now"?" …":"")+"</span>";
@@ -1595,6 +1601,7 @@ function selectMatch(m,silent){
   if(+m.state===-1){$("homeScore").value=m.homeScore||0;$("awayScore").value=m.awayScore||0;setType("hasil")}
   else{$("homeScore").value="";$("awayScore").value="";if(state.type==="hasil")setType("preview")}
   state.scriptKey="";
+  if(state.vformat==="long")ensureMatchAnalysis();
   loadVideoLogos();
   renderMatches();updateSelected();updateUploadTime();updateFileNamePreview();
   if(!silent)toast("Terpilih: "+m.homeName+" vs "+m.awayName);
@@ -1622,6 +1629,190 @@ function updateSelected(){
     attachLogoImgs($("selLogos"),true);
   }
   refreshLogoSlots();
+}
+
+/* ---------- data pertandingan untuk Long Video (v28-18) ----------
+   Klasemen, head to head, dan performa terakhir diambil dari API
+   score/analysis untuk match terpilih. Klasemen hanya dipakai bila
+   lolos validasi konsistensi (main = menang+seri+kalah, poin =
+   3*menang+seri, selisih gol cocok, urutan peringkat masuk akal, dan
+   cocok dengan peringkat di data jadwal bila ada). Data kosong, basi,
+   atau tidak masuk akal tidak disebut di naskah — diganti bahasan
+   umum tanpa angka karangan. */
+function analysisNum(v){var n=Number(v);return isFinite(n)?n:null}
+function analysisScoreOf(m){
+  if(!m)return null;
+  var hs=analysisNum(m.homeScore!=null?m.homeScore:(m.home_score!=null?m.home_score:m.scoreHome));
+  var as=analysisNum(m.awayScore!=null?m.awayScore:(m.away_score!=null?m.away_score:m.scoreAway));
+  if(hs===null||as===null||hs<0||as<0||hs>30||as>30)return null;
+  return[hs,as];
+}
+function analysisFinished(m){
+  if(!analysisScoreOf(m))return false;
+  var st=analysisNum(m.state);
+  if(st!==null&&st!==-1)return false;
+  var t=analysisNum(m.matchTime_t);
+  if(t&&t>Date.now()+3600000)return false;
+  return true;
+}
+function formFromMatches(list,teamId){
+  if(!Array.isArray(list)||!teamId)return null;
+  var rows=list.filter(function(m){
+    return analysisFinished(m)&&(String(m.homeId)===String(teamId)||String(m.awayId)===String(teamId));
+  }).sort(function(a,b){return (Number(b.matchTime_t)||0)-(Number(a.matchTime_t)||0)}).slice(0,5);
+  if(rows.length<3)return null;
+  var f={played:rows.length,w:0,d:0,l:0,gf:0,ga:0,seq:[]};
+  rows.forEach(function(m){
+    var sc=analysisScoreOf(m),isHome=String(m.homeId)===String(teamId);
+    var gf=isHome?sc[0]:sc[1],ga=isHome?sc[1]:sc[0];
+    f.gf+=gf;f.ga+=ga;
+    if(gf>ga){f.w++;f.seq.push("W")}else if(gf<ga){f.l++;f.seq.push("L")}else{f.d++;f.seq.push("D")}
+  });
+  return f;
+}
+function h2hFromAnalysis(json,sel){
+  var pools=[];
+  ["headToHead","headToHeadMatches","vsMatches","homeVsAway","h2h","meetings","historyMatches",
+   "homeLastMatches","awayLastMatches"].forEach(function(k){
+    if(Array.isArray(json[k]))pools.push(json[k]);
+  });
+  var seen={},rows=[];
+  pools.forEach(function(list){
+    list.forEach(function(m){
+      if(!analysisFinished(m))return;
+      var h=String(m.homeId),a=String(m.awayId);
+      var pair=(h===String(sel.homeId)&&a===String(sel.awayId))||
+               (h===String(sel.awayId)&&a===String(sel.homeId));
+      if(!pair)return;
+      if(sel.matchId&&String(m.matchId)===String(sel.matchId))return;
+      /* laga yang sama bisa muncul di daftar kandang dan tandang:
+         dedupe dari waktu + pasangan tim + skor, bukan hanya matchId */
+      var scKey=analysisScoreOf(m).join("-");
+      var key=m.matchTime_t
+        ?(m.matchTime_t+"|"+[h,a].sort().join("|")+"|"+scKey)
+        :String(m.matchId||(h+"|"+a+"|"+scKey));
+      if(seen[key])return;
+      seen[key]=1;rows.push(m);
+    });
+  });
+  if(!rows.length)return null;
+  rows.sort(function(a,b){return (Number(b.matchTime_t)||0)-(Number(a.matchTime_t)||0)});
+  var out={meetings:rows.length,homeWins:0,draws:0,awayWins:0,
+    lastHomeScore:null,lastAwayScore:null};
+  rows.forEach(function(m,i){
+    var sc=analysisScoreOf(m);
+    var homeGoals=String(m.homeId)===String(sel.homeId)?sc[0]:sc[1];
+    var awayGoals=String(m.homeId)===String(sel.homeId)?sc[1]:sc[0];
+    if(homeGoals>awayGoals)out.homeWins++;
+    else if(homeGoals<awayGoals)out.awayWins++;
+    else out.draws++;
+    if(i===0){out.lastHomeScore=homeGoals;out.lastAwayScore=awayGoals}
+  });
+  return out;
+}
+function standRowOf(r){
+  if(!r)return null;
+  var row={rank:analysisNum(r.rank),played:analysisNum(r.totalCount),
+    w:analysisNum(r.winCount),d:analysisNum(r.drawCount),l:analysisNum(r.loseCount),
+    pts:analysisNum(r.integral),gd:analysisNum(r.goalDifference),
+    gf:analysisNum(r.getScore),ga:analysisNum(r.loseScore)};
+  if(row.rank===null||row.played===null||row.w===null||row.d===null||row.l===null||
+     row.pts===null||row.gd===null)return null;
+  return row;
+}
+function standRowValid(row){
+  if(!row)return false;
+  if(row.rank<1||row.rank>40||row.played<=0)return false;
+  if(row.w+row.d+row.l!==row.played)return false;
+  if(row.pts!==3*row.w+row.d)return false;
+  if(row.gf!==null&&row.ga!==null&&row.gf-row.ga!==row.gd)return false;
+  return true;
+}
+function standingsFromAnalysis(json,sel){
+  var all=(Array.isArray(json.leagueStandings)?json.leagueStandings:[])
+    .filter(function(r){return r&&Number(r.typeId)===1});
+  if(sel.leagueId){
+    var sameLeague=all.filter(function(r){return String(r.leagueId)===String(sel.leagueId)});
+    if(sameLeague.length)all=sameLeague;
+  }
+  function pickRow(teamId){
+    var cands=all.filter(function(r){return String(r.teamId)===String(teamId)})
+      .map(function(r){return{raw:r,row:standRowOf(r)}})
+      .filter(function(x){return standRowValid(x.row)});
+    if(!cands.length)return null;
+    cands.sort(function(a,b){return b.row.played-a.row.played});
+    return cands[0];
+  }
+  var h=pickRow(sel.homeId),a=pickRow(sel.awayId);
+  if(!h||!a)return null;
+  /* musim/sub-liga harus sama dan jumlah main tidak terpaut jauh */
+  if(String(h.raw.season)!==String(a.raw.season)||
+     String(h.raw.subLeagueId)!==String(a.raw.subLeagueId))return null;
+  if(Math.abs(h.row.played-a.row.played)>4)return null;
+  /* urutan peringkat harus sejalan dengan poin, lalu selisih gol */
+  if(h.row.pts>a.row.pts&&h.row.rank>a.row.rank)return null;
+  if(a.row.pts>h.row.pts&&a.row.rank>h.row.rank)return null;
+  if(h.row.pts===a.row.pts&&h.row.gd>a.row.gd&&h.row.rank>a.row.rank)return null;
+  if(h.row.pts===a.row.pts&&a.row.gd>h.row.gd&&a.row.rank>h.row.rank)return null;
+  /* cocokkan dengan peringkat di data jadwal bila tersedia */
+  function schedRank(v){
+    var m=String(v==null?"":v).match(/\d+/);
+    if(!m)return null;
+    var n=parseInt(m[0],10);
+    return n>=1&&n<=40?n:null;
+  }
+  var hr=schedRank(sel.homeRank),ar=schedRank(sel.awayRank);
+  if(hr!==null&&hr!==h.row.rank)return null;
+  if(ar!==null&&ar!==a.row.rank)return null;
+  return{home:h.row,away:a.row};
+}
+function summarizeAnalysis(json,sel){
+  if(!json||typeof json!=="object")return null;
+  return{
+    standings:standingsFromAnalysis(json,sel),
+    h2h:h2hFromAnalysis(json,sel),
+    formHome:formFromMatches(json.homeLastMatches,sel.homeId),
+    formAway:formFromMatches(json.awayLastMatches,sel.awayId)
+  };
+}
+function analysisForSelected(){
+  var sel=state.selected;
+  if(!sel||!sel.matchId)return null;
+  var d=matchData();
+  if(spokenTeam(sel.homeName)!==spokenTeam(d.home)||
+     spokenTeam(sel.awayName)!==spokenTeam(d.away))return null;
+  return state.analysisCache[String(sel.matchId)]||null;
+}
+function ensureMatchAnalysis(){
+  var sel=state.selected;
+  if(!sel||!sel.matchId||!sel.homeId||!sel.awayId)return Promise.resolve(null);
+  var id=String(sel.matchId);
+  if(state.analysisCache[id])return Promise.resolve(state.analysisCache[id]);
+  if(state.analysisInflight[id])return state.analysisInflight[id];
+  var url="https://dapiab.aifvfjuf56juh.cfd/api/score/analysis?lang=4&matchId="+encodeURIComponent(id);
+  var opts={};
+  try{
+    if(typeof AbortController!=="undefined"){
+      var ctl=new AbortController();opts.signal=ctl.signal;
+      setTimeout(function(){try{ctl.abort()}catch(e){}},12000);
+    }
+  }catch(e){}
+  var job=fetch(url,opts).then(function(r){
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    return r.json();
+  }).then(function(json){
+    var summary=summarizeAnalysis(json,{
+      matchId:sel.matchId,homeId:sel.homeId,awayId:sel.awayId,
+      leagueId:sel.leagueId,homeRank:sel.homeRank,awayRank:sel.awayRank});
+    if(summary)state.analysisCache[id]=summary;
+    delete state.analysisInflight[id];
+    return summary;
+  }).catch(function(){
+    delete state.analysisInflight[id];
+    return null; /* data tidak ada: naskah long tetap jalan tanpa angka */
+  });
+  state.analysisInflight[id]=job;
+  return job;
 }
 
 /* ---------- generator naskah ---------- */
@@ -1720,12 +1911,94 @@ function buildScript(){
     }
     cta="Follow fixtures, live scores, and results on "+brand.name+". Follow this page and share this video with your matchday friends.";
   }
+  function wordCount(a){return a.join(" ").split(/\s+/).filter(Boolean).length}
+  if(state.vformat==="long"){
+    /* Long Video di atas 3 menit: satu benang dari hook, jadwal,
+       klasemen tervalidasi, head to head, performa terakhir, kunci
+       laga, skenario, lalu prediksi tetap ditahan sampai akhir.
+       Target kata dibuat aman di atas 3 menit suara natural. */
+    var ana=analysisForSelected();
+    var longTarget=lang==="id"?525:585;
+    var baseKeys=keys.slice(extraLines.length);
+    var extraSent=extraLines.map(function(s){return /[.!?]$/.test(s)?s:s+"."});
+    var longExtra=lang==="id"?[
+      "Tempo permainan akan sangat menentukan. Tim yang berani menaikkan tempo sejak awal biasanya memaksa lawan bermain di luar zona nyamannya.",
+      "Transisi dari bertahan ke menyerang adalah momen paling berbahaya di sepak bola modern, dan kedua tim punya pemain yang bisa menghukum ruang kosong.",
+      "Disiplin posisi tanpa bola sama pentingnya dengan keberanian saat menguasai bola, karena satu pemain yang terlambat turun bisa membuka celah besar.",
+      "Duel satu lawan satu di area sayap dan di depan kotak penalti layak jadi perhatian khusus sepanjang pertandingan.",
+      "Keberanian menembak dari luar kotak penalti bisa mengubah rencana lawan, karena pertahanan yang terlalu dalam akhirnya memberi ruang tembak.",
+      "Komunikasi antar pemain belakang dan penjaga gawang akan diuji setiap kali bola silang datang ke area berbahaya.",
+      "Bila gol pertama lahir cepat, pertandingan bisa terbuka lebar. Bila gol pertama lama ditunggu, kesabaran dan detail kecil yang berbicara.",
+      "Tekanan suporter tuan rumah memberi energi tambahan, tetapi juga bisa menjadi beban bila tuan rumah terlalu terburu-buru mengejar gol.",
+      "Konsentrasi di lima menit pertama dan lima menit terakhir setiap babak sering menjadi pembeda antara pulang dengan poin atau pulang dengan penyesalan.",
+      "Pelatih kedua tim menyimpan opsi dari bangku cadangan, dan waktu pergantian pemain bisa sama pentingnya dengan siapa yang dimasukkan."
+    ]:[
+      "The tempo of the game will matter enormously. The side brave enough to raise the tempo early usually forces the opponent out of its comfort zone.",
+      "Transitions from defence to attack are the most dangerous moments in modern football, and both teams have players who can punish open space.",
+      "Positional discipline without the ball matters as much as courage with it, because one player caught too high can open a huge gap.",
+      "One against one duels out wide and in front of the penalty area deserve special attention throughout the match.",
+      "Willingness to shoot from distance can change an opponent's plan, because a defence that drops too deep eventually offers shooting room.",
+      "Communication between the back line and the goalkeeper will be tested every time a cross comes into the danger area.",
+      "If the first goal arrives early, this match could open right up. If it takes long to come, patience and small details will decide it.",
+      "The home crowd brings extra energy, but it can also become a burden if the hosts rush their search for a goal.",
+      "Concentration in the first and last five minutes of each half often separates leaving with points from leaving with regrets.",
+      "Both coaches hold options on the bench, and the timing of a substitution can matter as much as the player coming on."
+    ];
+    var scenarios=lang==="id"?[
+      "Skenarionya begini: bila "+home+" unggul lebih dulu, mereka bisa bermain lebih sabar dan menunggu ruang untuk serangan balik. Bila "+away+" yang membuka skor, tuan rumah dipaksa mengambil risiko lebih besar dan pertandingan menjadi jauh lebih terbuka.",
+      "Bila skor masih imbang memasuki setengah jam terakhir, keberanian pelatih mengambil keputusan akan terasa. Satu pergantian ofensif bisa mengubah tekanan menjadi peluang, tetapi juga membuka ruang di belakang.",
+      "Apa pun skenarionya, detail kecil seperti arah tendangan bebas, keberanian duel udara, dan ketenangan di kotak penalti sendiri akan ikut menentukan cerita akhir pertandingan ini."
+    ]:[
+      "Here is the scenario: if "+home+" score first, they can play with patience and wait for counter-attacking space. If "+away+" open the scoring, the hosts are forced to take bigger risks and the match becomes far more open.",
+      "If the score is still level heading into the final half hour, the coaches' courage will show. One attacking substitution can turn pressure into chances, but it also leaves space behind.",
+      "Whatever the scenario, small details like free-kick delivery, aerial duels, and calmness inside your own box will help write the final story of this match."
+    ];
+    var dataParas=[];
+    if(ana&&ana.standings){
+      var sh=ana.standings.home,sa=ana.standings.away;
+      var gap=Math.abs(sh.pts-sa.pts);
+      dataParas.push(lang==="id"
+        ?"Lihat posisi kedua tim di klasemen "+league+". "+home+" berada di peringkat "+sh.rank+" dengan "+sh.pts+" poin dari "+sh.played+" pertandingan, sementara "+away+" di peringkat "+sa.rank+" dengan "+sa.pts+" poin dari "+sa.played+" pertandingan. Selisihnya "+gap+" poin, jadi hasil pertandingan ini terasa langsung di tabel, bukan sekadar soal gengsi."
+        :"Look at where these teams stand in the "+league+" table. "+home+" sit in position "+sh.rank+" with "+sh.pts+" points from "+sh.played+" matches, while "+away+" are in position "+sa.rank+" with "+sa.pts+" points from "+sa.played+" matches. The gap is "+gap+" points, so this result will be felt directly in the table, not just in pride.");
+    }
+    if(ana&&ana.h2h){
+      var hh=ana.h2h;
+      dataParas.push(lang==="id"
+        ?"Dari catatan pertemuan kedua tim, "+home+" dan "+away+" sudah bertemu "+hh.meetings+" kali pada data terakhir yang tercatat: "+home+" menang "+hh.homeWins+" kali, "+away+" menang "+hh.awayWins+" kali, dan "+hh.draws+" pertemuan berakhir imbang. Pertemuan terakhir mereka berakhir "+hh.lastHomeScore+"-"+hh.lastAwayScore+". Angka-angka itu tidak menjamin apa pun, tetapi memberi gambaran betapa tipisnya jarak kedua tim."
+        :"In the recorded meetings between these sides, "+home+" and "+away+" have met "+hh.meetings+" times in the latest data: "+home+" won "+hh.homeWins+", "+away+" won "+hh.awayWins+", and "+hh.draws+" finished level. Their most recent meeting ended "+hh.lastHomeScore+"-"+hh.lastAwayScore+". Those numbers guarantee nothing, but they show how fine the margins are between these teams.");
+    }
+    function formPara(team,f,isHome){
+      if(!f)return "";
+      var seq=f.seq.map(function(x){
+        return lang==="id"?(x==="W"?"menang":x==="D"?"seri":"kalah"):(x==="W"?"win":x==="D"?"draw":"loss");
+      }).join(", ");
+      return lang==="id"
+        ?"Performa terakhir "+team+": dari "+f.played+" pertandingan terakhir mereka menang "+f.w+" kali, seri "+f.d+" kali, dan kalah "+f.l+" kali, dengan urutan hasil "+seq+". Mereka mencetak "+f.gf+" gol dan kebobolan "+f.ga+" gol pada rentang itu, "+(f.gf>f.ga?"tanda lini serang mereka sedang produktif":f.gf<f.ga?"tanda lini belakang mereka masih perlu dibenahi":"cerminan tim yang seimbang antara menyerang dan bertahan")+"."
+        :"Recent form for "+team+": from their last "+f.played+" matches they won "+f.w+", drew "+f.d+", and lost "+f.l+", in the sequence "+seq+". They scored "+f.gf+" goals and conceded "+f.ga+" in that run, "+(f.gf>f.ga?"a sign their attack is producing":f.gf<f.ga?"a sign their defence still needs work":"the mark of a side balanced between attack and defence")+".";
+    }
+    var formHome=formPara(home,ana&&ana.formHome,true);
+    var formAway=formPara(away,ana&&ana.formAway,false);
+    var longSent=[hook,schedule];
+    if(dataParas.length)longSent.push(dataParas[0]);
+    longSent.push(context);
+    dataParas.slice(1).forEach(function(p){longSent.push(p)});
+    if(formHome)longSent.push(formHome);
+    if(formAway)longSent.push(formAway);
+    extraSent.forEach(function(p){longSent.push(p)});
+    var fillPool=baseKeys.concat(longExtra);
+    var fi=seed%fillPool.length,fGuard=0;
+    while(wordCount(longSent)+wordCount(scenarios)+wordCount([closing,prediction,cta])<longTarget&&fGuard<fillPool.length){
+      longSent.push(fillPool[fi%fillPool.length]);fi++;fGuard++;
+    }
+    scenarios.forEach(function(p){longSent.push(p)});
+    longSent.push(closing,prediction,cta);
+    return longSent.join(" ");
+  }
   var dur=+$("durationSel").value;
   var parts=state.mode==="series"?+$("partsCount").value:1;
   var targetWords=Math.round(dur*parts*(lang==="id"?2.15:2.5));
   var sentences=[hook,schedule,context];
   var ki=seed%keys.length,guard=0;
-  function wordCount(a){return a.join(" ").split(/\s+/).filter(Boolean).length}
   while(wordCount(sentences)+wordCount([closing,prediction,cta])<targetWords&&guard<keys.length*2){
     sentences.push(keys[ki%keys.length]);ki++;guard++;
   }
@@ -1759,11 +2032,15 @@ function scriptStats(){
     {ok:lower.indexOf("streaming")<0&&lower.indexOf("full match")<0&&lower.indexOf("highlights")<0,label:"Tanpa janji siaran"},
     {ok:state.outro,label:state.outro?"Outro Tigoals Candil (suara + subtitle)":"Outro mati"}
   ];
+  if(state.vformat==="long")checks.push({ok:sec>180,label:sec>180?"Long Video di atas 3 menit":"Long Video belum di atas 3 menit"});
   $("scriptMeta").innerHTML=checks.map(function(c){return '<span class="meta'+(c.ok?" ok":"")+'">'+(c.ok?"✓ ":"")+esc(c.label)+"</span>"}).join("");
 }
 function currentScriptKey(){
   var d=matchData();
-  return [d.home,d.away,d.league,state.type,state.lang,state.style,state.mode].join("|");
+  var anaKey=state.vformat==="long"
+    ?"long|"+(state.selected?state.selected.matchId:"")+"|"+(analysisForSelected()?"data":"nodata")
+    :"std";
+  return [d.home,d.away,d.league,state.type,state.lang,state.style,state.mode,anaKey].join("|");
 }
 function ensureScript(){
   if(!$("scriptText").value.trim()||state.scriptKey!==currentScriptKey()){
@@ -1774,14 +2051,24 @@ function ensureScript(){
   return true;
 }
 function writeScript(){
-  var s=buildScript();
-  if(s===null)return;
-  $("scriptText").value=s;state.scriptKey=currentScriptKey();scriptStats();
-  toast("Naskah selesai ditulis. Silakan diedit bila perlu.");
+  function done(){
+    var s=buildScript();
+    if(s===null)return;
+    $("scriptText").value=s;state.scriptKey=currentScriptKey();scriptStats();
+    toast(state.vformat==="long"
+      ?"Naskah Long Video selesai ditulis (di atas 3 menit). Silakan diedit bila perlu."
+      :"Naskah selesai ditulis. Silakan diedit bila perlu.");
+  }
+  if(state.vformat==="long"&&state.selected&&!analysisForSelected()){
+    toast("Mengambil data klasemen, head to head, dan performa terakhir…");
+    ensureMatchAnalysis().then(done);
+    return;
+  }
+  done();
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-17";
+var APP_VERSION="v28-18";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Suara utama pria English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Suara utama wanita English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."}
@@ -2658,6 +2945,9 @@ function buildPackageData(){
   var home=spokenTeam(d.home),away=spokenTeam(d.away),league=cleanLeague(d.league,lang);
   var when=whenText(d.parts,lang),ds=dateShort(d.parts,lang),tw=timeWib(d.parts);
   var hasScore=d.hs!==null&&d.as!==null;
+  var longFmt=state.vformat==="long";
+  var anaPkg=longFmt?analysisForSelected():null;
+  var hasDataPkg=!!(anaPkg&&(anaPkg.standings||anaPkg.h2h||anaPkg.formHome||anaPkg.formAway));
   var titles;
   if(lang==="id"){
     titles=state.type==="hasil"&&hasScore?[
@@ -2677,6 +2967,16 @@ function buildPackageData(){
       home+" vs "+away+" | "+league+" Fixture "+ds+", Kick-off "+tw+", Score Prediction",
       home+" vs "+away+" Preview, "+league+" "+ds+" at "+tw.replace(" WIB","")+" WIB",
       home+" Face "+away+" in the "+league+", Who Wins? Prediction at the End"];
+  }
+  if(longFmt&&state.type!=="hasil"){
+    titles=lang==="id"?[
+      home+" vs "+away+" | Preview Lengkap "+league+" "+ds+", Kick-off "+tw+", Prediksi Skor",
+      "Preview Panjang "+home+" vs "+away+" di "+league+": Jadwal, Klasemen, Head to Head, Prediksi",
+      home+" Ditantang "+away+" di "+league+", Siapa yang Menang? Bahasan Lengkap, Prediksi di Akhir"]
+    :[
+      home+" vs "+away+" | Full "+league+" Preview "+ds+", Kick-off "+tw+", Score Prediction",
+      home+" vs "+away+" Long Preview: Fixture, Table, Head to Head, Form and Prediction",
+      home+" Face "+away+" in the "+league+", Who Wins? Full Breakdown, Prediction at the End"];
   }
   var script=$("scriptText").value.replace(/===.*?===/g," ").replace(/\s+/g," ").trim();
   var intro=script?(script.match(/[^.!?]+[.!?]+/g)||[]).slice(0,2).join(" ").trim():"";
@@ -2729,6 +3029,20 @@ function buildPackageData(){
     ig=home+" vs "+away+"\n"+league+" • "+ds+" • "+tw+"\n\nMy score prediction is saved until the end. Who are you backing?\n\n"+hashtags;
     x=(home+" vs "+away+" | "+league+", "+ds+" "+tw+". Who wins? My prediction is at the end of the video. "+brand.tag+" "+hashtagify(home)).slice(0,280);
     yt="What is your score prediction for "+home+" vs "+away+"? Tell us in the comments, mine is at the end of the video. "+ctaYt;
+  }
+  if(longFmt){
+    tags+=lang==="en"?", long video, full match preview, head to head, recent form, league table"
+                     :", video panjang, preview lengkap, head to head, performa terakhir, klasemen";
+    var longPara=lang==="id"
+      ?(hasDataPkg
+        ?"Ini versi Long Video di atas 3 menit: kita bahas jadwal lengkap, posisi klasemen kedua tim, catatan head to head, performa terakhir, kunci pertandingan, skenario jalannya laga, dan prediksi skor yang sengaja disimpan sampai akhir."
+        :"Ini versi Long Video di atas 3 menit: kita bahas jadwal lengkap, konteks persaingan, kunci pertandingan, skenario jalannya laga, dan prediksi skor yang sengaja disimpan sampai akhir.")
+      :(hasDataPkg
+        ?"This is the long-form version, over 3 minutes: the full fixture details, both teams' league positions, the head-to-head record, recent form, the key battles, how the match could unfold, and a score prediction saved until the very end."
+        :"This is the long-form version, over 3 minutes: the full fixture details, the context of the race, the key battles, how the match could unfold, and a score prediction saved until the very end.");
+    desc=desc.replace("\n\n"+ctaDesc,"\n\n"+longPara+"\n\n"+ctaDesc);
+    fb=fb.replace("\n\n"+ctaFb,"\n\n"+(lang==="id"?"Versi Long Video di atas 3 menit, bahasan lengkapnya ada di video ini.":"Long-form version over 3 minutes, the full breakdown is in this video.")+"\n\n"+ctaFb);
+    ig=ig.replace("\n\n"+hashtags,"\n\n"+(lang==="id"?"Long Video di atas 3 menit: bahasan lengkap + prediksi di akhir.":"Long video over 3 minutes: full breakdown + prediction at the end.")+"\n\n"+hashtags);
   }
   var up=d.parts?uploadParts(d.parts):null;
   return{
@@ -3449,13 +3763,14 @@ function scriptChunks(){
 }
 function videoDuration(){
   if(state.renderDur>0)return state.renderDur;
+  var longFmt=state.vformat==="long";
   var sel=$("videoDurSel")?$("videoDurSel").value:"auto";
-  if(sel!=="auto")return +sel;
+  if(sel!=="auto"&&!longFmt)return +sel;
   var words=$("scriptText").value.trim().split(/\s+/).filter(Boolean).length;
   if(state.outro)words+=outroText().split(/\s+/).length;
   var wpm=state.lang==="id"?129:150;
-  var est=words?Math.ceil(words/wpm*60):+$("durationSel").value;
-  return Math.max(15,Math.min(180,est));
+  var est=words?Math.ceil(words/wpm*60):(longFmt?225:+$("durationSel").value);
+  return longFmt?Math.max(195,Math.min(480,est)):Math.max(15,Math.min(180,est));
 }
 function videoMime(withAudio){
   if(typeof MediaRecorder==="undefined")return null;
@@ -3504,12 +3819,12 @@ function drawLogoBadge(ctx,img,cx,cy,box,code,name,accent){
   var key=(img?(img.src||"img"):"ini:"+code+":"+name)+"|"+accent;
   var spr=badgeSpriteCache[key];
   if(!spr){
-    spr=document.createElement("canvas");spr.width=384;spr.height=384;
-    drawLogoBadgeRaw(spr.getContext("2d"),img,192,192,320,code,name,accent);
+    spr=document.createElement("canvas");spr.width=512;spr.height=512;
+    drawLogoBadgeRaw(spr.getContext("2d"),img,256,256,427,code,name,accent);
     if(Object.keys(badgeSpriteCache).length>40)badgeSpriteCache={};
     badgeSpriteCache[key]=spr;
   }
-  var size=box*384/320;
+  var size=box*512/427;
   ctx.drawImage(spr,cx-size/2,cy-size/2,size,size);
 }
 function drawLogoBadgeRaw(ctx,img,cx,cy,box,code,name,accent){
@@ -3768,6 +4083,30 @@ function captureBgSnapshot(v){
     m.snapshotAt=performance.now();
   }catch(e){}
 }
+/* Posisi background yang seharusnya pada detik render t: mulai dari
+   awal potongan milik video ini, berputar di dalam potongan bila
+   background lebih pendek dari durasi video. */
+function bgExpectedPos(seg,t,videoDur){
+  if(seg&&isFinite(seg.start)){
+    var len=(seg.end-seg.start)>0?(seg.end-seg.start):0;
+    if(seg.short&&len>0)return seg.start+(t%len);
+    return seg.start+t;
+  }
+  if(videoDur&&isFinite(videoDur)&&videoDur>0)return t%videoDur;
+  return t;
+}
+/* Jam render (v28-18): mengikuti jam audio agar subtitle sinkron
+   dengan suara. Bila jam audio berhenti (AudioContext ter-suspend
+   saat tab tidak aktif), pakai jam dinding supaya gambar, background,
+   dan subtitle tetap bergerak sampai akhir, tidak macet di tengah. */
+function renderClockT(ctx,audioStartAt,startWall,nowMs){
+  var wall=Math.max(0,(nowMs-startWall)/1000);
+  if(ctx&&audioStartAt!==null&&audioStartAt!==undefined){
+    var at=ctx.currentTime-audioStartAt;
+    if(at>=-0.5&&wall-at<4)return Math.max(0,at);
+  }
+  return wall;
+}
 /* Siapkan background video SEBELUM perekaman dimulai: seek ke awal
    potongan, tunggu frame siap, putar, tunggu benar-benar jalan.
    Ini menghilangkan frame beku/macet di awal hasil unduhan. */
@@ -3941,20 +4280,31 @@ function drawBackground(ctx,W,H,theme,t,progress,vert){
     var mw=media.videoWidth||media.width||0,mh=media.videoHeight||media.height||0;
     var drew=false;
     if(state.bgMedia.type==="video"&&state.vRendering&&state.renderBgSeg&&!state.renderBgSeg.short){
-      /* jaga tetap di dalam potongan milik video ini */
+      /* jaga tetap di dalam potongan milik video ini (bukan di detik
+         terakhir, agar tidak seek sia-sia saat render hampir selesai) */
       var seg=state.renderBgSeg;
-      if(media.currentTime>=seg.end-0.04&&seg.end<(media.duration||0)-0.1){
+      if(progress<0.98&&!media.seeking&&media.currentTime>=seg.end-0.04&&seg.end<(media.duration||0)-0.1){
         try{media.currentTime=seg.start}catch(e){}
       }
-      /* anti-macet: waktu video berhenti maju -> coba putar lagi */
+    }
+    if(state.bgMedia.type==="video"&&state.vRendering){
+      /* anti-macet background (v28-18): browser bisa mem-pause video
+         background saat tab tidak aktif/layar redup. Bila berhenti
+         (paused/ended/waktu tidak maju), putar lagi dari sini juga,
+         selain watchdog utama di loop render. */
+      var nowMs=performance.now();
       if(media.currentTime!==state.bgMedia.lastT){
         state.bgMedia.lastT=media.currentTime;
-        state.bgMedia.lastAdvanceAt=performance.now();
-      }else if(!media.paused&&!media.ended&&state.bgMedia.lastAdvanceAt&&
-               performance.now()-state.bgMedia.lastAdvanceAt>900&&
-               performance.now()-(state.bgMedia.lastKickAt||0)>2000){
-        state.bgMedia.lastKickAt=performance.now();
+        state.bgMedia.lastAdvanceAt=nowMs;
+      }else if(!media.seeking&&state.bgMedia.lastAdvanceAt&&
+               nowMs-state.bgMedia.lastAdvanceAt>800&&
+               nowMs-(state.bgMedia.lastKickAt||0)>1500){
+        state.bgMedia.lastKickAt=nowMs;
         try{var pr2=media.play();if(pr2&&pr2.catch)pr2.catch(function(){})}catch(e){}
+      }
+      if((media.paused||media.ended)&&nowMs-(state.bgMedia.lastKickAt||0)>1500){
+        state.bgMedia.lastKickAt=nowMs;
+        try{var pr3=media.play();if(pr3&&pr3.catch)pr3.catch(function(){})}catch(e){}
       }
     }
     if(mw&&mh&&(state.bgMedia.type==="image"||media.readyState>=2)){
@@ -4158,6 +4508,26 @@ function drawTvLiveFrame(ctx,o){
   ctx.fillText(teamCode(o.away),W*(vert?.73:.70),H*(vert?.40:.40));
   ctx.restore();
 
+  /* horizontal: logo sedang kiri-kanan + nama tim jelas di tengah,
+     tanpa kartu besar agar background custom tetap terlihat luas */
+  if(!vert){
+    ctx.save();ctx.globalAlpha=enter;
+    var tvLogoY=H*.36,tvNameY=tvLogoY+122;
+    [[o.home,"home",W*.30,theme.accent],[o.away,"away",W*.70,theme.accent2]].forEach(function(pair){
+      drawLogoBadge(ctx,effectiveLogoImg(pair[1]),pair[2],tvLogoY,168,teamCode(pair[0]),pair[0],pair[3]);
+      ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.textBaseline="middle";
+      ctx.shadowColor="rgba(0,0,0,.75)";ctx.shadowBlur=16;ctx.shadowOffsetY=4;
+      fitFont(ctx,pair[0].toUpperCase(),600,"800",46,28,"Sora,'Plus Jakarta Sans',sans-serif");
+      ctx.fillText(pair[0].toUpperCase(),pair[2],tvNameY);
+      ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+    });
+    ctx.fillStyle=theme.gold;rr(ctx,W/2-56,tvLogoY-34,112,68,34);ctx.fill();
+    ctx.fillStyle="#241a00";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.font="800 40px Sora,'Plus Jakarta Sans',sans-serif";
+    ctx.fillText(o.d.hs!==null&&o.d.as!==null?o.d.hs+"-"+o.d.as:"VS",W/2,tvLogoY+2);
+    ctx.restore();
+  }
+
   /* bar atas: brand kiri, watermark tengah, LIVE kanan */
   var topY=vert?56:44,topH=vert?64:56;
   ctx.save();ctx.globalAlpha=enter;ctx.translate(0,(1-enter)*-30);
@@ -4259,17 +4629,17 @@ function drawTvLiveFrame(ctx,o){
   ctx.fillText(half,bugX+minW/2,bugY+bugH/2+34);
   rows.forEach(function(row,i){
     var ry=bugY+i*rowH,cy=ry+rowH/2;
-    drawLogoBadge(ctx,effectiveLogoImg(row.slot),rowX+80,cy,vert?78:70,
+    drawLogoBadge(ctx,effectiveLogoImg(row.slot),rowX+82,cy,vert?78:80,
       teamCode(row.name),row.name,logoColors(row.name)[0]);
-    var code=teamCode(row.name),codeX=rowX+142;
+    var code=teamCode(row.name),codeX=rowX+148;
     ctx.fillStyle="#ffffff";ctx.textAlign="left";ctx.textBaseline="middle";
-    ctx.font="800 "+(vert?48:46)+"px Sora,'Plus Jakarta Sans',sans-serif";
+    ctx.font="800 "+(vert?48:48)+"px Sora,'Plus Jakarta Sans',sans-serif";
     ctx.fillText(code,codeX,cy+2);
     var nameX=codeX+ctx.measureText(code).width+24;
     var nameMax=scoreX-30-nameX;
     if(nameMax>90){
-      ctx.fillStyle="#c7d5e6";
-      fitFont(ctx,row.name.toUpperCase(),nameMax,"700",vert?31:30,21,"'Plus Jakarta Sans',sans-serif");
+      ctx.fillStyle="#dbe7f5";
+      fitFont(ctx,row.name.toUpperCase(),nameMax,"700",vert?31:33,21,"'Plus Jakarta Sans',sans-serif");
       ctx.fillText(row.name.toUpperCase(),nameX,cy+2,nameMax);
     }
   });
@@ -4569,19 +4939,21 @@ function drawVideoFrame(t,targetCanvas){
   ctx.fillStyle=onBg;
   fitFont(ctx,typeLabel,(vert?380:430)-40,"800",28,18,"'Plus Jakarta Sans',sans-serif");
   ctx.fillText(typeLabel,W-pagePad-(vert?380:430)/2,headY+headH/2+2);
-  /* kompetisi */
-  var compY=vert?244:154,compBox=vert?96:76;
+  /* kompetisi di tengah atas */
+  var compY=vert?244:150,compBox=vert?96:80;
   drawLogoBadge(ctx,effectiveLogoImg("comp"),W/2,compY,compBox,teamCode(league),league,theme.gold);
   ctx.fillStyle=onBg;ctx.textAlign="center";
   fitFont(ctx,league.toUpperCase(),W-pagePad*2,"800",vert?46:42,26,"Sora,'Plus Jakarta Sans',sans-serif");
-  ctx.fillText(league.toUpperCase(),W/2,compY+(vert?88:70));
+  ctx.fillText(league.toUpperCase(),W/2,compY+(vert?88:72));
   ctx.restore();
 
-  /* kartu scoreboard */
+  /* kartu scoreboard: horizontal logo sedang kiri-kanan, nama tim
+     jelas, kartu tidak terlalu tinggi agar background custom di
+     tengah dan sekelilingnya tetap terlihat luas */
   var bar=theme.layout==="bar";
   var cardW=W-pagePad*2;
-  var cardH=vert?(bar?520:680):(bar?350:420);
-  var cardX=pagePad,cardY=vert?(bar?540:440):(bar?310:252);
+  var cardH=vert?(bar?520:680):(bar?384:424);
+  var cardX=pagePad,cardY=vert?(bar?540:440):(bar?292:246);
   ctx.save();
   ctx.globalAlpha=enter;
   ctx.translate(W/2,cardY+cardH/2);
@@ -4592,7 +4964,11 @@ function drawVideoFrame(t,targetCanvas){
     ctx.shadowColor=theme.glow||"rgba(0,0,0,.42)";
     ctx.shadowBlur=theme.glow?44:48;ctx.shadowOffsetY=theme.glow?0:18;
   }
+  /* background custom horizontal: kartu agak transparan supaya area
+     tengah background tetap terlihat, logo/nama tetap pekat jelas */
+  if(!vert&&state.bg==="upload"&&state.bgMedia)ctx.globalAlpha=enter*0.84;
   ctx.fillStyle=theme.card;rr(ctx,cardX,cardY,cardW,cardH,theme.radius);ctx.fill();
+  ctx.globalAlpha=enter;
   ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
   if(theme.border&&theme.border.indexOf("rgba(255,255,255,0)")<0){
     ctx.lineWidth=theme.layout==="clean"?3:5;ctx.strokeStyle=theme.border;
@@ -4635,9 +5011,9 @@ function drawVideoFrame(t,targetCanvas){
   ctx.fillRect(-160,0,320,cardH);ctx.restore();
   ctx.restore();
 
-  var logoBox=vert?(bar?200:248):(bar?160:196);
-  var logoY=cardY+(vert?(bar?196:238):(bar?142:158));
-  var homeX=cardX+cardW*(vert?.23:.25),awayX=cardX+cardW*(vert?.77:.75);
+  var logoBox=vert?(bar?200:248):(bar?196:212);
+  var logoY=cardY+(vert?(bar?196:238):(bar?140:164));
+  var homeX=cardX+cardW*(vert?.23:.23),awayX=cardX+cardW*(vert?.77:.77);
   var pop=easeOut((t-.18)/.7);
   ctx.save();ctx.globalAlpha=pop;
   drawLogoBadge(ctx,effectiveLogoImg("home"),homeX,logoY,logoBox*(.8+.2*pop),teamCode(home),home,theme.accent);
@@ -4654,16 +5030,16 @@ function drawVideoFrame(t,targetCanvas){
   fitFont(ctx,centerTxt,cW-36,"800",vert?82:76,40,"Sora,'Plus Jakarta Sans',sans-serif");
   ctx.fillText(centerTxt,W/2,logoY+4);
   ctx.fillStyle=theme.cardText;
-  var nameY=cardY+cardH-(vert?(bar?150:176):(bar?108:118));
+  var nameY=cardY+cardH-(vert?(bar?150:176):(bar?112:100));
   [[home,homeX],[away,awayX]].forEach(function(pair){
-    ctx.font="800 "+(vert?47:44)+"px Sora,'Plus Jakarta Sans',sans-serif";
-    var lines=wrapLines(ctx,pair[0].toUpperCase(),cardW*.40);
+    ctx.font="800 "+(vert?47:50)+"px Sora,'Plus Jakarta Sans',sans-serif";
+    var lines=wrapLines(ctx,pair[0].toUpperCase(),cardW*.42);
     if(lines.length>2){
-      ctx.font="800 38px Sora,'Plus Jakarta Sans',sans-serif";
-      lines=wrapLines(ctx,pair[0].toUpperCase(),cardW*.40).slice(0,2);
+      ctx.font="800 "+(vert?38:42)+"px Sora,'Plus Jakarta Sans',sans-serif";
+      lines=wrapLines(ctx,pair[0].toUpperCase(),cardW*.42).slice(0,2);
     }
     lines.forEach(function(ln,i){
-      ctx.fillText(ln,pair[1],nameY+(i-(lines.length-1)/2)*(vert?54:50));
+      ctx.fillText(ln,pair[1],nameY+(i-(lines.length-1)/2)*(vert?54:56));
     });
   });
   var dateTxt=d.parts
@@ -4780,7 +5156,7 @@ function ensureVideoReady(){
 function refreshVideoMeta(){
   updateFileNamePreview();
   var d=matchData(),dur=videoDuration();
-  var res=state.vformat==="vertical"?"1080 × 1920":"1920 × 1080";
+  var res=state.vformat==="vertical"?"1080 × 1920":state.vformat==="long"?"1920 × 1080 Long Video":"1920 × 1080";
   var info=$("videoInfo");
   if(info)info.value=(d.home&&d.away?d.home+" vs "+d.away:"Pilih pertandingan dulu")+" • "+res+" • "+styleCfg().name;
   var mime=videoMime();
@@ -4796,7 +5172,7 @@ function refreshVideoMeta(){
   if(meta){
     var segs=subtitleSegments(dur);
     meta.innerHTML=
-      '<span class="meta">'+res+'</span><span class="meta">'+dur+' detik</span>'+
+      '<span class="meta">'+res+'</span><span class="meta">'+(dur>=60?Math.floor(dur/60)+" menit "+pad(dur%60)+" detik":dur+" detik")+'</span>'+
       '<span class="meta">Gaya: '+esc(styleCfg().name)+'</span>'+
       '<span class="meta">Background: '+esc(bgCfg().name)+'</span>'+
       '<span class="meta">Musik: '+esc(musicCfg().name)+'</span>'+
@@ -4812,8 +5188,8 @@ function refreshVideoPanel(){
   loadVideoLogos();
   updateVoiceStatusLine();refreshLogoSlots();
   refreshVideoMeta();updateBgStatus();updateMusicStatus();
-  $("videoStage").classList.toggle("horizontal",state.vformat==="horizontal");
-  $("resultStage").classList.toggle("horizontal",state.vformat==="horizontal");
+  $("videoStage").classList.toggle("horizontal",state.vformat!=="vertical");
+  $("resultStage").classList.toggle("horizontal",state.vformat!=="vertical");
   if(!state.vPlaying&&!state.vRendering)drawVideoFrame(1.4);
   scheduleMinis();
 }
@@ -4888,6 +5264,14 @@ function queueStage(text){
 function makeVoicedVideo(opts){
   opts=opts||{};
   if(state.vRendering)return Promise.reject(new Error("render lain sedang berjalan"));
+  if(state.vformat==="long"&&state.selected&&!opts.analysisTried&&!analysisForSelected()){
+    /* Long Video: ambil data klasemen/H2H/performa dulu (maks 12 detik,
+       gagal pun naskah panjang tetap dibuat tanpa angka karangan). */
+    $("videoStatus").textContent="Mengambil data klasemen, head to head, dan performa terakhir untuk Long Video…";
+    queueStage("mengambil data pertandingan untuk Long Video…");
+    opts.analysisTried=true;
+    return ensureMatchAnalysis().then(function(){return makeVoicedVideo(opts)});
+  }
   if(!ensureVideoReady())return Promise.reject(new Error("pertandingan belum dipilih"));
   stopPreview(true);stopNarration();
   $("voiceFallbackRow").hidden=true;
@@ -5109,7 +5493,7 @@ function renderWithAudio(buffer,voiceLabel,retryMime,onDone,opts){
     if(!manualFrames){stream.getTracks().forEach(function(tr){tr.stop()});stream=null}
   }catch(e){stream=null;manualFrames=false}
   if(!stream){stream=canvas.captureStream(30);vTrack=stream.getVideoTracks()[0]}
-  var ctx=null,sources=[];
+  var ctx=null,sources=[],pendingMusicDest=null;
   if(buffer||hasMusic){
     ctx=getAudioCtx();
     if(ctx){
@@ -5125,22 +5509,26 @@ function renderWithAudio(buffer,voiceLabel,retryMime,onDone,opts){
         var msrc=ctx.createBufferSource();msrc.buffer=state.uploadedMusic.buffer;msrc.loop=true;
         var mgain=ctx.createGain();
         var vol=parseFloat($("musicVol").value);
-        mgain.gain.setValueAtTime(vol,ctx.currentTime);
-        mgain.gain.setValueAtTime(vol,ctx.currentTime+Math.max(0,dur-1.6));
-        mgain.gain.linearRampToValueAtTime(0,ctx.currentTime+dur);
+        mgain.gain.value=vol;
         msrc.connect(mgain);mgain.connect(dest);mgain.connect(ctx.destination);
-        sources.push({node:msrc,delay:0.12});
+        sources.push({node:msrc,delay:0.12,gainNode:mgain,vol:vol});
       }
       if(state.music!=="none"&&state.music!=="upload"){
-        var mhandle=scheduleBuiltInMusic(ctx,[dest,ctx.destination],dur,parseFloat($("musicVol").value),ctx.currentTime+0.12);
-        if(mhandle)sources.push({stopFn:mhandle.stop});
+        /* musik bawaan dijadwalkan saat perekaman benar-benar mulai
+           (di bawah), bukan saat persiapan background, agar tidak
+           berbunyi duluan dan habis sebelum video selesai */
+        pendingMusicDest=dest;
       }
     }
   }
   var recorder;
+  var longFmt=state.vformat==="long";
   try{
     recorder=new MediaRecorder(stream,{mimeType:mime||undefined,
-      videoBitsPerSecond:state.renderScale<1?(vertR?4500000:6000000):(vertR?6000000:8000000),
+      /* Long Video bitrate sedikit lebih hemat agar file 3,5-4 menit
+         tidak terlalu besar di memori HP, tetap tajam untuk YouTube */
+      videoBitsPerSecond:longFmt?(state.renderScale<1?3500000:5000000)
+        :(state.renderScale<1?(vertR?4500000:6000000):(vertR?6000000:8000000)),
       audioBitsPerSecond:128000});
   }catch(e){
     $("videoStatus").textContent="Render gagal dimulai: "+e.message;
@@ -5155,7 +5543,134 @@ function renderWithAudio(buffer,voiceLabel,retryMime,onDone,opts){
   $("btnCancelRender").hidden=false;
   $("videoResultCard").hidden=true;
   drawVideoFrame(0);
+
+  /* ===== Loop render anti-macet (v28-18) =====
+     Penyebab lama video berhenti di tengah: frame hanya digambar dari
+     requestAnimationFrame. Begitu tab tidak aktif, layar redup, atau
+     jendela tertutup aplikasi lain, rAF berhenti total sementara suara
+     terus jalan — hasil unduhan membeku, background dan subtitle tidak
+     bergerak lagi. Sekarang loop digerakkan rAF + interval watchdog,
+     jam mengikuti audio (cadangan jam dinding), background diawasi dan
+     diputar/diseek ulang bila berhenti, layar dijaga tetap menyala,
+     dan perekaman punya pengaman berhenti tepat di akhir durasi. */
+  var startWall=0,audioStartAt=null,lastDraw=0,lastStatus=0,lastWatch=0;
+  var tickTimer=0,safetyTimer=0,wakeLock=null,renderDone=false,started=false;
+  function stopSources(){
+    sources.forEach(function(s){if(s.stopFn)s.stopFn();else try{s.node.stop()}catch(e){}});
+  }
+  function cleanupRenderLoop(){
+    if(tickTimer){clearInterval(tickTimer);tickTimer=0}
+    if(safetyTimer){clearTimeout(safetyTimer);safetyTimer=0}
+    document.removeEventListener("visibilitychange",onVisibility);
+    if(wakeLock){try{wakeLock.release()}catch(e){}wakeLock=null}
+  }
+  function requestWakeLock(){
+    try{
+      if(navigator.wakeLock&&navigator.wakeLock.request&&!wakeLock){
+        navigator.wakeLock.request("screen").then(function(wl){
+          wakeLock=wl;
+          wl.addEventListener("release",function(){if(wakeLock===wl)wakeLock=null});
+        }).catch(function(){});
+      }
+    }catch(e){}
+  }
+  function onVisibility(){
+    if(!state.vRendering||renderDone)return;
+    if(document.visibilityState==="visible"){
+      requestWakeLock();
+      if(ctx&&ctx.state==="suspended")ctx.resume().catch(function(){});
+      lastDraw=0;tick(performance.now());
+    }else{
+      /* tab tidak aktif: interval watchdog tetap menggambar frame
+         (browser membatasi ±1fps) sampai tab dibuka lagi */
+      tick(performance.now());
+    }
+  }
+  function finishRender(){
+    if(renderDone)return;
+    renderDone=true;
+    cleanupRenderLoop();
+    stopSources();
+    if(recorder.state!=="inactive"){try{recorder.stop()}catch(e){}}
+  }
+  function bgWatchdog(t){
+    if(state.bg!=="upload"||!state.bgMedia||state.bgMedia.type!=="video")return;
+    var v=state.bgMedia.video;
+    if(!v||v.seeking)return;
+    var expected=bgExpectedPos(bgSeg,t,v.duration);
+    if(isFinite(v.duration)&&v.duration>0)expected=Math.min(expected,Math.max(0,v.duration-0.15));
+    if(v.paused||v.ended){
+      /* browser mem-pause background (tab tidak aktif/layar redup):
+         seek ke posisi yang seharusnya lalu putar lagi */
+      try{if(Math.abs(v.currentTime-expected)>0.6)v.currentTime=expected}catch(e){}
+      try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
+      state.bgMedia.lastAdvanceAt=performance.now();
+      return;
+    }
+    var drift=v.currentTime-expected;
+    if(t>1&&Math.abs(drift)>1.6){
+      /* background tertinggal/jauh dari posisi render: resinkron */
+      try{v.currentTime=expected}catch(e){}
+      state.bgMedia.lastAdvanceAt=performance.now();
+    }
+  }
+  function tick(now){
+    if(!state.vRendering||renderDone||!started)return;
+    if(state.vCancel){finishRender();return}
+    /* pacing 30fps: tick berlebih dari rAF 60/90/120Hz + interval
+       tidak menggambar ulang frame yang sama */
+    if(now-lastDraw<1000/30-2)return;
+    lastDraw=now;
+    if(ctx&&ctx.state==="suspended")ctx.resume().catch(function(){});
+    var t=renderClockT(ctx,audioStartAt,startWall,now);
+    drawVideoFrame(Math.min(t,dur));
+    if(manualFrames){try{vTrack.requestFrame()}catch(e){}}
+    if(!thumb&&t>=Math.min(2.2,dur*0.25))thumb=captureThumb(canvas);
+    if(now-lastWatch>500){lastWatch=now;bgWatchdog(t)}
+    if(now-lastStatus>250){
+      lastStatus=now;
+      var pct=clamp(t/dur,0,1)*100;
+      $("renderBar").style.width=pct+"%";
+      $("videoStatus").textContent=(buffer?"Merender video bersuara":"Merender video tanpa suara")+": "+
+        Math.floor(pct)+"% ("+Math.min(Math.ceil(t),Math.ceil(dur))+" dari "+Math.ceil(dur)+" detik, sisa ~"+
+        Math.max(0,Math.ceil(dur-t))+" detik). Gaya "+styleCfg().name+(state.subtitle?", subtitle nyala":"")+(state.outro&&t>=dur-outroSeconds()?", outro Tigoals Candil":"")+"."+bgSegShort+
+        (document.visibilityState==="hidden"?" Tab tidak aktif, render tetap jalan — jangan tutup tab ini.":" Jangan tutup tab ini.");
+      if(state.queueRunning&&state.queueCtx){
+        queueStage("merender "+Math.floor(pct)+"% (sisa ~"+Math.max(0,Math.ceil(dur-t))+" detik)"+
+          (bgSeg?", background mulai "+fmtClock(bgSeg.start):"")+"…");
+        $("queueBar").style.width=Math.round(((state.queueCtx.idx-1)+0.3+0.7*clamp(t/dur,0,1))/state.queueCtx.total*100)+"%";
+      }
+    }
+    if(t>=dur){
+      /* frame terakhir (akhir outro) sudah digambar di atas; beri
+         encoder sebentar lalu berhenti, tidak lebih dari durasi */
+      setTimeout(finishRender,200);
+    }
+  }
+  function rafLoop(now){
+    if(!state.vRendering||renderDone)return;
+    tick(now);
+    if(!renderDone)requestAnimationFrame(rafLoop);
+  }
+  var renderErrored=false;
+  recorder.onerror=function(e){
+    if(renderErrored)return;
+    renderErrored=true;renderDone=true;
+    cleanupRenderLoop();
+    state.vRendering=false;state.renderDur=0;state.renderSources=[];pauseBgVideo();
+    state.renderBgSeg=null;state.renderScale=1;
+    $("btnCancelRender").hidden=true;
+    stream.getTracks().forEach(function(tr){tr.stop()});
+    resetMakeButton();
+    if(bgSeg)bgSegRelease(bgSeg);
+    var msg="Perekaman video gagal di browser ini"+(e&&e.error&&e.error.message?": "+e.error.message:"")+". Coba lagi, atau pakai Chrome/Edge terbaru.";
+    $("videoStatus").textContent=msg;
+    drawVideoFrame(1.4);
+    if(onDone)onDone(new Error(msg));
+  };
   recorder.onstop=function(){
+    if(renderErrored)return; /* onerror sudah membersihkan + melaporkan */
+    cleanupRenderLoop();
     state.vRendering=false;state.renderDur=0;state.renderSources=[];pauseBgVideo();
     state.renderBgSeg=null;state.renderScale=1;
     $("btnCancelRender").hidden=true;
@@ -5190,53 +5705,61 @@ function renderWithAudio(buffer,voiceLabel,retryMime,onDone,opts){
   /* Background disiapkan & diputar dulu sampai frame-nya benar-benar
      jalan, baru perekaman + suara dimulai bersamaan. */
   $("videoStatus").textContent="Menyiapkan background…"+bgSegTxt+scaleTxt;
-  var startAt=0,lastDraw=0,lastStatus=0;
-  function stopSources(){
-    sources.forEach(function(s){if(s.stopFn)s.stopFn();else try{s.node.stop()}catch(e){}});
-  }
-  function frame(now){
-    if(!state.vRendering)return;
+  document.addEventListener("visibilitychange",onVisibility);
+  requestWakeLock();
+  var ctxReady=ctx&&ctx.state==="suspended"
+    ?Promise.race([ctx.resume().catch(function(){}),
+        new Promise(function(res){setTimeout(res,1200)})])
+    :Promise.resolve();
+  Promise.all([prepareBgVideo(bgSeg?bgSeg.start:0),ctxReady]).then(function(){
+    if(!state.vRendering||renderDone)return;
     if(state.vCancel){
-      stopSources();
-      if(recorder.state!=="inactive")recorder.stop();
+      /* dibatalkan sebelum perekaman mulai: recorder belum jalan,
+         jadi bersihkan manual agar UI tidak menggantung */
+      renderDone=true;cleanupRenderLoop();stopSources();
+      state.vRendering=false;state.renderDur=0;state.renderSources=[];pauseBgVideo();
+      state.renderBgSeg=null;state.renderScale=1;
+      $("btnCancelRender").hidden=true;
+      stream.getTracks().forEach(function(tr){tr.stop()});
+      resetMakeButton();
+      if(bgSeg)bgSegRelease(bgSeg);
+      updateBgStatus();
+      $("renderBar").style.width="0%";
+      $("videoStatus").textContent="Render dibatalkan. Tidak ada file yang dibuat.";
+      drawVideoFrame(1.4);
+      if(onDone)onDone(new Error("render dibatalkan"));
       return;
     }
-    /* pacing tepat 30fps mengikuti captureStream: tick rAF berlebih
-       (layar 60/90/120Hz) tidak menggambar ulang frame yang sama */
-    if(now-lastDraw<1000/30-1){requestAnimationFrame(frame);return}
-    lastDraw=now;
-    var t=(now-startAt)/1000;
-    if(t<0)t=0;
-    drawVideoFrame(Math.min(t,dur));
-    if(manualFrames){try{vTrack.requestFrame()}catch(e){}}
-    if(!thumb&&t>=Math.min(2.2,dur*0.25))thumb=captureThumb(canvas);
-    if(now-lastStatus>200){
-      lastStatus=now;
-      var pct=clamp(t/dur,0,1)*100;
-      $("renderBar").style.width=pct+"%";
-      $("videoStatus").textContent=(buffer?"Merender video bersuara":"Merender video tanpa suara")+": "+
-        Math.floor(pct)+"% ("+Math.min(Math.ceil(t),Math.ceil(dur))+" dari "+Math.ceil(dur)+" detik, sisa ~"+
-        Math.max(0,Math.ceil(dur-t))+" detik). Gaya "+styleCfg().name+(state.subtitle?", subtitle nyala":"")+(state.outro&&t>=dur-outroSeconds()?", outro Tigoals Candil":"")+"."+bgSegShort+" Jangan pindah tab.";
-      if(state.queueRunning&&state.queueCtx){
-        queueStage("merender "+Math.floor(pct)+"% (sisa ~"+Math.max(0,Math.ceil(dur-t))+" detik)"+
-          (bgSeg?", background mulai "+fmtClock(bgSeg.start):"")+"…");
-        $("queueBar").style.width=Math.round(((state.queueCtx.idx-1)+0.3+0.7*clamp(t/dur,0,1))/state.queueCtx.total*100)+"%";
-      }
-    }
-    if(t<dur)requestAnimationFrame(frame);
-    else setTimeout(function(){
-      stopSources();
-      if(recorder.state!=="inactive")recorder.stop();
-    },150);
-  }
-  prepareBgVideo(bgSeg?bgSeg.start:0).then(function(){
-    if(!state.vRendering)return;
     drawVideoFrame(0);
     recorder.start(250);
     if(manualFrames){try{vTrack.requestFrame()}catch(e){}}
-    startAt=performance.now()+120;
-    if(ctx)sources.forEach(function(s){if(s.node)try{s.node.start(ctx.currentTime+s.delay)}catch(e){}});
-    requestAnimationFrame(frame);
+    started=true;
+    startWall=performance.now()+120;
+    if(ctx){
+      audioStartAt=ctx.currentTime+0.12;
+      sources.forEach(function(s){
+        if(s.gainNode){
+          try{
+            s.gainNode.gain.setValueAtTime(s.vol,audioStartAt);
+            s.gainNode.gain.setValueAtTime(s.vol,audioStartAt+Math.max(0,dur-1.6));
+            s.gainNode.gain.linearRampToValueAtTime(0,audioStartAt+dur);
+          }catch(e){}
+        }
+        if(s.node)try{s.node.start(audioStartAt+(s.delay-0.12))}catch(e){}
+      });
+      if(pendingMusicDest){
+        var mhandle=scheduleBuiltInMusic(ctx,[pendingMusicDest,ctx.destination],dur,
+          parseFloat($("musicVol").value),audioStartAt);
+        if(mhandle)sources.push({stopFn:mhandle.stop});
+      }
+    }
+    /* driver ganda: rAF untuk 30fps saat tab aktif, interval watchdog
+       agar frame/background/subtitle tetap jalan saat tab tidak aktif */
+    requestAnimationFrame(rafLoop);
+    tickTimer=setInterval(function(){tick(performance.now())},33);
+    /* pengaman mutlak: perekaman tidak pernah menggantung melewati
+       durasi suara + outro, apa pun yang terjadi di tab */
+    safetyTimer=setTimeout(finishRender,(dur+20)*1000);
   });
 }
 function resetMakeButton(){
@@ -5569,7 +6092,7 @@ function renderGalleryList(keepStatus){
     return '<div class="gallery-item"><button class="thumb" type="button" data-gplay="'+it.id+'" aria-label="Putar '+esc(gTitle)+'">'+
       (it.thumb?'<img alt="Thumbnail '+esc(gTitle)+'" src="'+it.thumb+'">':'<span class="thumb-fallback">'+esc(gTitle)+"</span>")+
       '<span class="thumb-shade" aria-hidden="true"></span>'+
-      '<span class="g-badge g-badge-fmt">'+(it.format==="vertical"?"VERTIKAL 9:16":"HORIZONTAL 16:9")+"</span>"+
+      '<span class="g-badge g-badge-fmt">'+(it.format==="vertical"?"VERTIKAL 9:16":it.format==="long"?"LONG VIDEO 16:9":"HORIZONTAL 16:9")+"</span>"+
       '<span class="g-badge g-badge-dur">'+fmtDur(it.duration)+"</span>"+
       '<span class="play-ico" aria-hidden="true"><i>\u25B6</i></span></button>'+
       '<div class="ginfo"><div class="g-top"><span class="g-league">'+esc(it.league||"Pertandingan")+'</span><span class="g-date">'+tgl+"</span></div>"+
@@ -5809,6 +6332,7 @@ function setLang(v){state.lang=v;pressGroup("#langChips .chip","lang",v);pressGr
 function setStyle(v){state.style=v;pressGroup("#styleGrid .type-card","style",v)}
 function setMode(v){state.mode=v;pressGroup("#modeChips .chip","mode",v);$("partsField").hidden=v!=="series";totalDur()}
 function totalDur(){
+  if(state.vformat==="long"){$("totalDur").value="±3,5–4 menit (Long Video)";return}
   var dur=+$("durationSel").value,parts=state.mode==="series"?+$("partsCount").value:1,total=dur*parts;
   $("totalDur").value=(total>=60?Math.floor(total/60)+" menit"+(total%60?" "+(total%60)+" detik":""):total+" detik")+(parts>1?" ("+parts+" bagian)":"");
 }
@@ -5936,12 +6460,21 @@ document.addEventListener("DOMContentLoaded",function(){
   });
   Array.prototype.forEach.call(document.querySelectorAll("#videoFormatGrid .type-card"),function(el){
     el.addEventListener("click",function(){
+      var wasLong=state.vformat==="long";
       state.vformat=el.dataset.vformat;
       pressGroup("#videoFormatGrid .type-card","vformat",state.vformat);
       stopPreview(true);$("renderBar").style.width="0%";
+      if(wasLong!==(state.vformat==="long")){
+        /* naskah long berbeda dari naskah biasa: tulis ulang otomatis */
+        state.scriptKey="";
+        if(state.vformat==="long")ensureMatchAnalysis();
+      }
       renderStyleCards();
       refreshVideoPanel();
-      toast(state.vformat==="vertical"?"Format video: Vertikal 1080 × 1920":"Format video: Horizontal 1920 × 1080");
+      totalDur();updateCheckedUI();scriptStats();
+      toast(state.vformat==="vertical"?"Format video: Vertikal 1080 × 1920"
+        :state.vformat==="long"?"Format video: Horizontal Long Video 1920 × 1080, di atas 3 menit"
+        :"Format video: Horizontal 1920 × 1080");
     });
   });
   $("videoDurSel").addEventListener("change",refreshVideoPanel);
