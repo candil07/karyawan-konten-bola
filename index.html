@@ -173,6 +173,36 @@ details.advanced summary,details.fallback summary{font-weight:800;cursor:pointer
 .btn.danger.confirm{background:var(--red);border-color:var(--red);color:#fff}
 @media(max-width:760px){.logo-sm{width:30px;height:30px;font-size:9.5px}.match-item{gap:8px;padding:12px 10px}}
 
+
+/* pilihan gaya / background / musik video */
+.video-layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"opt1 preview" "opt2 preview";gap:16px;align-items:start}
+.v-opt1{grid-area:opt1;min-width:0}.v-opt2{grid-area:opt2;min-width:0}.v-preview{grid-area:preview;min-width:0;position:sticky;top:76px}
+.v-opt1 .card,.v-opt2 .card,.v-preview .card{margin-bottom:16px}
+.style-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.style-card{text-align:left;background:#fbfdff;border:2px solid var(--line);border-radius:16px;padding:8px;color:var(--ink);min-height:44px}
+.style-card canvas{width:100%;height:auto;display:block;border-radius:10px;background:#0a2a5e}
+.style-grid.vert .style-card canvas{width:54%;margin-inline:auto}
+.style-card b{display:block;font-size:13.5px;margin:8px 2px 2px;line-height:1.3}
+.style-card span{display:block;font-size:11.5px;color:var(--muted);line-height:1.4;margin:0 2px 4px}
+.style-card[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft);box-shadow:0 8px 18px rgba(22,119,255,.18)}
+.bg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.bg-card{text-align:left;background:#fbfdff;border:2px solid var(--line);border-radius:14px;padding:8px;color:var(--ink)}
+.bg-card .swatch{display:block;height:56px;border-radius:9px;border:1px solid rgba(16,35,63,.12)}
+.bg-card b{display:block;font-size:12.5px;margin:7px 2px 2px;line-height:1.3}
+.bg-card[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft);box-shadow:0 8px 18px rgba(22,119,255,.16)}
+.music-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.music-card{text-align:left;background:#fbfdff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);min-height:76px}
+.music-card b{display:block;font-size:13.5px;margin-bottom:3px}
+.music-card span{display:block;font-size:11.5px;color:var(--muted);line-height:1.45}
+.music-card[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft);box-shadow:0 8px 18px rgba(22,119,255,.16)}
+.upload-line{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.upload-line input[type=file]{flex:1;min-width:200px;font-size:13px}
+@media(max-width:900px){
+  .video-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"opt1" "preview" "opt2"}
+  .v-preview{position:static}
+  .style-grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+}
+
 /* upload package */
 .pkg-field{margin-bottom:16px}
 .pkg-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
@@ -262,7 +292,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
   <section class="hero">
     <h1>Bikin video bola sepuasnya — <span class="hl">Tanpa API Key</span></h1>
     <p>Pilih pertandingan, naskahnya dituliskan dengan hook di awal dan prediksi ditahan sampai akhir, dengarkan narasinya, render videonya, lalu ambil paket upload siap copy. Semua dari satu halaman ini.</p>
-    <div class="hero-tags"><span>Ide → Naskah → Narasi → Paket Upload → Video</span><span>Video bersuara sekali klik</span><span>Bahasa Indonesia &amp; English</span><span>Jadwal upload otomatis</span></div>
+    <div class="hero-tags"><span>Ide → Naskah → Narasi → Paket Upload → Video</span><span>Video bersuara + subtitle sekali klik</span><span>8 gaya scoreboard, background &amp; musik pilihan</span><span>Bahasa Indonesia &amp; English</span><span>Jadwal upload otomatis</span></div>
   </section>
 
   <nav class="stepper" aria-label="Langkah pembuatan konten">
@@ -498,95 +528,132 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
 
   <!-- ============ LANGKAH 5: VIDEO ============ -->
   <section class="panel" id="panel5">
-    <div class="card">
-      <h2>Buat video bersuara</h2>
-      <p class="sub">Satu tombol saja: naskah dibuat otomatis, suara human dibuatkan, lalu digabung masuk ke dalam satu file video. Tidak perlu membuat, mengunduh, atau memasang naskah dan suara terpisah. Teks tahapan tampil di video mengikuti suara, prediksi di akhir.</p>
-      <h3>Format video</h3>
-      <div class="type-grid" id="videoFormatGrid">
-        <button class="type-card" type="button" data-vformat="vertical" aria-pressed="true"><b>Vertikal 1080 × 1920</b><span>Shorts, Reels, TikTok.</span></button>
-        <button class="type-card" type="button" data-vformat="horizontal" aria-pressed="false"><b>Horizontal 1920 × 1080</b><span>YouTube / Facebook landscape.</span></button>
-      </div>
-      <div class="grid2" style="margin-top:16px">
-        <div class="field"><label for="videoVoiceSel">Suara narasi di dalam video</label>
-          <select id="videoVoiceSel"></select>
-          <p class="hint" id="videoVoiceStatus">Suara: dibuat otomatis dan masuk ke file video.</p>
-        </div>
-        <div class="field"><label>Yang akan dibuat</label><input id="videoInfo" readonly value="—">
-          <p class="hint" id="videoFormatInfo">Mengecek format file yang didukung browser…</p>
-        </div>
-      </div>
-      <div class="meta-row" id="videoMeta"></div>
-      <div class="btn-row">
-        <button class="btn yellow big big-make grow" id="btnMakeVideo" type="button">▶ Buat Video Bersuara</button>
-        <button class="btn" id="btnCancelRender" type="button" hidden>Batalkan</button>
-      </div>
-      <div class="render-progress" aria-hidden="true"><i id="renderBar"></i></div>
-      <p class="status-line" id="videoStatus">Siap. Pilih pertandingan, lalu tekan Buat Video Bersuara.</p>
-      <div class="note" id="voiceFallbackRow" hidden>
-        <b>Suara online gagal dibuat di jaringan ini.</b> Video belum dibuat agar tidak bisu diam-diam. Coba lagi, atau dengarkan pratinjau memakai suara perangkat, atau render tanpa suara bila memang mau.
-        <div class="btn-row">
-          <button class="btn" id="btnRetryVoice" type="button">Coba buat suara lagi</button>
-          <button class="btn" id="btnPreviewDevice" type="button">Pratinjau suara perangkat</button>
-          <button class="btn" id="btnRenderSilent2" type="button">Render tanpa suara</button>
+    <div class="video-layout">
+      <div class="v-opt1">
+        <div class="card">
+          <h2>Buat video bersuara</h2>
+          <p class="sub">Satu tombol saja di bawah: naskah dibuat otomatis, suara human dibuatkan, lalu digabung masuk ke dalam satu file video lengkap dengan subtitle yang mengikuti suara. Gaya scoreboard, background, dan musik di sini semuanya pilihan — tanpa mengubah apa pun pun video tetap jadi.</p>
+          <h3>Format video</h3>
+          <div class="type-grid" id="videoFormatGrid">
+            <button class="type-card" type="button" data-vformat="vertical" aria-pressed="true"><b>Vertikal 1080 × 1920</b><span>Shorts, Reels, TikTok.</span></button>
+            <button class="type-card" type="button" data-vformat="horizontal" aria-pressed="false"><b>Horizontal 1920 × 1080</b><span>YouTube / Facebook landscape.</span></button>
+          </div>
+          <h3>Tampilan scoreboard</h3>
+          <p class="hint" style="margin:0 0 10px">Delapan gaya profesional untuk vertikal maupun horizontal. Klik satu gaya, pratinjau besar langsung berubah, dan gaya itu yang dipakai persis di file video.</p>
+          <div class="style-grid" id="videoStyleGrid"></div>
+          <p class="status-line" id="styleNow">Gaya terpilih: Broadcast TV.</p>
         </div>
       </div>
-    </div>
 
-    <div class="card">
-      <h3 style="margin-top:0">Preview scoreboard</h3>
-      <div class="video-stage" id="videoStage">
-        <canvas id="videoCanvas" width="1080" height="1920" aria-label="Preview scoreboard video"></canvas>
+      <div class="v-preview">
+        <div class="card">
+          <h3 style="margin-top:0">Preview scoreboard</h3>
+          <div class="video-stage" id="videoStage">
+            <canvas id="videoCanvas" width="1080" height="1920" aria-label="Preview scoreboard video"></canvas>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="btnPreviewVideo" type="button">▶ Preview animasi</button>
+            <button class="btn" id="btnPreviewNarasi" type="button">▶ Preview + suara</button>
+            <button class="btn" id="btnStopPreview" type="button">Berhenti</button>
+          </div>
+          <p class="hint">Subtitle tampil di bagian bawah video mengikuti suara, tanpa menutupi scoreboard. Logo otomatis hanya termuat bila domain ini diizinkan CDN logo; bila ditolak, badge inisial profesional tampil otomatis — tidak akan kosong.</p>
+        </div>
       </div>
-      <div class="btn-row">
-        <button class="btn" id="btnPreviewVideo" type="button">▶ Preview animasi</button>
-        <button class="btn" id="btnPreviewNarasi" type="button">▶ Preview + suara</button>
-        <button class="btn" id="btnStopPreview" type="button">Berhenti</button>
-      </div>
-      <p class="hint">Logo otomatis hanya termuat bila domain ini diizinkan CDN logo. Bila ditolak, badge inisial profesional tampil otomatis — tidak akan kosong. Upload logo sendiri ada di Pengaturan lanjutan di bawah, hanya bila mau.</p>
 
-      <details class="advanced" id="advancedBox">
-        <summary>Pengaturan lanjutan (tidak wajib)</summary>
-        <p class="hint" style="margin-top:8px">Semua di sini pilihan tambahan. Tanpa membuka ini pun video bersuara sudah jadi.</p>
-        <div class="upload-grid">
-          <div class="upload-slot">
-            <b>Suara sendiri</b><span>MP3 / WAV / M4A dari perangkat, menggantikan suara otomatis.</span>
-            <input type="file" id="advVoiceFile" accept="audio/*,.mp3,.wav,.m4a">
-            <div class="file-status" id="advVoiceStatus">Belum ada. Suara dibuat otomatis.</div>
-            <button class="copy-btn" id="btnClearAdvVoice" type="button" hidden>Hapus suara sendiri</button>
+      <div class="v-opt2">
+        <div class="card">
+          <h3 style="margin-top:0">Background video <span style="color:var(--muted);font-weight:600">(opsional)</span></h3>
+          <p class="hint" style="margin:0 0 10px">Latar bawaan gradien dan stadion abstrak, atau pakai gambar/video Anda sendiri. Pilihan ini langsung terlihat di pratinjau dan pratinjau mini gaya.</p>
+          <div class="bg-grid" id="bgGrid"></div>
+          <div class="upload-line">
+            <input type="file" id="bgFile" accept="image/*,video/*" aria-label="Upload background gambar atau video sendiri">
+            <button class="copy-btn" id="btnClearBg" type="button" hidden>Hapus background sendiri</button>
           </div>
-          <div class="upload-slot">
-            <b>Musik latar</b><span>Dicampur pelan di bawah suara narasi.</span>
-            <input type="file" id="advMusicFile" accept="audio/*,.mp3,.wav,.m4a">
-            <div class="file-status" id="advMusicStatus">Belum ada musik latar.</div>
-            <div class="range-row" style="margin-top:8px"><span style="font-size:12px;font-weight:700">Volume</span>
-              <input type="range" id="musicVol" min="0" max="0.6" step="0.02" value="0.14" aria-label="Volume musik latar">
-              <span class="meta" id="musicVolLabel">14%</span></div>
-            <button class="copy-btn" id="btnClearAdvMusic" type="button" hidden>Hapus musik</button>
+          <div class="file-status" id="bgStatus">Background: mengikuti gaya scoreboard.</div>
+
+          <h3>Musik latar <span style="color:var(--muted);font-weight:600">(opsional)</span></h3>
+          <p class="hint" style="margin:0 0 10px">Musik bawaan dibuat langsung oleh browser, bebas hak cipta, diputar pelan di bawah suara narasi. Tanpa musik pun video tetap jadi.</p>
+          <div class="music-grid" id="musicGrid"></div>
+          <div class="range-row" style="margin-top:12px">
+            <span style="font-weight:700;font-size:13px">Volume musik</span>
+            <input type="range" id="musicVol" min="0" max="0.6" step="0.02" value="0.14" aria-label="Volume musik latar">
+            <span class="meta" id="musicVolLabel">14%</span>
+            <button class="btn" id="btnTestMusic" type="button" style="min-height:42px;padding:8px 14px">▶ Tes musik</button>
           </div>
+          <div class="upload-line">
+            <input type="file" id="advMusicFile" accept="audio/*,.mp3,.wav,.m4a" aria-label="Upload musik latar sendiri">
+            <button class="copy-btn" id="btnClearAdvMusic" type="button" hidden>Hapus musik sendiri</button>
+          </div>
+          <div class="file-status" id="advMusicStatus">Musik: tanpa musik latar.</div>
+
+          <h3>Subtitle di dalam video</h3>
+          <div class="chips" id="subtitleChips">
+            <button class="chip" type="button" data-subtitle="on" aria-pressed="true">Subtitle nyala</button>
+            <button class="chip" type="button" data-subtitle="off" aria-pressed="false">Subtitle mati</button>
+          </div>
+          <p class="hint">Teks yang sedang diucapkan tampil besar di bawah video dan kata yang sudah terucap berubah warna, dari hook sampai prediksi di akhir.</p>
+
+          <div class="grid2" style="margin-top:16px">
+            <div class="field"><label for="videoVoiceSel">Suara narasi di dalam video</label>
+              <select id="videoVoiceSel"></select>
+              <p class="hint" id="videoVoiceStatus">Suara: dibuat otomatis dan masuk ke file video.</p>
+            </div>
+            <div class="field"><label>Yang akan dibuat</label><input id="videoInfo" readonly value="—">
+              <p class="hint" id="videoFormatInfo">Mengecek format file yang didukung browser…</p>
+            </div>
+          </div>
+          <div class="meta-row" id="videoMeta"></div>
+          <div class="btn-row">
+            <button class="btn yellow big big-make grow" id="btnMakeVideo" type="button">▶ Buat Video Bersuara</button>
+            <button class="btn" id="btnCancelRender" type="button" hidden>Batalkan</button>
+          </div>
+          <div class="render-progress" aria-hidden="true"><i id="renderBar"></i></div>
+          <p class="status-line" id="videoStatus">Siap. Pilih pertandingan, lalu tekan Buat Video Bersuara.</p>
+          <div class="note" id="voiceFallbackRow" hidden>
+            <b>Suara online gagal dibuat di jaringan ini.</b> Video belum dibuat agar tidak bisu diam-diam. Coba lagi, atau dengarkan pratinjau memakai suara perangkat, atau render tanpa suara bila memang mau.
+            <div class="btn-row">
+              <button class="btn" id="btnRetryVoice" type="button">Coba buat suara lagi</button>
+              <button class="btn" id="btnPreviewDevice" type="button">Pratinjau suara perangkat</button>
+              <button class="btn" id="btnRenderSilent2" type="button">Render tanpa suara</button>
+            </div>
+          </div>
+
+          <details class="advanced" id="advancedBox">
+            <summary>Pengaturan lanjutan (tidak wajib)</summary>
+            <p class="hint" style="margin-top:8px">Semua di sini pilihan tambahan. Tanpa membuka ini pun video bersuara sudah jadi.</p>
+            <div class="upload-grid">
+              <div class="upload-slot">
+                <b>Suara sendiri</b><span>MP3 / WAV / M4A dari perangkat, menggantikan suara otomatis.</span>
+                <input type="file" id="advVoiceFile" accept="audio/*,.mp3,.wav,.m4a">
+                <div class="file-status" id="advVoiceStatus">Belum ada. Suara dibuat otomatis.</div>
+                <button class="copy-btn" id="btnClearAdvVoice" type="button" hidden>Hapus suara sendiri</button>
+              </div>
+            </div>
+            <h3>Logo sendiri</h3>
+            <div class="upload-grid">
+              <div class="upload-slot"><span id="logoPreviewHome"></span><b id="logoLabelHome">Logo tim kandang</b><span>Gambar dari perangkat Anda.</span>
+                <input type="file" id="logoFileHome" accept="image/*"><button class="copy-btn" id="btnClearLogoHome" type="button" hidden>Hapus, kembali ke badge</button></div>
+              <div class="upload-slot"><span id="logoPreviewAway"></span><b id="logoLabelAway">Logo tim tandang</b><span>Gambar dari perangkat Anda.</span>
+                <input type="file" id="logoFileAway" accept="image/*"><button class="copy-btn" id="btnClearLogoAway" type="button" hidden>Hapus, kembali ke badge</button></div>
+              <div class="upload-slot"><span id="logoPreviewComp"></span><b id="logoLabelComp">Logo kompetisi</b><span>Gambar dari perangkat Anda.</span>
+                <input type="file" id="logoFileComp" accept="image/*"><button class="copy-btn" id="btnClearLogoComp" type="button" hidden>Hapus, kembali ke badge</button></div>
+            </div>
+            <h3>Render tanpa suara</h3>
+            <div class="grid2">
+              <div class="field"><label for="videoDurSel">Durasi bila tanpa suara</label>
+                <select id="videoDurSel">
+                  <option value="auto" selected>Otomatis mengikuti naskah (minimal 15 detik)</option>
+                  <option value="15">15 detik</option><option value="30">30 detik</option>
+                  <option value="45">45 detik</option><option value="60">60 detik</option>
+                </select>
+              </div>
+              <div class="field"><label>&nbsp;</label>
+                <button class="btn" id="btnRenderSilent" type="button" style="width:100%">Render tanpa suara</button>
+              </div>
+            </div>
+          </details>
         </div>
-        <h3>Logo sendiri</h3>
-        <div class="upload-grid">
-          <div class="upload-slot"><span id="logoPreviewHome"></span><b id="logoLabelHome">Logo tim kandang</b><span>Gambar dari perangkat Anda.</span>
-            <input type="file" id="logoFileHome" accept="image/*"><button class="copy-btn" id="btnClearLogoHome" type="button" hidden>Hapus, kembali ke badge</button></div>
-          <div class="upload-slot"><span id="logoPreviewAway"></span><b id="logoLabelAway">Logo tim tandang</b><span>Gambar dari perangkat Anda.</span>
-            <input type="file" id="logoFileAway" accept="image/*"><button class="copy-btn" id="btnClearLogoAway" type="button" hidden>Hapus, kembali ke badge</button></div>
-          <div class="upload-slot"><span id="logoPreviewComp"></span><b id="logoLabelComp">Logo kompetisi</b><span>Gambar dari perangkat Anda.</span>
-            <input type="file" id="logoFileComp" accept="image/*"><button class="copy-btn" id="btnClearLogoComp" type="button" hidden>Hapus, kembali ke badge</button></div>
-        </div>
-        <h3>Render tanpa suara</h3>
-        <div class="grid2">
-          <div class="field"><label for="videoDurSel">Durasi bila tanpa suara</label>
-            <select id="videoDurSel">
-              <option value="auto" selected>Otomatis mengikuti naskah (minimal 15 detik)</option>
-              <option value="15">15 detik</option><option value="30">30 detik</option>
-              <option value="45">45 detik</option><option value="60">60 detik</option>
-            </select>
-          </div>
-          <div class="field"><label>&nbsp;</label>
-            <button class="btn" id="btnRenderSilent" type="button" style="width:100%">Render tanpa suara</button>
-          </div>
-        </div>
-      </details>
+      </div>
     </div>
 
     <div class="card" id="videoResultCard" hidden>
@@ -650,7 +717,7 @@ var state={step:1,type:"preview",lang:"id",style:"presenter",mode:"single",
   uploadedLogos:{home:null,away:null,comp:null},uploadedVoice:null,uploadedMusic:null,
   audioCtx:null,renderDur:0,renderSources:[],galleryUrls:[],
   matches:[],selected:null,variant:0,history:[],pkgTitles:[],
-  vformat:"vertical",vImages:{home:null,away:null,comp:null},vImageKey:"",
+  vformat:"vertical",vstyle:"broadcast",bg:"auto",music:"none",subtitle:true,bgMedia:null,musicPreview:null,vImages:{home:null,away:null,comp:null},vImageKey:"",
   vPlaying:false,vRaf:0,vRendering:false,vCancel:false,vBlobUrl:"",vFileName:""};
 var BRANDS={
   tigoals:{name:"Tigoals Livescore",short:"Tigoals",url:"https://tigoals.candil.eu.org/",tag:"#Tigoals"},
@@ -1604,8 +1671,9 @@ function loadVideoLogos(){
     loadLogoImage(logoUrlChain(pair[1]),function(img){
       if(state.vImageKey!==key)return;
       state.vImages[pair[0]]=img;
-      refreshLogoSlots();
-      if(state.step===5&&!state.vPlaying&&!state.vRendering)drawVideoFrame(1.2);
+      refreshLogoSlots();scheduleMinis();
+      if(state.step===5&&!state.vPlaying&&!state.vRendering)drawVideoFrame(1.4);
+    scheduleMinis();
     });
   });
 }
@@ -1638,7 +1706,8 @@ function setUploadedLogo(slot,dataUrl,name){
   img.onload=function(){
     state.uploadedLogos[slot]={dataUrl:dataUrl,img:img,name:name||""};
     updateSelected._sig="";updateSelected();refreshLogoSlots();
-    if(state.step===5&&!state.vPlaying&&!state.vRendering)drawVideoFrame(1.2);
+    if(state.step===5&&!state.vPlaying&&!state.vRendering)drawVideoFrame(1.4);
+    scheduleMinis();
   };
   img.src=dataUrl;
 }
@@ -1666,7 +1735,8 @@ function clearUploadedLogo(slot){
   var input={home:"logoFileHome",away:"logoFileAway",comp:"logoFileComp"}[slot];
   if($(input))$(input).value="";
   updateSelected._sig="";updateSelected();refreshLogoSlots();
-  if(state.step===5&&!state.vPlaying&&!state.vRendering)drawVideoFrame(1.2);
+  if(state.step===5&&!state.vPlaying&&!state.vRendering)drawVideoFrame(1.4);
+    scheduleMinis();
   toast("Logo sendiri dihapus, kembali ke badge inisial.");
 }
 
@@ -1758,23 +1828,351 @@ function drawLogoBadge(ctx,img,cx,cy,box,code,name,accent){
     rr(ctx,cx-box*0.16,cy+box*0.20,box*0.32,Math.max(4,box*0.035),4);ctx.fill();
   }
 }
-function drawVideoFrame(t){
-  var canvas=$("videoCanvas");if(!canvas)return;
+
+/* ---------- gaya scoreboard, background, musik, subtitle ---------- */
+var VIDEO_STYLES=[
+ {id:"broadcast",name:"Broadcast TV",desc:"Bar ala siaran televisi, tegas dan rapi.",layout:"bar",bg:["#071a38","#0a2a5e","#0b57c9"],pattern:"diagonal",card:"#ffffff",cardText:"#10233f",muted:"#5b6f8c",accent:"#1677ff",accent2:"#e5484d",gold:"#ffc531",headerBg:"#ffc531",headerText:"#3d2c00",centerBg:"#0a2a5e",centerText:"#ffffff",dateBg:"#e8f1ff",dateText:"#0b57c9",radius:26,border:"rgba(255,255,255,0)",light:false},
+ {id:"neon",name:"Neon Glow",desc:"Hitam ungu, cahaya cyan dan magenta.",layout:"glass",bg:["#05010f","#160a33","#2b0a4a"],pattern:"dots",card:"rgba(10,6,32,.90)",cardText:"#ffffff",muted:"#b9a8ff",accent:"#00e5ff",accent2:"#ff2fb3",gold:"#00e5ff",headerBg:"#00e5ff",headerText:"#03222b",centerBg:"#ff2fb3",centerText:"#ffffff",dateBg:"rgba(0,229,255,.16)",dateText:"#a5f3fc",radius:44,border:"#00e5ff",glow:"#00e5ff",light:false},
+ {id:"minimal",name:"Minimal Clean",desc:"Putih bersih, tipografi besar, tidak ramai.",layout:"clean",bg:["#f4f7fb","#e8eef6","#d7e5f5"],pattern:"circles",card:"#ffffff",cardText:"#10233f",muted:"#5b6f8c",accent:"#0b57c9",accent2:"#0e9f6e",gold:"#0b57c9",headerBg:"#10233f",headerText:"#ffffff",centerBg:"#eef4ff",centerText:"#0a2a5e",dateBg:"#eef4ff",dateText:"#0b57c9",radius:22,border:"#dbe7f7",light:true},
+ {id:"stadion",name:"Stadion Gelap",desc:"Hijau rumput malam, lampu stadion.",layout:"pitch",bg:["#02140b","#06351f","#0a5c36"],pattern:"pitch",card:"rgba(3,26,16,.93)",cardText:"#ffffff",muted:"#a7e8c5",accent:"#22c55e",accent2:"#facc15",gold:"#facc15",headerBg:"#facc15",headerText:"#3d2c00",centerBg:"#052e1b",centerText:"#ffffff",dateBg:"rgba(34,197,94,.18)",dateText:"#bbf7d0",radius:36,border:"rgba(255,255,255,.55)",light:false},
+ {id:"emas",name:"Emas Premium",desc:"Hitam mewah, garis emas ganda, kesan final.",layout:"premium",bg:["#0a0906","#1c1608","#33270c"],pattern:"rays",card:"#14100a",cardText:"#fff7e0",muted:"#d6c48a",accent:"#d4af37",accent2:"#f5d76e",gold:"#f5d76e",headerBg:"#d4af37",headerText:"#241a00",centerBg:"#d4af37",centerText:"#241a00",dateBg:"rgba(212,175,55,.16)",dateText:"#f5d76e",radius:28,border:"#d4af37",light:false},
+ {id:"merah",name:"Merah Sport",desc:"Merah hitam miring, energi laga besar.",layout:"diagonal",bg:["#1a0205","#5c0710","#c8102e"],pattern:"diagonal",card:"#ffffff",cardText:"#1a0205",muted:"#7a4450",accent:"#e5484d",accent2:"#111111",gold:"#ffc531",headerBg:"#111111",headerText:"#ffffff",centerBg:"#c8102e",centerText:"#ffffff",dateBg:"#ffe3e3",dateText:"#a30f24",radius:16,border:"rgba(255,255,255,0)",light:false},
+ {id:"galaxy",name:"Ungu Galaxy",desc:"Ungu dalam berbintang, modern untuk Shorts.",layout:"glass",bg:["#0d0221","#2a0a5e","#5b21b6"],pattern:"stars",card:"rgba(20,8,48,.91)",cardText:"#ffffff",muted:"#c4b5fd",accent:"#a78bfa",accent2:"#38bdf8",gold:"#fbbf24",headerBg:"#a78bfa",headerText:"#1e1040",centerBg:"#5b21b6",centerText:"#ffffff",dateBg:"rgba(167,139,250,.18)",dateText:"#ddd6fe",radius:48,border:"#a78bfa",glow:"#7c3aed",light:false},
+ {id:"tosca",name:"Tosca Fresh",desc:"Tosca terang segar, ramah Reels dan TikTok.",layout:"clean",bg:["#ecfeff","#a5f3fc","#2dd4bf"],pattern:"circles",card:"#ffffff",cardText:"#083344",muted:"#155e75",accent:"#0891b2",accent2:"#f97316",gold:"#f97316",headerBg:"#083344",headerText:"#ffffff",centerBg:"#0891b2",centerText:"#ffffff",dateBg:"#ecfeff",dateText:"#0e7490",radius:40,border:"#a5f3fc",light:true}
+];
+var BG_OPTIONS=[
+ {id:"auto",name:"Ikuti gaya",colors:null,pattern:null,light:null,css:"linear-gradient(135deg,#0a2a5e,#1677ff 55%,#ffc531)"},
+ {id:"navy",name:"Biru Stadion",colors:["#04122b","#0a2a5e","#0b57c9"],pattern:"pitch",light:false,css:"linear-gradient(135deg,#04122b,#0b57c9)"},
+ {id:"rumput",name:"Rumput Stadion",colors:["#02140b","#065f46","#16a34a"],pattern:"pitch",light:false,css:"linear-gradient(135deg,#02140b,#16a34a)"},
+ {id:"malam",name:"Malam Gelap",colors:["#020617","#0f172a","#1e293b"],pattern:"stars",light:false,css:"linear-gradient(135deg,#020617,#334155)"},
+ {id:"emasbg",name:"Hitam Emas",colors:["#0a0906","#241a00","#57430d"],pattern:"rays",light:false,css:"linear-gradient(135deg,#0a0906,#d4af37)"},
+ {id:"merahbg",name:"Merah Berani",colors:["#1a0205","#7f1d1d","#dc2626"],pattern:"diagonal",light:false,css:"linear-gradient(135deg,#1a0205,#dc2626)"},
+ {id:"ungu",name:"Ungu Galaxy",colors:["#0d0221","#3b0764","#7c3aed"],pattern:"stars",light:false,css:"linear-gradient(135deg,#0d0221,#7c3aed)"},
+ {id:"terang",name:"Putih Bersih",colors:["#ffffff","#eef4ff","#cfe4ff"],pattern:"circles",light:true,css:"linear-gradient(135deg,#ffffff,#cfe4ff)"},
+ {id:"upload",name:"Gambar / video sendiri",colors:null,pattern:null,light:false,css:"linear-gradient(135deg,#334155,#94a3b8)"}
+];
+var MUSIC_OPTIONS=[
+ {id:"none",name:"Tanpa musik",desc:"Hanya suara narasi, paling bersih."},
+ {id:"semangat",name:"Stadion Semangat",desc:"Akord cerah dan arpeggio ringan, nuansa preview."},
+ {id:"sport",name:"Sport Energy",desc:"Bass berdenyut cepat, energi pertandingan besar."},
+ {id:"sinematik",name:"Sinematik Tenang",desc:"Pad lambat hangat, kesan final dan dramatis."},
+ {id:"santai",name:"Santai Akrab",desc:"Akord lembut tempo sedang, gaya ngobrol."},
+ {id:"tepuk",name:"Tepuk Stadion",desc:"Tepukan ritmis pelan di bawah suara."},
+ {id:"upload",name:"Musik sendiri",desc:"Upload file musik dari perangkat Anda."}
+];
+function styleCfg(){return VIDEO_STYLES.filter(function(x){return x.id===state.vstyle})[0]||VIDEO_STYLES[0]}
+function bgCfg(){return BG_OPTIONS.filter(function(x){return x.id===state.bg})[0]||BG_OPTIONS[0]}
+function musicCfg(){return MUSIC_OPTIONS.filter(function(x){return x.id===state.music})[0]||MUSIC_OPTIONS[0]}
+function renderStyleCards(){
+  var grid=$("videoStyleGrid");if(!grid)return;
+  var vert=state.vformat==="vertical";
+  grid.className="style-grid "+(vert?"vert":"horiz");
+  grid.innerHTML=VIDEO_STYLES.map(function(st){
+    return '<button class="style-card" type="button" data-vstyle="'+st.id+'" aria-pressed="'+(st.id===state.vstyle)+'">'+
+      '<canvas width="'+(vert?216:384)+'" height="'+(vert?384:216)+'" data-mini="'+st.id+'" aria-hidden="true"></canvas>'+
+      "<b>"+esc(st.name)+"</b><span>"+esc(st.desc)+"</span></button>";
+  }).join("");
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-vstyle]"),function(el){
+    el.addEventListener("click",function(){setVideoStyle(el.dataset.vstyle)});
+  });
+  renderStyleMinis();
+}
+function renderStyleMinis(){
+  var grid=$("videoStyleGrid");if(!grid)return;
+  var keep=state.vstyle;
+  Array.prototype.forEach.call(grid.querySelectorAll("canvas[data-mini]"),function(cv){
+    state.vstyle=cv.dataset.mini;
+    drawVideoFrame(1.4,cv);
+  });
+  state.vstyle=keep;
+}
+var miniTimer=0;
+function scheduleMinis(){
+  clearTimeout(miniTimer);
+  miniTimer=setTimeout(function(){renderStyleMinis()},220);
+}
+function setVideoStyle(id){
+  if(!VIDEO_STYLES.some(function(x){return x.id===id}))return;
+  state.vstyle=id;
+  pressGroup("#videoStyleGrid .style-card","vstyle",id);
+  $("styleNow").textContent="Gaya terpilih: "+styleCfg().name+" — "+styleCfg().desc;
+  if(!state.vPlaying&&!state.vRendering)drawVideoFrame(1.4);
+  refreshVideoMeta();
+}
+function renderBgCards(){
+  var grid=$("bgGrid");if(!grid)return;
+  grid.innerHTML=BG_OPTIONS.map(function(b){
+    return '<button class="bg-card" type="button" data-bg="'+b.id+'" aria-pressed="'+(b.id===state.bg)+'">'+
+      '<span class="swatch" style="background:'+b.css+'"></span><b>'+esc(b.name)+"</b></button>";
+  }).join("");
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-bg]"),function(el){
+    el.addEventListener("click",function(){
+      if(el.dataset.bg==="upload"&&!state.bgMedia){$("bgFile").click();return}
+      setBg(el.dataset.bg);
+    });
+  });
+  updateBgStatus();
+}
+function updateBgStatus(){
+  var el=$("bgStatus");if(!el)return;
+  el.textContent=state.bg==="upload"&&state.bgMedia
+    ?"Background: "+(state.bgMedia.type==="video"?"video":"gambar")+" sendiri ("+state.bgMedia.name+"), tampil penuh di belakang scoreboard."
+    :"Background: "+bgCfg().name.toLowerCase()+(state.bg==="auto"?" scoreboard.":".");
+  $("btnClearBg").hidden=!state.bgMedia;
+}
+function setBg(id){
+  if(id==="upload"&&!state.bgMedia){$("bgFile").click();return}
+  state.bg=id;
+  pressGroup("#bgGrid .bg-card","bg",id);
+  updateBgStatus();
+  if(!state.vPlaying&&!state.vRendering)drawVideoFrame(1.4);
+  scheduleMinis();refreshVideoMeta();
+}
+function handleBgFile(file){
+  if(!file)return;
+  var isImg=/^image\//.test(file.type),isVid=/^video\//.test(file.type);
+  if(!isImg&&!isVid){toast("Background harus gambar atau video.");return}
+  if(state.bgMedia&&state.bgMedia.url)URL.revokeObjectURL(state.bgMedia.url);
+  var url=URL.createObjectURL(file);
+  if(isImg){
+    var img=new Image();
+    img.onload=function(){
+      state.bgMedia={type:"image",img:img,url:url,name:file.name};
+      setBg("upload");toast("Background gambar terpasang.");
+    };
+    img.onerror=function(){toast("Gambar background tidak bisa dibaca.")};
+    img.src=url;
+  }else{
+    var v=document.createElement("video");
+    v.muted=true;v.loop=true;v.playsInline=true;v.preload="auto";v.src=url;
+    v.onloadeddata=function(){
+      state.bgMedia={type:"video",video:v,url:url,name:file.name};
+      setBg("upload");toast("Background video terpasang.");
+    };
+    v.onerror=function(){toast("Video background tidak bisa dibaca.")};
+  }
+}
+function clearBg(){
+  if(state.bgMedia&&state.bgMedia.url)URL.revokeObjectURL(state.bgMedia.url);
+  state.bgMedia=null;$("bgFile").value="";
+  setBg("auto");toast("Background sendiri dihapus.");
+}
+function playBgVideo(){
+  if(state.bg==="upload"&&state.bgMedia&&state.bgMedia.type==="video"){
+    try{state.bgMedia.video.currentTime=0;state.bgMedia.video.play().catch(function(){})}catch(e){}
+  }
+}
+function pauseBgVideo(){
+  if(state.bgMedia&&state.bgMedia.type==="video"){try{state.bgMedia.video.pause()}catch(e){}}
+}
+function renderMusicCards(){
+  var grid=$("musicGrid");if(!grid)return;
+  grid.innerHTML=MUSIC_OPTIONS.map(function(m){
+    return '<button class="music-card" type="button" data-music="'+m.id+'" aria-pressed="'+(m.id===state.music)+'"><b>'+esc(m.name)+"</b><span>"+esc(m.desc)+"</span></button>";
+  }).join("");
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-music]"),function(el){
+    el.addEventListener("click",function(){
+      if(el.dataset.music==="upload"&&!state.uploadedMusic){$("advMusicFile").click();return}
+      setMusic(el.dataset.music);
+    });
+  });
+  updateMusicStatus();
+}
+function updateMusicStatus(){
+  var el=$("advMusicStatus");if(!el)return;
+  if(state.music==="upload"&&state.uploadedMusic){
+    el.textContent="Musik: file sendiri ("+state.uploadedMusic.name+", "+fmtDur(state.uploadedMusic.buffer.duration)+"), diputar berulang pelan di bawah suara.";
+  }else if(state.music==="none"){
+    el.textContent="Musik: tanpa musik latar.";
+  }else{
+    el.textContent="Musik: "+musicCfg().name+" (bawaan, bebas hak cipta), volume "+Math.round(parseFloat($("musicVol").value)*100)+"% di bawah suara.";
+  }
+  $("btnClearAdvMusic").hidden=!state.uploadedMusic;
+  var tb=$("btnTestMusic");
+  if(tb)tb.disabled=state.music==="none";
+}
+function setMusic(id){
+  if(id==="upload"&&!state.uploadedMusic){$("advMusicFile").click();return}
+  stopMusicPreview();
+  state.music=id;
+  pressGroup("#musicGrid .music-card","music",id);
+  updateMusicStatus();refreshVideoMeta();
+}
+function setSubtitle(on){
+  state.subtitle=!!on;
+  pressGroup("#subtitleChips .chip","subtitle",on?"on":"off");
+  if(!state.vPlaying&&!state.vRendering)drawVideoFrame(1.4);
+  scheduleMinis();refreshVideoMeta();
+}
+function subtitleSegments(dur){
+  var t=$("scriptText").value.replace(/===.*?===/g," ").replace(/\s+/g," ").trim();
+  if(!t){
+    var d=matchData();
+    t=(d.home&&d.away)?(spokenTeam(d.home)+" melawan "+spokenTeam(d.away)+" di "+cleanLeague(d.league,state.lang)+". Prediksi skornya ada di akhir video.")
+                      :"Pilih pertandingan untuk melihat subtitle di sini. Prediksi skor ada di akhir video.";
+  }
+  var sentences=t.match(/[^.!?]+[.!?]+/g)||[t];
+  var raw=[];
+  sentences.forEach(function(s){
+    var words=s.trim().split(/\s+/).filter(Boolean);
+    for(var i=0;i<words.length;i+=9)raw.push(words.slice(i,i+9));
+  });
+  var total=raw.reduce(function(a,w){return a+w.length},0)||1;
+  var at=0;
+  return raw.map(function(words){
+    var span=dur*words.length/total;
+    var seg={words:words,text:words.join(" "),start:at,end:at+span};
+    at+=span;return seg;
+  });
+}
+
+function drawBackground(ctx,W,H,theme,t,progress,vert){
+  var bgo=bgCfg();
+  var colors=theme.bg,pattern=theme.pattern,light=theme.light;
+  if(state.bg!=="auto"&&state.bg!=="upload"&&bgo.colors){
+    colors=bgo.colors;pattern=bgo.pattern;light=!!bgo.light;
+  }
+  if(state.bg==="upload"&&state.bgMedia){
+    var media=state.bgMedia.type==="video"?state.bgMedia.video:state.bgMedia.img;
+    var mw=media.videoWidth||media.width||0,mh=media.videoHeight||media.height||0;
+    var g0=ctx.createLinearGradient(0,0,W,H);
+    g0.addColorStop(0,"#0a2a5e");g0.addColorStop(1,"#071a38");
+    ctx.fillStyle=g0;ctx.fillRect(0,0,W,H);
+    if(mw&&mh&&(state.bgMedia.type==="image"||media.readyState>=2)){
+      var zoom=state.bgMedia.type==="image"?1.04+0.05*progress:1.02;
+      var scale=Math.max(W/mw,H/mh)*zoom;
+      ctx.drawImage(media,(W-mw*scale)/2,(H-mh*scale)/2,mw*scale,mh*scale);
+    }
+    var ov=ctx.createLinearGradient(0,0,0,H);
+    ov.addColorStop(0,"rgba(3,10,28,.55)");ov.addColorStop(.45,"rgba(3,10,28,.28)");
+    ov.addColorStop(1,"rgba(3,10,28,.72)");
+    ctx.fillStyle=ov;ctx.fillRect(0,0,W,H);
+    return false;
+  }
+  var g=ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,colors[0]);g.addColorStop(.55,colors[1]);g.addColorStop(1,colors[2]);
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.save();
+  var lineCol=light?"rgba(11,87,201,.16)":"rgba(255,255,255,.15)";
+  ctx.strokeStyle=lineCol;ctx.fillStyle=lineCol;
+  if(pattern==="diagonal"){
+    ctx.lineWidth=3;ctx.globalAlpha=.75;
+    var drift=(t*26)%220;
+    for(var i=-6;i<16;i++){ctx.beginPath();ctx.moveTo(i*220+drift,H);ctx.lineTo(i*220+drift+H*.45,0);ctx.stroke()}
+  }else if(pattern==="dots"){
+    for(var x=70;x<W;x+=110)for(var y=70;y<H;y+=110){
+      ctx.globalAlpha=.35+.3*Math.abs(Math.sin(t*1.4+(x+y)/180));
+      ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();
+    }
+  }else if(pattern==="stars"){
+    for(var k=0;k<130;k++){
+      var sx=(hash("sx"+k)%1000)/1000*W,sy=(hash("sy"+k)%1000)/1000*H;
+      ctx.globalAlpha=.25+.65*Math.abs(Math.sin(t*1.8+k));
+      ctx.fillStyle="#ffffff";
+      ctx.beginPath();ctx.arc(sx,sy,2+(k%3),0,Math.PI*2);ctx.fill();
+    }
+    ctx.fillStyle=lineCol;
+  }else if(pattern==="rays"){
+    ctx.globalAlpha=.5;ctx.lineWidth=26;
+    for(var rI=-4;rI<=4;rI++){
+      ctx.beginPath();ctx.moveTo(W/2,-80);
+      ctx.lineTo(W/2+rI*(W/4.2),H+80);ctx.stroke();
+    }
+  }else if(pattern==="circles"){
+    ctx.lineWidth=4;
+    [[W*.88,H*.08,vert?300:260],[W*.06,H*.92,vert?340:280],[W*.5,H*.55,vert?430:360]].forEach(function(c,ci){
+      ctx.globalAlpha=.55;
+      ctx.beginPath();ctx.arc(c[0],c[1],c[2]+Math.sin(t*.8+ci)*14,0,Math.PI*2);ctx.stroke();
+      ctx.beginPath();ctx.arc(c[0],c[1],c[2]*.68,0,Math.PI*2);ctx.stroke();
+    });
+  }
+  if(pattern==="pitch"||theme.layout==="pitch"){
+    ctx.globalAlpha=.8;ctx.lineWidth=5;ctx.strokeStyle=light?"rgba(11,87,201,.25)":"rgba(255,255,255,.28)";
+    var cy=vert?H*.40:H*.48;
+    ctx.beginPath();ctx.arc(W/2,cy,vert?330:300,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.stroke();
+    ctx.strokeRect(W/2-(vert?300:420),cy+(vert?330:300),vert?600:840,vert?260:200);
+  }
+  ctx.globalAlpha=1;
+  var glow=ctx.createRadialGradient(W*.82,H*.08,40,W*.82,H*.08,vert?640:780);
+  glow.addColorStop(0,theme.glow?"rgba(0,229,255,.22)":"rgba(255,197,49,.26)");
+  glow.addColorStop(1,"rgba(255,197,49,0)");
+  ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+  var glow2=ctx.createRadialGradient(W*.1,H*.96,40,W*.1,H*.96,vert?560:680);
+  glow2.addColorStop(0,"rgba(22,119,255,.20)");glow2.addColorStop(1,"rgba(22,119,255,0)");
+  ctx.fillStyle=glow2;ctx.fillRect(0,0,W,H);
+  ctx.restore();
+  return light;
+}
+function drawSubtitle(ctx,seg,local,W,H,vert,theme,stage){
+  var pad=vert?56:110;
+  var boxW=W-pad*2,boxH=vert?238:168;
+  var boxX=pad,boxY=H-boxH-(vert?86:64);
+  var enter=easeOut(local/.10);
+  ctx.save();
+  ctx.globalAlpha=enter;
+  ctx.translate(0,(1-enter)*30);
+  ctx.shadowColor="rgba(0,0,0,.45)";ctx.shadowBlur=30;ctx.shadowOffsetY=10;
+  ctx.fillStyle="rgba(2,8,24,.84)";
+  rr(ctx,boxX,boxY,boxW,boxH,vert?34:28);ctx.fill();
+  ctx.shadowColor="transparent";
+  ctx.lineWidth=4;
+  ctx.strokeStyle=stage===2?theme.gold:theme.accent;
+  rr(ctx,boxX,boxY,boxW,boxH,vert?34:28);ctx.stroke();
+  var fontSize=vert?54:46;
+  var maxW=boxW-72;
+  function layout(size){
+    ctx.font="800 "+size+"px 'Plus Jakarta Sans',sans-serif";
+    var lines=[],cur=[],curW=0,space=ctx.measureText(" ").width;
+    seg.words.forEach(function(w,wi){
+      var ww=ctx.measureText(w).width;
+      if(cur.length&&curW+space+ww>maxW){lines.push(cur);cur=[];curW=0}
+      cur.push({w:w,wi:wi,width:ww});
+      curW+=(cur.length>1?space:0)+ww;
+    });
+    if(cur.length)lines.push(cur);
+    return lines;
+  }
+  var lines=layout(fontSize);
+  while(lines.length>3&&fontSize>34){fontSize-=4;lines=layout(fontSize)}
+  var spoken=Math.floor(clamp(local,0,1)*seg.words.length+0.0001);
+  var lineH=fontSize*1.28;
+  var startY=boxY+boxH/2-(lines.length*lineH)/2+lineH/2;
+  ctx.textAlign="left";ctx.textBaseline="middle";
+  ctx.font="800 "+fontSize+"px 'Plus Jakarta Sans',sans-serif";
+  var spaceW=ctx.measureText(" ").width;
+  lines.forEach(function(line,li){
+    var totalW=line.reduce(function(a,x){return a+x.width},0)+spaceW*(line.length-1);
+    var x=W/2-totalW/2,y=startY+li*lineH;
+    line.forEach(function(item){
+      ctx.fillStyle=item.wi<spoken?theme.gold:"#ffffff";
+      ctx.fillText(item.w,x,y);
+      x+=item.width+spaceW;
+    });
+  });
+  ctx.restore();
+}
+function drawVideoFrame(t,targetCanvas){
+  var canvas=targetCanvas||$("videoCanvas");if(!canvas)return;
   var vert=state.vformat==="vertical";
   var W=vert?1080:1920,H=vert?1920:1080;
-  if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+  if(!targetCanvas&&(canvas.width!==W||canvas.height!==H)){canvas.width=W;canvas.height=H}
   var ctx=canvas.getContext("2d");
+  ctx.save();
+  ctx.scale(canvas.width/W,canvas.height/H);
+  var theme=styleCfg();
   var d=matchData(),brand=BRANDS[$("brandSel").value],lang=state.lang;
   var home=spokenTeam(d.home)||"HOME",away=spokenTeam(d.away)||"AWAY";
   var league=cleanLeague(d.league,lang);
   var dur=videoDuration(),progress=clamp(t/dur,0,1);
-  var chunks=scriptChunks();
-  var chunkIdx=chunks.length?Math.min(chunks.length-1,Math.floor(progress*chunks.length)):0;
-  var chunkStart=chunks.length?chunkIdx/chunks.length*dur:0;
-  var chunkLocal=chunks.length?clamp((t-chunkStart)/(dur/chunks.length),0,1):1;
-  var stage=0;
-  if(chunks.length>2&&chunkIdx>=chunks.length-2)stage=2;
-  else if(chunkIdx>0)stage=1;
+  var segs=subtitleSegments(dur);
+  var segIdx=0;
+  for(var si=0;si<segs.length;si++){if(t>=segs[si].start)segIdx=si}
+  var seg=segs[segIdx]||{words:[],text:"",start:0,end:dur};
+  var segLocal=seg.end>seg.start?clamp((t-seg.start)/(seg.end-seg.start),0,1):1;
+  var stage=progress<0.16?0:(progress>0.80?2:1);
+  if(segIdx===0)stage=0;
+  if(segIdx>=segs.length-1&&segs.length>2)stage=2;
   var stageLabel=lang==="en"?["HOOK","FIXTURE & KEY BATTLES","PREDICTION"][stage]
                             :["HOOK","JADWAL & KUNCI LAGA","PREDIKSI"][stage];
   var typeLabel={preview:lang==="en"?"MATCH PREVIEW":"PREVIEW PERTANDINGAN",
@@ -1783,85 +2181,114 @@ function drawVideoFrame(t){
     klasemen:lang==="en"?"LEAGUE TABLE":"KLASEMEN",
     fakta:lang==="en"?"MATCH FACTS":"FAKTA PERTANDINGAN"}[state.type];
 
-  /* latar */
-  var g=ctx.createLinearGradient(0,0,W,H);
-  g.addColorStop(0,"#071a38");g.addColorStop(.55,"#0a2a5e");g.addColorStop(1,"#0b57c9");
-  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  ctx.save();
-  ctx.globalAlpha=.16;ctx.strokeStyle="#7db8ff";ctx.lineWidth=3;
-  var drift=(t*26)%220;
-  for(var i=-6;i<16;i++){
-    ctx.beginPath();ctx.moveTo(i*220+drift,H);ctx.lineTo(i*220+drift+H*.45,0);ctx.stroke();
-  }
-  ctx.globalAlpha=.22;ctx.lineWidth=5;
-  ctx.beginPath();ctx.arc(W/2,vert?H*.36:H*.46,vert?330:300,0,Math.PI*2);ctx.stroke();
-  ctx.beginPath();ctx.moveTo(0,vert?H*.36:H*.46);ctx.lineTo(W,vert?H*.36:H*.46);ctx.stroke();
-  var glow=ctx.createRadialGradient(W*.82,H*.1,40,W*.82,H*.1,vert?620:760);
-  glow.addColorStop(0,"rgba(255,197,49,.30)");glow.addColorStop(1,"rgba(255,197,49,0)");
-  ctx.globalAlpha=1;ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
-  ctx.restore();
-
+  var bgLight=drawBackground(ctx,W,H,theme,t,progress,vert);
+  var onBg=bgLight?"#10233f":"#ffffff";
+  var onBgMuted=bgLight?"#46617f":"rgba(255,255,255,.78)";
   var pagePad=vert?64:96;
   var enter=easeOut(t/.85);
+
   /* brand + label jenis konten */
   ctx.save();ctx.globalAlpha=enter;ctx.translate(0,(1-enter)*-36);
   ctx.textBaseline="middle";
-  ctx.fillStyle="#ffc531";rr(ctx,pagePad,pagePad,vert?430:470,64,32);ctx.fill();
-  ctx.fillStyle="#3d2c00";ctx.textAlign="center";
+  var headY=vert?64:44,headH=vert?64:56;
+  ctx.fillStyle=theme.headerBg;rr(ctx,pagePad,headY,vert?430:470,headH,headH/2);ctx.fill();
+  ctx.fillStyle=theme.headerText;ctx.textAlign="center";
   fitFont(ctx,brand.name.toUpperCase(),(vert?430:470)-44,"800",30,20,"'Plus Jakarta Sans',sans-serif");
-  ctx.fillText(brand.name.toUpperCase(),pagePad+(vert?430:470)/2,pagePad+34);
-  ctx.fillStyle="rgba(255,255,255,.16)";rr(ctx,W-pagePad-(vert?380:430),pagePad,vert?380:430,64,32);ctx.fill();
-  ctx.fillStyle="#ffffff";
+  ctx.fillText(brand.name.toUpperCase(),pagePad+(vert?430:470)/2,headY+headH/2+2);
+  ctx.fillStyle=bgLight?"rgba(16,35,63,.10)":"rgba(255,255,255,.16)";
+  rr(ctx,W-pagePad-(vert?380:430),headY,vert?380:430,headH,headH/2);ctx.fill();
+  ctx.fillStyle=onBg;
   fitFont(ctx,typeLabel,(vert?380:430)-40,"800",28,18,"'Plus Jakarta Sans',sans-serif");
-  ctx.fillText(typeLabel,W-pagePad-(vert?380:430)/2,pagePad+34);
+  ctx.fillText(typeLabel,W-pagePad-(vert?380:430)/2,headY+headH/2+2);
   /* kompetisi */
-  ctx.fillStyle="#bcd7ff";ctx.textAlign="center";
-  var compY=pagePad+(vert?150:118);
-  var compBox=vert?104:92;
-  drawLogoBadge(ctx,effectiveLogoImg("comp"),W/2,compY,compBox,teamCode(league),league,"#ffc531");
-  compY+=vert?96:82;
-  fitFont(ctx,league.toUpperCase(),W-pagePad*2,"800",vert?46:44,26,"Sora,'Plus Jakarta Sans',sans-serif");
-  ctx.fillStyle="#ffffff";
-  ctx.fillText(league.toUpperCase(),W/2,compY);
+  var compY=vert?248:158,compBox=vert?104:82;
+  drawLogoBadge(ctx,effectiveLogoImg("comp"),W/2,compY,compBox,teamCode(league),league,theme.gold);
+  ctx.fillStyle=onBg;ctx.textAlign="center";
+  fitFont(ctx,league.toUpperCase(),W-pagePad*2,"800",vert?46:42,26,"Sora,'Plus Jakarta Sans',sans-serif");
+  ctx.fillText(league.toUpperCase(),W/2,compY+(vert?96:76));
   ctx.restore();
 
   /* kartu scoreboard */
-  var cardW=W-pagePad*2,cardH=vert?560:430;
-  var cardX=pagePad,cardY=vert?H*.245:H*.245;
+  var bar=theme.layout==="bar";
+  var cardW=W-pagePad*2;
+  var cardH=vert?(bar?520:680):(bar?350:420);
+  var cardX=pagePad,cardY=vert?(bar?540:440):(bar?310:252);
   ctx.save();
   ctx.globalAlpha=enter;
   ctx.translate(W/2,cardY+cardH/2);
   var scale=.92+.08*enter;ctx.scale(scale,scale);
   ctx.translate(-W/2,-(cardY+cardH/2));
   ctx.translate(0,(1-enter)*70);
-  ctx.shadowColor="rgba(0,0,0,.42)";ctx.shadowBlur=48;ctx.shadowOffsetY=18;
-  ctx.fillStyle="#ffffff";rr(ctx,cardX,cardY,cardW,cardH,44);ctx.fill();
-  ctx.shadowColor="transparent";
+  if(theme.layout!=="clean"){
+    ctx.shadowColor=theme.glow||"rgba(0,0,0,.42)";
+    ctx.shadowBlur=theme.glow?44:48;ctx.shadowOffsetY=theme.glow?0:18;
+  }
+  ctx.fillStyle=theme.card;rr(ctx,cardX,cardY,cardW,cardH,theme.radius);ctx.fill();
+  ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  if(theme.border&&theme.border.indexOf("rgba(255,255,255,0)")<0){
+    ctx.lineWidth=theme.layout==="clean"?3:5;ctx.strokeStyle=theme.border;
+    rr(ctx,cardX+3,cardY+3,cardW-6,cardH-6,theme.radius);ctx.stroke();
+  }
+  if(theme.layout==="premium"){
+    ctx.lineWidth=2;ctx.strokeStyle="rgba(212,175,55,.65)";
+    rr(ctx,cardX+18,cardY+18,cardW-36,cardH-36,theme.radius-8);ctx.stroke();
+  }
+  ctx.save();
+  rr(ctx,cardX,cardY,cardW,cardH,theme.radius);ctx.clip();
+  if(theme.layout==="diagonal"){
+    ctx.fillStyle=theme.accent;
+    ctx.beginPath();
+    ctx.moveTo(cardX,cardY);ctx.lineTo(cardX+cardW*.42,cardY);
+    ctx.lineTo(cardX+cardW*.30,cardY+cardH);ctx.lineTo(cardX,cardY+cardH);
+    ctx.closePath();ctx.globalAlpha=.14;ctx.fill();ctx.globalAlpha=1;
+    ctx.fillStyle=theme.accent2;
+    ctx.beginPath();
+    ctx.moveTo(cardX+cardW,cardY);ctx.lineTo(cardX+cardW,cardY+cardH);
+    ctx.lineTo(cardX+cardW*.82,cardY+cardH);ctx.lineTo(cardX+cardW*.92,cardY);
+    ctx.closePath();ctx.globalAlpha=.10;ctx.fill();ctx.globalAlpha=1;
+  }
+  if(theme.layout==="pitch"){
+    ctx.strokeStyle="rgba(255,255,255,.20)";ctx.lineWidth=4;
+    ctx.beginPath();ctx.arc(W/2,cardY+cardH/2,vert?250:210,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(W/2,cardY);ctx.lineTo(W/2,cardY+cardH);ctx.stroke();
+  }
   var stripe=ctx.createLinearGradient(cardX,0,cardX+cardW,0);
-  stripe.addColorStop(0,"#1677ff");stripe.addColorStop(.55,"#0b57c9");stripe.addColorStop(1,"#ffc531");
-  ctx.fillStyle=stripe;rr(ctx,cardX,cardY,cardW,16,8);ctx.fill();
+  stripe.addColorStop(0,theme.accent);stripe.addColorStop(.55,theme.accent2);stripe.addColorStop(1,theme.gold);
+  ctx.fillStyle=stripe;ctx.fillRect(cardX,cardY,cardW,bar?20:14);
+  /* sapuan cahaya halus */
+  var sweep=((t%4.5)/4.5)*(cardW+520)-260;
+  var sg=ctx.createLinearGradient(cardX+sweep-160,0,cardX+sweep+160,0);
+  sg.addColorStop(0,"rgba(255,255,255,0)");
+  sg.addColorStop(.5,theme.layout==="clean"?"rgba(22,119,255,.07)":"rgba(255,255,255,.13)");
+  sg.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.fillStyle=sg;
+  ctx.save();ctx.translate(cardX+sweep,cardY);ctx.transform(1,0,-.35,1,0,0);
+  ctx.fillRect(-160,0,320,cardH);ctx.restore();
+  ctx.restore();
 
-  var logoBox=vert?252:216,logoY=cardY+(vert?196:168);
+  var logoBox=vert?(bar?210:282):(bar?168:212);
+  var logoY=cardY+(vert?(bar?196:238):(bar?142:158));
   var homeX=cardX+cardW*.235,awayX=cardX+cardW*.765;
   var pop=easeOut((t-.18)/.7);
   ctx.save();ctx.globalAlpha=pop;
-  drawLogoBadge(ctx,effectiveLogoImg("home"),homeX,logoY,logoBox*(.8+.2*pop),teamCode(home),home,"#1677ff");
-  drawLogoBadge(ctx,effectiveLogoImg("away"),awayX,logoY,logoBox*(.8+.2*pop),teamCode(away),away,"#ffc531");
+  drawLogoBadge(ctx,effectiveLogoImg("home"),homeX,logoY,logoBox*(.8+.2*pop),teamCode(home),home,theme.accent);
+  drawLogoBadge(ctx,effectiveLogoImg("away"),awayX,logoY,logoBox*(.8+.2*pop),teamCode(away),away,theme.accent2);
   ctx.restore();
-  /* VS / skor */
   var hasScore=d.hs!==null&&d.as!==null;
   var centerTxt=hasScore?d.hs+" - "+d.as:"VS";
-  ctx.fillStyle="#0a2a5e";rr(ctx,W/2-(vert?128:150),logoY-(vert?72:66),vert?256:300,vert?144:132,30);ctx.fill();
-  ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.textBaseline="middle";
-  fitFont(ctx,centerTxt,(vert?256:300)-36,"800",vert?82:76,40,"Sora,'Plus Jakarta Sans',sans-serif");
+  var cW=vert?256:300,cH=vert?144:132;
+  ctx.fillStyle=theme.centerBg;rr(ctx,W/2-cW/2,logoY-cH/2,cW,cH,30);ctx.fill();
+  if(theme.layout==="glass"||theme.layout==="premium"){
+    ctx.lineWidth=4;ctx.strokeStyle=theme.gold;rr(ctx,W/2-cW/2,logoY-cH/2,cW,cH,30);ctx.stroke();
+  }
+  ctx.fillStyle=theme.centerText;ctx.textAlign="center";ctx.textBaseline="middle";
+  fitFont(ctx,centerTxt,cW-36,"800",vert?82:76,40,"Sora,'Plus Jakarta Sans',sans-serif");
   ctx.fillText(centerTxt,W/2,logoY+4);
-  /* nama tim */
-  ctx.fillStyle="#10233f";
-  var nameY=cardY+cardH-(vert?142:122);
-  [ [home,homeX],[away,awayX] ].forEach(function(pair){
-    var lines;
+  ctx.fillStyle=theme.cardText;
+  var nameY=cardY+cardH-(vert?(bar?150:176):(bar?108:118));
+  [[home,homeX],[away,awayX]].forEach(function(pair){
     ctx.font="800 "+(vert?47:44)+"px Sora,'Plus Jakarta Sans',sans-serif";
-    lines=wrapLines(ctx,pair[0].toUpperCase(),cardW*.40);
+    var lines=wrapLines(ctx,pair[0].toUpperCase(),cardW*.40);
     if(lines.length>2){
       ctx.font="800 38px Sora,'Plus Jakarta Sans',sans-serif";
       lines=wrapLines(ctx,pair[0].toUpperCase(),cardW*.40).slice(0,2);
@@ -1870,64 +2297,109 @@ function drawVideoFrame(t){
       ctx.fillText(ln,pair[1],nameY+(i-(lines.length-1)/2)*(vert?54:50));
     });
   });
-  /* tanggal kick-off */
   var dateTxt=d.parts
     ?(lang==="en"
       ?DAYS_EN[d.parts.wd]+", "+MON_EN[d.parts.m-1]+" "+d.parts.d+", "+d.parts.y+"  •  "+pad(d.parts.hh)+":"+pad(d.parts.mm)+" WIB"
       :DAYS_ID[d.parts.wd]+", "+d.parts.d+" "+MON_ID[d.parts.m-1]+" "+d.parts.y+"  •  Pukul "+pad(d.parts.hh)+"."+pad(d.parts.mm)+" WIB")
     :(lang==="en"?"Kick-off time on screen":"Jam kick-off tertera di layar");
-  ctx.fillStyle="#e8f1ff";
-  var dateW=Math.min(cardW-80,vert?760:900);
-  rr(ctx,W/2-dateW/2,cardY+cardH-(vert?74:62),dateW,vert?54:48,27);ctx.fill();
-  ctx.fillStyle="#0b57c9";
-  fitFont(ctx,dateTxt,dateW-44,"800",vert?31:30,20,"'Plus Jakarta Sans',sans-serif");
-  ctx.fillText(dateTxt,W/2,cardY+cardH-(vert?46:37));
-  ctx.restore();
-
-  /* caption naskah bertahap */
-  var capY=cardY+cardH+(vert?64:48);
-  var capH=vert?430:250;
-  if(!vert)capY=Math.min(capY,H-capH-96);
-  var capEnter=easeOut(chunkLocal/.16);
-  ctx.save();
-  ctx.globalAlpha=.25+.75*capEnter;
-  ctx.translate(0,(1-capEnter)*26);
-  ctx.fillStyle=stage===2?"rgba(61,44,0,.88)":"rgba(4,20,46,.82)";
-  rr(ctx,pagePad,capY,cardW,capH,36);ctx.fill();
-  ctx.lineWidth=4;ctx.strokeStyle=stage===2?"#ffc531":"rgba(125,184,255,.65)";
-  rr(ctx,pagePad,capY,cardW,capH,36);ctx.stroke();
-  /* pill tahapan */
-  ctx.fillStyle=stage===2?"#ffc531":"#1677ff";
-  var pillW=vert?430:520;
-  rr(ctx,pagePad+36,capY+32,pillW,56,28);ctx.fill();
-  ctx.fillStyle=stage===2?"#3d2c00":"#ffffff";ctx.textAlign="center";ctx.textBaseline="middle";
-  fitFont(ctx,stageLabel,pillW-40,"800",27,18,"'Plus Jakarta Sans',sans-serif");
-  ctx.fillText(stageLabel,pagePad+36+pillW/2,capY+61);
-  ctx.fillStyle="#bcd7ff";ctx.textAlign="right";
-  ctx.font="700 27px 'Plus Jakarta Sans',sans-serif";
-  ctx.fillText((chunkIdx+1)+" / "+Math.max(1,chunks.length),pagePad+cardW-38,capY+61);
-  /* teks chunk */
-  ctx.fillStyle="#ffffff";ctx.textAlign="left";ctx.textBaseline="top";
-  var fontSize=vert?52:44;
-  ctx.font="700 "+fontSize+"px 'Plus Jakarta Sans',sans-serif";
-  var lines=wrapLines(ctx,chunks[chunkIdx]||"",cardW-84);
-  while(lines.length>(vert?5:3)&&fontSize>32){
-    fontSize-=4;ctx.font="700 "+fontSize+"px 'Plus Jakarta Sans',sans-serif";
-    lines=wrapLines(ctx,chunks[chunkIdx]||"",cardW-84);
+  if(bar){
+    ctx.save();
+    rr(ctx,cardX,cardY,cardW,cardH,theme.radius);ctx.clip();
+    ctx.fillStyle=theme.centerBg;
+    ctx.fillRect(cardX,cardY+cardH-(vert?84:70),cardW,vert?84:70);
+    ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.textBaseline="middle";
+    fitFont(ctx,dateTxt,cardW-90,"800",vert?36:34,22,"'Plus Jakarta Sans',sans-serif");
+    ctx.fillText(dateTxt,W/2,cardY+cardH-(vert?42:35));
+    ctx.fillStyle=theme.accent2;
+    ctx.fillRect(cardX,cardY+cardH-(vert?92:78),cardW,8);
+    ctx.restore();
+  }else{
+    ctx.fillStyle=theme.dateBg;
+    var dateW=Math.min(cardW-80,vert?800:980);
+    rr(ctx,W/2-dateW/2,cardY+cardH-(vert?82:68),dateW,vert?56:50,28);ctx.fill();
+    ctx.fillStyle=theme.dateText;ctx.textAlign="center";ctx.textBaseline="middle";
+    fitFont(ctx,dateTxt,dateW-44,"800",vert?31:30,20,"'Plus Jakarta Sans',sans-serif");
+    ctx.fillText(dateTxt,W/2,cardY+cardH-(vert?53:42));
   }
-  lines.slice(0,vert?5:3).forEach(function(ln,i){
-    ctx.fillText(ln,pagePad+42,capY+118+i*(fontSize*1.32));
-  });
   ctx.restore();
 
-  /* watermark + progress */
-  ctx.fillStyle="rgba(255,255,255,.72)";ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.font="700 "+(vert?30:28)+"px 'Plus Jakarta Sans',sans-serif";
-  ctx.fillText(brand.name,W/2,H-(vert?86:70));
-  ctx.fillStyle="rgba(255,255,255,.22)";
-  rr(ctx,pagePad,H-(vert?52:42),cardW,12,6);ctx.fill();
-  ctx.fillStyle="#ffc531";
-  if(progress>0){rr(ctx,pagePad,H-(vert?52:42),Math.max(12,cardW*progress),12,6);ctx.fill()}
+  var belowY=cardY+cardH;
+  if(state.subtitle){
+    /* pill tahapan + penanda tiga babak, di bawah scoreboard */
+    var pillW=vert?470:560,pillH=60;
+    var pillY=belowY+(vert?44:34);
+    var stageEnter=easeOut(segLocal/.14);
+    ctx.save();ctx.globalAlpha=enter*(.35+.65*stageEnter);
+    ctx.fillStyle=stage===2?theme.gold:theme.accent;
+    rr(ctx,W/2-pillW/2,pillY,pillW,pillH,pillH/2);ctx.fill();
+    ctx.fillStyle=stage===2?"#241a00":"#ffffff";
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    fitFont(ctx,stageLabel+"  •  "+(segIdx+1)+"/"+segs.length,pillW-44,"800",28,19,"'Plus Jakarta Sans',sans-serif");
+    ctx.fillText(stageLabel+"  •  "+(segIdx+1)+"/"+segs.length,W/2,pillY+pillH/2+2);
+    if(vert){
+      var labels=lang==="en"?["HOOK","KEY BATTLES","PREDICTION"]:["HOOK","KUNCI LAGA","PREDIKSI"];
+      var dotY=pillY+128;
+      labels.forEach(function(lb,i){
+        var x=W/2+(i-1)*300;
+        ctx.beginPath();ctx.arc(x,dotY,i===stage?17:11,0,Math.PI*2);
+        ctx.fillStyle=i===stage?theme.gold:onBgMuted;ctx.fill();
+        ctx.fillStyle=i===stage?onBg:onBgMuted;
+        ctx.font=(i===stage?"800":"700")+" 27px 'Plus Jakarta Sans',sans-serif";
+        ctx.fillText(lb,x,dotY+52);
+        if(i<2){
+          ctx.strokeStyle=onBgMuted;ctx.lineWidth=3;ctx.globalAlpha=.5;
+          ctx.beginPath();ctx.moveTo(x+34,dotY);ctx.lineTo(x+266,dotY);ctx.stroke();
+          ctx.globalAlpha=enter*(.35+.65*stageEnter);
+        }
+      });
+    }
+    ctx.restore();
+    drawSubtitle(ctx,seg,segLocal,W,H,vert,theme,stage);
+  }else{
+    /* mode tanpa subtitle: kotak teks tahapan besar */
+    var capY=belowY+(vert?52:40);
+    var capH=vert?400:236;
+    if(!vert)capY=Math.min(capY,H-capH-104);
+    var capEnter=easeOut(segLocal/.16);
+    ctx.save();
+    ctx.globalAlpha=.25+.75*capEnter;
+    ctx.translate(0,(1-capEnter)*26);
+    ctx.fillStyle=theme.card;
+    rr(ctx,pagePad,capY,cardW,capH,36);ctx.fill();
+    ctx.lineWidth=4;ctx.strokeStyle=stage===2?theme.gold:theme.accent;
+    rr(ctx,pagePad,capY,cardW,capH,36);ctx.stroke();
+    ctx.fillStyle=stage===2?theme.gold:theme.accent;
+    var pillW2=vert?430:520;
+    rr(ctx,pagePad+36,capY+32,pillW2,56,28);ctx.fill();
+    ctx.fillStyle=stage===2?"#241a00":"#ffffff";ctx.textAlign="center";ctx.textBaseline="middle";
+    fitFont(ctx,stageLabel,pillW2-40,"800",27,18,"'Plus Jakarta Sans',sans-serif");
+    ctx.fillText(stageLabel,pagePad+36+pillW2/2,capY+61);
+    ctx.fillStyle=theme.muted;ctx.textAlign="right";
+    ctx.font="700 27px 'Plus Jakarta Sans',sans-serif";
+    ctx.fillText((segIdx+1)+" / "+segs.length,pagePad+cardW-38,capY+61);
+    ctx.fillStyle=theme.cardText;ctx.textAlign="left";ctx.textBaseline="top";
+    var fontSize=vert?56:48;
+    ctx.font="700 "+fontSize+"px 'Plus Jakarta Sans',sans-serif";
+    var lines2=wrapLines(ctx,seg.text,cardW-84);
+    while(lines2.length>(vert?4:2)&&fontSize>34){
+      fontSize-=4;ctx.font="700 "+fontSize+"px 'Plus Jakarta Sans',sans-serif";
+      lines2=wrapLines(ctx,seg.text,cardW-84);
+    }
+    lines2.slice(0,vert?4:2).forEach(function(ln,i){
+      ctx.fillText(ln,pagePad+42,capY+122+i*(fontSize*1.32));
+    });
+    ctx.restore();
+    ctx.fillStyle=onBgMuted;ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.font="700 "+(vert?30:28)+"px 'Plus Jakarta Sans',sans-serif";
+    ctx.fillText(brand.name,W/2,H-(vert?92:76));
+  }
+
+  /* progress */
+  ctx.fillStyle=bgLight?"rgba(16,35,63,.18)":"rgba(255,255,255,.24)";
+  rr(ctx,pagePad,H-(vert?48:40),cardW,12,6);ctx.fill();
+  ctx.fillStyle=theme.gold;
+  if(progress>0){rr(ctx,pagePad,H-(vert?48:40),Math.max(12,cardW*progress),12,6);ctx.fill()}
+  ctx.restore();
 }
 function ensureVideoReady(){
   var d=matchData();
@@ -1936,32 +2408,48 @@ function ensureVideoReady(){
   loadVideoLogos();
   return true;
 }
-function refreshVideoPanel(){
-  loadVideoLogos();
+function refreshVideoMeta(){
   var d=matchData(),dur=videoDuration();
   var res=state.vformat==="vertical"?"1080 × 1920":"1920 × 1080";
-  $("videoInfo").value=(d.home&&d.away?d.home+" vs "+d.away:"Pilih pertandingan dulu")+" \u2022 "+res;
-  updateVoiceStatusLine();refreshLogoSlots();
+  var info=$("videoInfo");
+  if(info)info.value=(d.home&&d.away?d.home+" vs "+d.away:"Pilih pertandingan dulu")+" • "+res+" • "+styleCfg().name;
   var mime=videoMime();
-  var canRecord=!!(mime!==null&&$("videoCanvas").captureStream);
-  $("videoFormatInfo").textContent=!canRecord
+  var canvas=$("videoCanvas");
+  var canRecord=!!(mime!==null&&canvas&&canvas.captureStream);
+  var fi=$("videoFormatInfo");
+  if(fi)fi.textContent=!canRecord
     ?"Browser ini belum mendukung render video (MediaRecorder). Coba Chrome/Edge terbaru."
     :(mime.indexOf("mp4")>-1
-      ?"Hasil unduhan berformat .mp4 berisi gambar, teks, dan suara."
-      :"Browser ini hanya bisa render WebM, jadi hasil unduhan berformat .webm berisi gambar, teks, dan suara. WebM bisa diupload ke YouTube/Facebook; untuk MP4 pakai Chrome/Edge/Safari terbaru.");
-  var chunks=scriptChunks();
-  $("videoMeta").innerHTML=
-    '<span class="meta">'+res+'</span><span class="meta">'+dur+' detik</span>'+
-    '<span class="meta">'+chunks.length+' potongan teks naskah</span>'+
-    '<span class="meta '+(canRecord?"ok":"")+'">'+(canRecord?(mime.indexOf("mp4")>-1?"Output MP4":"Output WebM"):"Render tidak didukung")+'</span>'+
-    '<span class="meta ok">Suara masuk ke file video</span>';
+      ?"Hasil unduhan berformat .mp4 berisi gambar, subtitle, musik pilihan, dan suara."
+      :"Browser ini hanya bisa render WebM, jadi hasil unduhan berformat .webm berisi gambar, subtitle, musik pilihan, dan suara. WebM bisa diupload ke YouTube/Facebook; untuk MP4 pakai Chrome/Edge/Safari terbaru.");
+  var meta=$("videoMeta");
+  if(meta){
+    var segs=subtitleSegments(dur);
+    meta.innerHTML=
+      '<span class="meta">'+res+'</span><span class="meta">'+dur+' detik</span>'+
+      '<span class="meta">Gaya: '+esc(styleCfg().name)+'</span>'+
+      '<span class="meta">Background: '+esc(bgCfg().name)+'</span>'+
+      '<span class="meta">Musik: '+esc(musicCfg().name)+'</span>'+
+      '<span class="meta '+(state.subtitle?"ok":"")+'">Subtitle '+(state.subtitle?"nyala ("+segs.length+" potongan)":"mati")+'</span>'+
+      '<span class="meta '+(canRecord?"ok":"")+'">'+(canRecord?(mime.indexOf("mp4")>-1?"Output MP4":"Output WebM"):"Render tidak didukung")+'</span>'+
+      '<span class="meta ok">Suara masuk ke file video</span>';
+  }
+  var sn=$("styleNow");
+  if(sn)sn.textContent="Gaya terpilih: "+styleCfg().name+" — "+styleCfg().desc;
+}
+function refreshVideoPanel(){
+  loadVideoLogos();
+  updateVoiceStatusLine();refreshLogoSlots();
+  refreshVideoMeta();updateBgStatus();updateMusicStatus();
   $("videoStage").classList.toggle("horizontal",state.vformat==="horizontal");
   $("resultStage").classList.toggle("horizontal",state.vformat==="horizontal");
-  if(!state.vPlaying&&!state.vRendering)drawVideoFrame(1.2);
+  if(!state.vPlaying&&!state.vRendering)drawVideoFrame(1.4);
+  scheduleMinis();
 }
 function stopPreview(silent){
   if(state.vRaf)cancelAnimationFrame(state.vRaf);
   state.vRaf=0;state.vPlaying=false;
+  stopPreviewMusic();pauseBgVideo();
   if(!silent)$("videoStatus").textContent="Preview dihentikan.";
 }
 function playPreview(withNarration){
@@ -1970,6 +2458,7 @@ function playPreview(withNarration){
   stopPreview(true);stopNarration();
   var dur=videoDuration(),elapsed=0,lastTs=null;
   state.vPlaying=true;
+  playBgVideo();startPreviewMusic(dur);
   $("videoStatus").textContent=withNarration
     ?"Memutar preview bersama suara "+edgeVoiceCfg().label+". Suara yang sama ini masuk ke file video."
     :"Memutar preview animasi "+dur+" detik…";
@@ -1981,7 +2470,7 @@ function playPreview(withNarration){
     drawVideoFrame(Math.min(t,dur));
     $("renderBar").style.width=(clamp(t/dur,0,1)*100)+"%";
     if(t<dur)state.vRaf=requestAnimationFrame(frame);
-    else{state.vPlaying=false;$("videoStatus").textContent="Preview selesai. Kalau sudah cocok, tekan Render video."}
+    else{state.vPlaying=false;stopPreviewMusic();pauseBgVideo();$("videoStatus").textContent="Preview selesai. Kalau sudah cocok, tekan Buat Video Bersuara."}
   }
   state.vRaf=requestAnimationFrame(frame);
   if(withNarration)playNarration();
@@ -2055,7 +2544,8 @@ function webmMime(withAudio){
   return null;
 }
 function renderWithAudio(buffer,voiceLabel,retryMime){
-  var mime=retryMime||videoMime(!!buffer||!!state.uploadedMusic),canvas=$("videoCanvas");
+  var hasMusic=state.music!=="none"&&(state.music!=="upload"||!!state.uploadedMusic);
+  var mime=retryMime||videoMime(!!buffer||hasMusic),canvas=$("videoCanvas");
   if(mime===null||!canvas.captureStream){
     $("videoStatus").textContent="Browser ini belum mendukung render video (MediaRecorder/captureStream). Buka website ini di Chrome/Edge/Safari terbaru.";
     toast("Render video belum didukung browser ini.");
@@ -2069,7 +2559,7 @@ function renderWithAudio(buffer,voiceLabel,retryMime){
     "-"+state.vformat+"."+ext;
   var stream=canvas.captureStream(30);
   var ctx=null,sources=[];
-  if(buffer||state.uploadedMusic){
+  if(buffer||hasMusic){
     ctx=getAudioCtx();
     if(ctx){
       var dest=ctx.createMediaStreamDestination();
@@ -2080,7 +2570,7 @@ function renderWithAudio(buffer,voiceLabel,retryMime){
         src.connect(gain);gain.connect(dest);gain.connect(ctx.destination);
         sources.push({node:src,delay:0.12});
       }
-      if(state.uploadedMusic&&state.uploadedMusic.buffer){
+      if(state.music==="upload"&&state.uploadedMusic&&state.uploadedMusic.buffer){
         var msrc=ctx.createBufferSource();msrc.buffer=state.uploadedMusic.buffer;msrc.loop=true;
         var mgain=ctx.createGain();
         var vol=parseFloat($("musicVol").value);
@@ -2089,6 +2579,10 @@ function renderWithAudio(buffer,voiceLabel,retryMime){
         mgain.gain.linearRampToValueAtTime(0,ctx.currentTime+dur);
         msrc.connect(mgain);mgain.connect(dest);mgain.connect(ctx.destination);
         sources.push({node:msrc,delay:0.12});
+      }
+      if(state.music!=="none"&&state.music!=="upload"){
+        var mhandle=scheduleBuiltInMusic(ctx,[dest,ctx.destination],dur,parseFloat($("musicVol").value),ctx.currentTime+0.12);
+        if(mhandle)sources.push({stopFn:mhandle.stop});
       }
     }
   }
@@ -2109,18 +2603,18 @@ function renderWithAudio(buffer,voiceLabel,retryMime){
   $("videoResultCard").hidden=true;
   drawVideoFrame(0);
   recorder.onstop=function(){
-    state.vRendering=false;state.renderDur=0;state.renderSources=[];
+    state.vRendering=false;state.renderDur=0;state.renderSources=[];pauseBgVideo();
     $("btnCancelRender").hidden=true;
     stream.getTracks().forEach(function(tr){tr.stop()});
     resetMakeButton();
     if(state.vCancel){
       $("renderBar").style.width="0%";
       $("videoStatus").textContent="Render dibatalkan. Tidak ada file yang dibuat.";
-      drawVideoFrame(1.2);return;
+      drawVideoFrame(1.4);return;
     }
     var blob=new Blob(parts,{type:mime||"video/webm"});
     if(blob.size<30000&&!retryMime){
-      var wm=webmMime(!!buffer||!!state.uploadedMusic);
+      var wm=webmMime(!!buffer||hasMusic);
       if(wm&&wm!==mime){
         $("videoStatus").textContent="Format "+ext.toUpperCase()+" tidak menghasilkan file di browser ini, mencoba WebM…";
         renderWithAudio(buffer,voiceLabel,wm);
@@ -2130,29 +2624,32 @@ function renderWithAudio(buffer,voiceLabel,retryMime){
     showVideoResult(blob,fileName,ext,dur,voiceLabel);
     saveToGallery({blob:blob,fileName:fileName,mime:blob.type,thumb:thumb,
       title:(d.home||"")+" vs "+(d.away||""),league:cleanLeague(d.league,"id"),
-      format:state.vformat,duration:dur,voice:voiceLabel,createdAt:Date.now()});
+      format:state.vformat,duration:dur,voice:voiceLabel,createdAt:Date.now(),
+      styleName:styleCfg().name,bgName:bgCfg().name,musicName:musicCfg().name,subtitle:state.subtitle});
   };
+  playBgVideo();
   recorder.start(250);
   var startAt=performance.now()+120;
-  if(ctx)sources.forEach(function(s){try{s.node.start(ctx.currentTime+s.delay)}catch(e){}});
+  if(ctx)sources.forEach(function(s){if(s.node)try{s.node.start(ctx.currentTime+s.delay)}catch(e){}});
   function frame(now){
     if(!state.vRendering)return;
     var t=(now-startAt)/1000;
     if(t<0)t=0;
     drawVideoFrame(Math.min(t,dur));
-    if(!thumb&&t>=Math.min(1.2,dur*0.3))thumb=captureThumb(canvas);
+    if(!thumb&&t>=Math.min(2.2,dur*0.25))thumb=captureThumb(canvas);
     var pct=clamp(t/dur,0,1)*100;
     $("renderBar").style.width=pct+"%";
     $("videoStatus").textContent=(buffer?"Merender video bersuara":"Merender video tanpa suara")+": "+
-      Math.floor(pct)+"% ("+Math.min(Math.ceil(t),Math.ceil(dur))+" dari "+Math.ceil(dur)+" detik). Jangan pindah tab.";
+      Math.floor(pct)+"% ("+Math.min(Math.ceil(t),Math.ceil(dur))+" dari "+Math.ceil(dur)+" detik, sisa ~"+
+      Math.max(0,Math.ceil(dur-t))+" detik). Gaya "+styleCfg().name+(state.subtitle?", subtitle nyala":"")+". Jangan pindah tab.";
     if(state.vCancel){
-      sources.forEach(function(s){try{s.node.stop()}catch(e){}});
+      sources.forEach(function(s){if(s.stopFn)s.stopFn();else try{s.node.stop()}catch(e){}});
       if(recorder.state!=="inactive")recorder.stop();
       return;
     }
     if(t<dur)requestAnimationFrame(frame);
     else setTimeout(function(){
-      sources.forEach(function(s){try{s.node.stop()}catch(e){}});
+      sources.forEach(function(s){if(s.stopFn)s.stopFn();else try{s.node.stop()}catch(e){}});
       if(recorder.state!=="inactive")recorder.stop();
     },150);
   }
@@ -2184,14 +2681,147 @@ function showVideoResult(blob,fileName,ext,dur,voiceLabel){
   $("downloadReady").classList.add("show");
   $("resultHint").textContent=voiceLabel==="tanpa suara"
     ?"File ini berisi gambar dan teks, tanpa suara. Untuk yang bersuara, tekan Buat Video Bersuara di atas."
-    :"Satu file ini sudah berisi gambar, teks, dan suara. Siap diupload bersama paket di langkah 4.";
+    :"Satu file ini sudah berisi gambar, subtitle, musik pilihan, dan suara. Siap diupload bersama paket di langkah 4.";
   $("videoResultCard").hidden=false;
   $("videoStatus").textContent="Selesai. Video "+(voiceLabel==="tanpa suara"?"tanpa suara":"bersuara")+" siap diunduh dan tersimpan di Video Jadi: "+fileName;
   toast("Video "+(voiceLabel==="tanpa suara"?"tanpa suara":"bersuara")+" selesai: "+fileName);
   $("videoResultCard").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-/* upload suara / musik sendiri (pengaturan lanjutan) */
+
+/* musik latar bawaan: disintesis WebAudio, bebas hak cipta */
+var MUSIC_TRACKS={
+ semangat:{bpm:112,wave:"triangle",arp:true,pad:.16,bass:.20,
+   chords:[[261.63,329.63,392.00],[349.23,440.00,523.25],[392.00,493.88,587.33],[440.00,523.25,659.25]],
+   roots:[130.81,174.61,196.00,220.00]},
+ sport:{bpm:128,wave:"sawtooth",arp:true,pad:.07,bass:.26,drive:true,
+   chords:[[220.00,261.63,329.63],[174.61,220.00,261.63],[196.00,246.94,293.66],[164.81,196.00,246.94]],
+   roots:[110.00,87.31,98.00,82.41]},
+ sinematik:{bpm:72,wave:"sine",arp:false,pad:.24,bass:.14,
+   chords:[[220.00,261.63,329.63],[174.61,220.00,261.63],[130.81,196.00,261.63],[196.00,246.94,293.66]],
+   roots:[110.00,87.31,65.41,98.00]},
+ santai:{bpm:84,wave:"triangle",arp:true,pad:.15,bass:.16,
+   chords:[[261.63,329.63,493.88],[220.00,261.63,392.00],[174.61,220.00,329.63],[196.00,293.66,392.00]],
+   roots:[130.81,110.00,87.31,98.00]},
+ tepuk:{bpm:100,wave:"triangle",arp:false,pad:.12,bass:.18,clap:true,
+   chords:[[261.63,329.63,392.00],[392.00,493.88,587.33],[440.00,523.25,659.25],[349.23,440.00,523.25]],
+   roots:[130.81,196.00,220.00,174.61]}
+};
+function scheduleBuiltInMusic(ctx,destinations,duration,volume,startAt){
+  var cfg=MUSIC_TRACKS[state.music];
+  if(!cfg)return null;
+  var master=ctx.createGain();
+  master.gain.setValueAtTime(0,startAt);
+  master.gain.linearRampToValueAtTime(volume,startAt+0.8);
+  master.gain.setValueAtTime(volume,startAt+Math.max(0.8,duration-1.6));
+  master.gain.linearRampToValueAtTime(0,startAt+duration);
+  var comp=ctx.createDynamicsCompressor();
+  master.connect(comp);
+  destinations.forEach(function(dst){comp.connect(dst)});
+  var nodes=[];
+  function tone(freq,at,len,type,peak){
+    if(at>=startAt+duration)return;
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=type;o.frequency.value=freq;
+    g.gain.setValueAtTime(0,at);
+    g.gain.linearRampToValueAtTime(peak,at+Math.min(0.35,len*0.3));
+    g.gain.setValueAtTime(peak,at+Math.max(0,len-0.25));
+    g.gain.linearRampToValueAtTime(0,at+len);
+    o.connect(g);g.connect(master);
+    o.start(at);o.stop(at+len+0.05);
+    nodes.push(o);
+  }
+  var beat=60/cfg.bpm,chordLen=beat*4;
+  var noiseBuf=null;
+  if(cfg.clap){
+    noiseBuf=ctx.createBuffer(1,ctx.sampleRate*0.3,ctx.sampleRate);
+    var data=noiseBuf.getChannelData(0);
+    for(var ni=0;ni<data.length;ni++)data[ni]=(Math.random()*2-1)*(1-ni/data.length);
+  }
+  function clap(at){
+    if(at>=startAt+duration)return;
+    for(var k=0;k<3;k++){
+      var src=ctx.createBufferSource();src.buffer=noiseBuf;
+      var f=ctx.createBiquadFilter();f.type="bandpass";f.frequency.value=1600;f.Q.value=1.1;
+      var g=ctx.createGain();g.gain.value=k===2?.5:.32;
+      src.connect(f);f.connect(g);g.connect(master);
+      src.start(at+k*0.045);nodes.push(src);
+    }
+  }
+  for(var t0=0,ci=0;t0<duration;t0+=chordLen,ci++){
+    var chord=cfg.chords[ci%cfg.chords.length],root=cfg.roots[ci%cfg.roots.length];
+    var at=startAt+t0;
+    chord.forEach(function(fr){tone(fr,at,chordLen+0.15,cfg.wave,cfg.pad/chord.length*2.2)});
+    if(cfg.drive){
+      for(var b=0;b<8;b++)tone(root,at+b*beat/2,beat/2*0.92,"triangle",cfg.bass);
+    }else{
+      tone(root,at,beat*1.8,"sine",cfg.bass);
+      tone(root,at+beat*2,beat*1.8,"sine",cfg.bass*0.9);
+    }
+    if(cfg.arp){
+      for(var a=0;a<8;a++){
+        tone(chord[a%chord.length]*2,at+a*beat/2,beat/2*0.95,"sine",0.055);
+      }
+    }
+    if(cfg.clap){clap(at+beat);clap(at+beat*3)}
+  }
+  return{stop:function(){
+    try{
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setTargetAtTime(0,ctx.currentTime,0.08);
+    }catch(e){}
+    setTimeout(function(){
+      nodes.forEach(function(n){try{n.stop()}catch(e){}});
+      try{master.disconnect();comp.disconnect()}catch(e){}
+    },350);
+  }};
+}
+function stopMusicPreview(){
+  if(!state.musicPreview)return;
+  var mp=state.musicPreview;state.musicPreview=null;
+  if(mp.timer)clearTimeout(mp.timer);
+  if(mp.handle)mp.handle.stop();
+  if(mp.audio){try{mp.audio.pause()}catch(e){}}
+  if(mp.url)URL.revokeObjectURL(mp.url);
+  var b=$("btnTestMusic");if(b)b.textContent="▶ Tes musik";
+}
+function toggleMusicPreview(){
+  if(state.musicPreview){stopMusicPreview();return}
+  if(state.music==="none"){toast("Pilih musik dulu ya.");return}
+  var ctx=getAudioCtx();
+  if(!ctx){toast("Audio tidak didukung browser ini.");return}
+  var vol=parseFloat($("musicVol").value);
+  $("btnTestMusic").textContent="■ Berhenti";
+  if(state.music==="upload"&&state.uploadedMusic){
+    var blob=new Blob([state.uploadedMusic.arrayBuffer]);
+    var url=URL.createObjectURL(blob);
+    var audio=new Audio(url);audio.loop=true;audio.volume=clamp(vol*2.2,0,1);
+    state.musicPreview={audio:audio,url:url,timer:setTimeout(stopMusicPreview,14000)};
+    audio.play().catch(function(){stopMusicPreview();toast("Musik sendiri gagal diputar.")});
+    return;
+  }
+  var handle=scheduleBuiltInMusic(ctx,[ctx.destination],14,vol,ctx.currentTime+0.05);
+  state.musicPreview={handle:handle,timer:setTimeout(stopMusicPreview,14200)};
+}
+function startPreviewMusic(dur){
+  stopPreviewMusic();
+  if(state.music==="none")return;
+  var ctx=getAudioCtx();if(!ctx)return;
+  var vol=parseFloat($("musicVol").value);
+  if(state.music==="upload"&&state.uploadedMusic&&state.uploadedMusic.buffer){
+    var src=ctx.createBufferSource();src.buffer=state.uploadedMusic.buffer;src.loop=true;
+    var g=ctx.createGain();g.gain.value=vol;
+    src.connect(g);g.connect(ctx.destination);src.start();
+    state.previewMusic={stop:function(){try{src.stop()}catch(e){}}};
+  }else{
+    state.previewMusic=scheduleBuiltInMusic(ctx,[ctx.destination],dur+0.5,vol,ctx.currentTime+0.05);
+  }
+}
+function stopPreviewMusic(){
+  if(state.previewMusic){state.previewMusic.stop();state.previewMusic=null}
+}
+
+/* upload suara / musik sendiri */
 function handleAudioFile(kind,file){
   if(!file)return;
   file.arrayBuffer().then(function(ab){
@@ -2203,8 +2833,9 @@ function handleAudioFile(kind,file){
         $("btnClearAdvVoice").hidden=false;
       }else{
         state.uploadedMusic=item;
-        $("advMusicStatus").textContent="Musik terpasang — "+file.name+" ("+fmtDur(buffer.duration)+", diputar berulang pelan di bawah suara).";
-        $("btnClearAdvMusic").hidden=false;
+        state.music="upload";
+        pressGroup("#musicGrid .music-card","music","upload");
+        updateMusicStatus();refreshVideoMeta();
       }
       updateVoiceStatusLine();
       toast(kind==="voice"?"Suara sendiri terpasang.":"Musik latar terpasang.");
@@ -2219,9 +2850,11 @@ function clearAudioFile(kind){
     $("advVoiceStatus").textContent="Belum ada. Suara dibuat otomatis.";
     $("btnClearAdvVoice").hidden=true;
   }else{
+    stopMusicPreview();
     state.uploadedMusic=null;$("advMusicFile").value="";
-    $("advMusicStatus").textContent="Belum ada musik latar.";
-    $("btnClearAdvMusic").hidden=true;
+    if(state.music==="upload")state.music="none";
+    pressGroup("#musicGrid .music-card","music",state.music);
+    updateMusicStatus();refreshVideoMeta();
   }
   updateVoiceStatusLine();
 }
@@ -2279,7 +2912,9 @@ function renderGallery(keepStatus){
         (it.thumb?'<img alt="Thumbnail '+esc(it.title)+'" src="'+it.thumb+'">':esc(it.title))+"</div>"+
         '<div class="ginfo"><b>'+esc(it.title)+"</b><span>"+esc(it.league||"")+"<br>"+
         (it.format==="vertical"?"Vertikal 1080×1920":"Horizontal 1920×1080")+" \u2022 "+ext+" \u2022 "+fmtDur(it.duration)+" \u2022 "+fmtSize(it.blob.size)+"<br>"+
-        "Suara: "+esc(it.voice||"-")+"<br>Dibuat "+tgl+"</span>"+
+        "Suara: "+esc(it.voice||"-")+
+        (it.styleName?"<br>Gaya: "+esc(it.styleName)+" • Subtitle "+(it.subtitle?"nyala":"mati")+" • Musik: "+esc(it.musicName||"Tanpa musik"):"")+
+        "<br>Dibuat "+tgl+"</span>"+
         '<div class="btn-row">'+
         '<button class="btn" type="button" data-gplay="'+it.id+'">Putar</button>'+
         '<a class="btn blue" href="'+url+'" download="'+esc(it.fileName)+'">Unduh</a>'+
@@ -2299,7 +2934,7 @@ function renderGallery(keepStatus){
         $("downloadReady").classList.add("show");
         $("resultHint").textContent=(it.voice==="tanpa suara"
           ?"File ini berisi gambar dan teks, tanpa suara."
-          :"Satu file ini sudah berisi gambar, teks, dan suara.")+" Siap diupload bersama paket di langkah 4.";
+          :"Satu file ini sudah berisi gambar, subtitle, musik pilihan, dan suara.")+" Siap diupload bersama paket di langkah 4.";
         $("videoResultCard").hidden=false;
         $("videoResultCard").scrollIntoView({behavior:"smooth",block:"start"});
         $("resultVideo").play().catch(function(){});
@@ -2330,6 +2965,7 @@ function snapshot(){
     extra:$("extraData").value,type:state.type,lang:state.lang,style:state.style,mode:state.mode,
     parts:$("partsCount").value,duration:$("durationSel").value,brand:$("brandSel").value,
     edgeVoice:state.edgeVoice,voiceMode:state.voiceMode,scriptKey:state.scriptKey,
+    vstyle:state.vstyle,bg:state.bg,music:state.music,subtitle:state.subtitle,vformat:state.vformat,
     deviceVoice:(function(){var v=selectedDeviceVoice();return v?{key:deviceVoiceKey(v),name:v.name,lang:v.lang}:null})(),
     rate:$("rateRange").value,pitch:$("pitchRange").value,
     logos:{home:state.uploadedLogos.home?state.uploadedLogos.home.dataUrl:"",
@@ -2358,6 +2994,11 @@ function applySnapshot(s){
     if(s.logos&&s.logos[slot])setUploadedLogo(slot,s.logos[slot],"");
     else state.uploadedLogos[slot]=null;
   });
+  if(s.vformat){state.vformat=s.vformat;pressGroup("#videoFormatGrid .type-card","vformat",s.vformat);renderStyleCards()}
+  if(s.vstyle)setVideoStyle(s.vstyle);
+  setBg(s.bg==="upload"&&!state.bgMedia?"auto":(s.bg||"auto"));
+  setMusic(s.music==="upload"&&!state.uploadedMusic?"none":(s.music||"none"));
+  setSubtitle(s.subtitle!==false);
   renderEdgeVoices();if(state.deviceVoices.length)renderDeviceVoices();
   state.selected=null;renderMatches();updateSelected();updateUploadTime();scriptStats();titleCount();xCount();totalDur();
 }
@@ -2387,6 +3028,10 @@ function newVideo(){
   stopNarration();
   state.ttsCache=null;state.scriptKey="";
   state.uploadedLogos={home:null,away:null,comp:null};
+  stopMusicPreview();
+  if(state.bgMedia&&state.bgMedia.url)URL.revokeObjectURL(state.bgMedia.url);
+  state.bgMedia=null;if($("bgFile"))$("bgFile").value="";
+  state.bg="auto";pressGroup("#bgGrid .bg-card","bg","auto");updateBgStatus();
   clearAudioFile("voice");clearAudioFile("music");
   ["logoFileHome","logoFileAway","logoFileComp"].forEach(function(id){if($(id))$(id).value=""});
   updateSelected._sig="";
@@ -2480,7 +3125,7 @@ document.addEventListener("DOMContentLoaded",function(){
   $("partsCount").addEventListener("change",totalDur);
   $("btnWrite").addEventListener("click",writeScript);
   $("btnRegen").addEventListener("click",function(){state.variant++;writeScript()});
-  $("scriptText").addEventListener("input",function(){scriptStats();if(state.step===5)refreshVideoPanel()});
+  $("scriptText").addEventListener("input",function(){scriptStats();scheduleMinis();if(state.step===5)refreshVideoMeta()});
   $("brandSel").addEventListener("change",function(){if(state.step===5)refreshVideoPanel()});
   $("btnCopyScript").addEventListener("click",function(){copyText($("scriptText").value,"Naskah")});
   $("btnCopyScript2").addEventListener("click",function(){copyText($("scriptText").value,"Naskah")});
@@ -2554,6 +3199,7 @@ document.addEventListener("DOMContentLoaded",function(){
       state.vformat=el.dataset.vformat;
       pressGroup("#videoFormatGrid .type-card","vformat",state.vformat);
       stopPreview(true);$("renderBar").style.width="0%";
+      renderStyleCards();
       refreshVideoPanel();
       toast(state.vformat==="vertical"?"Format video: Vertikal 1080 × 1920":"Format video: Horizontal 1920 × 1080");
     });
@@ -2578,7 +3224,16 @@ document.addEventListener("DOMContentLoaded",function(){
   $("advMusicFile").addEventListener("change",function(){handleAudioFile("music",this.files[0])});
   $("btnClearAdvVoice").addEventListener("click",function(){clearAudioFile("voice")});
   $("btnClearAdvMusic").addEventListener("click",function(){clearAudioFile("music")});
-  $("musicVol").addEventListener("input",function(){$("musicVolLabel").textContent=Math.round(parseFloat(this.value)*100)+"%"});
+  $("musicVol").addEventListener("input",function(){$("musicVolLabel").textContent=Math.round(parseFloat(this.value)*100)+"%";updateMusicStatus()});
+  $("bgFile").addEventListener("change",function(){handleBgFile(this.files[0])});
+  $("btnClearBg").addEventListener("click",clearBg);
+  $("btnTestMusic").addEventListener("click",toggleMusicPreview);
+  Array.prototype.forEach.call(document.querySelectorAll("#subtitleChips .chip"),function(el){
+    el.addEventListener("click",function(){
+      setSubtitle(el.dataset.subtitle==="on");
+      toast(state.subtitle?"Subtitle nyala di dalam video.":"Subtitle mati, teks tahapan tampil besar.");
+    });
+  });
   [["logoFileHome","home"],["logoFileAway","away"],["logoFileComp","comp"]].forEach(function(pair){
     $(pair[0]).addEventListener("change",function(){handleLogoFile(pair[1],this.files[0])});
   });
@@ -2598,6 +3253,8 @@ document.addEventListener("DOMContentLoaded",function(){
     }).catch(function(){toast("Galeri gagal dikosongkan.")});
   });
   renderEdgeVoices();initDeviceVoices();refreshLogoSlots();renderGallery();
+  renderStyleCards();renderBgCards();renderMusicCards();refreshVideoMeta();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){renderStyleMinis();if(state.step===5&&!state.vPlaying&&!state.vRendering)drawVideoFrame(1.4)});
   totalDur();scriptStats();updateSelected();updateUploadTime();
   loadMatches();
 });
