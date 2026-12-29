@@ -877,6 +877,36 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
   .done-tools .done-search{grid-column:1/-1}
   .done-chips .done-chip{flex:1;justify-content:center;padding:8px 8px;font-size:12.5px}
 }
+/* ===== v28-32: bendera gambar asli (flagcdn w40), bukan emoji =====
+   Emoji bendera tidak tampil di sebagian perangkat (Windows/HP tertentu
+   hanya menampilkan kode huruf), jadi bendera sekarang gambar kecil
+   flagcdn.com/w40/<kode>.png. Bila gambar gagal dimuat, badge kode
+   negara (ID, ENG, ES, ...) otomatis tampil menggantikannya. */
+.kkb-flag{display:inline-flex;align-items:center;vertical-align:-3px;margin-right:6px;flex:0 0 auto}
+.kkb-flag img,.kkb-flag-img{width:22px;height:16px;object-fit:cover;border-radius:3px;border:1px solid rgba(16,35,63,.28);background:#fff;box-shadow:0 1px 2px rgba(16,35,63,.18);flex:0 0 auto}
+.kkb-flag-img{vertical-align:-3px;margin-right:4px}
+.kkb-flag-fallback{display:none;align-items:center;justify-content:center;min-width:24px;height:16px;padding:0 4px;border-radius:3px;background:var(--navy,#0a2a5e);color:#fff;font-size:9.5px;font-weight:900;letter-spacing:.04em;line-height:1}
+.kkb-flag.noimg img{display:none}
+.kkb-flag.noimg .kkb-flag-fallback{display:inline-flex}
+.kkb-league-label{display:inline}
+.match-item .teams .kkb-flag,.match-item .teams .kkb-league-label,
+#pageGambar .img-match-main .img-teams .kkb-flag,
+#pageGambar .img-match-main .img-teams .kkb-league-label{display:inline-flex;white-space:nowrap}
+.match-item .teams .kkb-league-label,
+#pageGambar .img-match-main .img-teams .kkb-league-label{display:inline}
+.match-item .teams .kkb-flag-fallback,
+#pageGambar .img-match-main .img-teams .kkb-flag-fallback{display:none}
+.match-item .teams .kkb-flag.noimg .kkb-flag-fallback,
+#pageGambar .img-match-main .img-teams .kkb-flag.noimg .kkb-flag-fallback{display:inline-flex}
+.kkb-selected-flag{margin-top:7px;display:flex;align-items:center;gap:2px;flex-wrap:wrap;background:var(--blue-soft,#e8f1ff);border:1px solid var(--line,#dbe7f7);border-radius:10px;padding:7px 10px;font-size:12.5px;font-weight:700;color:var(--navy,#0a2a5e);min-height:34px;line-height:1.4}
+.kkb-selected-flag .kkb-flag img{width:26px;height:19px}
+.kkb-selected-flag .kkb-flag-fallback{min-width:28px;height:19px;font-size:10.5px}
+.kkb-selected-label{color:var(--muted,#5b6f8c);font-weight:800;margin-right:4px}
+/* kotak bendera di bawah dropdown: label & kontrol tetap sejajar di atas */
+.match-tools{align-items:start}
+.match-tools>.btn{margin-top:24px}
+#pageGambar .img-comp-box .img-row{align-items:start}
+#pageGambar .img-comp-box .img-row>.img-btn{margin-top:23px}
 </style>
 </head>
 <body>
@@ -887,7 +917,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-31</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-32</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -943,7 +973,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
           </select>
         </div>
         <div class="field"><label for="leagueSearch">Cari kompetisi (liga / negara)</label><input type="search" id="leagueSearch" placeholder="cth: Inggris, Premier League, Indonesia…" autocomplete="off"></div>
-        <div class="field"><label for="leagueFilter">Kompetisi (A–Z negara, ada bendera)</label><select id="leagueFilter"><option value="">Semua liga</option></select></div>
+        <div class="field"><label for="leagueFilter">Kompetisi (A–Z negara, ada bendera)</label><select id="leagueFilter"><option value="">Semua liga</option></select><div class="kkb-selected-flag" id="leagueFilterFlag" aria-live="polite"><span class="kkb-flag noimg"><span class="kkb-flag-fallback">ALL</span></span><span>Semua liga</span></div></div>
         <div class="field"><label for="matchSearch">Cari nama tim / liga / negara</label><input type="search" id="matchSearch" placeholder="Contoh: Persib, Liga 1, Inggris…" autocomplete="off"></div>
         <button class="btn blue" id="btnLoad" type="button">Muat pertandingan</button>
       </div>
@@ -957,7 +987,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
         <span class="spacer"></span>
         <button class="btn yellow" id="btnGoQueue" type="button" disabled>Buat video dari pilihan →</button>
       </div>
-      <p class="hint">Kompetisi urut abjad A–Z berdasarkan negara, tiap kompetisi ada bendera + nama negara + nama liga — contoh: 🇮🇩 Indonesia — Liga 1, 🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inggris — Liga Primer. Ketik nama liga atau negara (mis. “Inggris” atau “Premier League”) di pencarian kompetisi, daftar pertandingan langsung tersaring. Lalu “Pilih semua tampil” hanya mencentang hasil saringan itu, termasuk lintas hari. Centangan tidak hilang saat ganti filter.</p>
+      <p class="hint">Kompetisi urut abjad A–Z berdasarkan negara, tiap kompetisi ada bendera + nama negara + nama liga — contoh: <span class="kkb-flag"><img src="https://flagcdn.com/w40/id.png" alt="Bendera Indonesia" width="22" height="16" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="kkb-flag-fallback">ID</span></span>Indonesia — Liga 1, <span class="kkb-flag"><img src="https://flagcdn.com/w40/gb-eng.png" alt="Bendera Inggris" width="22" height="16" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="kkb-flag-fallback">ENG</span></span>Inggris — Liga Primer. Ketik nama liga atau negara (mis. “Inggris” atau “Premier League”) di pencarian kompetisi, daftar pertandingan langsung tersaring. Lalu “Pilih semua tampil” hanya mencentang hasil saringan itu, termasuk lintas hari. Centangan tidak hilang saat ganti filter.</p>
       <div class="match-list" id="matchList" role="listbox" aria-label="Daftar pertandingan"></div>
       <div class="selected-box" id="selectedBox">
         <div class="sel-logos" id="selLogos"></div>
@@ -1419,16 +1449,16 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
       <div class="img-row">
         <div class="img-field" style="flex:2 1 220px"><label for="img-leagueSearch">Cari kompetisi (liga / negara)</label><input type="search" id="img-leagueSearch" placeholder="cth: Inggris, Premier League, Indonesia…" autocomplete="off"></div>
         <div class="img-field" style="flex:2 1 220px"><label for="img-leagueFilter">Kompetisi gambar (A–Z negara, ada bendera)</label>
-          <select id="img-leagueFilter"><option value="">Semua liga</option></select>
+          <select id="img-leagueFilter"><option value="">Semua liga</option></select><div class="kkb-selected-flag" id="img-leagueFilterFlag" aria-live="polite"><span class="kkb-flag noimg"><span class="kkb-flag-fallback">ALL</span></span><span>Semua liga</span></div>
         </div>
       </div>
-      <p class="img-hint" style="margin:8px 0 0">Kompetisi urut abjad A–Z berdasarkan negara, tiap kompetisi ada bendera + nama negara + nama liga — contoh: 🇮🇩 Indonesia — Liga 1. Ketik nama liga atau negara untuk menyaring. Kompetisi ini khusus untuk gambar, terpisah dari pilihan di Buat Video. Daftar pertandingan langkah 1 mengikuti kompetisi ini.</p>
+      <p class="img-hint" style="margin:8px 0 0">Kompetisi urut abjad A–Z berdasarkan negara, tiap kompetisi ada bendera + nama negara + nama liga — contoh: <span class="kkb-flag"><img src="https://flagcdn.com/w40/id.png" alt="Bendera Indonesia" width="22" height="16" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="kkb-flag-fallback">ID</span></span>Indonesia — Liga 1. Ketik nama liga atau negara untuk menyaring. Kompetisi ini khusus untuk gambar, terpisah dari pilihan di Buat Video. Daftar pertandingan langkah 1 mengikuti kompetisi ini.</p>
     </div>
     <div class="img-comp-box" id="img-standBox" style="display:none">
       <div class="img-group-label" style="margin-top:0">Kompetisi klasemen — khusus gambar</div>
       <div class="img-row">
         <div class="img-field" style="flex:2 1 220px"><label for="img-standSearch">Cari kompetisi (liga / negara)</label><input type="search" id="img-standSearch" placeholder="cth: Indonesia, Inggris, Premier League, Spanyol…"></div>
-        <div class="img-field" style="flex:2 1 220px"><label for="img-standLeague">Kompetisi klasemen (A–Z negara, ada bendera)</label><select id="img-standLeague"></select></div>
+        <div class="img-field" style="flex:2 1 220px"><label for="img-standLeague">Kompetisi klasemen (A–Z negara, ada bendera)</label><select id="img-standLeague"></select><div class="kkb-selected-flag" id="img-standLeagueFlag" aria-live="polite"></div></div>
         <button type="button" class="img-btn img-ghost" id="img-btnStandReload">Muat ulang</button>
       </div>
       <p class="img-status" id="img-standStatus" role="status" aria-live="polite"></p>
@@ -1669,7 +1699,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
 <div class="img-toast" id="img-toast" role="status" aria-live="polite"></div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-31</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-32</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -1699,9 +1729,15 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-/* ===== v28-31: kompetisi A-Z + bendera negara (Buat Video & Buat Gambar) =====
+/* ===== v28-32: kompetisi A-Z + bendera gambar asli (Buat Video & Buat Gambar) =====
    Satu helper bersama agar tidak bingung: tiap kompetisi ditampilkan
-   "bendera + nama negara + nama liga" (cth: Indonesia — Liga 1),
+   "bendera + nama negara + nama liga" (cth: Indonesia — Liga 1).
+   Bendera BUKAN emoji lagi (emoji bendera tidak muncul di perangkat
+   Jalur): gambar kecil flagcdn.com/w40/<kode>.png, dengan badge kode
+   negara sebagai cadangan bila gambar gagal dimuat. Dropdown native
+   tidak bisa memuat gambar, jadi opsi dropdown memakai badge teks
+   "[ID] Indonesia — Liga 1" dan bendera gambar pilihan terpilih
+   ditampilkan di kotak tepat di bawah dropdown-nya.
    daftar urut abjad A-Z berdasarkan negara lalu nama liga, dan pencarian
    bisa mengetik nama liga ATAU nama negara, Indonesia maupun Inggris
    (cth: "Inggris", "England", "Premier League", "Liga Primer" semua ketemu).
@@ -1715,12 +1751,34 @@ function norm(s){
   try{t=t.normalize("NFD").replace(/[\u0300-\u036f]/g,"")}catch(e){}
   return t.toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim();
 }
-function flagOf(code){
+function escHtml(s){
+  return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+/* kode flagcdn: "ID" -> id, "GB-ENG" -> gb-eng, "EU" -> eu */
+function flagUrl(code){
   if(!code)return"";
-  if(/^[A-Z]{2}$/.test(code)){
-    return String.fromCodePoint(0x1F1E6+code.charCodeAt(0)-65,0x1F1E6+code.charCodeAt(1)-65);
+  return "https://flagcdn.com/w40/"+String(code).toLowerCase()+".png";
+}
+/* badge teks cadangan: GB-ENG -> ENG, wilayah tanpa bendera -> singkatan */
+var REGION_BADGE={"Asia":"ASIA","Asia Tenggara":"ASEAN","Afrika":"CAF",
+  "Amerika":"AMR","Amerika Selatan":"AMS","Amerika Utara":"AMU",
+  "Oseania":"OFC","Dunia":"FIFA","Lainnya":"GLB"};
+function badgeText(code,country){
+  if(code)return String(code).split("-").pop().toUpperCase();
+  if(REGION_BADGE[country])return REGION_BADGE[country];
+  var ini=String(country||"").split(/\s+/).map(function(w){return w.charAt(0)}).join("").toUpperCase();
+  return ini.slice(0,3)||"GLB";
+}
+function flagHTMLFor(code,country){
+  var badge=escHtml(badgeText(code,country));
+  if(!code){
+    return '<span class="kkb-flag noimg" title="'+escHtml(country)+'"><span class="kkb-flag-fallback">'+badge+"</span></span>";
   }
-  return code; /* bendera khusus/emoji wilayah disimpan apa adanya */
+  return '<span class="kkb-flag"><img src="'+flagUrl(code)+'" alt="Bendera '+escHtml(country)+
+    '" width="22" height="16" loading="lazy" onerror="this.parentNode.classList.add(\'noimg\')">'+
+    '<span class="kkb-flag-fallback">'+badge+"</span></span>";
 }
 /* kunci: nama negara ternormalisasi (ID + EN) -> [kode bendera, nama tampil] */
 var C={};
@@ -1728,10 +1786,10 @@ function add(code,display,names){
   names.split("|").forEach(function(n){C[norm(n)]=[code,display]});
 }
 add("ID","Indonesia","Indonesia|Indonesian");
-add("\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}","Inggris","Inggris|England|English");
-add("\u{1F3F4}\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}","Skotlandia","Skotlandia|Scotland|Scottish");
-add("\u{1F3F4}\u{E0067}\u{E0062}\u{E0077}\u{E006C}\u{E0073}\u{E007F}","Wales","Wales|Welsh");
-add("GB","Irlandia Utara","Irlandia Utara|Northern Ireland");
+add("GB-ENG","Inggris","Inggris|England|English");
+add("GB-SCT","Skotlandia","Skotlandia|Scotland|Scottish");
+add("GB-WLS","Wales","Wales|Welsh");
+add("GB-NIR","Irlandia Utara","Irlandia Utara|Northern Ireland");
 add("GB","Britania Raya","Britania Raya|Inggris Raya|United Kingdom|Great Britain|UK");
 add("IE","Irlandia","Irlandia|Ireland|Republic of Ireland");
 add("ES","Spanyol","Spanyol|Spain|Spanish");
@@ -1925,14 +1983,14 @@ add("CF","Republik Afrika Tengah","Republik Afrika Tengah|Central African Republ
 add("SS","Sudan Selatan","Sudan Selatan|South Sudan");
 add("ST","Sao Tome dan Principe","Sao Tome dan Principe|Sao Tome");
 add("EU","Eropa","Eropa|Europe|European|UEFA");
-add("\u{1F30F}","Asia","Asia|Asian|AFC");
-add("\u{1F30F}","Asia Tenggara","Asia Tenggara|Southeast Asia|ASEAN|AFF");
-add("\u{1F30D}","Afrika","Afrika|Africa|African|CAF");
-add("\u{1F30E}","Amerika","Americas|CONCACAF");
-add("\u{1F30E}","Amerika Selatan","Amerika Selatan|South America|CONMEBOL");
-add("\u{1F30E}","Amerika Utara","Amerika Utara|North America");
-add("\u{1F30F}","Oseania","Oseania|Oceania|OFC");
-add("\u{1F310}","Dunia","Dunia|World|International|Internasional|FIFA");
+add("","Asia","Asia|Asian|AFC");
+add("","Asia Tenggara","Asia Tenggara|Southeast Asia|ASEAN|AFF");
+add("","Afrika","Afrika|Africa|African|CAF");
+add("","Amerika","Americas|CONCACAF");
+add("","Amerika Selatan","Amerika Selatan|South America|CONMEBOL");
+add("","Amerika Utara","Amerika Utara|North America");
+add("","Oseania","Oseania|Oceania|OFC");
+add("","Dunia","Dunia|World|International|Internasional|FIFA");
 /* nama negara terpanjang dulu untuk awalan tanpa titik dua */
 var KEYS=Object.keys(C).sort(function(a,b){return b.length-a.length});
 /* tebak negara dari nama liga bila API tidak menulis negara */
@@ -2010,21 +2068,40 @@ function parse(raw){
   }
   var hit=C[norm(countryRaw)];
   var country=hit?hit[1]:(countryRaw?countryRaw.replace(/\b\w/g,function(c){return c.toUpperCase()}):"Lainnya");
-  var flag=hit?flagOf(hit[0]):(countryRaw?"\u{1F3F3}\u{FE0F}":"\u{1F310}");
+  var code=hit?hit[0]:"";
   if(norm(league)===norm(country))league=t;
-  var label=flag+" "+country+" — "+league;
-  var hay=norm(t+" "+country+" "+league+" "+countryRaw);
+  var label=country+" — "+league;
+  var optionLabel="["+badgeText(code,country)+"] "+label;
+  var hay=norm(t+" "+country+" "+league+" "+countryRaw+" "+code);
   SYN.forEach(function(pair){
     if(hay.indexOf(pair[0])>-1)hay+=" "+pair[1];
     if(hay.indexOf(pair[1])>-1)hay+=" "+pair[0];
   });
   /* alias negara dua bahasa ikut dicari */
   KEYS.forEach(function(k){if(C[k][1]===country)hay+=" "+k});
-  var out={flag:flag,country:country,league:league,label:label,haystack:hay,raw:t};
+  var out={code:code,flag:code,country:country,league:league,label:label,optionLabel:optionLabel,haystack:hay,raw:t};
   cache[key]=out;
   return out;
 }
 function label(raw){return parse(raw).label}
+function optionLabel(raw){return parse(raw).optionLabel}
+function flagHTML(raw){var p=parse(raw);return flagHTMLFor(p.code,p.country)}
+function labelHTML(raw){
+  var p=parse(raw);
+  return '<span class="kkb-league-label">'+flagHTMLFor(p.code,p.country)+escHtml(p.label)+"</span>";
+}
+/* Bendera gambar pilihan terpilih di bawah dropdown native.
+   raw kosong = "Semua liga" (badge ALL + petunjuk singkat). */
+function renderSelected(elOrId,raw){
+  var el=typeof elOrId==="string"?document.getElementById(elOrId):elOrId;
+  if(!el)return;
+  if(!raw){
+    el.innerHTML='<span class="kkb-flag noimg"><span class="kkb-flag-fallback">ALL</span></span>'+
+      "<span>Semua liga</span>";
+    return;
+  }
+  el.innerHTML='<span class="kkb-selected-label">Terpilih:</span>'+labelHTML(raw);
+}
 function compare(a,b){
   var pa=parse(a),pb=parse(b);
   var c=pa.country.localeCompare(pb.country,"id",{numeric:true,sensitivity:"base"});
@@ -2040,7 +2117,7 @@ function matches(raw,query){
   return q.split(" ").every(function(w){return hay.indexOf(w)>-1});
 }
 function haystack(raw){return parse(raw).haystack}
-return{parse:parse,label:label,compare:compare,matches:matches,haystack:haystack,norm:norm};
+return{parse:parse,label:label,optionLabel:optionLabel,flagHTML:flagHTML,labelHTML:labelHTML,renderSelected:renderSelected,flagUrl:flagUrl,compare:compare,matches:matches,haystack:haystack,norm:norm};
 })();
 </script>
 <script>
@@ -2404,7 +2481,7 @@ function populateLeagueFilter(){
     if(!counts[lg]){counts[lg]=0;order.push(lg)}
     counts[lg]++;
   });
-  /* v28-31: kompetisi urut abjad A-Z berdasarkan negara lalu nama liga,
+  /* v28-32: kompetisi urut abjad A-Z berdasarkan negara lalu nama liga,
      label bendera + negara + liga; pencarian kompetisi menyaring daftar
      ini sekaligus daftar pertandingan (ketik liga atau negara, ID/EN).
      Pertandingan di dalam liga tetap urut jadwal terdekat. */
@@ -2419,9 +2496,10 @@ function populateLeagueFilter(){
     :"Semua liga ("+state.matches.length+" pertandingan)";
   sel.innerHTML='<option value="">'+esc(first)+"</option>"
     +shown.map(function(lg){
-      return '<option value="'+esc(lg)+'">'+esc(KKB_LEAGUE.label(lg))+" ("+counts[lg]+")</option>";
+      return '<option value="'+esc(lg)+'">'+esc(KKB_LEAGUE.optionLabel(lg))+" ("+counts[lg]+")</option>";
     }).join("");
   if(prev&&shown.indexOf(prev)>-1)sel.value=prev;
+  KKB_LEAGUE.renderSelected("leagueFilterFlag",sel.value);
 }
 function filteredMatches(){
   var q=$("matchSearch").value.trim();
@@ -2475,7 +2553,7 @@ function renderMatches(){
       '<button type="button" class="match-main" role="option" aria-pressed="'+!!sel+'" data-main="'+state.matches.indexOf(m)+'">'+
       '<span class="when"><b>'+(p?pad(p.hh)+":"+pad(p.mm):"--:--")+'</b><span>WIB</span></span>'+
       '<span class="match-logos">'+logoBadgeHTML(m.homeName,m.homeLogoUrl||m.homeLogo,"logo-sm")+logoBadgeHTML(m.awayName,m.awayLogoUrl||m.awayLogo,"logo-sm")+'</span>'+
-      '<span class="teams"><b>'+esc(m.homeName)+" vs "+esc(m.awayName)+"</b><span>"+esc(m.leagueEn?KKB_LEAGUE.label(m.leagueEn):"")+(p?" • "+DAYS_ID[p.wd]+", "+p.d+" "+MON_ID_S[p.m-1]:"")+"</span></span>"+
+      '<span class="teams"><b>'+esc(m.homeName)+" vs "+esc(m.awayName)+"</b><span>"+(m.leagueEn?KKB_LEAGUE.labelHTML(m.leagueEn):"")+(p?" • "+DAYS_ID[p.wd]+", "+p.d+" "+MON_ID_S[p.m-1]:"")+"</span></span>"+
       statusBadge(m)+"</button></div>";
   }).join("");
   attachLogoImgs(box);
@@ -3052,7 +3130,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-31";
+var APP_VERSION="v28-32";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Suara utama pria English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Suara utama wanita English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."}
@@ -8416,7 +8494,7 @@ document.addEventListener("DOMContentLoaded",function(){
   $("btnStopQueue").addEventListener("click",stopQueue);
   $("matchDate").addEventListener("change",loadMatches);
   $("matchRange").addEventListener("change",loadMatches);
-  $("leagueFilter").addEventListener("change",renderMatches);
+  $("leagueFilter").addEventListener("change",function(){KKB_LEAGUE.renderSelected("leagueFilterFlag",this.value);renderMatches()});
   $("leagueSearch").addEventListener("input",function(){populateLeagueFilter();renderMatches()});
   $("matchSearch").addEventListener("input",renderMatches);
   ["homeTeam","awayTeam","leagueName","kickoffInput","homeScore","awayScore"].forEach(function(id){
@@ -8917,7 +8995,7 @@ function populateLeagueFilter(){
     if(!counts[m.league]){counts[m.league]=0;order.push(m.league)}
     counts[m.league]++;
   });
-  /* v28-31: kompetisi gambar urut abjad A-Z berdasarkan negara lalu nama
+  /* v28-32: kompetisi gambar urut abjad A-Z berdasarkan negara lalu nama
      liga, label bendera + negara + liga; pencarian kompetisi menyaring
      daftar ini sekaligus daftar pertandingan (ketik liga/negara, ID/EN).
      Pertandingan di dalam liga tetap urut jadwal terdekat. */
@@ -8931,8 +9009,9 @@ function populateLeagueFilter(){
       :"Tidak ada kompetisi cocok — hapus pencarian")
     :"Semua liga ("+state.matches.length+" pertandingan)";
   sel.innerHTML='<option value="">'+esc(first)+"</option>"
-    +shown.map(function(lg){return '<option value="'+esc(lg)+'">'+esc(KKB_LEAGUE.label(lg))+" ("+counts[lg]+")</option>"}).join("");
+    +shown.map(function(lg){return '<option value="'+esc(lg)+'">'+esc(KKB_LEAGUE.optionLabel(lg))+" ("+counts[lg]+")</option>"}).join("");
   if(prev&&shown.indexOf(prev)>-1)sel.value=prev;
+  KKB_LEAGUE.renderSelected("img-leagueFilterFlag",sel.value);
 }
 function filteredMatches(){
   var q=$("img-matchSearch").value.trim();
@@ -9278,7 +9357,7 @@ function renderMatches(){
       +'<button type="button" class="img-match-main" aria-pressed="'+(!!sel)+'" data-main="'+idx+'">'
       +'<span class="img-when"><b>'+(p?pad(p.hh)+":"+pad(p.mm):"--:--")+'</b><span>WIB</span></span>'
       +'<span class="img-match-logos">'+logoBadgeHTML(m.home,m.homeLogo,"img-logo-sm")+logoBadgeHTML(m.away,m.awayLogo,"img-logo-sm")+"</span>"
-      +'<span class="img-teams"><b>'+esc(m.home)+" vs "+esc(m.away)+"</b><span>"+esc(m.league?KKB_LEAGUE.label(m.league):"")+(p?" • "+DAYS_ID[p.wd]+", "+p.d+" "+MON_ID[p.m-1]:"")+"</span></span>"
+      +'<span class="img-teams"><b>'+esc(m.home)+" vs "+esc(m.away)+"</b><span>"+(m.league?KKB_LEAGUE.labelHTML(m.league):"")+(p?" • "+DAYS_ID[p.wd]+", "+p.d+" "+MON_ID[p.m-1]:"")+"</span></span>"
       +statusBadge(m)+"</button></div>";
   }).join("");
   attachLogoImgs(box);
@@ -9471,7 +9550,7 @@ function standLeagueOptions(){
       if(state.matches[i].leagueId===o.leagueId){o.name=state.matches[i].league;o.label=o.name;break}
     }
   });
-  /* v28-31: pilihan klasemen urut abjad A-Z berdasarkan negara lalu liga,
+  /* v28-32: pilihan klasemen urut abjad A-Z berdasarkan negara lalu liga,
      label bendera + negara + liga (dirender di populateStandControls). */
   opts.sort(function(a,b){return KKB_LEAGUE.compare(a.name,b.name)});
   return opts;
@@ -9500,13 +9579,14 @@ function populateStandControls(){
   /* Pilihan sekarang tetap ditampilkan (bertanda) walau tersaring keluar
      oleh pencarian, supaya dropdown tidak kosong/membingungkan; hasil
      cari di bawahnya tetap urut A-Z negara. */
-  var curOpt=standOption(),pinned=shown.indexOf(curOpt)<0;
+  var curOpt=standOption(),pinned=!shown.some(function(o){return o.key===state.standKey});
   var list=pinned?[curOpt].concat(shown):shown;
   sel.innerHTML=list.map(function(o){
-    return '<option value="'+esc(o.key)+'"'+(o.key===state.standKey?" selected":"")+">"+esc(KKB_LEAGUE.label(o.name))
+    return '<option value="'+esc(o.key)+'"'+(o.key===state.standKey?" selected":"")+">"+esc(KKB_LEAGUE.optionLabel(o.name))
       +(pinned&&o.key===state.standKey?" — terpilih sekarang":(o.source==="api"?" — API klasemen":""))+"</option>";
   }).join("");
   sel.value=state.standKey;
+  KKB_LEAGUE.renderSelected("img-standLeagueFlag",curOpt.name);
 }
 function validateStandRows(rows,opt){
   if(!rows||rows.length<6)return"jumlah tim terlalu sedikit";
@@ -11024,6 +11104,7 @@ function init(){
   $("img-startDate").addEventListener("change",loadMatches);
   $("img-rangeSel").addEventListener("change",loadMatches);
   $("img-leagueFilter").addEventListener("change",function(){
+    KKB_LEAGUE.renderSelected("img-leagueFilterFlag",this.value);
     renderMatches();
     var lg=this.value;
     if(!lg){updateSticky();return}
@@ -11067,6 +11148,7 @@ function init(){
   chipGroup("img-platformChips","platform",function(v){state.platform=v;updateCaption()});
   $("img-standLeague").addEventListener("change",function(){
     state.standKey=$("img-standLeague").value;
+    KKB_LEAGUE.renderSelected("img-standLeagueFlag",standOption().name);
     ensureStandings(false);
   });
   $("img-standSearch").addEventListener("input",function(){
