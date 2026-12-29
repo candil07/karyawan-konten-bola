@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Karyawan Konten Bola — Buat Video &amp; Gambar Pertandingan</title>
-<meta name="description" content="Pilih pertandingan, buat video bersuara atau gambar Jadwal, Hasil, Klasemen, dan TV Live Realistis. Hasil, paket upload, dan caption siap posting tersimpan di Video Jadi dan Gambar Jadi.">
+<meta name="description" content="Buat video &amp; gambar pertandingan — Candil Pro Studio, Tigoals, Score808.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -907,6 +907,28 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
 .match-tools>.btn{margin-top:24px}
 #pageGambar .img-comp-box .img-row{align-items:start}
 #pageGambar .img-comp-box .img-row>.img-btn{margin-top:23px}
+/* ===== v28-35: brand di atas (Candil Pro Studio utama) + teks ringkas ===== */
+.brand-bar{max-width:1180px;margin:14px auto 0;padding:0 16px}
+.brand-bar-in{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--navy);border-radius:16px;padding:10px 14px;box-shadow:var(--shadow)}
+.brand-bar .bb-label{color:#bcd7ff;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.brand-chip{min-height:42px;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#e6f0ff;font-weight:800;font-size:13.5px;display:inline-flex;align-items:center;gap:7px}
+.brand-chip:hover{border-color:#fff;color:#fff}
+.brand-chip[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:#3d2c00}
+.brand-chip .bb-main{background:rgba(61,44,0,.16);border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:800;letter-spacing:.04em}
+.brand-chip[aria-pressed="false"] .bb-main{background:rgba(255,197,49,.22);color:#ffd75e}
+@media(max-width:760px){.brand-bar{padding:0 12px;margin-top:10px}.brand-bar-in{gap:7px;padding:9px 11px}.brand-chip{padding:7px 12px;font-size:12.5px;min-height:40px}.brand-bar .bb-label{width:100%}}
+/* hero & kartu lebih ringkas, tidak besar */
+.hero{margin-top:14px;padding:20px 24px 18px;border-radius:22px}
+.hero h1{font-size:clamp(22px,3.6vw,32px);margin-bottom:5px}
+.hero p{font-size:14px}
+.hero-tags{margin-top:11px}
+.hero-tags span{padding:5px 11px;font-size:12px}
+.stepper{margin:12px 0}
+.step-btn{min-height:56px;padding:11px 14px}
+.card{padding:20px}
+.card h3{margin:16px 0 8px}
+.sub{margin-bottom:12px}
+@media(max-width:760px){.hero{padding:18px 16px}.card{padding:16px 14px}}
 </style>
 </head>
 <body>
@@ -917,7 +939,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-34</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-35</span></b><span>Candil Pro Studio • Tigoals • Score808</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -943,16 +965,52 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
   </div>
 </header>
 
+<!-- Brand di atas, selalu terlihat: Candil Pro Studio utama/default (v28-35) -->
+<div class="brand-bar" role="group" aria-label="Pilih brand">
+  <div class="brand-bar-in">
+    <span class="bb-label">Brand</span>
+    <button type="button" class="brand-chip" data-brandkey="candil" aria-pressed="true">Candil Pro Studio<span class="bb-main">UTAMA</span></button>
+    <button type="button" class="brand-chip" data-brandkey="tigoals" aria-pressed="false">Tigoals Livescore</button>
+    <button type="button" class="brand-chip" data-brandkey="score808" aria-pressed="false">Score808</button>
+  </div>
+</div>
+<script>
+/* Brand global v28-35: satu pilihan untuk Buat Video + Buat Gambar.
+   Default Candil Pro Studio. Sinkron ke brandSel (video), setBrand
+   (pengaturan), dan chip brand gambar; perubahan diumumkan lewat
+   event "kkb-brand" agar pratinjau/naskah/nama file ikut berubah. */
+window.KKB_BRAND=(function(){
+  var key="candil";
+  function set(k,source){
+    if(k!=="candil"&&k!=="tigoals"&&k!=="score808")k="candil";
+    key=k;
+    Array.prototype.forEach.call(document.querySelectorAll(".brand-chip"),function(el){
+      el.setAttribute("aria-pressed",el.dataset.brandkey===k?"true":"false");
+    });
+    var bs=document.getElementById("brandSel");if(bs)bs.value=k;
+    var sb=document.getElementById("setBrand");if(sb)sb.value=k;
+    Array.prototype.forEach.call(document.querySelectorAll("#img-brandChips [data-brand]"),function(el){
+      el.setAttribute("aria-pressed",el.dataset.brand===k?"true":"false");
+    });
+    try{document.dispatchEvent(new CustomEvent("kkb-brand",{detail:{key:k,source:source||"bar"}}))}catch(e){}
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".brand-chip"),function(el){
+    el.addEventListener("click",function(){set(el.dataset.brandkey,"bar")});
+  });
+  return{get key(){return key},set:set};
+})();
+</script>
+
 <main class="wrap" id="pageBuat">
   <section class="hero">
     <h1>Pilih pertandingan, tekan buat, <span class="hl">video jadi</span></h1>
-    <p>Cukup dua langkah: centang satu atau banyak pertandingan, lalu tekan Buat Video. Naskah English, suara pria atau wanita, subtitle, dan outro “Tigoals Candil” dibuat otomatis — hasil dan paket uploadnya langsung tersimpan di Video Jadi.</p>
-    <div class="hero-tags"><span>1 · Pilih pertandingan (bisa banyak sekaligus)</span><span>2 · Buat video bersuara</span><span>3 · Unduh + paket upload di Video Jadi</span></div>
+    <p>Centang laga → Buat Video → selesai.</p>
+    <div class="hero-tags"><span>1 · Pilih laga</span><span>2 · Buat video</span><span>3 · Video Jadi</span></div>
   </section>
 
   <nav class="stepper" aria-label="Langkah pembuatan video">
-    <button class="step-btn active" type="button" data-step="1"><span class="num">1</span><span><b>Pilih Pertandingan</b><small>Centang satu atau banyak laga</small></span></button>
-    <button class="step-btn" type="button" data-step="5"><span class="num">2</span><span><b>Buat Video</b><small>Gaya, suara, subtitle, outro</small></span></button>
+    <button class="step-btn active" type="button" data-step="1"><span class="num">1</span><span><b>Pilih Pertandingan</b><small>Satu / banyak laga</small></span></button>
+    <button class="step-btn" type="button" data-step="5"><span class="num">2</span><span><b>Buat Video</b><small>Gaya • suara • outro</small></span></button>
     <button class="step-btn" type="button" id="btnStepGallery"><span class="num">3</span><span><b>Video Jadi</b><small>Unduh + paket upload</small></span></button>
   </nav>
 
@@ -960,21 +1018,21 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
   <section class="panel active" id="panel1">
     <div class="card">
       <h2>Pilih pertandingan</h2>
-      <p class="sub">Jadwal 3 hari sekaligus, urut dari yang terdekat. <b>Centang banyak pertandingan</b> untuk multi video, atau klik satu pertandingan untuk video tunggal. Saring dengan filter liga / pencarian bila perlu.</p>
+      <p class="sub">Centang = multi video • Klik = satu video</p>
       <div class="match-tools">
         <div class="field"><label for="matchDate">Mulai tanggal</label><input type="date" id="matchDate"></div>
         <div class="field"><label for="matchRange">Rentang jadwal</label>
           <select id="matchRange">
             <option value="1">1 hari</option>
             <option value="2">2 hari</option>
-            <option value="3" selected>3 hari (hari ini + besok + lusa)</option>
+            <option value="3" selected>3 hari</option>
             <option value="5">5 hari</option>
             <option value="7">7 hari</option>
           </select>
         </div>
-        <div class="field"><label for="leagueSearch">Cari kompetisi (liga / negara)</label><input type="search" id="leagueSearch" placeholder="cth: Inggris, Premier League, Indonesia…" autocomplete="off"></div>
-        <div class="field"><label for="leagueFilter">Kompetisi (A–Z negara, ada bendera)</label><select id="leagueFilter"><option value="">Semua liga</option></select><div class="kkb-selected-flag" id="leagueFilterFlag" aria-live="polite"><span class="kkb-flag noimg"><span class="kkb-flag-fallback">ALL</span></span><span>Semua liga</span></div></div>
-        <div class="field"><label for="matchSearch">Cari nama tim / liga / negara</label><input type="search" id="matchSearch" placeholder="Contoh: Persib, Liga 1, Inggris…" autocomplete="off"></div>
+        <div class="field"><label for="leagueSearch">Cari liga / negara</label><input type="search" id="leagueSearch" placeholder="cth: Inggris, Premier League, Indonesia…" autocomplete="off"></div>
+        <div class="field"><label for="leagueFilter">Kompetisi (A–Z)</label><select id="leagueFilter"><option value="">Semua liga</option></select><div class="kkb-selected-flag" id="leagueFilterFlag" aria-live="polite"><span class="kkb-flag noimg"><span class="kkb-flag-fallback">ALL</span></span><span>Semua liga</span></div></div>
+        <div class="field"><label for="matchSearch">Cari tim / liga</label><input type="search" id="matchSearch" placeholder="Contoh: Persib, Liga 1, Inggris…" autocomplete="off"></div>
         <button class="btn blue" id="btnLoad" type="button">Muat pertandingan</button>
       </div>
       <p class="status-line" id="apiStatus">Menyiapkan daftar pertandingan…</p>
@@ -987,33 +1045,33 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
         <span class="spacer"></span>
         <button class="btn yellow" id="btnGoQueue" type="button" disabled>Buat video dari pilihan →</button>
       </div>
-      <p class="hint">Kompetisi urut abjad A–Z berdasarkan negara, tiap kompetisi ada bendera + nama negara + nama liga — contoh: <span class="kkb-flag"><img src="https://flagcdn.com/w40/id.png" alt="Bendera Indonesia" width="22" height="16" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="kkb-flag-fallback">ID</span></span>Indonesia — Liga 1, <span class="kkb-flag"><img src="https://flagcdn.com/w40/gb-eng.png" alt="Bendera Inggris" width="22" height="16" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="kkb-flag-fallback">ENG</span></span>Inggris — Liga Primer. Ketik nama liga atau negara (mis. “Inggris” atau “Premier League”) di pencarian kompetisi, daftar pertandingan langsung tersaring. Lalu “Pilih semua tampil” hanya mencentang hasil saringan itu, termasuk lintas hari. Centangan tidak hilang saat ganti filter.</p>
+      <p class="hint">A–Z negara • bendera + liga • ketik untuk menyaring</p>
       <div class="match-list" id="matchList" role="listbox" aria-label="Daftar pertandingan"></div>
       <div class="selected-box" id="selectedBox">
         <div class="sel-logos" id="selLogos"></div>
         <small>PERTANDINGAN TERPILIH</small>
         <b id="selTitle">Belum dipilih</b>
-        <span id="selMeta">Klik salah satu pertandingan di atas, atau isi manual di bawah.</span>
+        <span id="selMeta">Klik laga di atas / isi manual.</span>
         <p class="logo-status" id="logoStatusSel" aria-live="polite"></p>
       </div>
     </div>
 
     <div class="card">
       <details class="advanced" style="margin-top:0">
-      <summary>Isi manual / sesuaikan pertandingan (opsional)</summary>
-      <p class="sub" style="margin-top:10px">Terisi otomatis saat pertandingan dipilih. Buka hanya bila ingin mengubah nama tim, kompetisi, kick-off, skor, atau menambah fakta sendiri.</p>
+      <summary>Isi manual (opsional)</summary>
+      <p class="sub" style="margin-top:10px">Otomatis terisi • ubah seperlunya</p>
       <div class="grid2">
         <div class="field"><label for="homeTeam">Tim tuan rumah</label><input id="homeTeam" placeholder="Contoh: Persib Bandung"></div>
         <div class="field"><label for="awayTeam">Tim tamu</label><input id="awayTeam" placeholder="Contoh: PSIM Yogyakarta"></div>
         <div class="field"><label for="leagueName">Kompetisi</label><input id="leagueName" placeholder="Contoh: Indonesia: Liga 1"></div>
         <div class="field"><label for="kickoffInput">Kick-off (WIB)</label><input type="datetime-local" id="kickoffInput"></div>
-        <div class="field"><label for="homeScore">Skor tuan rumah (untuk konten hasil)</label><input id="homeScore" type="number" min="0" max="30" placeholder="Kosongkan bila belum main"></div>
+        <div class="field"><label for="homeScore">Skor tuan rumah</label><input id="homeScore" type="number" min="0" max="30" placeholder="Kosongkan bila belum main"></div>
         <div class="field"><label for="awayScore">Skor tim tamu</label><input id="awayScore" type="number" min="0" max="30" placeholder="Kosongkan bila belum main"></div>
       </div>
       <div class="field" style="margin-top:14px">
         <label for="extraData">Fakta / data tambahan (opsional)</label>
-        <textarea id="extraData" placeholder="Tulis fakta unik, rekor pertemuan, atau data klasemen yang sudah tervalidasi. Satu fakta per baris. Data ini akan masuk ke naskah apa adanya."></textarea>
-        <p class="hint">Klasemen hanya disebut di naskah bila datanya Anda tulis sendiri di sini dari sumber tervalidasi.</p>
+        <textarea id="extraData" placeholder="Satu fakta tervalidasi per baris"></textarea>
+        <p class="hint">Klasemen: hanya data tervalidasi.</p>
       </div>
       </details>
     </div>
@@ -1021,11 +1079,11 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
     <div class="card">
       <h3>Jenis konten</h3>
       <div class="type-grid" id="typeGrid">
-        <button class="type-card" type="button" data-type="preview" aria-pressed="true"><b>Preview pertandingan</b><span>Pemanasan sebelum kick-off, prediksi di akhir.</span></button>
-        <button class="type-card" type="button" data-type="jadwal" aria-pressed="false"><b>Jadwal pertandingan</b><span>Fokus hari, tanggal, dan jam kick-off.</span></button>
-        <button class="type-card" type="button" data-type="hasil" aria-pressed="false"><b>Hasil pertandingan</b><span>Skor akhir dan cerita jalannya laga.</span></button>
-        <button class="type-card" type="button" data-type="klasemen" aria-pressed="false"><b>Klasemen</b><span>Persaingan papan atas dan bawah, dari data Anda.</span></button>
-        <button class="type-card" type="button" data-type="fakta" aria-pressed="false"><b>Fakta unik</b><span>Angle menarik seputar kedua tim.</span></button>
+        <button class="type-card" type="button" data-type="preview" aria-pressed="true"><b>Preview</b><span>Prediksi di akhir</span></button>
+        <button class="type-card" type="button" data-type="jadwal" aria-pressed="false"><b>Jadwal</b><span>Hari • tanggal • jam</span></button>
+        <button class="type-card" type="button" data-type="hasil" aria-pressed="false"><b>Hasil</b><span>Skor akhir</span></button>
+        <button class="type-card" type="button" data-type="klasemen" aria-pressed="false"><b>Klasemen</b><span>Dari data Anda</span></button>
+        <button class="type-card" type="button" data-type="fakta" aria-pressed="false"><b>Fakta unik</b><span>Angle kedua tim</span></button>
       </div>
       <div class="btn-row"><button class="btn blue big grow" type="button" data-goto="5">Lanjut: Buat Video →</button></div>
     </div>
@@ -1034,8 +1092,8 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
   <!-- ============ LANJUTAN: NASKAH (bukan langkah wajib) ============ -->
   <section class="panel" id="panel2">
     <div class="card">
-      <h2>Pengaturan lanjutan — naskah</h2>
-      <p class="sub">Tidak wajib dibuka: naskah dibuat otomatis di langkah Buat Video. Di sini hanya bila ingin mengubah gaya bahasa, durasi, brand, atau mengedit naskahnya sendiri. Hook dibuka di awal, prediksi ditahan sampai akhir.</p>
+      <h2>Naskah (lanjutan)</h2>
+      <p class="sub">Opsional • naskah otomatis</p>
       <h3>Bahasa naskah</h3>
       <div class="chips" id="langChips">
         <button class="chip" type="button" data-lang="en" aria-pressed="true">English (target global)</button>
@@ -1043,10 +1101,10 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
       </div>
       <h3>Gaya penyampaian</h3>
       <div class="type-grid" id="styleGrid">
-        <button class="type-card" type="button" data-style="presenter" aria-pressed="true"><b>Presenter olahraga profesional</b><span>Tegas, rapi, seperti pembawa acara studio.</span></button>
-        <button class="type-card" type="button" data-style="santai" aria-pressed="false"><b>Santai human</b><span>Ngobrol akrab seperti ke teman nonton bareng.</span></button>
-        <button class="type-card" type="button" data-style="dongeng" aria-pressed="false"><b>Dongeng bola</b><span>Bercerita mengalir, membangun rasa penasaran.</span></button>
-        <button class="type-card" type="button" data-style="berita" aria-pressed="false"><b>Berita</b><span>Singkat, padat, langsung ke fakta.</span></button>
+        <button class="type-card" type="button" data-style="presenter" aria-pressed="true"><b>Presenter profesional</b><span>Tegas • rapi</span></button>
+        <button class="type-card" type="button" data-style="santai" aria-pressed="false"><b>Santai human</b><span>Akrab</span></button>
+        <button class="type-card" type="button" data-style="dongeng" aria-pressed="false"><b>Dongeng bola</b><span>Mengalir</span></button>
+        <button class="type-card" type="button" data-style="berita" aria-pressed="false"><b>Berita</b><span>Singkat • padat</span></button>
       </div>
       <h3>Mode video</h3>
       <div class="chips" id="modeChips">
@@ -1057,7 +1115,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
         <div class="field" id="partsField" hidden><label for="partsCount">Jumlah bagian</label>
           <select id="partsCount"><option value="2">2 bagian</option><option value="3" selected>3 bagian</option><option value="4">4 bagian</option><option value="5">5 bagian</option></select>
         </div>
-        <div class="field"><label for="durationSel">Target durasi per bagian</label>
+        <div class="field"><label for="durationSel">Durasi / bagian</label>
           <select id="durationSel">
             <option value="30">30 detik (Shorts/Reels)</option>
             <option value="45" selected>45 detik</option>
@@ -1067,11 +1125,11 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
             <option value="180">3 menit</option>
           </select>
         </div>
-        <div class="field"><label for="brandSel">Brand</label>
+        <div class="field"><label for="brandSel">Brand (di atas)</label>
           <select id="brandSel">
+            <option value="candil" selected>Candil Pro Studio</option>
             <option value="tigoals">Tigoals Livescore</option>
             <option value="score808">Score808</option>
-            <option value="candil">Candil Sports</option>
           </select>
         </div>
         <div class="field"><label>Total durasi</label><input id="totalDur" readonly value="45 detik"></div>
@@ -1081,7 +1139,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
 
     <div class="card">
       <h3 style="margin-top:0">Hasil naskah narasi</h3>
-      <div class="field"><textarea class="script" id="scriptText" placeholder="Klik “Tulis naskah” dan hasilnya muncul di sini. Naskah bebas diedit sebelum dipakai."></textarea></div>
+      <div class="field"><textarea class="script" id="scriptText" placeholder="Naskah muncul di sini — bebas diedit."></textarea></div>
       <div class="meta-row" id="scriptMeta"></div>
       <div class="btn-row">
         <button class="btn" id="btnCopyScript" type="button">Copy naskah</button>
@@ -1095,13 +1153,13 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
   <!-- ============ LANJUTAN: NARASI (bukan langkah wajib) ============ -->
   <section class="panel" id="panel3">
     <div class="card">
-      <h2>Pengaturan lanjutan — narasi &amp; suara</h2>
-      <p class="sub">Suara utama di bawah ini yang terbukti jalan dan langsung dipakai, tanpa menunggu layanan lain gagal dulu: cukup pilih Pria atau Wanita (English, target global). Suara yang sama ini yang masuk ke dalam file video di langkah 2 (Buat Video). Langkah ini pilihan saja — video bisa langsung dibuat dari langkah 2 (Buat Video).</p>
-      <h3>Suara utama (disarankan)</h3>
+      <h2>Narasi &amp; suara (lanjutan)</h2>
+      <p class="sub">Opsional • pilih Pria / Wanita</p>
+      <h3>Suara utama</h3>
       <div class="voice-main-grid" id="mainVoiceGrid"></div>
       <details class="fallback" id="edgeVoiceBox">
-        <summary>Suara tambahan (Edge TTS: Ardi, Gadis, Guy, Jenny, Ryan, Sonia)</summary>
-        <p class="hint" style="margin-top:8px">Pilihan tambahan saja. Layanan ini kadang menolak koneksi browser; bila gagal, website otomatis kembali ke suara utama dengan gender yang sama agar video tetap bersuara.</p>
+        <summary>Suara tambahan (Edge TTS)</summary>
+        <p class="hint" style="margin-top:8px">Gagal = otomatis suara utama.</p>
         <div class="voice-grid" id="edgeVoiceGrid" style="margin-top:10px"></div>
       </details>
       <p class="status-line" id="voiceNow">Suara terpilih: Pria — English (suara utama).</p>
@@ -1119,7 +1177,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
         <span style="font-weight:700;font-size:13px">Tinggi</span>
         <span class="meta" id="pitchLabel">1.00× natural</span>
       </div>
-      <p class="hint">Slider kecepatan dan nada berlaku untuk suara tambahan Edge TTS; suara utama Pria/Wanita sudah natural apa adanya. Jam, angka, dan singkatan seperti WIB dibacakan wajar secara otomatis.</p>
+      <p class="hint">Slider: khusus Edge TTS.</p>
       <div class="btn-row">
         <button class="btn" id="btnTestVoice" type="button">Tes suara</button>
         <button class="btn blue grow" id="btnPlay" type="button" style="min-height:56px;font-size:16px">▶ Putar narasi</button>
@@ -1128,8 +1186,8 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
       </div>
       <p class="status-line" id="voiceStatus">Siap. Tekan Tes suara untuk mendengar contohnya dulu.</p>
       <details class="fallback" id="deviceVoiceBox">
-        <summary>Suara perangkat (cadangan pratinjau)</summary>
-        <p class="hint" style="margin-top:8px">Daftar ini hanya suara yang benar-benar tersedia di perangkat Anda, untuk pratinjau bila suara online sedang gagal. Suara perangkat tidak bisa direkam ke file video.</p>
+        <summary>Suara perangkat (pratinjau)</summary>
+        <p class="hint" style="margin-top:8px">Pratinjau saja • tidak masuk file.</p>
         <div id="deviceVoiceWarn"></div>
         <div class="voice-group-title" id="voiceTitleId">Bahasa Indonesia</div>
         <div class="voice-grid voice-scroll" id="voiceGridId"><p class="status-line">Mencari suara di perangkat…</p></div>
@@ -1153,7 +1211,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
       <div class="v-opt1">
         <div class="card">
           <h2>Buat video bersuara</h2>
-          <p class="sub">Atur seperlunya, lalu tekan tombol buat di bawah. Naskah, suara, subtitle, dan outro “Tigoals Candil” digabung otomatis jadi satu file video, lalu tersimpan di Video Jadi lengkap dengan paket uploadnya. Tanpa mengubah apa pun pun video tetap jadi.</p>
+          <p class="sub">Atur seperlunya → tekan Buat.</p>
           <h3>Bahasa naskah</h3>
           <div class="chips" id="langChips2">
             <button class="chip" type="button" data-lang="en" aria-pressed="true">English (target global)</button>
@@ -1163,21 +1221,21 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
           <div class="voice-main-grid" id="mainVoiceGrid2"></div>
           <h3>Format video</h3>
           <div class="type-grid" id="videoFormatGrid">
-            <button class="type-card" type="button" data-vformat="vertical" aria-pressed="true"><b>Vertikal 1080 × 1920</b><span>Shorts, Reels, TikTok.</span></button>
-            <button class="type-card" type="button" data-vformat="horizontal" aria-pressed="false"><b>Horizontal 1920 × 1080</b><span>YouTube / Facebook landscape. Gaya selain TV Live Realistis: panel data animasi mengikuti suara — jadwal, klasemen tervalidasi, head to head, performa, kunci laga, skenario, prediksi (TV Live + Info Tengah: animasinya di panel tengah, bar TV kecil bawah tetap).</span></button>
-            <button class="type-card" type="button" data-vformat="long" aria-pressed="false"><b>Horizontal Long Video 1920 × 1080</b><span>Di atas 3 menit: naskah panjang jadwal, klasemen tervalidasi khusus liga Eropa (liga lain: head to head, performa terakhir, kunci laga), prediksi di akhir. Khusus gaya TV Live Realistis: bar siaran TV tengah bawah + background hidup. TV Live + Info Tengah: bar yang sama + panel tengah beranimasi mengikuti suara (jadwal, klasemen tervalidasi, head to head, performa, kunci laga, skenario, prediksi) dengan identitas match selalu tampil; gaya lain panel data animasi mengikuti suara yang sama.</span></button>
+            <button class="type-card" type="button" data-vformat="vertical" aria-pressed="true"><b>Vertikal 1080 × 1920</b><span>Shorts • Reels • TikTok</span></button>
+            <button class="type-card" type="button" data-vformat="horizontal" aria-pressed="false"><b>Horizontal 1920 × 1080</b><span>Panel data animasi ikut suara</span></button>
+            <button class="type-card" type="button" data-vformat="long" aria-pressed="false"><b>Long Video 1920 × 1080</b><span>&gt;3 menit • bahasan lengkap</span></button>
           </div>
-          <p class="hint" style="margin:10px 0 0">Long Video render-nya real-time mengikuti suara (±3,5–4 menit per video, multi video juga bisa). Selama render jangan tutup tab-nya; pindah tab sebentar sekarang tetap jalan, background dan subtitle tidak berhenti di tengah.</p>
+          <p class="hint" style="margin:10px 0 0">Long: render ±4 menit • jangan tutup tab.</p>
           <h3>Tampilan scoreboard</h3>
-          <p class="hint" style="margin:0 0 10px">Sepuluh gaya profesional untuk vertikal maupun horizontal. Khusus <b>TV Live Realistis</b> horizontal (termasuk Horizontal Long Video) scoreboard-nya satu bar siaran TV di tengah bawah: logo dan nama tim kandang di kiri, logo dan nama tim tandang di kanan, bagian tengahnya bertingkat — logo dan nama kompetisi paling atas tanpa background (transparan di atas background video), tanggal/jam kick-off di bawahnya, lalu VS/skor yang bersih di dalam bar, chip menit/jam pertandingan berjalan menempel di bagian kanan bar, panel informasi simple di bagian kiri atas bar — cukup judul tahapan singkat + satu baris info pendek mengikuti suara (jadwal, klasemen liga Eropa, head to head, performa, kunci laga, sampai prediksi), ikon LIVE, watermark #RealisticSimulation&amp;Recreation, subtitle kecil di bawah bar, dan background terlihat hidup — video background sendiri tetap bergerak terlihat, background bawaan bergerak halus dengan cahaya dan partikel. Gaya <b>TV Live + Info Tengah</b> bar-nya sama persis, ditambah panel semi transparan di tengah layar yang isinya ikut beranimasi mengikuti tahapan yang diucapkan voice — hook matchup besar, jadwal kalender + jam kick-off, klasemen tervalidasi khusus liga Eropa (tabel dua tim, angka menghitung naik, bar poin tumbuh), head to head (bar menang-imbang-menang), performa terakhir (badge hasil + bar gol), konteks/kunci laga dan skenario per kalimat, lalu prediksi skor besar di akhir — dengan kompetisi, tim vs tim, dan hari/tanggal/jam kick-off selalu tampil di panel supaya match-nya langsung kelihatan jelas walau background yang dipakai sama untuk banyak pertandingan, jadi tidak lupa/salah merekam match terkait; panelnya bisa dihidup/matikan di bawah ini (mati = bar kecil saja seperti TV Live Realistis) dan background tetap terlihat di sekelilingnya. Gaya horizontal lainnya (Broadcast TV, Neon Glow, Minimal Clean, Stadion Gelap, Emas Premium, Merah Sport, Ungu Galaxy, Tosca Fresh) horizontal biasa maupun Long Video: bukan hanya scoreboard — panel data besar beranimasi mengikuti tahapan yang diucapkan voice, berganti halus per tahap: hook matchup besar, jadwal kalender + jam kick-off, klasemen tervalidasi khusus liga Eropa (tabel dua tim, angka menghitung naik, bar poin tumbuh), head to head (bar menang-imbang-menang), performa terakhir (badge hasil + bar gol), kunci laga dan skenario per kalimat, lalu prediksi skor besar di akhir; baris tim yang sedang disebut voice disorot, ada bar bab tahapan di bawah panel, background hidup tetap terlihat di sekelilingnya, dan data yang tidak valid/tidak ada tidak ditampilkan sebagai angka. Bar-nya kecil ramping ala siaran langsung asli agar background terlihat jauh lebih jelas dan tidak terhalangi scoreboard. Klik satu gaya, pratinjau besar langsung berubah, dan gaya itu yang dipakai persis di file video.</p>
+          <p class="hint" style="margin:0 0 10px">10 gaya • Vertikal &amp; Horizontal</p>
           <div class="style-grid" id="videoStyleGrid"></div>
-          <p class="status-line" id="styleNow">Gaya terpilih: Broadcast TV.</p>
-          <h3>Panel info tengah layar <span style="color:var(--muted);font-weight:600">(custom, untuk background sama)</span></h3>
+          <p class="status-line" id="styleNow">Gaya: Broadcast TV</p>
+          <h3>Panel info tengah</h3>
           <div class="chips" id="centerInfoChips">
             <button class="chip" type="button" data-centerinfo="on" aria-pressed="true">Info tengah nyala</button>
             <button class="chip" type="button" data-centerinfo="off" aria-pressed="false">Info tengah mati</button>
           </div>
-          <p class="hint">Khusus gaya <b>TV Live + Info Tengah</b> horizontal biasa maupun Horizontal Long Video: panel semi transparan di tengah layar yang berubah mengikuti suara — hook matchup, jadwal, klasemen tervalidasi, head to head, performa, kunci laga, skenario, prediksi di akhir — dengan tim vs tim, kompetisi, dan hari/tanggal/jam kick-off selalu tampil, di atas bar TV kecil tengah bawah yang tetap ramping. Berguna bila background yang sama dipakai untuk banyak match, supaya match terkait langsung kelihatan dan tidak lupa/salah rekam. Background tetap terlihat di sekeliling panel. Matikan bila ingin bar kecil saja seperti TV Live Realistis.</p>
+          <p class="hint">TV Live + Info Tengah • panel ikut suara</p>
         </div>
       </div>
 
@@ -1194,14 +1252,14 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
             <button class="btn" id="btnStopPreview" type="button">Berhenti</button>
           </div>
           <p class="logo-status onlight" id="logoStatusPreview" aria-live="polite"></p>
-          <p class="hint">Subtitle tampil di bagian bawah video mengikuti suara, tanpa menutupi scoreboard. Logo tim dan kompetisi dicari otomatis saat pertandingan dipilih: jalur utama CDN pertandingan yang terbukti terbuka dari domain ini, cadangan CDN kedua lalu database logo olahraga publik; yang berhasil dipakai di pratinjau dan file video. Badge inisial hanya tampil bila logo asli benar-benar tidak ketemu.</p>
+          <p class="hint">Subtitle ikut suara • logo otomatis</p>
         </div>
       </div>
 
       <div class="v-opt2">
         <div class="card">
-          <h3 style="margin-top:0">Background video <span style="color:var(--muted);font-weight:600">(opsional)</span></h3>
-          <p class="hint" style="margin:0 0 10px">Latar bawaan gradien dan stadion abstrak, atau pakai gambar/video Anda sendiri. Pilihan ini langsung terlihat di pratinjau dan pratinjau mini gaya. Bila background yang sama dipakai untuk banyak match, pakai gaya <b>TV Live + Info Tengah</b> agar info match tampil jelas di tengah layar dan tidak salah rekam.</p>
+          <h3 style="margin-top:0">Background (opsional)</h3>
+          <p class="hint" style="margin:0 0 10px">Bawaan / gambar / video sendiri</p>
           <div class="bg-grid" id="bgGrid"></div>
           <div class="upload-line">
             <input type="file" id="bgFile" accept="image/*,video/*" aria-label="Upload background gambar atau video sendiri">
@@ -1209,8 +1267,8 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
           </div>
           <div class="file-status" id="bgStatus">Background: mengikuti gaya scoreboard.</div>
 
-          <h3>Musik latar <span style="color:var(--muted);font-weight:600">(opsional)</span></h3>
-          <p class="hint" style="margin:0 0 10px">Musik bawaan dibuat langsung oleh browser, bebas hak cipta, diputar pelan di bawah suara narasi. Tanpa musik pun video tetap jadi.</p>
+          <h3>Musik latar (opsional)</h3>
+          <p class="hint" style="margin:0 0 10px">Bebas hak cipta • pelan di bawah suara</p>
           <div class="music-grid" id="musicGrid"></div>
           <div class="range-row" style="margin-top:12px">
             <span style="font-weight:700;font-size:13px">Volume musik</span>
@@ -1224,22 +1282,22 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
           </div>
           <div class="file-status" id="advMusicStatus">Musik: tanpa musik latar.</div>
 
-          <h3>Subtitle di dalam video</h3>
+          <h3>Subtitle</h3>
           <div class="chips" id="subtitleChips">
             <button class="chip" type="button" data-subtitle="on" aria-pressed="true">Subtitle nyala</button>
             <button class="chip" type="button" data-subtitle="off" aria-pressed="false">Subtitle mati</button>
           </div>
-          <p class="hint">Teks yang sedang diucapkan tampil di bawah video dan kata yang sudah terucap berubah warna, dari hook sampai prediksi di akhir. Khusus gaya TV Live Realistis, subtitlenya kecil ala siaran TV dengan latar semi transparan.</p>
+          <p class="hint">Kata terucap berubah warna.</p>
 
-          <h3>Outro penutup — Google Search “Tigoals Candil”</h3>
+          <h3 id="outroTitle">Outro — Candil Pro Studio</h3>
           <div class="chips" id="outroChips">
             <button class="chip" type="button" data-outro="on" aria-pressed="true">Outro nyala</button>
             <button class="chip" type="button" data-outro="off" aria-pressed="false">Outro mati</button>
           </div>
-          <p class="hint">Layar penutup ±3 detik setelah narasi selesai: teks “Tigoals Candil” terketik di kotak pencarian, ada ajakan subscribe/ikuti, suara outro mengikuti bahasa terpilih dan subtitle outro tampil. Berlaku untuk horizontal &amp; vertikal, semua gaya scoreboard, video tunggal maupun antrean multi video. Tekan “Preview outro” di pratinjau untuk melihatnya.</p>
+          <p class="hint">Penutup ±3 detik • ikut brand di atas</p>
 
           <div class="grid2" style="margin-top:16px">
-            <div class="field"><label for="videoVoiceSel">Suara lain / tambahan</label>
+            <div class="field"><label for="videoVoiceSel">Suara</label>
               <select id="videoVoiceSel"></select>
               <p class="hint" id="videoVoiceStatus">Suara: dibuat otomatis dan masuk ke file video.</p>
             </div>
@@ -1248,10 +1306,10 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
             </div>
           </div>
           <div class="meta-row" id="videoMeta"></div>
-          <p class="file-name-preview" id="videoFileNamePreview">Nama file output muncul setelah pertandingan dipilih.</p>
+          <p class="file-name-preview" id="videoFileNamePreview">Nama file: pilih laga dulu.</p>
           <div class="queue-card" id="queueCard" style="margin:16px 0 0">
-            <h3 style="margin-top:0">Multi video — antrean pertandingan</h3>
-            <p class="hint" style="margin:0" id="queueHint">Belum ada pertandingan dicentang. Centang beberapa pertandingan di langkah 1 (Pilih Pertandingan), lalu kembali ke sini dan tekan Buat Semua Video. Video dibuat satu per satu otomatis: naskah → suara → render (termasuk outro “Tigoals Candil” bila nyala) → simpan ke galeri beserta paket uploadnya.</p>
+            <h3 style="margin-top:0">Multi video</h3>
+            <p class="hint" style="margin:0" id="queueHint">Centang laga di langkah 1.</p>
             <div class="queue-list" id="queueList"></div>
             <div class="btn-row">
               <button class="btn blue big grow" id="btnMakeAll" type="button" disabled>▶ Buat Semua Video</button>
@@ -1266,10 +1324,10 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
             <button class="btn" id="btnCancelRender" type="button" hidden>Batalkan</button>
           </div>
           <div class="render-progress" aria-hidden="true"><i id="renderBar"></i></div>
-          <p class="status-line" id="videoStatus">Siap. Pilih pertandingan, lalu tekan Buat Video Bersuara.</p>
+          <p class="status-line" id="videoStatus">Siap.</p>
           <p class="tech-detail" id="voiceTechDetail" hidden></p>
           <div class="note" id="voiceFallbackRow" hidden>
-            <b>Suara online gagal dibuat.</b> <span id="voiceFallbackDetail"></span> Video belum dibuat agar tidak bisu diam-diam. Coba lagi, atau dengarkan pratinjau memakai suara perangkat cadangan (bukan suara pilihan, jadi bisa terdengar sama untuk semua pilihan), atau render tanpa suara bila memang mau.
+            <b>Suara gagal.</b> <span id="voiceFallbackDetail"></span> Coba lagi / pratinjau perangkat / tanpa suara.
             <div class="btn-row">
               <button class="btn" id="btnRetryVoice" type="button">Coba buat suara lagi</button>
               <button class="btn" id="btnPreviewDevice" type="button">Pratinjau suara perangkat</button>
@@ -1278,19 +1336,19 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
           </div>
 
           <details class="advanced" id="scriptAdvBox">
-            <summary>Pengaturan lanjutan — naskah &amp; narasi (tidak wajib)</summary>
-            <p class="hint" style="margin-top:8px">Naskah dan suara sudah dibuat otomatis. Buka hanya bila ingin mengedit naskah, mengganti gaya penyampaian/durasi/brand, atau mendengarkan narasi sebelum render. Paket upload tidak perlu dibuat di sini — otomatis tersimpan di kartu video di Video Jadi.</p>
+            <summary>Naskah &amp; narasi (opsional)</summary>
+            <p class="hint" style="margin-top:8px">Otomatis • edit bila perlu</p>
             <div class="adv-actions">
               <button class="btn" type="button" data-goto="2">Edit naskah</button>
               <button class="btn" type="button" data-goto="3">Dengarkan narasi</button>
             </div>
           </details>
           <details class="advanced" id="advancedBox">
-            <summary>Pengaturan lanjutan (tidak wajib)</summary>
-            <p class="hint" style="margin-top:8px">Semua di sini pilihan tambahan. Logo tim dan kompetisi sudah dicari otomatis; upload di sini hanya bila ingin memakai logo sendiri. Tanpa membuka ini pun video bersuara sudah jadi.</p>
+            <summary>Logo &amp; suara sendiri (opsional)</summary>
+            <p class="hint" style="margin-top:8px">Logo otomatis • upload bila mau</p>
             <div class="upload-grid">
               <div class="upload-slot">
-                <b>Suara sendiri</b><span>MP3 / WAV / M4A dari perangkat, menggantikan suara otomatis.</span>
+                <b>Suara sendiri</b><span>MP3 / WAV / M4A</span>
                 <input type="file" id="advVoiceFile" accept="audio/*,.mp3,.wav,.m4a">
                 <div class="file-status" id="advVoiceStatus">Belum ada. Suara dibuat otomatis.</div>
                 <button class="copy-btn" id="btnClearAdvVoice" type="button" hidden>Hapus suara sendiri</button>
@@ -1298,18 +1356,18 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
             </div>
             <h3>Logo sendiri</h3>
             <div class="upload-grid">
-              <div class="upload-slot"><span id="logoPreviewHome"></span><b id="logoLabelHome">Logo tim kandang</b><span>Gambar dari perangkat Anda.</span>
+              <div class="upload-slot"><span id="logoPreviewHome"></span><b id="logoLabelHome">Logo tim kandang</b><span>Dari perangkat</span>
                 <input type="file" id="logoFileHome" accept="image/*"><button class="copy-btn" id="btnClearLogoHome" type="button" hidden>Hapus, kembali ke badge</button></div>
-              <div class="upload-slot"><span id="logoPreviewAway"></span><b id="logoLabelAway">Logo tim tandang</b><span>Gambar dari perangkat Anda.</span>
+              <div class="upload-slot"><span id="logoPreviewAway"></span><b id="logoLabelAway">Logo tim tandang</b><span>Dari perangkat</span>
                 <input type="file" id="logoFileAway" accept="image/*"><button class="copy-btn" id="btnClearLogoAway" type="button" hidden>Hapus, kembali ke badge</button></div>
-              <div class="upload-slot"><span id="logoPreviewComp"></span><b id="logoLabelComp">Logo kompetisi</b><span>Gambar dari perangkat Anda.</span>
+              <div class="upload-slot"><span id="logoPreviewComp"></span><b id="logoLabelComp">Logo kompetisi</b><span>Dari perangkat</span>
                 <input type="file" id="logoFileComp" accept="image/*"><button class="copy-btn" id="btnClearLogoComp" type="button" hidden>Hapus, kembali ke badge</button></div>
             </div>
             <h3>Render tanpa suara</h3>
             <div class="grid2">
               <div class="field"><label for="videoDurSel">Durasi bila tanpa suara</label>
                 <select id="videoDurSel">
-                  <option value="auto" selected>Otomatis mengikuti naskah (minimal 15 detik)</option>
+                  <option value="auto" selected>Otomatis (min. 15 detik)</option>
                   <option value="15">15 detik</option><option value="30">30 detik</option>
                   <option value="45">45 detik</option><option value="60">60 detik</option>
                 </select>
@@ -1324,7 +1382,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
     </div>
 
     <div class="card" id="videoResultCard" hidden>
-      <h3 style="margin-top:0">Video jadi — dengarkan dulu, lalu unduh</h3>
+      <h3 style="margin-top:0">Video jadi</h3>
       <div class="video-stage" id="resultStage">
         <video id="resultVideo" controls playsinline preload="metadata"></video>
       </div>
@@ -1333,7 +1391,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
         <a class="btn blue big grow" id="btnDownloadVideo" href="#" download>Unduh video bersuara</a>
         <button class="btn yellow big" id="btnGoGalleryResult" type="button">Lihat Video Jadi →</button>
       </div>
-      <p class="hint" id="resultHint">Satu file ini sudah berisi gambar, teks, dan suara. Paket uploadnya tersimpan di kartu video ini di halaman Video Jadi.</p>
+      <p class="hint" id="resultHint">Paket upload: di Video Jadi.</p>
     </div>
 
     <div class="card" id="galleryTeaser">
@@ -1350,7 +1408,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
     <div class="done-head-in">
       <div class="done-head-text">
         <h1>Video <span class="hl">Jadi</span></h1>
-        <p>Badge kuning = belum diunduh, hijau ✓ = sudah diunduh. Tinggal putar, unduh, lalu salin Paket Upload.</p>
+        <p>Kuning = belum unduh • Hijau ✓ = sudah</p>
         <span class="done-count" id="galleryHeroCount">Memuat galeri…</span>
       </div>
       <button class="btn yellow done-cta" id="btnGoBuatHero" type="button">+ Buat Video Baru</button>
@@ -1358,8 +1416,8 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
   </section>
   <div class="done-guide" aria-label="Cara memakai Video Jadi">
     <div class="done-guide-item"><span class="n">1</span><div><b>Putar</b><span>cek videonya</span></div></div>
-    <div class="done-guide-item"><span class="n">2</span><div><b>Unduh</b><span>badge berubah hijau ✓</span></div></div>
-    <div class="done-guide-item"><span class="n">3</span><div><b>Paket</b><span>salin judul–caption–jam 1–6</span></div></div>
+    <div class="done-guide-item"><span class="n">2</span><div><b>Unduh</b><span>jadi hijau ✓</span></div></div>
+    <div class="done-guide-item"><span class="n">3</span><div><b>Paket</b><span>salin 1–6</span></div></div>
   </div>
 
   <div class="card" id="galleryPlayerCard" hidden style="margin-top:18px">
@@ -1372,12 +1430,12 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
       <a class="btn blue big grow" id="galleryPlayerDownload" href="#" download>Unduh video ini</a>
       <button class="btn" id="btnCloseGalleryPlayer" type="button">Tutup pemutar</button>
     </div>
-    <p class="hint">Paket Upload video ini ada di kartunya di bawah — tekan tombol kuning “Paket” pada kartu tersebut, lalu salin berurutan dari langkah 1.</p>
+    <p class="hint">Paket: tombol kuning di kartu.</p>
   </div>
 
   <div class="card done-tools-card">
     <h2>Semua video</h2>
-    <p class="sub">Terbaru duluan. Saring yang belum / sudah diunduh, cari tim atau liga, atau pilih format.</p>
+    <p class="sub">Terbaru dulu</p>
     <div class="done-tools">
       <div class="field done-search"><label for="gallerySearch">Cari judul / liga</label>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
@@ -1411,14 +1469,14 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
     <div class="gallery-empty-state" id="galleryEmpty" hidden>
       <div class="empty-ico" aria-hidden="true">▶</div>
       <b id="galleryEmptyText">Belum ada video jadi.</b>
-      <p id="galleryEmptySub">Video yang selesai dibuat akan tampil di sini sebagai kartu ringkas, lengkap dengan status unduh dan Paket Upload-nya.</p>
+      <p id="galleryEmptySub">Video jadi tampil di sini.</p>
       <div class="btn-row" style="justify-content:center">
         <button class="btn blue" id="btnGoBuatEmpty" type="button">+ Buat Video Pertama</button>
         <button class="btn js-gallery-reset" id="btnGalleryResetEmpty" type="button" hidden>Tampilkan semua video</button>
       </div>
     </div>
     <div class="done-danger-zone" id="galleryDangerZone" hidden>
-      <p><b>Hapus semua video?</b> Semua video dan Paket Upload di galeri ini akan hilang dari browser ini. Video yang sudah diunduh tetap aman.</p>
+      <p><b>Hapus semua video?</b> Yang sudah diunduh tetap aman.</p>
       <button class="btn danger" id="btnDeleteAllGallery" type="button">Hapus semua video</button>
     </div>
   </div>
@@ -1432,51 +1490,51 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
   
   <section class="hero" id="img-hero">
     <h1>Pilih jenis gambar, pilih pertandingan, <span class="hl">gambar jadi</span></h1>
-    <p>Gambar Jadwal / Preview, Hasil, Klasemen tervalidasi, dan TV Live Realistis dengan badge LIVE + watermark #RealisticSimulation&amp;Recreation. 12 template profesional dengan pratinjau mini, ukuran Portrait / Story / Landscape / Square, brand Score808 / Tigoals / Candil, English atau Indonesia — caption anti-spam siap copy, hasil dan paket captionnya tersimpan di Gambar Jadi.</p>
-    <div class="hero-tags"><span>Mulai · Jenis + kompetisi gambar</span><span>1 · Pilih pertandingan</span><span>2 · Template, ukuran, brand — tekan Buat Gambar</span><span>3 · Unduh PNG / ZIP di Gambar Jadi</span></div>
+    <p>Centang laga → Buat Gambar → selesai.</p>
+    <div class="hero-tags"><span>Mulai · Jenis + liga</span><span>1 · Pilih laga</span><span>2 · Buat gambar</span><span>3 · Gambar Jadi</span></div>
   </section>
 
   <section class="img-panel img-start-panel" id="img-startPanel" aria-label="Pilihan awal gambar">
-    <h2>Mulai di sini — mau buat gambar apa?</h2>
-    <p class="img-sub">Pilih jenis gambar dan kompetisinya dulu. Setelah itu pilih pertandingan di langkah 1, atur template di langkah 2, baru tekan <b>Buat Gambar</b> — hasil masuk Gambar Jadi.</p>
+    <h2>Mulai di sini</h2>
+    <p class="img-sub">Jenis + kompetisi dulu.</p>
     <div class="img-start-grid" id="img-typeCards" role="group" aria-label="Jenis gambar">
-      <button type="button" class="img-start-card" data-imgtype="preview" aria-pressed="true"><span class="img-start-check">✓ Dipilih</span><b>Jadwal / Preview</b><small>Laga yang belum dimulai: tanggal, jam kick-off, dan logo kedua tim.</small></button>
-      <button type="button" class="img-start-card" data-imgtype="result" aria-pressed="false"><span class="img-start-check">✓ Dipilih</span><b>Hasil</b><small>Laga yang sudah selesai: skor akhir kedua tim.</small></button>
-      <button type="button" class="img-start-card" data-imgtype="standings" aria-pressed="false"><span class="img-start-check">✓ Dipilih</span><b>Klasemen</b><small>Tabel liga tervalidasi dari kompetisi pilihan Anda, tanpa pilih pertandingan.</small></button>
-      <button type="button" class="img-start-card" data-imgtype="tvlive" aria-pressed="false"><span class="img-start-check">✓ Dipilih</span><b>TV Live Realistis</b><small>Scoreboard ala siaran TV dengan badge LIVE dan watermark simulasi.</small></button>
+      <button type="button" class="img-start-card" data-imgtype="preview" aria-pressed="true"><span class="img-start-check">✓ Dipilih</span><b>Jadwal / Preview</b><small>Tanggal • jam • logo</small></button>
+      <button type="button" class="img-start-card" data-imgtype="result" aria-pressed="false"><span class="img-start-check">✓ Dipilih</span><b>Hasil</b><small>Skor akhir</small></button>
+      <button type="button" class="img-start-card" data-imgtype="standings" aria-pressed="false"><span class="img-start-check">✓ Dipilih</span><b>Klasemen</b><small>Tabel tervalidasi</small></button>
+      <button type="button" class="img-start-card" data-imgtype="tvlive" aria-pressed="false"><span class="img-start-check">✓ Dipilih</span><b>TV Live Realistis</b><small>Badge LIVE • watermark</small></button>
     </div>
     <div class="img-comp-box" id="img-compMatchBox">
       <div class="img-row">
-        <div class="img-field" style="flex:2 1 220px"><label for="img-leagueSearch">Cari kompetisi (liga / negara)</label><input type="search" id="img-leagueSearch" placeholder="cth: Inggris, Premier League, Indonesia…" autocomplete="off"></div>
-        <div class="img-field" style="flex:2 1 220px"><label for="img-leagueFilter">Kompetisi gambar (A–Z negara, ada bendera)</label>
+        <div class="img-field" style="flex:2 1 220px"><label for="img-leagueSearch">Cari liga / negara</label><input type="search" id="img-leagueSearch" placeholder="cth: Inggris, Premier League, Indonesia…" autocomplete="off"></div>
+        <div class="img-field" style="flex:2 1 220px"><label for="img-leagueFilter">Kompetisi (A–Z)</label>
           <select id="img-leagueFilter"><option value="">Semua liga</option></select><div class="kkb-selected-flag" id="img-leagueFilterFlag" aria-live="polite"><span class="kkb-flag noimg"><span class="kkb-flag-fallback">ALL</span></span><span>Semua liga</span></div>
         </div>
       </div>
-      <p class="img-hint" style="margin:8px 0 0">Kompetisi urut abjad A–Z berdasarkan negara, tiap kompetisi ada bendera + nama negara + nama liga — contoh: <span class="kkb-flag"><img src="https://flagcdn.com/w40/id.png" alt="Bendera Indonesia" width="22" height="16" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="kkb-flag-fallback">ID</span></span>Indonesia — Liga 1. Ketik nama liga atau negara untuk menyaring. Kompetisi ini khusus untuk gambar, terpisah dari pilihan di Buat Video. Daftar pertandingan langkah 1 mengikuti kompetisi ini.</p>
+      <p class="img-hint" style="margin:8px 0 0">A–Z negara • bendera + liga • ketik untuk menyaring</p>
     </div>
     <div class="img-comp-box" id="img-standBox" style="display:none">
-      <div class="img-group-label" style="margin-top:0">Kompetisi klasemen — khusus gambar</div>
+      <div class="img-group-label" style="margin-top:0">Kompetisi klasemen</div>
       <div class="img-row">
-        <div class="img-field" style="flex:2 1 220px"><label for="img-standSearch">Cari kompetisi (liga / negara)</label><input type="search" id="img-standSearch" placeholder="cth: Indonesia, Inggris, Premier League, Spanyol…"></div>
-        <div class="img-field" style="flex:2 1 220px"><label for="img-standLeague">Kompetisi klasemen (A–Z negara, ada bendera)</label><select id="img-standLeague"></select><div class="kkb-selected-flag" id="img-standLeagueFlag" aria-live="polite"></div></div>
+        <div class="img-field" style="flex:2 1 220px"><label for="img-standSearch">Cari liga / negara</label><input type="search" id="img-standSearch" placeholder="cth: Indonesia, Inggris, Premier League, Spanyol…"></div>
+        <div class="img-field" style="flex:2 1 220px"><label for="img-standLeague">Kompetisi (A–Z)</label><select id="img-standLeague"></select><div class="kkb-selected-flag" id="img-standLeagueFlag" aria-live="polite"></div></div>
         <button type="button" class="img-btn img-ghost" id="img-btnStandReload">Muat ulang</button>
       </div>
       <p class="img-status" id="img-standStatus" role="status" aria-live="polite"></p>
-      <p class="img-hint">Kompetisi klasemen urut abjad A–Z berdasarkan negara dengan bendera + nama negara + nama liga, bisa dicari dengan mengetik liga atau negara lalu pilih dari daftar (atau tekan Enter untuk pilihan teratas). Kompetisi klasemen ini terpisah dari Buat Video. Klasemen hanya digambar dari data yang lolos validasi (poin, selisih gol, dan jumlah main konsisten); tabel yang kosong, basi, atau tidak masuk akal otomatis tidak ditampilkan.</p>
+      <p class="img-hint">Hanya klasemen tervalidasi.</p>
     </div>
   </section>
 
   <nav class="stepper img-stepper" id="img-stepper" aria-label="Langkah pembuatan gambar">
-    <button class="step-btn active" type="button" data-imgstep="pick"><span class="num">1</span><span><b>Pilih Pertandingan</b><small>Centang satu atau banyak laga</small></span></button>
-    <button class="step-btn" type="button" data-imgstep="make"><span class="num">2</span><span><b>Buat Gambar</b><small>Jenis, template, ukuran, brand</small></span></button>
-    <button class="step-btn" type="button" id="btnStepGambarJadi"><span class="num">3</span><span><b>Gambar Jadi</b><small>Unduh PNG / ZIP + paket caption</small></span></button>
+    <button class="step-btn active" type="button" data-imgstep="pick"><span class="num">1</span><span><b>Pilih Pertandingan</b><small>Satu / banyak laga</small></span></button>
+    <button class="step-btn" type="button" data-imgstep="make"><span class="num">2</span><span><b>Buat Gambar</b><small>Template • ukuran</small></span></button>
+    <button class="step-btn" type="button" id="btnStepGambarJadi"><span class="num">3</span><span><b>Gambar Jadi</b><small>PNG / ZIP + caption</small></span></button>
   </nav>
 
   <section class="img-view img-active" id="img-view-pick">
     <div class="img-panel">
       <h2>Pilih pertandingan</h2>
-      <p class="img-sub">Klik satu pertandingan, atau centang beberapa untuk banyak gambar sekaligus. Belum ada gambar yang dibuat di langkah ini — setelah memilih, tekan <b>Lanjut ke Buat Gambar</b> untuk mengatur template dan ukuran.</p>
-      <p class="img-hint" id="img-standPickNote" style="display:none">Jenis <b>Klasemen</b> tidak memerlukan pertandingan. Kompetisi klasemen sudah dipilih di atas, jadi langsung tekan <b>Lanjut ke Buat Gambar</b> untuk memilih template dan ukuran.</p>
+      <p class="img-sub">Klik = satu • Centang = banyak</p>
+      <p class="img-hint" id="img-standPickNote" style="display:none">Klasemen: langsung lanjut.</p>
       <div id="img-pickMatchBox">
       <div class="img-row">
         <div class="img-field"><label for="img-startDate">Mulai tanggal</label><input type="date" id="img-startDate"></div>
@@ -1497,7 +1555,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
       <p class="img-status" id="img-checkedInfo">0 pertandingan dicentang</p>
       <div id="img-matchList" style="margin-top:14px"></div>
       <details class="img-manual" id="img-manualBox">
-        <summary>Isi pertandingan manual (bila tidak ada di daftar)</summary>
+        <summary>Isi manual (opsional)</summary>
         <div class="img-grid3">
           <div class="img-field"><label for="img-mHome">Tim kandang</label><input id="img-mHome" placeholder="cth: Arema FC"></div>
           <div class="img-field"><label for="img-mAway">Tim tandang</label><input id="img-mAway" placeholder="cth: Persita"></div>
@@ -1506,13 +1564,13 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
           <div class="img-field"><label for="img-mHomeScore">Skor kandang (hasil)</label><input type="number" id="img-mHomeScore" min="0" placeholder="—"></div>
           <div class="img-field"><label for="img-mAwayScore">Skor tandang (hasil)</label><input type="number" id="img-mAwayScore" min="0" placeholder="—"></div>
         </div>
-        <p class="img-hint">Logo dicari otomatis dari nama tim dan kompetisi. Pencetak gol diisi di langkah 2 dan hanya tampil di caption, tidak di gambar.</p>
+        <p class="img-hint">Logo otomatis • gol hanya di caption</p>
         <button type="button" class="img-btn" id="img-btnManual">Pakai pertandingan manual ini</button>
       </details>
       </div>
       <div class="img-next-row">
         <button type="button" class="img-btn img-gold" id="img-btnNextMake">Lanjut ke Buat Gambar →</button>
-        <span class="img-hint">Gambar baru dibuat setelah Anda menekan <b>Buat Gambar</b> di langkah 2, lalu hasilnya masuk Gambar Jadi.</span>
+        <span class="img-hint">Hasil masuk Gambar Jadi.</span>
       </div>
     </div>
   </section>
@@ -1520,7 +1578,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
   <section class="img-view" id="img-view-make">
     <div class="img-panel">
       <h2 id="img-selTitle">Belum ada pertandingan terpilih</h2>
-      <p class="img-sub" id="img-selMeta">Pilih pertandingan di langkah 1, atau isi manual.</p>
+      <p class="img-sub" id="img-selMeta">Pilih laga di langkah 1.</p>
       <div class="img-sel-logos" id="img-selLogos"></div>
       <p class="img-status" id="img-logoStatus" role="status" aria-live="polite"></p>
     </div>
@@ -1528,7 +1586,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
     <div class="img-grid2">
       <div class="img-panel">
         <h2>Pengaturan gambar</h2>
-        <p class="img-sub">Langkah 2 — atur jenis, template, ukuran, brand, dan bahasa. Jenis dan kompetisi gambar juga bisa diganti di pilihan awal di atas.</p>
+        <p class="img-sub">Template • ukuran • bahasa</p>
         <div class="img-group-label">Jenis gambar</div>
         <div class="img-chips" id="img-typeChips">
           <button type="button" class="img-chip" data-type="preview" aria-pressed="true">Jadwal / Preview</button>
@@ -1537,10 +1595,10 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
           <button type="button" class="img-chip" data-type="tvlive" aria-pressed="false">TV Live Realistis</button>
         </div>
         <div class="img-tpl-head">
-          <div class="img-group-label">Template profesional</div>
+          <div class="img-group-label">Template</div>
           <span class="img-tpl-count" id="img-tplCount"></span>
         </div>
-        <p class="img-tpl-hint">Klik kartu template — pratinjau besar langsung berubah. Berlaku untuk Jadwal, Hasil, Klasemen, dan TV Live Realistis, di semua ukuran.</p>
+        <p class="img-tpl-hint">Klik = pratinjau berubah</p>
         <div class="img-tpl-grid" id="img-tplGrid" role="group" aria-label="Pilihan template profesional"></div>
         <div class="img-group-label">Ukuran</div>
         <div class="img-chips" id="img-sizeChips">
@@ -1549,18 +1607,18 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
           <button type="button" class="img-chip" data-size="landscape" aria-pressed="false">Landscape<small>1920 × 1080</small></button>
           <button type="button" class="img-chip" data-size="square" aria-pressed="false">Square<small>1080 × 1080</small></button>
         </div>
-        <div class="img-group-label">Brand</div>
+        <div class="img-group-label">Brand (di atas)</div>
         <div class="img-chips" id="img-brandChips">
-          <button type="button" class="img-chip" data-brand="score808" aria-pressed="true">Score808</button>
+          <button type="button" class="img-chip" data-brand="candil" aria-pressed="true">Candil Pro Studio</button>
           <button type="button" class="img-chip" data-brand="tigoals" aria-pressed="false">Tigoals</button>
-          <button type="button" class="img-chip" data-brand="candil" aria-pressed="false">Candil Sports</button>
+          <button type="button" class="img-chip" data-brand="score808" aria-pressed="false">Score808</button>
         </div>
-        <div class="img-group-label">Bahasa gambar &amp; caption</div>
+        <div class="img-group-label">Bahasa</div>
         <div class="img-chips" id="img-langChips">
           <button type="button" class="img-chip" data-lang="en" aria-pressed="true">English (global)</button>
           <button type="button" class="img-chip" data-lang="id" aria-pressed="false">Indonesia</button>
         </div>
-        <div class="img-group-label">Pencetak gol — hanya untuk caption, tidak masuk gambar</div>
+        <div class="img-group-label">Pencetak gol (caption saja)</div>
         <div class="img-grid2">
           <div class="img-field"><label for="img-goalsHome">Gol tim kandang</label><textarea id="img-goalsHome" placeholder="Satu baris per pemain, cth:&#10;Dalberto 23'"></textarea></div>
           <div class="img-field"><label for="img-goalsAway">Gol tim tandang</label><textarea id="img-goalsAway" placeholder="Satu baris per pemain"></textarea></div>
@@ -1571,17 +1629,17 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
       <div>
         <div class="img-panel">
           <h2>Pratinjau</h2>
-          <p class="img-sub" id="img-previewMeta">Gambar digambar persis seperti hasil unduhannya.</p>
+          <p class="img-sub" id="img-previewMeta">Pratinjau hasil unduhan.</p>
           <div class="img-preview-box"><canvas id="img-previewCanvas" width="1080" height="1350"></canvas></div>
           <div class="img-filename" id="img-fileNameBox">—</div>
           <div class="img-progress" id="img-genProgress"><i></i></div>
           <p class="img-status" id="img-genStatus" role="status" aria-live="polite"></p>
           <button type="button" class="img-btn img-gold" id="img-btnMakeOne2">Buat Gambar — simpan ke Gambar Jadi</button>
-          <p class="img-hint" style="text-align:center;margin:8px 0 0">Tekan tombol ini untuk membuat gambar dari pratinjau di atas.</p>
+          <p class="img-hint" style="text-align:center;margin:8px 0 0">Simpan ke Gambar Jadi.</p>
         </div>
         <div class="img-panel">
-          <h2>Caption siap posting</h2>
-          <p class="img-sub">Rapi saat ditempel, hashtag sedikit, kalimat bervariasi antar pertandingan supaya tidak terlihat spam.</p>
+          <h2>Caption</h2>
+          <p class="img-sub">Siap copy • anti-spam</p>
           <div class="img-platforms" id="img-platformChips">
             <button type="button" class="img-chip" data-platform="facebook" aria-pressed="true">Facebook</button>
             <button type="button" class="img-chip" data-platform="instagram" aria-pressed="false">Instagram</button>
@@ -1589,7 +1647,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
             <button type="button" class="img-chip" data-platform="x" aria-pressed="false">X</button>
             <button type="button" class="img-chip" data-platform="youtube" aria-pressed="false">YouTube</button>
           </div>
-          <div class="img-caption-box" id="img-captionBox">Pilih pertandingan dulu, caption dibuat otomatis di sini.</div>
+          <div class="img-caption-box" id="img-captionBox">Caption otomatis di sini.</div>
           <div class="img-row" style="margin-top:12px">
             <button type="button" class="img-btn img-navy" id="img-btnCopyCaption">Copy caption</button>
             <button type="button" class="img-btn img-ghost" id="img-btnCopyAllCaptions">Copy semua platform</button>
@@ -1604,7 +1662,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
       <div class="done-head-in">
         <div class="done-head-text">
           <h2>Gambar <span class="hl">Jadi</span></h2>
-          <p>Badge kuning = belum diunduh, hijau ✓ = sudah diunduh. Tinggal lihat, unduh, lalu salin Paket Caption.</p>
+          <p>Kuning = belum unduh • Hijau ✓ = sudah</p>
           <span class="done-count" id="img-galleryHeroCount">Belum ada gambar</span>
         </div>
         <button type="button" class="done-cta" id="img-btnBuatBaru">+ Buat Gambar Baru</button>
@@ -1612,12 +1670,12 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
     </section>
     <div class="done-guide" aria-label="Cara memakai Gambar Jadi">
       <div class="done-guide-item"><span class="n">1</span><div><b>Lihat</b><span>cek gambarnya</span></div></div>
-      <div class="done-guide-item"><span class="n">2</span><div><b>Unduh</b><span>badge berubah hijau ✓</span></div></div>
-      <div class="done-guide-item"><span class="n">3</span><div><b>Paket</b><span>salin caption 1–5</span></div></div>
+      <div class="done-guide-item"><span class="n">2</span><div><b>Unduh</b><span>jadi hijau ✓</span></div></div>
+      <div class="done-guide-item"><span class="n">3</span><div><b>Paket</b><span>salin 1–5</span></div></div>
     </div>
     <div class="done-tools-card">
       <h2 style="font-family:Sora,Archivo,sans-serif;font-size:20px;margin:0 0 4px">Semua gambar</h2>
-      <p class="img-sub">Terbaru duluan. Saring yang belum / sudah diunduh, cari tim atau liga, atau pilih jenis dan ukuran.</p>
+      <p class="img-sub">Terbaru dulu</p>
       <div class="done-tools four">
         <div class="img-field done-search"><label for="img-gallerySearch">Cari tim / liga</label>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
@@ -1664,12 +1722,12 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
       <div class="img-empty" id="img-galleryEmpty">
         <div class="empty-ico" aria-hidden="true">▦</div>
         <b id="img-galleryEmptyText">Belum ada gambar jadi.</b>
-        <p id="img-galleryEmptySub">Gambar yang selesai dibuat akan tampil di sini sebagai kartu ringkas, lengkap dengan status unduh dan Paket Caption-nya.</p>
+        <p id="img-galleryEmptySub">Gambar jadi tampil di sini.</p>
         <button type="button" class="img-btn" id="img-btnBuatEmpty">+ Buat Gambar Pertama</button>
         <button type="button" class="img-btn img-ghost js-img-gallery-reset" id="img-btnResetEmpty" hidden>Tampilkan semua gambar</button>
       </div>
       <div class="done-danger-zone" id="img-galleryDangerZone" hidden>
-        <p><b>Hapus semua gambar?</b> Semua gambar dan Paket Caption di galeri ini akan hilang. Gambar yang sudah diunduh tetap aman.</p>
+        <p><b>Hapus semua gambar?</b> Yang sudah diunduh tetap aman.</p>
         <button type="button" class="img-btn img-danger" id="img-btnDeleteAll" disabled>Hapus semua gambar</button>
       </div>
     </div>
@@ -1690,7 +1748,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
 
 <div class="img-stickybar" id="img-stickyBar">
   <div class="img-inner">
-    <span class="img-grow" id="img-stickyInfo">Pilih pertandingan untuk mulai.</span>
+    <span class="img-grow" id="img-stickyInfo">Pilih laga dulu.</span>
     <button type="button" class="img-btn img-ghost" id="img-btnBackPick" style="display:none">← Pilih Pertandingan</button>
     <button type="button" class="img-btn img-ghost" id="img-btnMakeAll" disabled style="display:none">Buat semua yang dicentang</button>
     <button type="button" class="img-btn img-gold" id="img-btnMakeOne">Lanjut ke Buat Gambar →</button>
@@ -1699,13 +1757,13 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
 <div class="img-toast" id="img-toast" role="status" aria-live="polite"></div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-34</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-35</span> • Bukan siaran pertandingan.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
   <div class="modal">
     <h2>Riwayat proyek</h2>
-    <p class="sub">Proyek yang disimpan selama sesi ini. Klik Buka untuk melanjutkan mengeditnya.</p>
+    <p class="sub">Sesi ini saja.</p>
     <div id="historyList"></div>
     <div class="btn-row"><button class="btn grow" type="button" data-close>Tutup</button></div>
   </div>
@@ -1715,11 +1773,11 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
 <div class="modal-back" id="settingsModal" role="dialog" aria-modal="true" aria-label="Pengaturan">
   <div class="modal">
     <h2>Pengaturan</h2>
-    <p class="sub">Brand dan suara bawaan untuk video berikutnya.</p>
-    <div class="field"><label for="setBrand">Brand bawaan</label>
-      <select id="setBrand"><option value="tigoals">Tigoals Livescore</option><option value="score808">Score808</option><option value="candil">Candil Sports</option></select>
+    <p class="sub">Brand di atas • bahasa di sini.</p>
+    <div class="field"><label for="setBrand">Brand (di atas)</label>
+      <select id="setBrand"><option value="candil" selected>Candil Pro Studio</option><option value="tigoals">Tigoals Livescore</option><option value="score808">Score808</option></select>
     </div>
-    <div class="field" style="margin-top:14px"><label for="setLang">Bahasa naskah bawaan</label>
+    <div class="field" style="margin-top:14px"><label for="setLang">Bahasa naskah</label>
       <select id="setLang"><option value="en">English (target global)</option><option value="id">Bahasa Indonesia</option></select>
     </div>
     <div class="btn-row"><button class="btn blue grow" id="btnApplySettings" type="button">Terapkan</button><button class="btn" type="button" data-close>Tutup</button></div>
@@ -2134,11 +2192,14 @@ var state={step:1,page:"buat",galleryAll:[],galleryPlayUrl:"",type:"preview",lan
   matches:[],selected:null,variant:0,history:[],pkgTitles:[],analysisCache:{},analysisInflight:{},
   vformat:"vertical",vstyle:"broadcast",bg:"auto",music:"none",subtitle:true,outro:true,centerInfo:true,bgMedia:null,musicPreview:null,vImages:{home:null,away:null,comp:null},vImageKey:"",
   vPlaying:false,vRaf:0,vRendering:false,vLogoPromise:null,vCancel:false,vBlobUrl:"",vFileName:""};
+/* Brand v28-35: Candil Pro Studio utama/default, lalu Tigoals, Score808.
+   Tanpa URL di paket/caption (tetap tanpa link). */
 var BRANDS={
-  tigoals:{name:"Tigoals Livescore",short:"Tigoals",url:"",tag:"#Tigoals"},
-  score808:{name:"Score808",short:"Score808",url:"https://idn28.score808.eu.org/",tag:"#Score808"},
-  candil:{name:"Candil Sports",short:"Candil Sports",url:"https://www.youtube.com/channel/UC9ys_plQC5pZYPDDQJgYRDg",tag:"#CandilSports"}
+  candil:{name:"Candil Pro Studio",short:"Candil Pro Studio",url:"",tag:"#CandilProStudio",search:"Candil Pro Studio",file:["Candil","Pro","Studio"]},
+  tigoals:{name:"Tigoals Livescore",short:"Tigoals",url:"",tag:"#Tigoals",search:"Tigoals Livescore",file:["Tigoals","Livescore"]},
+  score808:{name:"Score808",short:"Score808",url:"",tag:"#Score808",search:"Score808",file:["Score808"]}
 };
+function currentBrand(){var el=$("brandSel");return BRANDS[el?el.value:"candil"]||BRANDS.candil}
 var DAYS_ID=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
 var MON_ID=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 var MON_ID_S=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
@@ -2213,9 +2274,9 @@ function timeWib(p){return p?pad(p.hh)+":"+pad(p.mm)+" WIB":"--:-- WIB"}
 
 /* ---------- nama file output video (v28-11) ----------
    Satu format SEO untuk video tunggal, antrean multi video, dan unduhan
-   galeri Video Jadi: Tim-vs-Tim-Kompetisi-Tanggal-Jenis[-Shorts]-Tigoals-Candil
-   Contoh English horizontal:
-   Arema-FC-vs-Persita-Liga-1-Indonesia-28-December-2026-Preview-Tigoals-Candil.mp4
+   galeri Video Jadi: Tim-vs-Tim-Kompetisi-Tanggal-Jenis[-Shorts]-Brand
+   Contoh English horizontal (brand utama):
+   Arema-FC-vs-Persita-Liga-1-Indonesia-28-December-2026-Preview-Candil-Pro-Studio.mp4
    Format vertikal menambah penanda Shorts sebelum brand. Bulan dan kata
    jenis mengikuti bahasa terpilih; ekstensi mengikuti hasil render
    sebenarnya (.mp4/.webm). Judul kartu galeri = nama file tanpa ekstensi. */
@@ -2259,7 +2320,7 @@ function videoFileBase(d,lang,format,type){
     ?[String(d.hs),String(d.as)]:[];
   var suffix=date.concat(kind)
     .concat(format==="vertical"?["Shorts"]:format==="long"?(lang==="en"?["Long","Video"]:["Video","Panjang"]):[])
-    .concat(["Tigoals","Candil"]);
+    .concat(currentBrand().file);
   function build(){return home.concat(["vs"]).concat(away).concat(score).concat(league).concat(suffix).join("-")}
   var MAX=100,base=build();
   /* tidak terlalu panjang: pangkas kata liga dulu, lalu kata ekor nama tim,
@@ -2297,8 +2358,8 @@ function plannedVideoFileName(){
 function updateFileNamePreview(){
   var el=$("videoFileNamePreview");if(!el)return;
   var name=plannedVideoFileName();
-  el.innerHTML=name?"Nama file output: <b>"+esc(name)+"</b>"
-    :"Nama file output muncul setelah pertandingan dipilih.";
+  el.innerHTML=name?"Nama file: <b>"+esc(name)+"</b>"
+    :"Nama file: pilih laga dulu.";
 }
 function galleryTitle(it){
   var fn=String((it&&it.fileName)||"").trim();
@@ -2456,17 +2517,16 @@ function loadMatches(){
     renderMatches();
     if(!all.length&&failed.length===dates.length){
       $("apiStatus").className="status-line err";
-      $("apiStatus").textContent="API tidak bisa diakses untuk semua tanggal ("+dates.join(", ")+"). Tidak masalah — isi pertandingan secara manual di bawah, semua langkah tetap bisa jalan.";
+      $("apiStatus").textContent="API gagal — isi manual di bawah.";
     }else{
       $("apiStatus").className="status-line";
-      $("apiStatus").textContent=all.length+" pertandingan termuat dari "+dates.length+" hari ("+perDay.join(" • ")+"). Semua ditampilkan tanpa batas, urut dari jadwal terdekat (yang sudah selesai di bawah). Centang beberapa pertandingan lintas hari untuk multi video, atau klik satu untuk pratinjau."
-        +(failed.length?" Catatan: jadwal "+failed.map(dateLabelId).join(", ")+" gagal diambil, hari lain tetap tampil.":"");
+      $("apiStatus").textContent=all.length+" laga termuat • urut terdekat"+(failed.length?" • sebagian hari gagal":"");
     }
   }).catch(function(e){
     if(token!==loadMatchesToken)return;
     state.matches=[];populateLeagueFilter();renderMatches();
     $("apiStatus").className="status-line err";
-    $("apiStatus").textContent="API tidak bisa diakses ("+e.message+"). Tidak masalah — isi pertandingan secara manual di bawah, semua langkah tetap bisa jalan.";
+    $("apiStatus").textContent="API gagal ("+e.message+") — isi manual.";
   }).then(function(){
     if(token===loadMatchesToken){btn.disabled=false;btn.textContent="Muat pertandingan"}
   });
@@ -2525,11 +2585,11 @@ function renderMatches(){
   var countEl=$("matchCount");
   if(countEl){
     countEl.textContent=state.matches.length
-      ?"Menampilkan "+list.length+" dari "+state.matches.length+" pertandingan termuat (semua, tanpa batas jumlah), urut dari jadwal terdekat."
+      ?"Menampilkan "+list.length+" dari "+state.matches.length+" laga"
       :"";
   }
   if(!list.length){
-    box.innerHTML='<p class="status-line" style="margin:4px 0">'+(state.matches.length?"Tidak ada pertandingan yang cocok dengan filter liga / pencarian. Coba kata kunci atau liga lain.":"Daftar pertandingan kosong. Isi manual di bawah ini.")+"</p>";
+    box.innerHTML='<p class="status-line" style="margin:4px 0">'+(state.matches.length?"Tidak ada yang cocok.":"Kosong — isi manual.")+"</p>";
     updateCheckedUI();
     return;
   }
@@ -2585,14 +2645,14 @@ function updateCheckedUI(){
   var hint=$("queueHint"),ql=$("queueList"),btn=$("btnMakeAll"),qs=$("queueStatus");
   if(!hint||!ql||!btn)return;
   if(!n){
-    hint.textContent="Belum ada pertandingan dicentang. Centang beberapa pertandingan di langkah 1 (Pilih Pertandingan), lalu kembali ke sini dan tekan Buat Semua Video. Video dibuat satu per satu otomatis: naskah → suara → render (termasuk outro “Tigoals Candil” bila nyala) → simpan ke galeri beserta paket uploadnya.";
+    hint.textContent="Centang laga di langkah 1.";
     ql.innerHTML="";btn.disabled=true;btn.textContent="▶ Buat Semua Video";
     if(qs&&!state.queueRunning)qs.textContent="Antrean kosong.";
     return;
   }
   var perVideo=state.vformat==="long"?265:+$("durationSel").value+25;
   var est=Math.max(1,Math.round(n*perVideo/60));
-  hint.textContent=n+" video akan dibuat berurutan mulai dari jadwal terdekat, dengan gaya, format, background, musik, subtitle, outro, dan suara yang sama seperti pilihan di halaman ini. Perkiraan total ±"+est+" menit (render berjalan real-time mengikuti durasi suara). Jangan tutup tab selama antrean berjalan; satu video gagal tidak menghentikan antrean.";
+  hint.textContent=n+" video • ±"+est+" menit • jangan tutup tab.";
   ql.innerHTML=list.map(function(m,i){
     var st=state.queueResults&&state.queueResults[matchKey(m)];
     return '<span class="'+(st?st:"")+'">'+(i+1)+". "+esc(m.homeName)+" vs "+esc(m.awayName)+(st==="done"?" ✓":st==="fail"?" ✗":st==="now"?" …":"")+"</span>";
@@ -2631,7 +2691,7 @@ function updateSelected(){
     $("selMeta").textContent=(d.league?cleanLeague(d.league,"id")+" \u2022 ":"")+(d.parts?DAYS_ID[d.parts.wd]+", "+dateShort(d.parts,"id")+" \u2022 kick-off "+timeWib(d.parts):"jam kick-off belum diisi");
   }else{
     $("selTitle").textContent="Belum dipilih";
-    $("selMeta").textContent="Klik salah satu pertandingan di atas, atau isi manual di bawah.";
+    $("selMeta").textContent="Klik laga di atas / isi manual.";
   }
   var m=state.selected;
   if(!d.home&&!d.away){$("selLogos").innerHTML="";$("selLogos").style.display="none";updateSelected._sig="";state.logoNames={};state.logoSources={};updateLogoStatus();refreshLogoSlots();return}
@@ -3148,7 +3208,7 @@ function scriptStats(){
     {ok:/prediksi|prediction|hasil akhir|final score/.test(lower),label:"Prediksi/penutup di akhir"},
     {ok:lower.indexOf("hari ini")<0&&lower.indexOf("besok")<0&&lower.indexOf("today")<0&&lower.indexOf("tomorrow")<0,label:"Aman dijadwalkan"},
     {ok:lower.indexOf("streaming")<0&&lower.indexOf("full match")<0&&lower.indexOf("highlights")<0,label:"Tanpa janji siaran"},
-    {ok:state.outro,label:state.outro?"Outro Tigoals Candil (suara + subtitle)":"Outro mati"}
+    {ok:state.outro,label:state.outro?"Outro "+currentBrand().name:"Outro mati"}
   ];
   if(state.vformat==="long")checks.push({ok:sec>180,label:sec>180?"Long Video di atas 3 menit":"Long Video belum di atas 3 menit"});
   $("scriptMeta").innerHTML=checks.map(function(c){return '<span class="meta'+(c.ok?" ok":"")+'">'+(c.ok?"✓ ":"")+esc(c.label)+"</span>"}).join("");
@@ -3158,7 +3218,7 @@ function currentScriptKey(){
   var anaKey=(state.vformat==="long"||proDataMode())
     ?(state.vformat==="long"?"long":"pro")+"|"+(state.selected?state.selected.matchId:"")+"|"+(analysisForSelected()?"data":"nodata")
     :"std";
-  return [d.home,d.away,d.league,state.type,state.lang,state.style,state.mode,anaKey].join("|");
+  return [d.home,d.away,d.league,state.type,state.lang,state.style,state.mode,anaKey,$("brandSel").value].join("|");
 }
 function ensureScript(){
   if(!$("scriptText").value.trim()||state.scriptKey!==currentScriptKey()){
@@ -3174,11 +3234,11 @@ function writeScript(){
     if(s===null)return;
     $("scriptText").value=s;state.scriptKey=currentScriptKey();scriptStats();
     toast(state.vformat==="long"
-      ?"Naskah Long Video selesai ditulis (di atas 3 menit). Silakan diedit bila perlu."
-      :"Naskah selesai ditulis. Silakan diedit bila perlu.");
+      ?"Naskah Long selesai."
+      :"Naskah selesai.");
   }
   if((state.vformat==="long"||proDataMode())&&state.selected&&!analysisForSelected()){
-    toast("Mengambil data head to head, performa terakhir, dan klasemen liga Eropa bila valid…");
+    toast("Mengambil data laga…");
     ensureMatchAnalysis().then(done);
     return;
   }
@@ -3186,18 +3246,18 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-34";
+var APP_VERSION="v28-35";
 var MAIN_VOICES=[
-  {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Suara utama pria English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."},
-  {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Suara utama wanita English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."}
+  {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Utama • English • global"},
+  {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Utama • English • global"}
 ];
 var EDGE_VOICES=[
-  {id:"id-ID-ArdiNeural",label:"Ardi — Pria Indonesia",lang:"id-ID",gender:"pria",backupVoice:"en_us_006",desc:"Suara neural Indonesia, tegas dan natural."},
-  {id:"id-ID-GadisNeural",label:"Gadis — Wanita Indonesia",lang:"id-ID",gender:"wanita",backupVoice:"en_us_001",desc:"Suara neural Indonesia, jernih dan ramah."},
-  {id:"en-US-GuyNeural",label:"Guy — Male English US",lang:"en-US",gender:"pria",backupVoice:"en_us_006",desc:"Natural US English male voice."},
-  {id:"en-US-JennyNeural",label:"Jenny — Female English US",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",desc:"Natural US English female voice."},
-  {id:"en-GB-RyanNeural",label:"Ryan — Male English UK",lang:"en-GB",gender:"pria",backupVoice:"en_us_006",desc:"Natural British English male voice."},
-  {id:"en-GB-SoniaNeural",label:"Sonia — Female English UK",lang:"en-GB",gender:"wanita",backupVoice:"en_us_001",desc:"Natural British English female voice."}
+  {id:"id-ID-ArdiNeural",label:"Ardi — Pria Indonesia",lang:"id-ID",gender:"pria",backupVoice:"en_us_006",desc:"Indonesia • tegas"},
+  {id:"id-ID-GadisNeural",label:"Gadis — Wanita Indonesia",lang:"id-ID",gender:"wanita",backupVoice:"en_us_001",desc:"Indonesia • jernih"},
+  {id:"en-US-GuyNeural",label:"Guy — Male English US",lang:"en-US",gender:"pria",backupVoice:"en_us_006",desc:"English US"},
+  {id:"en-US-JennyNeural",label:"Jenny — Female English US",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",desc:"English US"},
+  {id:"en-GB-RyanNeural",label:"Ryan — Male English UK",lang:"en-GB",gender:"pria",backupVoice:"en_us_006",desc:"English UK"},
+  {id:"en-GB-SoniaNeural",label:"Sonia — Female English UK",lang:"en-GB",gender:"wanita",backupVoice:"en_us_001",desc:"English UK"}
 ];
 function backupVoiceLabel(cfg){
   if(!cfg)return "suara utama online";
@@ -3205,8 +3265,8 @@ function backupVoiceLabel(cfg){
   return "suara utama "+cfg.gender+" (pengganti "+cfg.label+")";
 }
 function backupVoiceNote(cfg){
-  if(cfg&&cfg.provider==="backup")return "Suara utama English untuk target global.";
-  return "Aksennya English (target global), dan slider kecepatan/nada tidak berlaku di suara utama.";
+  if(cfg&&cfg.provider==="backup")return "English global.";
+  return "English global.";
 }
 function edgeVoiceCfg(id){return EDGE_VOICES.filter(function(v){return v.id===(id||state.edgeVoice)})[0]||null}
 function voiceCfgById(id){
@@ -3266,17 +3326,9 @@ function renderEdgeVoices(){
 function updateVoiceStatusLine(){
   var cfg=currentVoiceCfg();
   var el=$("voiceNow");
-  if(el)el.textContent=state.voiceMode==="device"
-    ?"Pratinjau memakai suara perangkat cadangan (bukan suara pilihan). Video tetap memakai suara pilihan "+voiceLabel(cfg)+" yang masuk ke file."
-    :(cfg.provider==="backup"
-      ?"Suara terpilih: "+voiceLabel(cfg)+". Langsung dipakai sebagai jalur pertama dan masuk ke file video."
-      :"Suara tambahan terpilih: "+voiceLabel(cfg)+". Bila layanan ini gagal, otomatis diganti "+backupVoiceLabel(cfg)+" agar video tetap bersuara.");
+  if(el)el.textContent="Suara: "+voiceLabel(cfg);
   var vs=$("videoVoiceStatus");
-  if(vs)vs.textContent=state.uploadedVoice
-    ?"Suara: terpasang dari file Anda ("+state.uploadedVoice.name+") untuk video tunggal dan masuk ke file video. Antrean multi video memakai suara otomatis pilihan di atas."
-    :(cfg.provider==="backup"
-      ?"Suara: "+voiceLabel(cfg)+" dibuat otomatis sebagai jalur pertama dan masuk ke file video. Durasi video mengikuti suara."
-      :"Suara tambahan: "+voiceLabel(cfg)+" dibuat otomatis; bila gagal, otomatis memakai "+backupVoiceLabel(cfg)+". Durasi video mengikuti suara.");
+  if(vs)vs.textContent=state.uploadedVoice?"Suara: file Anda ("+state.uploadedVoice.name+")":"Suara: "+voiceLabel(cfg)+" • otomatis";
 }
 function setEdgeVoice(id){setVoiceChoice(id)}
 
@@ -3743,11 +3795,12 @@ function backupSynthesize(text,lang,onProgress,voiceId){
 /* Rantai suara v28-5: suara utama pria/wanita LANGSUNG dipakai sebagai
    jalur pertama (terbukti jalan). Suara tambahan Edge TTS hanya bila dipilih
    sendiri; bila gagal, otomatis kembali ke suara utama segender. */
-/* ---------- outro Google Search "Tigoals Candil" ---------- */
+/* ---------- outro Google Search ikut brand terpilih (v28-35) ---------- */
 function outroText(lang){
+  var q=currentBrand().search;
   return (lang||state.lang)==="id"
-    ?"Cari Tigoals Candil di Google untuk update bola lainnya."
-    :"Search Tigoals Candil on Google for more football updates.";
+    ?"Cari "+q+" di Google untuk update bola lainnya."
+    :"Search "+q+" on Google for more football updates.";
 }
 function outroSeconds(){return state.lang==="id"?4.0:3.6}
 function scriptWithOutro(text){
@@ -4023,26 +4076,35 @@ function speakDevice(text,label,notice){
 }
 
 /* ---------- paket upload ---------- */
-/* Caption/paket tidak memakai URL Tigoals (v28-16): brand Tigoals memakai
-   CTA pencarian "Tigoals Candil" tanpa URL. Paket lama yang tersimpan di
-   galeri dibersihkan saat dimuat/disalin agar link lama tidak ikut terkirim
-   dan tidak meninggalkan baris kosong atau tanda titik dua menggantung. */
+/* Caption/paket tanpa link untuk semua brand (v28-35): CTA pencarian
+   nama brand. Paket lama dibersihkan saat dimuat/disalin. */
 function cleanCaptionText(text){
   if(typeof text!=="string")return text;
   var out=text
     .replace(/Pantau jadwal, skor langsung, dan hasil pertandingan lainnya di Tigoals Livescore:\s*https?:\/\/tigoals\.candil\.eu\.org\/?/gi,
-      "Cari Tigoals Candil untuk jadwal, skor langsung, dan hasil pertandingan lainnya.")
+      "Cari Tigoals Livescore untuk jadwal, skor langsung, dan hasil pertandingan lainnya.")
     .replace(/Jadwal dan skor langsung di Tigoals Livescore:\s*https?:\/\/tigoals\.candil\.eu\.org\/?/gi,
-      "Cari Tigoals Candil untuk jadwal dan skor langsung.")
+      "Cari Tigoals Livescore untuk jadwal dan skor langsung.")
     .replace(/Jadwal dan skor langsung:\s*https?:\/\/tigoals\.candil\.eu\.org\/?/gi,
-      "Cari Tigoals Candil untuk jadwal dan skor langsung.")
+      "Cari Tigoals Livescore untuk jadwal dan skor langsung.")
     .replace(/Follow fixtures, live scores, and results on Tigoals Livescore:\s*https?:\/\/tigoals\.candil\.eu\.org\/?/gi,
-      "Search Tigoals Candil for fixtures, live scores, and results.")
+      "Search Tigoals Livescore for fixtures, live scores, and results.")
     .replace(/Fixtures and live scores on Tigoals Livescore:\s*https?:\/\/tigoals\.candil\.eu\.org\/?/gi,
-      "Search Tigoals Candil for fixtures and live scores.")
+      "Search Tigoals Livescore for fixtures and live scores.")
     .replace(/Fixtures and live scores:\s*https?:\/\/tigoals\.candil\.eu\.org\/?/gi,
-      "Search Tigoals Candil for fixtures and live scores.")
-    .replace(/\s*https?:\/\/tigoals\.candil\.eu\.org\/?/gi,"")
+      "Search Tigoals Livescore for fixtures and live scores.")
+    .replace(/Pantau jadwal, skor langsung, dan hasil pertandingan lainnya di (?:Score808|Candil Sports|Candil Pro Studio):\s*https?:\/\/\S+/gi,
+      "Cari $1 untuk jadwal, skor langsung, dan hasil lainnya.")
+    .replace(/Follow fixtures, live scores, and results on (?:Score808|Candil Sports|Candil Pro Studio):\s*https?:\/\/\S+/gi,
+      "Search $1 for fixtures, live scores, and results.")
+    .replace(/Jadwal dan skor langsung di (?:Score808|Candil Sports|Candil Pro Studio):\s*https?:\/\/\S+/gi,
+      "Cari $1 untuk jadwal dan skor langsung.")
+    .replace(/Fixtures and live scores on (?:Score808|Candil Sports|Candil Pro Studio):\s*https?:\/\/\S+/gi,
+      "Search $1 for fixtures and live scores.")
+    .replace(/(?:Jadwal dan skor langsung|Fixtures and live scores):\s*https?:\/\/(?:idn28\.score808\.eu\.org|www\.youtube\.com)\S*/gi,
+      "Cari Candil Pro Studio untuk jadwal dan skor langsung.")
+    .replace(/\s*https?:\/\/(?:tigoals\.candil\.eu\.org|idn28\.score808\.eu\.org|www\.youtube\.com\/channel\/UC9ys_plQC5pZYPDDQJgYRDg)\/?/gi,"")
+    .replace(/Candil Sports/g,"Candil Pro Studio")
     .replace(/[ \t]+\n/g,"\n")
     .replace(/\n{3,}/g,"\n\n");
   return out.trim();
@@ -4077,8 +4139,9 @@ function seoTagsList(meta){
     if(meta.ana&&meta.ana.standings)list.push(league+" table","league standings");
     if(meta.format==="vertical")list.push("football shorts","shorts");
     if(meta.format==="long")list.push("full match preview","long video");
-    list.push("tigoals","tigoals candil","candil sports");
-    if(meta.brandKey==="score808")list.push("score808");
+    if(meta.brandKey==="tigoals")list.push("tigoals","tigoals livescore");
+    else if(meta.brandKey==="score808")list.push("score808","score808 livescore");
+    else list.push("candil pro studio","candil pro","candil");
   }else{
     list=hasil
       ?["hasil "+vs,home+" "+meta.hs+"-"+meta.as+" "+away,vs,home,away,league,"hasil "+league,
@@ -4090,8 +4153,10 @@ function seoTagsList(meta){
     if(meta.ana&&meta.ana.standings)list.push("klasemen "+league,"klasemen");
     if(meta.format==="vertical")list.push("shorts bola","shorts");
     if(meta.format==="long")list.push("preview lengkap","video panjang");
-    list.push("football","tigoals","tigoals candil","candil","candil sports");
-    if(meta.brandKey==="score808")list.push("score808");
+    list.push("football");
+    if(meta.brandKey==="tigoals")list.push("tigoals","tigoals livescore");
+    else if(meta.brandKey==="score808")list.push("score808","score808 livescore");
+    else list.push("candil pro studio","candil pro","candil");
   }
   var seen={},out=[],total=0;
   list.forEach(function(t){
@@ -4106,8 +4171,9 @@ function seoTagsList(meta){
 function seoHashtags(meta){
   var hasil=meta.type==="hasil"&&meta.hasScore;
   var list=[hashtagify(meta.league),hashtagify(meta.home),hashtagify(meta.away)];
-  if(meta.lang==="en")list.push(hasil?"#FootballResults":"#MatchPreview","#ScorePrediction","#Football","#TigoalsCandil");
-  else list.push(hasil?"#HasilBola":"#JadwalBola","#PrediksiSkor","#SepakBola","#TigoalsCandil");
+  var brandHash=meta.brandKey==="tigoals"?"#Tigoals":meta.brandKey==="score808"?"#Score808":"#CandilProStudio";
+  if(meta.lang==="en")list.push(hasil?"#FootballResults":"#MatchPreview","#ScorePrediction","#Football",brandHash);
+  else list.push(hasil?"#HasilBola":"#JadwalBola","#PrediksiSkor","#SepakBola",brandHash);
   var seen={},out=[];
   list.forEach(function(t){if(t&&t.length>1&&!seen[t.toLowerCase()]){seen[t.toLowerCase()]=1;out.push(t)}});
   return out.slice(0,7).join(" ");
@@ -4227,16 +4293,12 @@ function upgradePackageSeo(pkg,item){
   if(!ds){m=title.match(/(\d{1,2}\s+(?:Jan|Feb|Mar|Apr|Mei|May|Jun|Jul|Agu|Aug|Sep|Okt|Oct|Nov|Des|Dec)\w*\s+\d{4})/);if(m)ds=m[1]}
   var tw=pkg.kickoff||"";
   if(!tw){m=String(pkg.uploadDate||"").match(/kick-off\s+([\d:.]+\s*WIB)/i);if(m)tw=m[1]}
-  var brandKey=/score808/i.test(String(pkg.tags||"")+" "+String(pkg.hashtag||""))?"score808"
-    :/candil sports/i.test(String(pkg.tags||""))&&!/tigoals/i.test(String(pkg.tags||""))?"candil":"tigoals";
-  var ctaDesc=brandKey==="score808"
-    ?(lang==="en"?"Follow fixtures, live scores, and results on Score808: https://idn28.score808.eu.org/"
-                 :"Pantau jadwal, skor langsung, dan hasil pertandingan lainnya di Score808: https://idn28.score808.eu.org/")
-    :brandKey==="candil"
-    ?(lang==="en"?"Follow fixtures, live scores, and results on Candil Sports: https://www.youtube.com/channel/UC9ys_plQC5pZYPDDQJgYRDg"
-                 :"Pantau jadwal, skor langsung, dan hasil pertandingan lainnya di Candil Sports: https://www.youtube.com/channel/UC9ys_plQC5pZYPDDQJgYRDg")
-    :(lang==="en"?"Search Tigoals Candil for fixtures, live scores, and results."
-                 :"Cari Tigoals Candil untuk jadwal, skor langsung, dan hasil pertandingan lainnya.");
+  var brandKey=/candil pro|candil sports/i.test(String(pkg.tags||"")+" "+String(pkg.hashtag||""))?"candil"
+    :/score808/i.test(String(pkg.tags||"")+" "+String(pkg.hashtag||""))?"score808":"tigoals";
+  var brandName=BRANDS[brandKey].name;
+  var ctaDesc=lang==="en"
+    ?"Search "+brandName+" for fixtures, live scores, and results."
+    :"Cari "+brandName+" untuk jadwal, skor langsung, dan hasil lainnya.";
   if(!home||!away)return pkg; /* tidak yakin: biarkan paket lama apa adanya */
   var meta={lang:lang,home:home,away:away,league:league,
     type:hasil?"hasil":"preview",hasScore:hasil,
@@ -4298,24 +4360,14 @@ function buildPackageData(){
     ctaDesc:""};
   var fb,ig,x,yt;
   var ctaDesc,ctaFb,ctaYt;
-  if(brandKey==="tigoals"||!brand.url){
-    if(lang==="id"){
-      ctaDesc="Cari Tigoals Candil untuk jadwal, skor langsung, dan hasil pertandingan lainnya.";
-      ctaFb="Cari Tigoals Candil untuk jadwal dan skor langsung.";
-      ctaYt="Cari Tigoals Candil untuk jadwal dan skor langsung.";
-    }else{
-      ctaDesc="Search Tigoals Candil for fixtures, live scores, and results.";
-      ctaFb="Search Tigoals Candil for fixtures and live scores.";
-      ctaYt="Search Tigoals Candil for fixtures and live scores.";
-    }
-  }else if(lang==="id"){
-    ctaDesc="Pantau jadwal, skor langsung, dan hasil pertandingan lainnya di "+brand.name+": "+brand.url;
-    ctaFb="Jadwal dan skor langsung: "+brand.url;
-    ctaYt="Jadwal dan skor langsung di "+brand.name+": "+brand.url;
+  if(lang==="id"){
+    ctaDesc="Cari "+brand.name+" untuk jadwal, skor langsung, dan hasil lainnya.";
+    ctaFb="Cari "+brand.name+" untuk jadwal dan skor langsung.";
+    ctaYt=ctaFb;
   }else{
-    ctaDesc="Follow fixtures, live scores, and results on "+brand.name+": "+brand.url;
-    ctaFb="Fixtures and live scores: "+brand.url;
-    ctaYt="Fixtures and live scores on "+brand.name+": "+brand.url;
+    ctaDesc="Search "+brand.name+" for fixtures, live scores, and results.";
+    ctaFb="Search "+brand.name+" for fixtures and live scores.";
+    ctaYt=ctaFb;
   }
   seoMeta.ctaDesc=ctaDesc;
   var seoOut=buildSeoDescTags(seoMeta);
@@ -5150,16 +5202,16 @@ function drawLogoBadgeRaw(ctx,img,cx,cy,box,code,name,accent){
 
 /* ---------- gaya scoreboard, background, musik, subtitle ---------- */
 var VIDEO_STYLES=[
- {id:"tvlive",name:"TV Live Realistis",desc:"Horizontal: bar siaran TV tengah bawah, LIVE, jam laga, background hidup. Vertikal: scorebug TV.",layout:"tvlive",bg:["#03140d","#07301e","#0a4d2e"],pattern:"pitch",card:"rgba(6,18,32,.94)",cardText:"#ffffff",muted:"#b8c7d9",accent:"#e5484d",accent2:"#1677ff",gold:"#ffc531",headerBg:"#e5484d",headerText:"#ffffff",centerBg:"#0a1f3c",centerText:"#ffffff",dateBg:"rgba(255,255,255,.14)",dateText:"#ffffff",radius:18,border:"rgba(255,255,255,.35)",light:false},
- {id:"tvliveinfo",name:"TV Live + Info Tengah",desc:"Horizontal & Long: bar TV kecil tengah bawah + panel tengah beranimasi mengikuti suara (jadwal, klasemen tervalidasi, H2H, performa, kunci, skenario, prediksi), bisa dimatikan. Cocok background sama. Vertikal: scorebug TV.",layout:"tvlive",centerInfo:true,bg:["#03140d","#07301e","#0a4d2e"],pattern:"pitch",card:"rgba(6,18,32,.94)",cardText:"#ffffff",muted:"#b8c7d9",accent:"#e5484d",accent2:"#1677ff",gold:"#ffc531",headerBg:"#e5484d",headerText:"#ffffff",centerBg:"#0a1f3c",centerText:"#ffffff",dateBg:"rgba(255,255,255,.14)",dateText:"#ffffff",radius:18,border:"rgba(255,255,255,.35)",light:false},
- {id:"broadcast",name:"Broadcast TV",desc:"Bar ala siaran televisi, tegas dan rapi Horizontal: panel data animasi mengikuti suara.",layout:"bar",bg:["#071a38","#0a2a5e","#0b57c9"],pattern:"diagonal",card:"#ffffff",cardText:"#10233f",muted:"#5b6f8c",accent:"#1677ff",accent2:"#e5484d",gold:"#ffc531",headerBg:"#ffc531",headerText:"#3d2c00",centerBg:"#0a2a5e",centerText:"#ffffff",dateBg:"#e8f1ff",dateText:"#0b57c9",radius:26,border:"rgba(255,255,255,0)",light:false},
- {id:"neon",name:"Neon Glow",desc:"Hitam ungu, cahaya cyan dan magenta Horizontal: panel data animasi mengikuti suara.",layout:"glass",bg:["#05010f","#160a33","#2b0a4a"],pattern:"dots",card:"rgba(10,6,32,.90)",cardText:"#ffffff",muted:"#b9a8ff",accent:"#00e5ff",accent2:"#ff2fb3",gold:"#00e5ff",headerBg:"#00e5ff",headerText:"#03222b",centerBg:"#ff2fb3",centerText:"#ffffff",dateBg:"rgba(0,229,255,.16)",dateText:"#a5f3fc",radius:44,border:"#00e5ff",glow:"#00e5ff",light:false},
- {id:"minimal",name:"Minimal Clean",desc:"Putih bersih, tipografi besar, tidak ramai Horizontal: panel data animasi mengikuti suara.",layout:"clean",bg:["#f4f7fb","#e8eef6","#d7e5f5"],pattern:"circles",card:"#ffffff",cardText:"#10233f",muted:"#5b6f8c",accent:"#0b57c9",accent2:"#0e9f6e",gold:"#0b57c9",headerBg:"#10233f",headerText:"#ffffff",centerBg:"#eef4ff",centerText:"#0a2a5e",dateBg:"#eef4ff",dateText:"#0b57c9",radius:22,border:"#dbe7f7",light:true},
- {id:"stadion",name:"Stadion Gelap",desc:"Hijau rumput malam, lampu stadion Horizontal: panel data animasi mengikuti suara.",layout:"pitch",bg:["#02140b","#06351f","#0a5c36"],pattern:"pitch",card:"rgba(3,26,16,.93)",cardText:"#ffffff",muted:"#a7e8c5",accent:"#22c55e",accent2:"#facc15",gold:"#facc15",headerBg:"#facc15",headerText:"#3d2c00",centerBg:"#052e1b",centerText:"#ffffff",dateBg:"rgba(34,197,94,.18)",dateText:"#bbf7d0",radius:36,border:"rgba(255,255,255,.55)",light:false},
- {id:"emas",name:"Emas Premium",desc:"Hitam mewah, garis emas ganda, kesan final Horizontal: panel data animasi mengikuti suara.",layout:"premium",bg:["#0a0906","#1c1608","#33270c"],pattern:"rays",card:"#14100a",cardText:"#fff7e0",muted:"#d6c48a",accent:"#d4af37",accent2:"#f5d76e",gold:"#f5d76e",headerBg:"#d4af37",headerText:"#241a00",centerBg:"#d4af37",centerText:"#241a00",dateBg:"rgba(212,175,55,.16)",dateText:"#f5d76e",radius:28,border:"#d4af37",light:false},
- {id:"merah",name:"Merah Sport",desc:"Merah hitam miring, energi laga besar Horizontal: panel data animasi mengikuti suara.",layout:"diagonal",bg:["#1a0205","#5c0710","#c8102e"],pattern:"diagonal",card:"#ffffff",cardText:"#1a0205",muted:"#7a4450",accent:"#e5484d",accent2:"#111111",gold:"#ffc531",headerBg:"#111111",headerText:"#ffffff",centerBg:"#c8102e",centerText:"#ffffff",dateBg:"#ffe3e3",dateText:"#a30f24",radius:16,border:"rgba(255,255,255,0)",light:false},
- {id:"galaxy",name:"Ungu Galaxy",desc:"Ungu dalam berbintang, modern untuk Shorts Horizontal: panel data animasi mengikuti suara.",layout:"glass",bg:["#0d0221","#2a0a5e","#5b21b6"],pattern:"stars",card:"rgba(20,8,48,.91)",cardText:"#ffffff",muted:"#c4b5fd",accent:"#a78bfa",accent2:"#38bdf8",gold:"#fbbf24",headerBg:"#a78bfa",headerText:"#1e1040",centerBg:"#5b21b6",centerText:"#ffffff",dateBg:"rgba(167,139,250,.18)",dateText:"#ddd6fe",radius:48,border:"#a78bfa",glow:"#7c3aed",light:false},
- {id:"tosca",name:"Tosca Fresh",desc:"Tosca terang segar, ramah Reels dan TikTok Horizontal: panel data animasi mengikuti suara.",layout:"clean",bg:["#ecfeff","#a5f3fc","#2dd4bf"],pattern:"circles",card:"#ffffff",cardText:"#083344",muted:"#155e75",accent:"#0891b2",accent2:"#f97316",gold:"#f97316",headerBg:"#083344",headerText:"#ffffff",centerBg:"#0891b2",centerText:"#ffffff",dateBg:"#ecfeff",dateText:"#0e7490",radius:40,border:"#a5f3fc",light:true}
+ {id:"tvlive",name:"TV Live Realistis",desc:"Bar TV • LIVE • background hidup",layout:"tvlive",bg:["#03140d","#07301e","#0a4d2e"],pattern:"pitch",card:"rgba(6,18,32,.94)",cardText:"#ffffff",muted:"#b8c7d9",accent:"#e5484d",accent2:"#1677ff",gold:"#ffc531",headerBg:"#e5484d",headerText:"#ffffff",centerBg:"#0a1f3c",centerText:"#ffffff",dateBg:"rgba(255,255,255,.14)",dateText:"#ffffff",radius:18,border:"rgba(255,255,255,.35)",light:false},
+ {id:"tvliveinfo",name:"TV Live + Info Tengah",desc:"Bar TV + panel tengah animasi",layout:"tvlive",centerInfo:true,bg:["#03140d","#07301e","#0a4d2e"],pattern:"pitch",card:"rgba(6,18,32,.94)",cardText:"#ffffff",muted:"#b8c7d9",accent:"#e5484d",accent2:"#1677ff",gold:"#ffc531",headerBg:"#e5484d",headerText:"#ffffff",centerBg:"#0a1f3c",centerText:"#ffffff",dateBg:"rgba(255,255,255,.14)",dateText:"#ffffff",radius:18,border:"rgba(255,255,255,.35)",light:false},
+ {id:"broadcast",name:"Broadcast TV",desc:"Navy • tegas",layout:"bar",bg:["#071a38","#0a2a5e","#0b57c9"],pattern:"diagonal",card:"#ffffff",cardText:"#10233f",muted:"#5b6f8c",accent:"#1677ff",accent2:"#e5484d",gold:"#ffc531",headerBg:"#ffc531",headerText:"#3d2c00",centerBg:"#0a2a5e",centerText:"#ffffff",dateBg:"#e8f1ff",dateText:"#0b57c9",radius:26,border:"rgba(255,255,255,0)",light:false},
+ {id:"neon",name:"Neon Glow",desc:"Ungu • cyan-pink",layout:"glass",bg:["#05010f","#160a33","#2b0a4a"],pattern:"dots",card:"rgba(10,6,32,.90)",cardText:"#ffffff",muted:"#b9a8ff",accent:"#00e5ff",accent2:"#ff2fb3",gold:"#00e5ff",headerBg:"#00e5ff",headerText:"#03222b",centerBg:"#ff2fb3",centerText:"#ffffff",dateBg:"rgba(0,229,255,.16)",dateText:"#a5f3fc",radius:44,border:"#00e5ff",glow:"#00e5ff",light:false},
+ {id:"minimal",name:"Minimal Clean",desc:"Putih • bersih",layout:"clean",bg:["#f4f7fb","#e8eef6","#d7e5f5"],pattern:"circles",card:"#ffffff",cardText:"#10233f",muted:"#5b6f8c",accent:"#0b57c9",accent2:"#0e9f6e",gold:"#0b57c9",headerBg:"#10233f",headerText:"#ffffff",centerBg:"#eef4ff",centerText:"#0a2a5e",dateBg:"#eef4ff",dateText:"#0b57c9",radius:22,border:"#dbe7f7",light:true},
+ {id:"stadion",name:"Stadion Gelap",desc:"Hijau stadion",layout:"pitch",bg:["#02140b","#06351f","#0a5c36"],pattern:"pitch",card:"rgba(3,26,16,.93)",cardText:"#ffffff",muted:"#a7e8c5",accent:"#22c55e",accent2:"#facc15",gold:"#facc15",headerBg:"#facc15",headerText:"#3d2c00",centerBg:"#052e1b",centerText:"#ffffff",dateBg:"rgba(34,197,94,.18)",dateText:"#bbf7d0",radius:36,border:"rgba(255,255,255,.55)",light:false},
+ {id:"emas",name:"Emas Premium",desc:"Hitam • emas",layout:"premium",bg:["#0a0906","#1c1608","#33270c"],pattern:"rays",card:"#14100a",cardText:"#fff7e0",muted:"#d6c48a",accent:"#d4af37",accent2:"#f5d76e",gold:"#f5d76e",headerBg:"#d4af37",headerText:"#241a00",centerBg:"#d4af37",centerText:"#241a00",dateBg:"rgba(212,175,55,.16)",dateText:"#f5d76e",radius:28,border:"#d4af37",light:false},
+ {id:"merah",name:"Merah Sport",desc:"Merah • hitam",layout:"diagonal",bg:["#1a0205","#5c0710","#c8102e"],pattern:"diagonal",card:"#ffffff",cardText:"#1a0205",muted:"#7a4450",accent:"#e5484d",accent2:"#111111",gold:"#ffc531",headerBg:"#111111",headerText:"#ffffff",centerBg:"#c8102e",centerText:"#ffffff",dateBg:"#ffe3e3",dateText:"#a30f24",radius:16,border:"rgba(255,255,255,0)",light:false},
+ {id:"galaxy",name:"Ungu Galaxy",desc:"Ungu bintang",layout:"glass",bg:["#0d0221","#2a0a5e","#5b21b6"],pattern:"stars",card:"rgba(20,8,48,.91)",cardText:"#ffffff",muted:"#c4b5fd",accent:"#a78bfa",accent2:"#38bdf8",gold:"#fbbf24",headerBg:"#a78bfa",headerText:"#1e1040",centerBg:"#5b21b6",centerText:"#ffffff",dateBg:"rgba(167,139,250,.18)",dateText:"#ddd6fe",radius:48,border:"#a78bfa",glow:"#7c3aed",light:false},
+ {id:"tosca",name:"Tosca Fresh",desc:"Tosca segar",layout:"clean",bg:["#ecfeff","#a5f3fc","#2dd4bf"],pattern:"circles",card:"#ffffff",cardText:"#083344",muted:"#155e75",accent:"#0891b2",accent2:"#f97316",gold:"#f97316",headerBg:"#083344",headerText:"#ffffff",centerBg:"#0891b2",centerText:"#ffffff",dateBg:"#ecfeff",dateText:"#0e7490",radius:40,border:"#a5f3fc",light:true}
 ];
 var BG_OPTIONS=[
  {id:"auto",name:"Ikuti gaya",colors:null,pattern:null,light:null,css:"linear-gradient(135deg,#0a2a5e,#1677ff 55%,#ffc531)"},
@@ -5173,13 +5225,13 @@ var BG_OPTIONS=[
  {id:"upload",name:"Gambar / video sendiri",colors:null,pattern:null,light:false,css:"linear-gradient(135deg,#334155,#94a3b8)"}
 ];
 var MUSIC_OPTIONS=[
- {id:"none",name:"Tanpa musik",desc:"Hanya suara narasi, paling bersih."},
- {id:"semangat",name:"Stadion Semangat",desc:"Akord cerah dan arpeggio ringan, nuansa preview."},
- {id:"sport",name:"Sport Energy",desc:"Bass berdenyut cepat, energi pertandingan besar."},
- {id:"sinematik",name:"Sinematik Tenang",desc:"Pad lambat hangat, kesan final dan dramatis."},
- {id:"santai",name:"Santai Akrab",desc:"Akord lembut tempo sedang, gaya ngobrol."},
- {id:"tepuk",name:"Tepuk Stadion",desc:"Tepukan ritmis pelan di bawah suara."},
- {id:"upload",name:"Musik sendiri",desc:"Upload file musik dari perangkat Anda."}
+ {id:"none",name:"Tanpa musik",desc:"Narasi saja"},
+ {id:"semangat",name:"Stadion Semangat",desc:"Cerah • ringan"},
+ {id:"sport",name:"Sport Energy",desc:"Bass cepat"},
+ {id:"sinematik",name:"Sinematik Tenang",desc:"Lambat • hangat"},
+ {id:"santai",name:"Santai Akrab",desc:"Lembut • santai"},
+ {id:"tepuk",name:"Tepuk Stadion",desc:"Tepuk pelan"},
+ {id:"upload",name:"Musik sendiri",desc:"Dari perangkat"}
 ];
 function styleCfg(){return VIDEO_STYLES.filter(function(x){return x.id===state.vstyle})[0]||VIDEO_STYLES[0]}
 function bgCfg(){return BG_OPTIONS.filter(function(x){return x.id===state.bg})[0]||BG_OPTIONS[0]}
@@ -5220,7 +5272,7 @@ function setVideoStyle(id){
   state.vstyle=id;
   if(styleCfg().centerInfo){state.centerInfo=true;pressGroup("#centerInfoChips .chip","centerinfo","on")}
   pressGroup("#videoStyleGrid .style-card","vstyle",id);
-  $("styleNow").textContent="Gaya terpilih: "+styleCfg().name+" — "+styleCfg().desc;
+  $("styleNow").textContent="Gaya: "+styleCfg().name;
   /* v28-33/v28-34: pindah gaya TV Live Realistis <-> gaya panel data
      (termasuk TV Live + Info Tengah) di horizontal biasa mengubah
      naskah (berdata tervalidasi); antar gaya panel data tidak menulis
@@ -5531,7 +5583,7 @@ function setCenterInfo(on){
 /* Cache segmen subtitle (v28-17): naskah tidak di-parse ulang tiap frame. */
 var subSegCache={key:"",segs:null};
 function subtitleSegments(dur){
-  var key=dur+"|"+(state.outro?1:0)+"|"+state.lang+"|"+$("scriptText").value+"|"+$("homeTeam").value+"|"+$("awayTeam").value+"|"+$("leagueName").value;
+  var key=dur+"|"+(state.outro?1:0)+"|"+state.lang+"|"+$("brandSel").value+"|"+$("scriptText").value+"|"+$("homeTeam").value+"|"+$("awayTeam").value+"|"+$("leagueName").value;
   if(subSegCache.key===key&&subSegCache.segs)return subSegCache.segs;
   var segs=subtitleSegmentsCompute(dur);
   subSegCache={key:key,segs:segs};
@@ -8066,7 +8118,7 @@ function drawProHorizontalFrame(ctx,o){
 }
 
 /* Layar penutup outro: kotak pencarian generik (tanpa logo Google resmi),
-   teks "Tigoals Candil" terketik, saran pencarian, ajakan subscribe/ikuti. */
+   nama brand terpilih terketik, saran pencarian, ajakan subscribe/ikuti. */
 function drawOutro(ctx,W,H,vert,theme,t,seg,segLocal,lang,progress,home,away){
   var bgLight=drawBackground(ctx,W,H,theme,t,progress,vert,theme.layout==="tvlive"&&!vert);
   var onBg=bgLight?"#10233f":"#ffffff";
@@ -8103,7 +8155,10 @@ function drawOutro(ctx,W,H,vert,theme,t,seg,segLocal,lang,progress,home,away){
   ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
   ctx.lineWidth=5;ctx.strokeStyle=theme.accent;
   rr(ctx,cardX+3,cardY+3,cardW-6,cardH-6,vert?44:36);ctx.stroke();
-  /* logo/teks Tigoals Candil */
+  /* logo/teks brand terpilih */
+  var brandQ=currentBrand().search;
+  var brandWords=brandQ.split(" ");
+  var brandFirst=brandWords[0],brandRest=brandWords.length>1?" "+brandWords.slice(1).join(" "):"";
   var logoS=vert?118:84,logoX=cardX+pad,logoY=cardY+(vert?64:48);
   var lg=ctx.createLinearGradient(logoX,logoY,logoX+logoS,logoY+logoS);
   lg.addColorStop(0,"#1677ff");lg.addColorStop(1,"#0a2a5e");
@@ -8128,12 +8183,12 @@ function drawOutro(ctx,W,H,vert,theme,t,seg,segLocal,lang,progress,home,away){
   }
   var nameX=logoX+logoS+30;
   ctx.textAlign="left";
-  var nameSize=fitFont(ctx,"Tigoals Candil",cardX+cardW-pad-nameX,"800",vert?66:56,34,"Sora,'Plus Jakarta Sans',sans-serif");
+  var nameSize=fitFont(ctx,brandQ,cardX+cardW-pad-nameX,"800",vert?66:56,34,"Sora,'Plus Jakarta Sans',sans-serif");
   ctx.fillStyle="#0b57c9";
-  ctx.fillText("Tigoals",nameX,bcy-(vert?26:20));
-  var tw=ctx.measureText("Tigoals").width;
+  ctx.fillText(brandFirst,nameX,bcy-(vert?26:20));
+  var tw=ctx.measureText(brandFirst).width;
   ctx.fillStyle="#10233f";
-  ctx.fillText(" Candil",nameX+tw,bcy-(vert?26:20));
+  ctx.fillText(brandRest,nameX+tw,bcy-(vert?26:20));
   ctx.fillStyle="#5b6f8c";
   fitFont(ctx,id?"Jadwal, skor langsung & preview pertandingan":"Football fixtures, live scores & match previews",
     cardX+cardW-pad-nameX,"700",vert?31:27,19,"'Plus Jakarta Sans',sans-serif");
@@ -8152,7 +8207,7 @@ function drawOutro(ctx,W,H,vert,theme,t,seg,segLocal,lang,progress,home,away){
   ctx.beginPath();ctx.arc(magX,magY,magR,0,Math.PI*2);ctx.stroke();
   ctx.beginPath();ctx.moveTo(magX+magR*0.72,magY+magR*0.72);
   ctx.lineTo(magX+magR*1.55,magY+magR*1.55);ctx.stroke();
-  var query="Tigoals Candil";
+  var query=brandQ;
   var typed=Math.floor(clamp((lt-0.35)/1.25,0,1)*query.length);
   if(lt>=1.6)typed=query.length;
   var shown=query.slice(0,typed);
@@ -8181,10 +8236,11 @@ function drawOutro(ctx,W,H,vert,theme,t,seg,segLocal,lang,progress,home,away){
   /* saran pencarian */
   var sugA=easeOut((lt-1.65)/0.4);
   if(sugA>0){
-    var sugg=id?["tigoals candil — jadwal & jam kick-off pertandingan",
-                 "tigoals candil livescore — skor & hasil pertandingan"]
-               :["tigoals candil — match fixtures & kick-off times",
-                 "tigoals candil livescore — scores & results"];
+    var bq=brandQ.toLowerCase();
+    var sugg=id?[bq+" — jadwal & jam kick-off pertandingan",
+                 bq+" — skor & hasil pertandingan"]
+               :[bq+" — match fixtures & kick-off times",
+                 bq+" — scores & results"];
     var rowH=vert?98:60,rowGap=vert?16:10;
     var rowY=sbY+sbH+(vert?32:20);
     ctx.save();ctx.globalAlpha=enter*sugA;ctx.translate(0,(1-sugA)*24);
@@ -8246,8 +8302,8 @@ function drawOutro(ctx,W,H,vert,theme,t,seg,segLocal,lang,progress,home,away){
   /* footer kecil di bawah kartu */
   ctx.fillStyle=onBgMuted;ctx.textAlign="center";
   ctx.font="700 "+(vert?31:27)+"px 'Plus Jakarta Sans',sans-serif";
-  ctx.fillText(id?"Tigoals Candil — update bola setiap hari pertandingan"
-                 :"Tigoals Candil — football updates every matchday",
+  ctx.fillText(id?brandQ+" — update bola setiap hari pertandingan"
+                 :brandQ+" — football updates every matchday",
     W/2,cardY+cardH+(vert?64:52));
   ctx.restore();
   /* TV Live Realistis: LIVE + watermark tetap tampil di outro */
@@ -8600,10 +8656,8 @@ function refreshVideoMeta(){
   var canRecord=!!(mime!==null&&canvas&&canvas.captureStream);
   var fi=$("videoFormatInfo");
   if(fi)fi.textContent=!canRecord
-    ?"Browser ini belum mendukung render video (MediaRecorder). Coba Chrome/Edge terbaru."
-    :(mime.indexOf("mp4")>-1
-      ?"Hasil unduhan berformat .mp4 berisi gambar, subtitle, musik pilihan, dan suara."
-      :"Browser ini hanya bisa render WebM, jadi hasil unduhan berformat .webm berisi gambar, subtitle, musik pilihan, dan suara. WebM bisa diupload ke YouTube/Facebook; untuk MP4 pakai Chrome/Edge/Safari terbaru.");
+    ?"Render tidak didukung — coba Chrome/Edge."
+    :(mime.indexOf("mp4")>-1?"Output .mp4":"Output .webm (browser ini)");
   var meta=$("videoMeta");
   if(meta){
     var segs=subtitleSegments(dur);
@@ -8613,13 +8667,13 @@ function refreshVideoMeta(){
       (styleCfg().centerInfo?'<span class="meta '+(state.centerInfo?"ok":"")+'">Info tengah '+(state.centerInfo?"nyala":"mati")+'</span>':"")+
       '<span class="meta">Background: '+esc(bgCfg().name)+'</span>'+
       '<span class="meta">Musik: '+esc(musicCfg().name)+'</span>'+
-      '<span class="meta '+(state.subtitle?"ok":"")+'">Subtitle '+(state.subtitle?"nyala ("+segs.length+" potongan)":"mati")+'</span>'+
-      '<span class="meta '+(state.outro?"ok":"")+'">Outro '+(state.outro?"Tigoals Candil nyala":"mati")+'</span>'+
+      '<span class="meta '+(state.subtitle?"ok":"")+'">Subtitle '+(state.subtitle?"nyala":"mati")+'</span>'+
+      '<span class="meta '+(state.outro?"ok":"")+'">Outro '+(state.outro?esc(currentBrand().name):"mati")+'</span>'+
       '<span class="meta '+(canRecord?"ok":"")+'">'+(canRecord?(mime.indexOf("mp4")>-1?"Output MP4":"Output WebM"):"Render tidak didukung")+'</span>'+
-      '<span class="meta ok">Suara masuk ke file video</span>';
+      '<span class="meta ok">Suara di file</span>';
   }
   var sn=$("styleNow");
-  if(sn)sn.textContent="Gaya terpilih: "+styleCfg().name+" — "+styleCfg().desc;
+  if(sn)sn.textContent="Gaya: "+styleCfg().name;
 }
 function refreshVideoPanel(){
   loadVideoLogos();
@@ -8644,11 +8698,11 @@ function playPreview(withNarration,startAt){
   state.vPlaying=true;
   var bgStart=playBgVideo();startPreviewMusic(dur);
   $("videoStatus").textContent=startAt
-    ?"Memutar preview outro ±"+Math.round(outroSeconds())+" detik: \u201C"+outroText()+"\u201D"
+    ?"Preview outro: "+outroText()
     :(withNarration
-    ?"Membuat suara "+voiceLabel(currentVoiceCfg())+" untuk preview. Suara yang sama ini masuk ke file video."
-    :"Memutar preview animasi "+dur+" detik…")+
-    (bgStart!==null&&bgStart!==undefined?" Background mulai "+fmtClock(bgStart)+" (detik "+Math.round(bgStart)+").":"");
+    ?"Membuat suara preview…"
+    :"Preview "+dur+" detik…")+
+    (bgStart!==null&&bgStart!==undefined?" • background "+fmtClock(bgStart):"");
   var lastDrawP=0;
   function frame(now){
     if(!state.vPlaying)return;
@@ -8666,7 +8720,7 @@ function playPreview(withNarration,startAt){
   if(withNarration)playNarration();
 }
 function playPreviewOutro(){
-  if(!state.outro){toast("Outro sedang mati. Nyalakan dulu pilihan Outro di bawah subtitle.");return}
+  if(!state.outro){toast("Outro mati — nyalakan dulu.");return}
   if(!ensureVideoReady())return;
   var dur=videoDuration();
   playPreview(false,Math.max(0,dur-outroSeconds()-0.05));
@@ -9071,7 +9125,7 @@ function renderWithAudio(buffer,voiceLabel,retryMime,onDone,opts){
       $("renderBar").style.width=pct+"%";
       $("videoStatus").textContent=(buffer?"Merender video bersuara":"Merender video tanpa suara")+": "+
         Math.floor(pct)+"% ("+Math.min(Math.ceil(t),Math.ceil(dur))+" dari "+Math.ceil(dur)+" detik, sisa ~"+
-        Math.max(0,Math.ceil(dur-t))+" detik). Gaya "+styleCfg().name+(state.subtitle?", subtitle nyala":"")+(state.outro&&t>=dur-outroSeconds()?", outro Tigoals Candil":"")+"."+bgSegShort+
+        Math.max(0,Math.ceil(dur-t))+" detik). Gaya "+styleCfg().name+(state.subtitle?", subtitle nyala":"")+(state.outro&&t>=dur-outroSeconds()?", outro "+currentBrand().name:"")+"."+bgSegShort+
         (document.visibilityState==="hidden"?" Tab tidak aktif, render tetap jalan — jangan tutup tab ini.":" Jangan tutup tab ini.");
       if(state.queueRunning&&state.queueCtx){
         queueStage("merender "+Math.floor(pct)+"% (sisa ~"+Math.max(0,Math.ceil(dur-t))+" detik)"+
@@ -9456,7 +9510,7 @@ function flashCopied(el){
   el.classList.add("copied");
   var fld=el.closest?el.closest(".gpkg-field"):null;if(fld)fld.classList.add("copied-field");
   el.innerHTML=el.classList.contains("gpkg-copyall")
-    ?'<span class="ca-ico">'+ICON_CHECK+'</span><span><b>Tersalin!</b><small>Semua paket sudah di clipboard, tinggal paste</small></span>'
+    ?'<span class="ca-ico">'+ICON_CHECK+'</span><span><b>Tersalin!</b><small>Tinggal paste</small></span>'
     :ICON_CHECK+" Tersalin";
   el._flashH=setTimeout(function(){el.classList.remove("copied");el.innerHTML=el.dataset.origHtml},1900);
 }
@@ -9467,8 +9521,8 @@ function gpkgSummary(sub){
 }
 function galleryPkgHTML(it){
   var pkg=it.pkg;
-  if(!pkg)return '<details class="gpkg">'+gpkgSummary("Judul, deskripsi, tags &amp; caption siap posting")+
-    '<div class="gpkg-body"><p class="gpkg-empty">Paket upload belum tersimpan untuk video lama ini. Video baru otomatis menyimpan paketnya di sini.</p></div></details>';
+  if(!pkg)return '<details class="gpkg">'+gpkgSummary("Siap posting")+
+    '<div class="gpkg-body"><p class="gpkg-empty">Paket belum tersimpan (video lama).</p></div></details>';
   function field(step,label,key,rows,wide,cls){
     var val=pkg[key]||"";
     return '<div class="gpkg-field'+(wide?" wide":"")+'"><div class="gpkg-fhead"><span class="gpkg-step" aria-hidden="true">'+step+'</span><label>Langkah '+step+' · '+esc(label)+'</label>'+
@@ -9476,10 +9530,10 @@ function galleryPkgHTML(it){
       '<button class="gpkg-copy" type="button" data-gcopy="'+it.id+"|"+key+'" aria-label="Salin '+esc(label)+'">'+ICON_COPY+'Salin</button></div>'+
       '<textarea class="gpkg-text'+(cls?" "+cls:"")+'" readonly rows="'+rows+'" aria-label="'+esc(label)+'" placeholder="Belum ada teks untuk field ini">'+esc(val)+"</textarea></div>";
   }
-  return '<details class="gpkg">'+gpkgSummary("Salin berurutan: judul, deskripsi, tags, hashtag, caption, jam")+
+  return '<details class="gpkg">'+gpkgSummary("Salin 1–6 berurutan")+
     '<div class="gpkg-body">'+
-    '<div class="gpkg-guide"><span class="n" aria-hidden="true">✓</span><div><b>Salin berurutan dari langkah 1 sampai 6</b>'+
-    '<span>Tekan tombol Salin besar di tiap langkah, lalu paste ke YouTube / media sosial. Langkah yang sudah disalin berubah hijau. Mau cepat? Tekan Salin Semua Paket di paling bawah.</span></div></div>'+
+    '<div class="gpkg-guide"><span class="n" aria-hidden="true">✓</span><div><b>Salin 1–6 berurutan</b>'+
+    '<span>Sudah disalin = hijau.</span></div></div>'+
     '<div class="gpkg-sec"><span>YouTube</span></div>'+
     '<div class="gpkg-grid">'+
     field("1","Judul SEO","title",2,true,"is-title")+
@@ -9500,7 +9554,7 @@ function galleryPkgHTML(it){
     '<span class="clock">'+esc(pkg.uploadClock||"--:--")+'</span>'+
     '<button class="gpkg-copyjam" type="button" data-gcopyjam="'+it.id+'">'+ICON_COPY+'Copy Jam</button></div>'+
     '<button class="gpkg-copyall" type="button" data-gcopyall="'+it.id+'"><span class="ca-ico">'+ICON_COPY+'</span>'+
-    '<span><b>Salin Semua Paket</b><small>Judul, deskripsi, tags, hashtag &amp; semua caption sekaligus</small></span></button>'+
+    '<span><b>Salin Semua Paket</b><small>Semua sekaligus</small></span></button>'+
     "</div></details>";
 }
 /* ---------- status unduh video (v28-28, persisten di IndexedDB) ---------- */
@@ -9555,7 +9609,7 @@ function updateGalleryCounts(total){
   var teaser=$("galleryTeaserText");
   if(teaser)teaser.textContent=total
     ?total+" video tersimpan di browser ini. Buka halaman Video Jadi untuk memutar, mengunduh, dan menyalin paket upload tiap video."
-    :"Belum ada video jadi. Buat video di langkah 2 dan hasilnya terkumpul di halaman Video Jadi beserta paket uploadnya.";
+    :"Belum ada video jadi.";
   var dz=$("galleryDangerZone");if(dz)dz.hidden=!total;
 }
 function playGalleryItem(it){
@@ -9605,15 +9659,15 @@ function renderGalleryList(keepStatus){
     ?(filtered
       ?"Menampilkan "+items.length+" dari "+all.length+" video."
       :all.length+" video \u2022 "+(all.length-nSudah)+" belum diunduh \u2022 "+nSudah+" sudah diunduh \u2713")
-    :"Belum ada video jadi. Buat video dulu, hasilnya terkumpul di sini beserta Paket Upload-nya.";
+    :"Belum ada video jadi.";
   var empty=$("galleryEmpty");
   if(empty){
     empty.hidden=!!items.length;
     if(!items.length){
       $("galleryEmptyText").textContent=all.length?"Tidak ada video yang cocok":"Belum ada video jadi";
       $("galleryEmptySub").textContent=all.length
-        ?"Pencarian atau filter ini tidak menemukan video. Coba kata lain, atau tampilkan semua video lagi."
-        :"Video yang selesai dibuat akan tampil di sini sebagai kartu ringkas, lengkap dengan status unduh dan Paket Upload-nya.";
+        ?"Tidak ada yang cocok."
+        :"Video jadi tampil di sini.";
       $("btnGoBuatEmpty").hidden=!!all.length;
       $("btnGalleryResetEmpty").hidden=!all.length;
     }
@@ -9808,6 +9862,7 @@ function applySnapshot(s){
   state.selected=null;state.vImageKey="";state.vLogoPromise=null;
   renderMatches();updateSelected();updateUploadTime();scriptStats();titleCount();xCount();totalDur();
   loadVideoLogos();updateFileNamePreview();
+  if(window.KKB_BRAND)window.KKB_BRAND.set(s.brand||"candil","snapshot");
 }
 function saveProject(){
   var d=matchData();
@@ -9852,7 +9907,7 @@ function newVideo(){
   if($("queueSummary"))$("queueSummary").innerHTML="";
   ["homeTeam","awayTeam","leagueName","kickoffInput","homeScore","awayScore","extraData","scriptText"].forEach(function(id){$(id).value=""});
   renderMatches();updateSelected();updateUploadTime();scriptStats();titleCount();xCount();
-  gotoStep(1);toast("Siap bikin video baru. Pilih pertandingannya.");
+  gotoStep(1);toast("Video baru — pilih laga.");
 }
 
 /* ---------- navigasi langkah & pilihan ---------- */
@@ -9970,7 +10025,15 @@ document.addEventListener("DOMContentLoaded",function(){
   $("btnWrite").addEventListener("click",writeScript);
   $("btnRegen").addEventListener("click",function(){state.variant++;writeScript()});
   $("scriptText").addEventListener("input",function(){scriptStats();scheduleMinis();if(state.step===5)refreshVideoMeta()});
-  $("brandSel").addEventListener("change",function(){if(state.step===5)refreshVideoPanel()});
+  $("brandSel").addEventListener("change",function(){
+    if(window.KKB_BRAND)window.KKB_BRAND.set(this.value,"video");
+  });
+  document.addEventListener("kkb-brand",function(){
+    var t=$("outroTitle");if(t)t.textContent="Outro — "+currentBrand().name;
+    updateFileNamePreview();scriptStats();refreshVideoMeta();scheduleMinis();
+    if(state.step===5)refreshVideoPanel();
+    else if(!state.vPlaying&&!state.vRendering)drawVideoFrame(1.4);
+  });
   $("btnCopyScript").addEventListener("click",function(){copyText($("scriptText").value,"Naskah")});
   $("btnCopyScript2").addEventListener("click",function(){copyText($("scriptText").value,"Naskah")});
   $("btnPlay").addEventListener("click",playNarration);
@@ -10004,7 +10067,7 @@ document.addEventListener("DOMContentLoaded",function(){
     $("settingsModal").classList.add("open");
   });
   $("btnApplySettings").addEventListener("click",function(){
-    $("brandSel").value=$("setBrand").value;setLang($("setLang").value);closeModals();
+    if(window.KKB_BRAND)window.KKB_BRAND.set($("setBrand").value,"settings");setLang($("setLang").value);closeModals();
     toast("Pengaturan diterapkan.");
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-close]"),function(el){
@@ -10078,21 +10141,21 @@ document.addEventListener("DOMContentLoaded",function(){
   Array.prototype.forEach.call(document.querySelectorAll("#outroChips .chip"),function(el){
     el.addEventListener("click",function(){
       setOutro(el.dataset.outro==="on");
-      toast(state.outro?"Outro Tigoals Candil nyala di akhir setiap video.":"Outro dimatikan.");
+      toast(state.outro?"Outro "+currentBrand().name+" nyala.":"Outro mati.");
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll("#subtitleChips .chip"),function(el){
     el.addEventListener("click",function(){
       setSubtitle(el.dataset.subtitle==="on");
-      toast(state.subtitle?"Subtitle nyala di dalam video.":"Subtitle mati, teks tahapan tampil besar.");
+      toast(state.subtitle?"Subtitle nyala.":"Subtitle mati.");
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll("#centerInfoChips .chip"),function(el){
     el.addEventListener("click",function(){
       setCenterInfo(el.dataset.centerinfo==="on");
       toast(state.centerInfo
-        ?"Panel info tengah nyala: animasi data mengikuti suara untuk gaya TV Live + Info Tengah (horizontal & Long)."
-        :"Panel info tengah mati, tinggal bar TV kecil tengah bawah.");
+        ?"Info tengah nyala."
+        :"Info tengah mati.");
     });
   });
   [["logoFileHome","home"],["logoFileAway","away"],["logoFileComp","comp"]].forEach(function(pair){
@@ -10225,10 +10288,11 @@ function fileDateText(ms){
 }
 
 /* ---------- brand, ukuran, template ---------- */
+/* Brand v28-35: Candil Pro Studio utama/default (ikut bar brand di atas). */
 var BRANDS={
-  score808:{name:"SCORE808",title:"Score808",tag:"score808 livescore",hash:"#score808"},
-  tigoals:{name:"TIGOALS LIVESCORE",title:"Tigoals Livescore",tag:"tigoals livescore",hash:"#tigoals"},
-  candil:{name:"CANDIL SPORTS",title:"Candil Sports",tag:"candil sports",hash:"#candilsports"}
+  candil:{name:"CANDIL PRO STUDIO",title:"Candil Pro Studio",tag:"candil pro studio",hash:"#candilprostudio",search:"Candil Pro Studio",file:"Candil-Pro-Studio"},
+  tigoals:{name:"TIGOALS LIVESCORE",title:"Tigoals Livescore",tag:"tigoals livescore",hash:"#tigoals",search:"Tigoals Livescore",file:"Tigoals-Livescore"},
+  score808:{name:"SCORE808",title:"Score808",tag:"score808 livescore",hash:"#score808",search:"Score808",file:"Score808"}
 };
 var SIZES={
   portrait:{w:1080,h:1350,label:"Portrait"},
@@ -10237,18 +10301,18 @@ var SIZES={
   square:{w:1080,h:1080,label:"Square"}
 };
 var THEMES={
-  broadcast:{label:"Broadcast TV",desc:"Navy siaran TV, merah-kuning",style:"broadcast",bg1:"#0a1f44",bg2:"#123a7d",accent:"#e5484d",accent2:"#f5b301",card:"#ffffff",cardText:"#0f1c2e",text:"#ffffff",muted:"#b9cbe8",line:"rgba(255,255,255,.16)",dark:true},
-  tvlive:{label:"TV Live Realistis",desc:"Scoreboard TV + badge LIVE",style:"tv",bg1:"#06182e",bg2:"#0a2a4a",accent:"#e5484d",accent2:"#f5b301",card:"#ffffff",cardText:"#0f1c2e",text:"#ffffff",muted:"#b9cbe8",line:"rgba(255,255,255,.18)",dark:true},
-  neon:{label:"Neon Glow",desc:"Ungu gelap, cyan-pink menyala",style:"neon",bg1:"#120826",bg2:"#2b1055",accent:"#22d3ee",accent2:"#f472b6",card:"#1b1038",cardText:"#ffffff",text:"#ffffff",muted:"#c4b5fd",line:"rgba(255,255,255,.18)",dark:true},
-  clean:{label:"Minimal Clean",desc:"Terang, bersih, teks sedikit",style:"clean",bg1:"#f7fafc",bg2:"#e6eef7",accent:"#0e9f6e",accent2:"#f5b301",card:"#ffffff",cardText:"#0f1c2e",text:"#0f1c2e",muted:"#5b6b80",line:"rgba(15,28,46,.12)",dark:false},
-  stadion:{label:"Stadion Gelap",desc:"Lampu stadion + garis lapangan",style:"stadium",bg1:"#04140d",bg2:"#0a3524",accent:"#22c55e",accent2:"#f5b301",card:"#ffffff",cardText:"#06281b",text:"#ffffff",muted:"#bfe8d8",line:"rgba(255,255,255,.18)",dark:true},
-  navyGold:{label:"Emas Premium",desc:"Navy elegan, aksen emas",style:"gold",bg1:"#071630",bg2:"#0d2a57",accent:"#f5b301",accent2:"#e5484d",card:"#0e2c5c",cardText:"#ffffff",text:"#ffffff",muted:"#c9d6ee",line:"rgba(245,179,1,.28)",dark:true},
-  crimson:{label:"Merah Sport",desc:"Merah berani ala poster laga",style:"sport",bg1:"#1a0508",bg2:"#7a1220",accent:"#f5b301",accent2:"#ffffff",card:"#ffffff",cardText:"#2a0a0e",text:"#ffffff",muted:"#f3c2c4",line:"rgba(255,255,255,.18)",dark:true},
-  galaxy:{label:"Ungu Galaxy",desc:"Ungu antariksa bertabur bintang",style:"galaxy",bg1:"#150833",bg2:"#3b1470",accent:"#a78bfa",accent2:"#22d3ee",card:"#ffffff",cardText:"#22104d",text:"#ffffff",muted:"#d6c9f5",line:"rgba(255,255,255,.18)",dark:true},
-  tosca:{label:"Tosca Fresh",desc:"Tosca segar, gelombang halus",style:"wave",bg1:"#03333a",bg2:"#0a7d8c",accent:"#2dd4bf",accent2:"#f5b301",card:"#ffffff",cardText:"#04333a",text:"#ffffff",muted:"#bdeef2",line:"rgba(255,255,255,.2)",dark:true},
-  emerald:{label:"Emerald Hijau",desc:"Hijau lapangan, aksen emas",style:"stadium",bg1:"#04382a",bg2:"#0a6b4a",accent:"#f5b301",accent2:"#ffffff",card:"#ffffff",cardText:"#07382a",text:"#ffffff",muted:"#bfe8d8",line:"rgba(255,255,255,.18)",dark:true},
-  sunset:{label:"Sunset Oranye",desc:"Gradasi senja hangat",style:"sunset",bg1:"#2b1055",bg2:"#b23a48",accent:"#ffb703",accent2:"#ffffff",card:"#ffffff",cardText:"#33102b",text:"#ffffff",muted:"#ffd9c9",line:"rgba(255,255,255,.2)",dark:true},
-  mono:{label:"Mono Minimal",desc:"Hitam-putih tegas dan rapi",style:"mono",bg1:"#101114",bg2:"#23252b",accent:"#ffffff",accent2:"#f5b301",card:"#ffffff",cardText:"#101114",text:"#ffffff",muted:"#b8bcc6",line:"rgba(255,255,255,.18)",dark:true}
+  broadcast:{label:"Broadcast TV",desc:"Navy • merah-kuning",style:"broadcast",bg1:"#0a1f44",bg2:"#123a7d",accent:"#e5484d",accent2:"#f5b301",card:"#ffffff",cardText:"#0f1c2e",text:"#ffffff",muted:"#b9cbe8",line:"rgba(255,255,255,.16)",dark:true},
+  tvlive:{label:"TV Live Realistis",desc:"TV • badge LIVE",style:"tv",bg1:"#06182e",bg2:"#0a2a4a",accent:"#e5484d",accent2:"#f5b301",card:"#ffffff",cardText:"#0f1c2e",text:"#ffffff",muted:"#b9cbe8",line:"rgba(255,255,255,.18)",dark:true},
+  neon:{label:"Neon Glow",desc:"Ungu • cyan-pink",style:"neon",bg1:"#120826",bg2:"#2b1055",accent:"#22d3ee",accent2:"#f472b6",card:"#1b1038",cardText:"#ffffff",text:"#ffffff",muted:"#c4b5fd",line:"rgba(255,255,255,.18)",dark:true},
+  clean:{label:"Minimal Clean",desc:"Terang • bersih",style:"clean",bg1:"#f7fafc",bg2:"#e6eef7",accent:"#0e9f6e",accent2:"#f5b301",card:"#ffffff",cardText:"#0f1c2e",text:"#0f1c2e",muted:"#5b6b80",line:"rgba(15,28,46,.12)",dark:false},
+  stadion:{label:"Stadion Gelap",desc:"Stadion hijau",style:"stadium",bg1:"#04140d",bg2:"#0a3524",accent:"#22c55e",accent2:"#f5b301",card:"#ffffff",cardText:"#06281b",text:"#ffffff",muted:"#bfe8d8",line:"rgba(255,255,255,.18)",dark:true},
+  navyGold:{label:"Emas Premium",desc:"Navy • emas",style:"gold",bg1:"#071630",bg2:"#0d2a57",accent:"#f5b301",accent2:"#e5484d",card:"#0e2c5c",cardText:"#ffffff",text:"#ffffff",muted:"#c9d6ee",line:"rgba(245,179,1,.28)",dark:true},
+  crimson:{label:"Merah Sport",desc:"Merah poster",style:"sport",bg1:"#1a0508",bg2:"#7a1220",accent:"#f5b301",accent2:"#ffffff",card:"#ffffff",cardText:"#2a0a0e",text:"#ffffff",muted:"#f3c2c4",line:"rgba(255,255,255,.18)",dark:true},
+  galaxy:{label:"Ungu Galaxy",desc:"Ungu bintang",style:"galaxy",bg1:"#150833",bg2:"#3b1470",accent:"#a78bfa",accent2:"#22d3ee",card:"#ffffff",cardText:"#22104d",text:"#ffffff",muted:"#d6c9f5",line:"rgba(255,255,255,.18)",dark:true},
+  tosca:{label:"Tosca Fresh",desc:"Tosca segar",style:"wave",bg1:"#03333a",bg2:"#0a7d8c",accent:"#2dd4bf",accent2:"#f5b301",card:"#ffffff",cardText:"#04333a",text:"#ffffff",muted:"#bdeef2",line:"rgba(255,255,255,.2)",dark:true},
+  emerald:{label:"Emerald Hijau",desc:"Hijau • emas",style:"stadium",bg1:"#04382a",bg2:"#0a6b4a",accent:"#f5b301",accent2:"#ffffff",card:"#ffffff",cardText:"#07382a",text:"#ffffff",muted:"#bfe8d8",line:"rgba(255,255,255,.18)",dark:true},
+  sunset:{label:"Sunset Oranye",desc:"Senja oranye",style:"sunset",bg1:"#2b1055",bg2:"#b23a48",accent:"#ffb703",accent2:"#ffffff",card:"#ffffff",cardText:"#33102b",text:"#ffffff",muted:"#ffd9c9",line:"rgba(255,255,255,.2)",dark:true},
+  mono:{label:"Mono Minimal",desc:"Hitam-putih",style:"mono",bg1:"#101114",bg2:"#23252b",accent:"#ffffff",accent2:"#f5b301",card:"#ffffff",cardText:"#101114",text:"#ffffff",muted:"#b8bcc6",line:"rgba(255,255,255,.18)",dark:true}
 };
 var TYPE_LABELS={
   preview:{en:"MATCH PREVIEW",id:"JADWAL PERTANDINGAN",file:"Preview"},
@@ -10259,7 +10323,7 @@ var TYPE_LABELS={
 
 var state={
   view:"pick",type:"preview",theme:"broadcast",size:"portrait",
-  brand:"score808",lang:"en",platform:"facebook",
+  brand:(window.KKB_BRAND?window.KKB_BRAND.key:"candil"),lang:"en",platform:"facebook",
   matches:[],selected:null,checked:{},
   gallery:[],generating:false,
   standKey:"agg:1122",standData:null,standCache:{},standingApi:null,standInflight:{},
@@ -10433,7 +10497,7 @@ function loadMatches(){
     if(state.type==="standings")populateStandControls();
     if(!all.length){
       $("img-apiStatus").className="img-status img-err";
-      $("img-apiStatus").textContent="API tidak bisa diakses untuk tanggal itu. Tidak masalah — isi pertandingan secara manual di bawah, semua langkah tetap bisa jalan.";
+      $("img-apiStatus").textContent="API gagal — isi manual.";
     }else{
       $("img-apiStatus").className="img-status";
       $("img-apiStatus").textContent=all.length+ " pertandingan termuat dari "+dates.length+" hari ("+perDay.join(" • ")+"), urut dari jadwal terdekat. Klik satu pertandingan atau centang beberapa, lalu tekan Lanjut ke Buat Gambar."
@@ -10791,7 +10855,7 @@ function statusBadge(m){
 function renderMatches(){
   var list=filteredMatches(),box=$("img-matchList");
   if(!list.length){
-    box.innerHTML='<p class="img-status">'+(state.matches.length?"Tidak ada pertandingan yang cocok dengan filter liga / pencarian. Coba kata kunci atau liga lain.":"Daftar pertandingan kosong. Isi manual di bawah ini.")+"</p>";
+    box.innerHTML='<p class="img-status">'+(state.matches.length?"Tidak ada yang cocok.":"Kosong — isi manual.")+"</p>";
     updateCheckedUI();
     return;
   }
@@ -10895,7 +10959,7 @@ function updateSelectedUI(){
   var m=state.selected;
   if(state.type==="standings"){
     $("img-selTitle").textContent="Klasemen "+cleanLeague(standLeagueName(),"id");
-    $("img-selMeta").textContent="Kompetisi klasemen dipilih di awal halaman, terpisah dari Buat Video. Atur template dan ukuran, lalu tekan Buat Gambar.";
+    $("img-selMeta").textContent="Klasemen: atur template → Buat Gambar.";
     $("img-selLogos").innerHTML='<span class="img-comp">'+logoBadgeHTML(cleanLeague(standLeagueName(),"id"),"","img-logo-md","league")+esc(cleanLeague(standLeagueName(),"id"))+"</span>";
     attachLogoImgs($("img-selLogos"));
     updateSticky();
@@ -10903,7 +10967,7 @@ function updateSelectedUI(){
   }
   if(!m){
     $("img-selTitle").textContent="Belum ada pertandingan terpilih";
-    $("img-selMeta").textContent="Pilih pertandingan di langkah 1, atau isi manual.";
+    $("img-selMeta").textContent="Pilih laga di langkah 1.";
     $("img-selLogos").innerHTML="";
     updateSticky();
     return;
@@ -10968,7 +11032,7 @@ function fetchScorers(m){
     if(goalsHome.length)$("img-goalsHome").value=groupGoalLines(goalsHome).join("\n");
     if(goalsAway.length)$("img-goalsAway").value=groupGoalLines(goalsAway).join("\n");
     if(goalsHome.length||goalsAway.length){
-      $("img-detailStatus").textContent="Pencetak gol terisi otomatis dari API — hanya tampil di caption, tidak di gambar. Boleh diedit.";
+      $("img-detailStatus").textContent="Pencetak gol: caption saja.";
       updateCaption();
     }
   }).catch(function(){/* pencetak gol opsional, caption tetap jalan */});
@@ -11434,11 +11498,11 @@ function drawHeaderFooter(ctx,W,H,th,brand,typeLabel){
   ctx.strokeStyle=th.line;ctx.lineWidth=2*u;ctx.stroke();
   ctx.fillStyle=th.text;
   ctx.fillText(typeLabel,W-margin-tw/2,margin+34*u);
-  /* footer branding: pencarian Tigoals Candil */
+  /* footer branding: pencarian brand terpilih */
   var fy=H-92*u;
   setFont(ctx,700,34*u);
   var label="Search";
-  var q="Tigoals Candil";
+  var q=brand.search||brand.title;
   setFont(ctx,800,38*u);
   var qw=ctx.measureText(q).width;
   setFont(ctx,700,34*u);
@@ -11683,16 +11747,17 @@ function drawTvLiveImage(ctx,W,H,o){
   setFont(ctx,600,sfs);
   ctx.fillText(sub,W/2,subY+1*u);
   ctx.restore();
-  drawSearchFooter(ctx,W,H,u);
+  drawSearchFooter(ctx,W,H,u,brand);
 }
-function drawSearchFooter(ctx,W,H,u){
+function drawSearchFooter(ctx,W,H,u,brand){
+  var q=(brand&&(brand.search||brand.title))||"Candil Pro Studio";
   var fy=H-64*u;
   ctx.save();
   ctx.textBaseline="middle";
   setFont(ctx,700,32*u);
   var lw=ctx.measureText("Search").width;
   setFont(ctx,800,36*u);
-  var qw=ctx.measureText("Tigoals Candil").width;
+  var qw=ctx.measureText(q).width;
   var total=lw+qw+140*u,fx=(W-total)/2;
   rr(ctx,fx,fy-34*u,total,68*u,34*u);
   ctx.fillStyle="rgba(255,255,255,.94)";ctx.fill();
@@ -11704,7 +11769,7 @@ function drawSearchFooter(ctx,W,H,u){
   ctx.beginPath();ctx.moveTo(fx+32*u+lw+42*u,fy+7*u);ctx.lineTo(fx+32*u+lw+54*u,fy+18*u);ctx.stroke();
   setFont(ctx,800,36*u);
   ctx.fillStyle="#0a1f44";
-  ctx.fillText("Tigoals Candil",fx+32*u+lw+68*u,fy+2*u);
+  ctx.fillText(q,fx+32*u+lw+68*u,fy+2*u);
   ctx.restore();
 }
 function drawStandingsImage(ctx,W,H,o){
@@ -11839,14 +11904,15 @@ function fileSlug(s){
   return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
     .replace(/&/g,"and").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
 }
-function imageFileName(m,type,sizeKey){
+function imageFileName(m,type,sizeKey,brandKey){
   var sizeLabel=sizeKey==="story"?"-Story":sizeKey==="landscape"?"-Landscape":sizeKey==="square"?"-Square":"";
+  var brandFile="-"+(BRANDS[brandKey||state.brand]||BRANDS.candil).file+".png";
   if(type==="standings"){
-    return fileSlug(cleanLeague(standLeagueName(),"en"))+"-Standings-"+fileDateText(Date.now())+sizeLabel+"-Tigoals-Candil.png";
+    return fileSlug(cleanLeague(standLeagueName(),"en"))+"-Standings-"+fileDateText(Date.now())+sizeLabel+brandFile;
   }
-  if(!m)return"Football"+sizeLabel+"-Tigoals-Candil.png";
+  if(!m)return"Football"+sizeLabel+brandFile;
   return fileSlug(m.home)+"-vs-"+fileSlug(m.away)+"-"+fileSlug(cleanLeague(m.league,"en"))
-    +(m.timeMs?"-"+fileDateText(m.timeMs):"")+"-"+TYPE_LABELS[type].file+sizeLabel+"-Tigoals-Candil.png";
+    +(m.timeMs?"-"+fileDateText(m.timeMs):"")+"-"+TYPE_LABELS[type].file+sizeLabel+brandFile;
 }
 
 /* ---------- caption anti-spam per platform ---------- */
@@ -11912,11 +11978,11 @@ function buildCaptions(m,type,brand,lang,goals){
   var cta=pick(lang==="en"?[
     "Follow "+brand.title+" for fixtures, results and standings.",
     "More football updates every day on "+brand.title+".",
-    "Search Tigoals Candil for the latest scores and schedules."
+    "Search "+brand.title+" for the latest scores and schedules."
   ]:[
     "Ikuti "+brand.title+" untuk jadwal, hasil, dan klasemen terbaru.",
     "Update sepak bola setiap hari di "+brand.title+".",
-    "Cari Tigoals Candil untuk skor dan jadwal terbaru."
+    "Cari "+brand.title+" untuk skor dan jadwal terbaru."
   ],seed+3);
   var tags=hashtags(m,brand,lang,type);
   var long=[title,""].concat(bodyLines).concat(["",cta,"",tags]).join("\n");
@@ -11940,7 +12006,7 @@ function currentCaptions(){
 }
 function updateCaption(){
   var caps=currentCaptions();
-  $("img-captionBox").textContent=caps?caps[state.platform]:"Pilih pertandingan dulu, caption dibuat otomatis di sini.";
+  $("img-captionBox").textContent=caps?caps[state.platform]:"Caption otomatis di sini.";
   $("img-fileNameBox").textContent=imageFileName(state.selected,state.type,state.size);
 }
 function copyText(text,msg){
@@ -12026,7 +12092,7 @@ function refreshPreview(){
       $("img-logoStatus").textContent=got.length===3
         ?"Logo asli termuat lengkap: tim kandang, tim tandang, dan kompetisi."
         :got.length?"Logo asli termuat: "+got.join(", ")+". Sisanya badge inisial."
-        :"Logo asli belum termuat dari jaringan ini, badge inisial tampil sebagai cadangan.";
+        :"Logo: badge inisial.";
     }else $("img-logoStatus").textContent="";
   });
 }
@@ -12059,7 +12125,7 @@ function makeOneImage(m,type,opts){
       var item={
         id:Date.now()+"-"+Math.random().toString(36).slice(2,8),
         blob:blob,url:URL.createObjectURL(blob),
-        name:imageFileName(m,type,opts.size),
+        name:imageFileName(m,type,opts.size,opts.brand),
         meta:(type==="standings"?cleanLeague(standLeagueName(),opts.lang):m.home+" vs "+m.away)
           +" • "+TYPE_LABELS[type][opts.lang]+" • "+SIZES[opts.size].label+" "+SIZES[opts.size].w+"×"+SIZES[opts.size].h
           +" • "+THEMES[opts.theme].label,
@@ -12069,7 +12135,7 @@ function makeOneImage(m,type,opts){
         type:type,typeLabel:TYPE_LABELS[type][opts.lang],
         sizeKey:opts.size,sizeLabel:SIZES[opts.size].label,w:SIZES[opts.size].w,h:SIZES[opts.size].h,
         themeLabel:THEMES[opts.theme].label,brandLabel:BRANDS[opts.brand].title,
-        createdAt:Date.now(),downloadedAt:imgDownloadedMap()[imageFileName(m,type,opts.size)]||0
+        createdAt:Date.now(),downloadedAt:imgDownloadedMap()[imageFileName(m,type,opts.size,opts.brand)]||0
       };
       state.gallery.unshift(item);
       renderGallery();
@@ -12220,14 +12286,14 @@ function renderGallery(){
     ?(filtered
       ?"Menampilkan "+items.length+" dari "+total+" gambar."
       :total+" gambar \u2022 "+(total-nSudah)+" belum diunduh \u2022 "+nSudah+" sudah diunduh \u2713")
-    :"Belum ada gambar jadi. Buat gambar dulu, hasilnya terkumpul di sini beserta Paket Caption-nya.";
+    :"Belum ada gambar jadi.";
   var emptyBox=$("img-galleryEmpty");
   emptyBox.style.display=items.length?"none":"block";
   if(!items.length){
     $("img-galleryEmptyText").textContent=total?"Tidak ada gambar yang cocok":"Belum ada gambar jadi";
     $("img-galleryEmptySub").textContent=total
-      ?"Pencarian atau filter ini tidak menemukan gambar. Coba kata lain, atau tampilkan semua gambar lagi."
-      :"Gambar yang selesai dibuat akan tampil di sini sebagai kartu ringkas, lengkap dengan status unduh dan Paket Caption-nya.";
+      ?"Tidak ada yang cocok."
+      :"Gambar jadi tampil di sini.";
     $("img-btnBuatEmpty").hidden=!!total;
     $("img-btnResetEmpty").hidden=!total;
   }
@@ -12269,11 +12335,11 @@ function renderGallery(){
       +'<button type="button" class="img-btn img-danger img-del" data-delete="'+item.id+'" aria-label="Hapus gambar ini" title="Hapus gambar ini">\uD83D\uDDD1</button>'
       +"</div>"
       +'<details class="img-pkg"><summary class="img-pkg-sum"><span class="img-pkg-ico">'+ICO_PKG+'</span>'
-      +'<span class="img-pkg-sum-text"><b>Paket Caption</b><small>Salin berurutan: Facebook, Instagram, TikTok, X, YouTube</small></span>'
+      +'<span class="img-pkg-sum-text"><b>Paket Caption</b><small>Salin 1–5 berurutan</small></span>'
       +'<span class="img-pkg-ready">SIAP SALIN</span></summary>'
       +'<div class="img-pkg-body">'
-      +'<div class="gpkg-guide" style="grid-column:1/-1;margin-bottom:0"><span class="n" aria-hidden="true">✓</span><div><b>Salin berurutan dari langkah 1 sampai 5</b>'
-      +'<span>Tekan tombol Salin besar di tiap langkah, lalu paste saat posting. Langkah yang sudah disalin berubah hijau. Mau cepat? Tekan Salin Semua Caption di paling bawah.</span></div></div>'
+      +'<div class="gpkg-guide" style="grid-column:1/-1;margin-bottom:0"><span class="n" aria-hidden="true">✓</span><div><b>Salin 1–5 berurutan</b>'
+      +'<span>Sudah disalin = hijau.</span></div></div>'
       +caps
       +'<button type="button" class="img-copyall" data-copyallcap="'+item.id+'"><span class="ca-ico">'+ICO_COPY+'</span>'
       +'<span><b>Salin Semua Caption</b><small>Semua platform sekaligus</small></span></button>'
@@ -12287,7 +12353,7 @@ function renderGallery(){
     el.classList.add("copied");
     var fld=el.closest?el.closest(".img-capfield"):null;if(fld)fld.classList.add("copied-field");
     el.innerHTML=el.classList.contains("img-copyall")
-      ?'<span class="ca-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><b>Tersalin!</b><small>Semua caption sudah di clipboard</small></span>'
+      ?'<span class="ca-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><b>Tersalin!</b><small>Tinggal paste</small></span>'
       :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg> Tersalin';
     el._flashH=setTimeout(function(){el.classList.remove("copied");el.innerHTML=el.dataset.origHtml},1900);
   }
@@ -12434,7 +12500,7 @@ function downloadAllZip(){
   jobs.push(Promise.resolve({name:"paket-caption.txt",bytes:new TextEncoder().encode(captionText)}));
   Promise.all(jobs).then(function(files){
     var zip=makeZipBlob(files);
-    downloadBlob(zip,"Karyawan-Gambar-Bola-"+fileDateText(Date.now())+"-Tigoals-Candil.zip");
+    downloadBlob(zip,"Karyawan-Gambar-Bola-"+fileDateText(Date.now())+"-"+(BRANDS[state.brand]||BRANDS.candil).file+".zip");
     state.gallery.forEach(function(item){markImageDownloaded(item,true)});
     renderGallery();
     toast("ZIP terunduh: "+state.gallery.length+" gambar + paket caption — semua ditandai sudah diunduh \u2713");
@@ -12606,7 +12672,7 @@ function init(){
   });
   chipGroup("img-typeChips","type",function(v){setType(v)});
   chipGroup("img-sizeChips","size",function(v){state.size=v;refreshPreview()});
-  chipGroup("img-brandChips","brand",function(v){state.brand=v;refreshPreview()});
+  chipGroup("img-brandChips","brand",function(v){state.brand=v;if(window.KKB_BRAND)window.KKB_BRAND.set(v,"img");refreshPreview()});
   chipGroup("img-langChips","lang",function(v){state.lang=v;refreshPreview()});
   chipGroup("img-platformChips","platform",function(v){state.platform=v;updateCaption()});
   $("img-standLeague").addEventListener("change",function(){
@@ -12699,6 +12765,11 @@ function init(){
 var __imgInited=false;
 function __imgEnsure(){if(__imgInited)return;__imgInited=true;init();}
 window.__imgApp={ensure:__imgEnsure,goto:function(v){__imgEnsure();gotoView(v);},view:function(){return state.view;}};
+document.addEventListener("kkb-brand",function(e){
+  if(e.detail&&e.detail.source==="img")return;
+  state.brand=(e.detail&&e.detail.key)||"candil";
+  if(__imgInited)refreshPreview();
+});
 
 })();
 </script>
