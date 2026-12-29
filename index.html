@@ -108,7 +108,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .type-card[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft);box-shadow:0 8px 18px rgba(22,119,255,.15)}
 
 /* match list */
-.match-tools{display:grid;grid-template-columns:170px 150px 1fr 1fr auto;gap:10px;align-items:end}
+.match-tools{display:grid;grid-template-columns:160px 140px 1fr 1.2fr 1fr auto;gap:10px;align-items:end}
 .status-line{font-size:13px;color:var(--muted);font-weight:600;margin:12px 0 10px;line-height:1.5}
 .status-line.err{color:var(--red)}
 .match-count{font-size:13px;color:var(--navy);font-weight:800;margin:10px 0 0}
@@ -887,7 +887,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-30</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-31</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -942,8 +942,9 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
             <option value="7">7 hari</option>
           </select>
         </div>
-        <div class="field"><label for="leagueFilter">Filter liga (A–Z)</label><select id="leagueFilter"><option value="">Semua liga</option></select></div>
-        <div class="field"><label for="matchSearch">Cari nama tim / liga</label><input type="search" id="matchSearch" placeholder="Contoh: Persib, Liga 1, Premier League…" autocomplete="off"></div>
+        <div class="field"><label for="leagueSearch">Cari kompetisi (liga / negara)</label><input type="search" id="leagueSearch" placeholder="cth: Inggris, Premier League, Indonesia…" autocomplete="off"></div>
+        <div class="field"><label for="leagueFilter">Kompetisi (A–Z negara, ada bendera)</label><select id="leagueFilter"><option value="">Semua liga</option></select></div>
+        <div class="field"><label for="matchSearch">Cari nama tim / liga / negara</label><input type="search" id="matchSearch" placeholder="Contoh: Persib, Liga 1, Inggris…" autocomplete="off"></div>
         <button class="btn blue" id="btnLoad" type="button">Muat pertandingan</button>
       </div>
       <p class="status-line" id="apiStatus">Menyiapkan daftar pertandingan…</p>
@@ -956,7 +957,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
         <span class="spacer"></span>
         <button class="btn yellow" id="btnGoQueue" type="button" disabled>Buat video dari pilihan →</button>
       </div>
-      <p class="hint">Tips: saring dulu (mis. “Premier League”), lalu “Pilih semua tampil” hanya mencentang hasil saringan itu, termasuk lintas hari. Centangan tidak hilang saat ganti filter.</p>
+      <p class="hint">Kompetisi urut abjad A–Z berdasarkan negara, tiap kompetisi ada bendera + nama negara + nama liga — contoh: 🇮🇩 Indonesia — Liga 1, 🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inggris — Liga Primer. Ketik nama liga atau negara (mis. “Inggris” atau “Premier League”) di pencarian kompetisi, daftar pertandingan langsung tersaring. Lalu “Pilih semua tampil” hanya mencentang hasil saringan itu, termasuk lintas hari. Centangan tidak hilang saat ganti filter.</p>
       <div class="match-list" id="matchList" role="listbox" aria-label="Daftar pertandingan"></div>
       <div class="selected-box" id="selectedBox">
         <div class="sel-logos" id="selLogos"></div>
@@ -1415,20 +1416,23 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
       <button type="button" class="img-start-card" data-imgtype="tvlive" aria-pressed="false"><span class="img-start-check">✓ Dipilih</span><b>TV Live Realistis</b><small>Scoreboard ala siaran TV dengan badge LIVE dan watermark simulasi.</small></button>
     </div>
     <div class="img-comp-box" id="img-compMatchBox">
-      <div class="img-field"><label for="img-leagueFilter">Kompetisi gambar</label>
-        <select id="img-leagueFilter"><option value="">Semua liga</option></select>
+      <div class="img-row">
+        <div class="img-field" style="flex:2 1 220px"><label for="img-leagueSearch">Cari kompetisi (liga / negara)</label><input type="search" id="img-leagueSearch" placeholder="cth: Inggris, Premier League, Indonesia…" autocomplete="off"></div>
+        <div class="img-field" style="flex:2 1 220px"><label for="img-leagueFilter">Kompetisi gambar (A–Z negara, ada bendera)</label>
+          <select id="img-leagueFilter"><option value="">Semua liga</option></select>
+        </div>
       </div>
-      <p class="img-hint" style="margin:8px 0 0">Kompetisi ini khusus untuk gambar, terpisah dari pilihan di Buat Video. Daftar pertandingan langkah 1 mengikuti kompetisi ini.</p>
+      <p class="img-hint" style="margin:8px 0 0">Kompetisi urut abjad A–Z berdasarkan negara, tiap kompetisi ada bendera + nama negara + nama liga — contoh: 🇮🇩 Indonesia — Liga 1. Ketik nama liga atau negara untuk menyaring. Kompetisi ini khusus untuk gambar, terpisah dari pilihan di Buat Video. Daftar pertandingan langkah 1 mengikuti kompetisi ini.</p>
     </div>
     <div class="img-comp-box" id="img-standBox" style="display:none">
       <div class="img-group-label" style="margin-top:0">Kompetisi klasemen — khusus gambar</div>
       <div class="img-row">
-        <div class="img-field" style="flex:2 1 220px"><label for="img-standSearch">Cari nama liga</label><input type="search" id="img-standSearch" placeholder="cth: Indonesia, Inggris, Spanyol…"></div>
-        <div class="img-field" style="flex:2 1 220px"><label for="img-standLeague">Liga (A–Z)</label><select id="img-standLeague"></select></div>
+        <div class="img-field" style="flex:2 1 220px"><label for="img-standSearch">Cari kompetisi (liga / negara)</label><input type="search" id="img-standSearch" placeholder="cth: Indonesia, Inggris, Premier League, Spanyol…"></div>
+        <div class="img-field" style="flex:2 1 220px"><label for="img-standLeague">Kompetisi klasemen (A–Z negara, ada bendera)</label><select id="img-standLeague"></select></div>
         <button type="button" class="img-btn img-ghost" id="img-btnStandReload">Muat ulang</button>
       </div>
       <p class="img-status" id="img-standStatus" role="status" aria-live="polite"></p>
-      <p class="img-hint">Kompetisi klasemen ini terpisah dari Buat Video. Klasemen hanya digambar dari data yang lolos validasi (poin, selisih gol, dan jumlah main konsisten); tabel yang kosong, basi, atau tidak masuk akal otomatis tidak ditampilkan.</p>
+      <p class="img-hint">Kompetisi klasemen urut abjad A–Z berdasarkan negara dengan bendera + nama negara + nama liga, bisa dicari dengan mengetik liga atau negara lalu pilih dari daftar (atau tekan Enter untuk pilihan teratas). Kompetisi klasemen ini terpisah dari Buat Video. Klasemen hanya digambar dari data yang lolos validasi (poin, selisih gol, dan jumlah main konsisten); tabel yang kosong, basi, atau tidak masuk akal otomatis tidak ditampilkan.</p>
     </div>
   </section>
 
@@ -1454,8 +1458,8 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
             <option value="7">7 hari</option>
           </select>
         </div>
-        <div class="img-field" style="flex:2 1 220px"><label for="img-matchSearch">Cari tim / liga</label>
-          <input type="search" id="img-matchSearch" placeholder="cth: Arema, Premier, Liga 1…">
+        <div class="img-field" style="flex:2 1 220px"><label for="img-matchSearch">Cari tim / liga / negara</label>
+          <input type="search" id="img-matchSearch" placeholder="cth: Arema, Inggris, Premier, Liga 1…">
         </div>
         <button type="button" class="img-btn img-navy" id="img-btnLoad">Muat pertandingan</button>
       </div>
@@ -1665,7 +1669,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
 <div class="img-toast" id="img-toast" role="status" aria-live="polite"></div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-30</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-31</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -1694,6 +1698,351 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
 
 <div class="toast" id="toast" role="status"></div>
 
+<script>
+/* ===== v28-31: kompetisi A-Z + bendera negara (Buat Video & Buat Gambar) =====
+   Satu helper bersama agar tidak bingung: tiap kompetisi ditampilkan
+   "bendera + nama negara + nama liga" (cth: Indonesia — Liga 1),
+   daftar urut abjad A-Z berdasarkan negara lalu nama liga, dan pencarian
+   bisa mengetik nama liga ATAU nama negara, Indonesia maupun Inggris
+   (cth: "Inggris", "England", "Premier League", "Liga Primer" semua ketemu).
+   Format API biasanya "Negara: Liga"; bila tanpa negara, negara ditebak
+   dari nama liganya yang dikenal. Nilai kompetisi asli tidak diubah —
+   helper ini hanya untuk label, urutan, dan pencarian. */
+window.KKB_LEAGUE=(function(){
+"use strict";
+function norm(s){
+  var t=String(s==null?"":s);
+  try{t=t.normalize("NFD").replace(/[\u0300-\u036f]/g,"")}catch(e){}
+  return t.toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim();
+}
+function flagOf(code){
+  if(!code)return"";
+  if(/^[A-Z]{2}$/.test(code)){
+    return String.fromCodePoint(0x1F1E6+code.charCodeAt(0)-65,0x1F1E6+code.charCodeAt(1)-65);
+  }
+  return code; /* bendera khusus/emoji wilayah disimpan apa adanya */
+}
+/* kunci: nama negara ternormalisasi (ID + EN) -> [kode bendera, nama tampil] */
+var C={};
+function add(code,display,names){
+  names.split("|").forEach(function(n){C[norm(n)]=[code,display]});
+}
+add("ID","Indonesia","Indonesia|Indonesian");
+add("\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}","Inggris","Inggris|England|English");
+add("\u{1F3F4}\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}","Skotlandia","Skotlandia|Scotland|Scottish");
+add("\u{1F3F4}\u{E0067}\u{E0062}\u{E0077}\u{E006C}\u{E0073}\u{E007F}","Wales","Wales|Welsh");
+add("GB","Irlandia Utara","Irlandia Utara|Northern Ireland");
+add("GB","Britania Raya","Britania Raya|Inggris Raya|United Kingdom|Great Britain|UK");
+add("IE","Irlandia","Irlandia|Ireland|Republic of Ireland");
+add("ES","Spanyol","Spanyol|Spain|Spanish");
+add("IT","Italia","Italia|Italy|Italian");
+add("DE","Jerman","Jerman|Germany|German");
+add("FR","Prancis","Prancis|Perancis|France|French");
+add("NL","Belanda","Belanda|Netherlands|Holland|Dutch");
+add("PT","Portugal","Portugal|Portuguese");
+add("BE","Belgia","Belgia|Belgium|Belgian");
+add("TR","Turki","Turki|Turkey|Turkiye|Turkish");
+add("GR","Yunani","Yunani|Greece|Greek");
+add("RU","Rusia","Rusia|Russia|Russian");
+add("UA","Ukraina","Ukraina|Ukraine|Ukrainian");
+add("PL","Polandia","Polandia|Poland|Polish");
+add("CZ","Ceko","Ceko|Czechia|Czech Republic|Czech");
+add("SK","Slowakia","Slowakia|Slovakia|Slovak");
+add("HU","Hungaria","Hungaria|Hungary|Hungarian");
+add("RO","Rumania","Rumania|Romania|Romanian");
+add("BG","Bulgaria","Bulgaria|Bulgarian");
+add("HR","Kroasia","Kroasia|Croatia|Croatian");
+add("RS","Serbia","Serbia|Serbian");
+add("BA","Bosnia dan Herzegovina","Bosnia dan Herzegovina|Bosnia|Bosnia Herzegovina");
+add("SI","Slovenia","Slovenia|Slovenian");
+add("AT","Austria","Austria|Austrian");
+add("CH","Swiss","Swiss|Switzerland|Swiss");
+add("DK","Denmark","Denmark|Danish");
+add("SE","Swedia","Swedia|Sweden|Swedish");
+add("NO","Norwegia","Norwegia|Norway|Norwegian");
+add("FI","Finlandia","Finlandia|Finland|Finnish");
+add("IS","Islandia","Islandia|Iceland|Icelandic");
+add("EE","Estonia","Estonia|Estonian");
+add("LV","Latvia","Latvia|Latvian");
+add("LT","Lituania","Lituania|Lithuania|Lithuanian");
+add("BY","Belarus","Belarus|Belarusia");
+add("GE","Georgia","Georgia|Georgian");
+add("AM","Armenia","Armenia|Armenian");
+add("AZ","Azerbaijan","Azerbaijan|Azerbaijani");
+add("KZ","Kazakhstan","Kazakhstan|Kazakh");
+add("CY","Siprus","Siprus|Cyprus|Cypriot");
+add("MT","Malta","Malta|Maltese");
+add("LU","Luksemburg","Luksemburg|Luxembourg");
+add("AL","Albania","Albania|Albanian");
+add("MK","Makedonia Utara","Makedonia Utara|North Macedonia|Macedonia|Makedonia");
+add("ME","Montenegro","Montenegro");
+add("XK","Kosovo","Kosovo");
+add("MD","Moldova","Moldova|Moldovan");
+add("FO","Kepulauan Faroe","Kepulauan Faroe|Faroe Islands|Faroe");
+add("GI","Gibraltar","Gibraltar");
+add("AD","Andorra","Andorra");
+add("LI","Liechtenstein","Liechtenstein");
+add("SM","San Marino","San Marino");
+add("JP","Jepang","Jepang|Japan|Japanese");
+add("KR","Korea Selatan","Korea Selatan|South Korea|Korea Republic|Korea");
+add("KP","Korea Utara","Korea Utara|North Korea|Korea DPR");
+add("CN","Tiongkok","Tiongkok|China|Chinese|Cina");
+add("HK","Hong Kong","Hong Kong|Hongkong");
+add("TW","Taiwan","Taiwan|Chinese Taipei");
+add("VN","Vietnam","Vietnam|Viet Nam|Vietnamese");
+add("TH","Thailand","Thailand|Thai");
+add("MY","Malaysia","Malaysia|Malaysian");
+add("SG","Singapura","Singapura|Singapore");
+add("PH","Filipina","Filipina|Philippines|Philippine");
+add("MM","Myanmar","Myanmar|Burma");
+add("KH","Kamboja","Kamboja|Cambodia|Cambodian");
+add("LA","Laos","Laos|Lao");
+add("BN","Brunei","Brunei|Brunei Darussalam");
+add("TL","Timor Leste","Timor Leste|East Timor|Timor");
+add("IN","India","India|Indian");
+add("PK","Pakistan","Pakistan|Pakistani");
+add("BD","Bangladesh","Bangladesh");
+add("LK","Sri Lanka","Sri Lanka");
+add("NP","Nepal","Nepal|Nepalese");
+add("MV","Maladewa","Maladewa|Maldives");
+add("UZ","Uzbekistan","Uzbekistan|Uzbek");
+add("TM","Turkmenistan","Turkmenistan");
+add("KG","Kirgistan","Kirgistan|Kirgizstan|Kyrgyzstan|Kyrgyz");
+add("TJ","Tajikistan","Tajikistan|Tajik");
+add("AF","Afganistan","Afganistan|Afghanistan|Afghan");
+add("IR","Iran","Iran|Iranian");
+add("IQ","Irak","Irak|Iraq|Iraqi");
+add("SA","Arab Saudi","Arab Saudi|Saudi Arabia|Saudi");
+add("AE","Uni Emirat Arab","Uni Emirat Arab|United Arab Emirates|UAE|Emirat");
+add("QA","Qatar","Qatar|Qatari");
+add("KW","Kuwait","Kuwait|Kuwaiti");
+add("BH","Bahrain","Bahrain|Bahraini");
+add("OM","Oman","Oman|Omani");
+add("JO","Yordania","Yordania|Jordan|Jordanian");
+add("LB","Lebanon","Lebanon|Lebanese");
+add("SY","Suriah","Suriah|Syria|Syrian");
+add("PS","Palestina","Palestina|Palestine|Palestinian");
+add("YE","Yaman","Yaman|Yemen|Yemeni");
+add("IL","Israel","Israel|Israeli");
+add("MN","Mongolia","Mongolia|Mongolian");
+add("BT","Bhutan","Bhutan");
+add("MO","Makau","Makau|Macau|Macao");
+add("AU","Australia","Australia|Australian");
+add("NZ","Selandia Baru","Selandia Baru|New Zealand");
+add("FJ","Fiji","Fiji");
+add("PG","Papua Nugini","Papua Nugini|Papua New Guinea");
+add("SB","Kepulauan Solomon","Kepulauan Solomon|Solomon Islands");
+add("VU","Vanuatu","Vanuatu");
+add("PF","Tahiti","Tahiti|French Polynesia");
+add("NC","Kaledonia Baru","Kaledonia Baru|New Caledonia");
+add("WS","Samoa","Samoa");
+add("TO","Tonga","Tonga");
+add("GU","Guam","Guam");
+add("US","Amerika Serikat","Amerika Serikat|United States|USA|America|Amerika");
+add("CA","Kanada","Kanada|Canada|Canadian");
+add("MX","Meksiko","Meksiko|Mexico|Mexican");
+add("BR","Brasil","Brasil|Brazil|Brazilian");
+add("AR","Argentina","Argentina|Argentinian|Argentine");
+add("UY","Uruguay","Uruguay|Uruguayan");
+add("PY","Paraguay","Paraguay|Paraguayan");
+add("CL","Chili","Chili|Chile|Chilean");
+add("CO","Kolombia","Kolombia|Colombia|Colombian");
+add("PE","Peru","Peru|Peruvian");
+add("EC","Ekuador","Ekuador|Ecuador|Ecuadorian");
+add("BO","Bolivia","Bolivia|Bolivian");
+add("VE","Venezuela","Venezuela|Venezuelan");
+add("CR","Kosta Rika","Kosta Rika|Costa Rica");
+add("PA","Panama","Panama|Panamanian");
+add("HN","Honduras","Honduras");
+add("GT","Guatemala","Guatemala");
+add("SV","El Salvador","El Salvador");
+add("NI","Nikaragua","Nikaragua|Nicaragua");
+add("JM","Jamaika","Jamaika|Jamaica|Jamaican");
+add("HT","Haiti","Haiti|Haitian");
+add("DO","Republik Dominika","Republik Dominika|Dominican Republic|Dominika");
+add("TT","Trinidad dan Tobago","Trinidad dan Tobago|Trinidad Tobago|Trinidad");
+add("CU","Kuba","Kuba|Cuba|Cuban");
+add("PR","Puerto Riko","Puerto Riko|Puerto Rico");
+add("GY","Guyana","Guyana");
+add("SR","Suriname","Suriname");
+add("BZ","Belize","Belize");
+add("CW","Curacao","Curacao|Curaçao");
+add("AW","Aruba","Aruba");
+add("MQ","Martinik","Martinik|Martinique");
+add("GP","Guadeloupe","Guadeloupe");
+add("EG","Mesir","Mesir|Egypt|Egyptian");
+add("MA","Maroko","Maroko|Morocco|Moroccan");
+add("DZ","Aljazair","Aljazair|Algeria|Algerian");
+add("TN","Tunisia","Tunisia|Tunisian");
+add("LY","Libya","Libya|Libyan");
+add("NG","Nigeria","Nigeria|Nigerian");
+add("GH","Ghana","Ghana|Ghanaian");
+add("CM","Kamerun","Kamerun|Cameroon");
+add("SN","Senegal","Senegal|Senegalese");
+add("CI","Pantai Gading","Pantai Gading|Ivory Coast|Cote d Ivoire");
+add("ML","Mali","Mali");
+add("BF","Burkina Faso","Burkina Faso");
+add("GN","Guinea","Guinea");
+add("ZA","Afrika Selatan","Afrika Selatan|South Africa");
+add("KE","Kenya","Kenya|Kenyan");
+add("TZ","Tanzania","Tanzania|Tanzanian");
+add("UG","Uganda","Uganda|Ugandan");
+add("ET","Etiopia","Etiopia|Ethiopia|Ethiopian");
+add("SD","Sudan","Sudan|Sudanese");
+add("AO","Angola","Angola|Angolan");
+add("ZM","Zambia","Zambia|Zambian");
+add("ZW","Zimbabwe","Zimbabwe");
+add("MZ","Mozambik","Mozambik|Mozambique");
+add("CD","RD Kongo","RD Kongo|DR Congo|Congo DR|Kongo");
+add("CG","Kongo","Congo");
+add("GA","Gabon","Gabon");
+add("BJ","Benin","Benin");
+add("TG","Togo","Togo|Togolese");
+add("NE","Niger","Niger");
+add("TD","Chad","Chad");
+add("MR","Mauritania","Mauritania");
+add("MG","Madagaskar","Madagaskar|Madagascar");
+add("NA","Namibia","Namibia|Namibian");
+add("BW","Botswana","Botswana");
+add("MW","Malawi","Malawi");
+add("RW","Rwanda","Rwanda|Rwandan");
+add("BI","Burundi","Burundi");
+add("SL","Sierra Leone","Sierra Leone");
+add("LR","Liberia","Liberia|Liberian");
+add("GM","Gambia","Gambia");
+add("GW","Guinea-Bissau","Guinea Bissau|Guinea-Bissau");
+add("CV","Tanjung Verde","Tanjung Verde|Cape Verde|Cabo Verde");
+add("KM","Komoro","Komoro|Comoros");
+add("MU","Mauritius","Mauritius");
+add("SC","Seychelles","Seychelles");
+add("ER","Eritrea","Eritrea");
+add("SO","Somalia","Somalia|Somali");
+add("DJ","Jibuti","Jibuti|Djibouti");
+add("LS","Lesotho","Lesotho");
+add("SZ","Eswatini","Eswatini|Swaziland");
+add("GQ","Guinea Khatulistiwa","Guinea Khatulistiwa|Equatorial Guinea");
+add("CF","Republik Afrika Tengah","Republik Afrika Tengah|Central African Republic");
+add("SS","Sudan Selatan","Sudan Selatan|South Sudan");
+add("ST","Sao Tome dan Principe","Sao Tome dan Principe|Sao Tome");
+add("EU","Eropa","Eropa|Europe|European|UEFA");
+add("\u{1F30F}","Asia","Asia|Asian|AFC");
+add("\u{1F30F}","Asia Tenggara","Asia Tenggara|Southeast Asia|ASEAN|AFF");
+add("\u{1F30D}","Afrika","Afrika|Africa|African|CAF");
+add("\u{1F30E}","Amerika","Americas|CONCACAF");
+add("\u{1F30E}","Amerika Selatan","Amerika Selatan|South America|CONMEBOL");
+add("\u{1F30E}","Amerika Utara","Amerika Utara|North America");
+add("\u{1F30F}","Oseania","Oseania|Oceania|OFC");
+add("\u{1F310}","Dunia","Dunia|World|International|Internasional|FIFA");
+/* nama negara terpanjang dulu untuk awalan tanpa titik dua */
+var KEYS=Object.keys(C).sort(function(a,b){return b.length-a.length});
+/* tebak negara dari nama liga bila API tidak menulis negara */
+var KNOWN=[
+  [/champions league|liga champions|uefa champions/,"Eropa"],
+  [/europa league|liga europa/,"Eropa"],
+  [/conference league|liga konferensi/,"Eropa"],
+  [/afc champions|liga champions asia/,"Asia"],
+  [/caf champions|liga champions afrika/,"Afrika"],
+  [/copa libertadores|copa sudamericana/,"Amerika Selatan"],
+  [/concacaf/,"Amerika"],
+  [/world cup|piala dunia/,"Dunia"],
+  [/asian cup|piala asia/,"Asia"],
+  [/africa cup|piala afrika|afcon/,"Afrika"],
+  [/asean|aff championship|piala aff/,"Asia Tenggara"],
+  [/austrian bundesliga|austria bundesliga/,"Austria"],
+  [/swiss super league/,"Swiss"],
+  [/scottish premiership/,"Skotlandia"],
+  [/belgian pro league|jupiler/,"Belgia"],
+  [/danish superliga|superligaen/,"Denmark"],
+  [/greek super league/,"Yunani"],
+  [/saudi pro league/,"Arab Saudi"],
+  [/indian super league/,"India"],
+  [/chinese super league/,"Tiongkok"],
+  [/malaysia super league/,"Malaysia"],
+  [/singapore premier/,"Singapura"],
+  [/premier league|liga primer/,"Inggris"],
+  [/la liga|laliga/,"Spanyol"],
+  [/serie a/,"Italia"],
+  [/bundesliga/,"Jerman"],
+  [/ligue [12]/,"Prancis"],
+  [/eredivisie/,"Belanda"],
+  [/primeira liga/,"Portugal"],
+  [/super lig/,"Turki"],
+  [/allsvenskan/,"Swedia"],
+  [/eliteserien/,"Norwegia"],
+  [/ekstraklasa/,"Polandia"],
+  [/j[12] league/,"Jepang"],
+  [/k league/,"Korea Selatan"],
+  [/thai league/,"Thailand"],
+  [/v league|v\.league/,"Vietnam"],
+  [/major league soccer|\bmls\b/,"Amerika Serikat"],
+  [/liga mx/,"Meksiko"],
+  [/brasileirao/,"Brasil"],
+  [/a league/,"Australia"],
+  [/liga 1|bri super league|super league indonesia|liga 1 indonesia/,"Indonesia"]
+];
+/* padanan kata liga ID <-> EN agar pencarian dua bahasa ketemu */
+var SYN=[["liga primer","premier league"],["liga champions","champions league"],
+  ["liga europa","europa league"],["piala","cup"],["liga","league"],
+  ["super league","liga super"],["championship","kejuaraan"]];
+var cache={};
+function parse(raw){
+  var key=String(raw==null?"":raw);
+  if(cache[key])return cache[key];
+  var t=key.replace(/\s+/g," ").trim();
+  var countryRaw="",league=t;
+  var ci=t.indexOf(":");
+  if(ci>0&&ci<42){countryRaw=t.slice(0,ci).trim();league=t.slice(ci+1).trim()||t}
+  else{
+    var n=norm(t);
+    for(var i=0;i<KEYS.length;i++){
+      if(n===KEYS[i]||n.indexOf(KEYS[i]+" ")===0){
+        countryRaw=KEYS[i];
+        league=t.slice(KEYS[i].length).replace(/^[\s\-–—:]+/,"").trim()||t;
+        break;
+      }
+    }
+    if(!countryRaw){
+      var nl=norm(league);
+      for(var j=0;j<KNOWN.length;j++){
+        if(KNOWN[j][0].test(nl)){countryRaw=KNOWN[j][1];break}
+      }
+    }
+  }
+  var hit=C[norm(countryRaw)];
+  var country=hit?hit[1]:(countryRaw?countryRaw.replace(/\b\w/g,function(c){return c.toUpperCase()}):"Lainnya");
+  var flag=hit?flagOf(hit[0]):(countryRaw?"\u{1F3F3}\u{FE0F}":"\u{1F310}");
+  if(norm(league)===norm(country))league=t;
+  var label=flag+" "+country+" — "+league;
+  var hay=norm(t+" "+country+" "+league+" "+countryRaw);
+  SYN.forEach(function(pair){
+    if(hay.indexOf(pair[0])>-1)hay+=" "+pair[1];
+    if(hay.indexOf(pair[1])>-1)hay+=" "+pair[0];
+  });
+  /* alias negara dua bahasa ikut dicari */
+  KEYS.forEach(function(k){if(C[k][1]===country)hay+=" "+k});
+  var out={flag:flag,country:country,league:league,label:label,haystack:hay,raw:t};
+  cache[key]=out;
+  return out;
+}
+function label(raw){return parse(raw).label}
+function compare(a,b){
+  var pa=parse(a),pb=parse(b);
+  var c=pa.country.localeCompare(pb.country,"id",{numeric:true,sensitivity:"base"});
+  if(c)return c;
+  c=pa.league.localeCompare(pb.league,"id",{numeric:true,sensitivity:"base"});
+  if(c)return c;
+  return String(a).localeCompare(String(b),"id",{numeric:true,sensitivity:"base"});
+}
+function matches(raw,query){
+  var q=norm(query);
+  if(!q)return true;
+  var hay=parse(raw).haystack;
+  return q.split(" ").every(function(w){return hay.indexOf(w)>-1});
+}
+function haystack(raw){return parse(raw).haystack}
+return{parse:parse,label:label,compare:compare,matches:matches,haystack:haystack,norm:norm};
+})();
+</script>
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
@@ -2055,22 +2404,35 @@ function populateLeagueFilter(){
     if(!counts[lg]){counts[lg]=0;order.push(lg)}
     counts[lg]++;
   });
-  /* Daftar liga urut abjad A-Z murni agar mudah dicari (v28-15);
-     pertandingan di dalam liga tetap urut jadwal terdekat. */
-  order.sort(function(a,b){return a.localeCompare(b,"id",{numeric:true,sensitivity:"base"})});
-  sel.innerHTML='<option value="">Semua liga ('+state.matches.length+' pertandingan)</option>'
-    +order.map(function(lg){
-      return '<option value="'+esc(lg)+'">'+esc(lg)+" ("+counts[lg]+")</option>";
+  /* v28-31: kompetisi urut abjad A-Z berdasarkan negara lalu nama liga,
+     label bendera + negara + liga; pencarian kompetisi menyaring daftar
+     ini sekaligus daftar pertandingan (ketik liga atau negara, ID/EN).
+     Pertandingan di dalam liga tetap urut jadwal terdekat. */
+  order.sort(KKB_LEAGUE.compare);
+  var q=$("leagueSearch")?$("leagueSearch").value.trim():"";
+  var shown=q?order.filter(function(lg){return KKB_LEAGUE.matches(lg,q)}):order;
+  var shownCount=shown.reduce(function(n,lg){return n+counts[lg]},0);
+  var first=q
+    ?(shown.length
+      ?"Semua kompetisi hasil cari ("+shownCount+" pertandingan)"
+      :"Tidak ada kompetisi cocok — hapus pencarian")
+    :"Semua liga ("+state.matches.length+" pertandingan)";
+  sel.innerHTML='<option value="">'+esc(first)+"</option>"
+    +shown.map(function(lg){
+      return '<option value="'+esc(lg)+'">'+esc(KKB_LEAGUE.label(lg))+" ("+counts[lg]+")</option>";
     }).join("");
-  if(prev&&counts[prev])sel.value=prev;
+  if(prev&&shown.indexOf(prev)>-1)sel.value=prev;
 }
 function filteredMatches(){
-  var q=$("matchSearch").value.trim().toLowerCase();
+  var q=$("matchSearch").value.trim();
+  var lq=$("leagueSearch")?$("leagueSearch").value.trim():"";
   var lg=$("leagueFilter")?$("leagueFilter").value:"";
   return state.matches.filter(function(m){
     if(lg&&(m.leagueEn||"")!==lg)return false;
+    if(lq&&!KKB_LEAGUE.matches(m.leagueEn||"",lq))return false;
     if(!q)return true;
-    return (m.homeName+" "+m.awayName+" "+(m.leagueEn||"")).toLowerCase().indexOf(q)>-1;
+    var hay=KKB_LEAGUE.norm(m.homeName+" "+m.awayName)+" "+KKB_LEAGUE.haystack(m.leagueEn||"");
+    return KKB_LEAGUE.norm(q).split(" ").every(function(w){return hay.indexOf(w)>-1});
   }).sort(compareNearest);
 }
 function statusBadge(m){
@@ -2113,7 +2475,7 @@ function renderMatches(){
       '<button type="button" class="match-main" role="option" aria-pressed="'+!!sel+'" data-main="'+state.matches.indexOf(m)+'">'+
       '<span class="when"><b>'+(p?pad(p.hh)+":"+pad(p.mm):"--:--")+'</b><span>WIB</span></span>'+
       '<span class="match-logos">'+logoBadgeHTML(m.homeName,m.homeLogoUrl||m.homeLogo,"logo-sm")+logoBadgeHTML(m.awayName,m.awayLogoUrl||m.awayLogo,"logo-sm")+'</span>'+
-      '<span class="teams"><b>'+esc(m.homeName)+" vs "+esc(m.awayName)+"</b><span>"+esc(m.leagueEn||"")+(p?" • "+DAYS_ID[p.wd]+", "+p.d+" "+MON_ID_S[p.m-1]:"")+"</span></span>"+
+      '<span class="teams"><b>'+esc(m.homeName)+" vs "+esc(m.awayName)+"</b><span>"+esc(m.leagueEn?KKB_LEAGUE.label(m.leagueEn):"")+(p?" • "+DAYS_ID[p.wd]+", "+p.d+" "+MON_ID_S[p.m-1]:"")+"</span></span>"+
       statusBadge(m)+"</button></div>";
   }).join("");
   attachLogoImgs(box);
@@ -2690,7 +3052,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-30";
+var APP_VERSION="v28-31";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Suara utama pria English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Suara utama wanita English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."}
@@ -8040,7 +8402,7 @@ document.addEventListener("DOMContentLoaded",function(){
     var list=state.matches.filter(function(m){return m.leagueEn===league});
     list.forEach(function(m){state.checked[matchKey(m)]=m});
     renderMatches();
-    toast(list.length+" pertandingan "+league+" dicentang.");
+    toast(list.length+" pertandingan "+KKB_LEAGUE.label(league)+" dicentang.");
   });
   $("btnClearChecked").addEventListener("click",function(){
     state.checked={};state.queueResults=null;renderMatches();toast("Pilihan multi video dihapus.");
@@ -8055,6 +8417,7 @@ document.addEventListener("DOMContentLoaded",function(){
   $("matchDate").addEventListener("change",loadMatches);
   $("matchRange").addEventListener("change",loadMatches);
   $("leagueFilter").addEventListener("change",renderMatches);
+  $("leagueSearch").addEventListener("input",function(){populateLeagueFilter();renderMatches()});
   $("matchSearch").addEventListener("input",renderMatches);
   ["homeTeam","awayTeam","leagueName","kickoffInput","homeScore","awayScore"].forEach(function(id){
     $(id).addEventListener("input",function(){
@@ -8554,20 +8917,33 @@ function populateLeagueFilter(){
     if(!counts[m.league]){counts[m.league]=0;order.push(m.league)}
     counts[m.league]++;
   });
-  /* Daftar liga urut abjad A-Z murni agar mudah dicari (v28-15);
-     pertandingan di dalam liga tetap urut jadwal terdekat. */
-  order.sort(function(a,b){return a.localeCompare(b,"id",{numeric:true,sensitivity:"base"})});
-  sel.innerHTML='<option value="">Semua liga ('+state.matches.length+' pertandingan)</option>'
-    +order.map(function(lg){return '<option value="'+esc(lg)+'">'+esc(lg)+" ("+counts[lg]+")</option>"}).join("");
-  if(prev&&counts[prev])sel.value=prev;
+  /* v28-31: kompetisi gambar urut abjad A-Z berdasarkan negara lalu nama
+     liga, label bendera + negara + liga; pencarian kompetisi menyaring
+     daftar ini sekaligus daftar pertandingan (ketik liga/negara, ID/EN).
+     Pertandingan di dalam liga tetap urut jadwal terdekat. */
+  order.sort(KKB_LEAGUE.compare);
+  var q=$("img-leagueSearch")?$("img-leagueSearch").value.trim():"";
+  var shown=q?order.filter(function(lg){return KKB_LEAGUE.matches(lg,q)}):order;
+  var shownCount=shown.reduce(function(n,lg){return n+counts[lg]},0);
+  var first=q
+    ?(shown.length
+      ?"Semua kompetisi hasil cari ("+shownCount+" pertandingan)"
+      :"Tidak ada kompetisi cocok — hapus pencarian")
+    :"Semua liga ("+state.matches.length+" pertandingan)";
+  sel.innerHTML='<option value="">'+esc(first)+"</option>"
+    +shown.map(function(lg){return '<option value="'+esc(lg)+'">'+esc(KKB_LEAGUE.label(lg))+" ("+counts[lg]+")</option>"}).join("");
+  if(prev&&shown.indexOf(prev)>-1)sel.value=prev;
 }
 function filteredMatches(){
-  var q=$("img-matchSearch").value.trim().toLowerCase();
+  var q=$("img-matchSearch").value.trim();
+  var lq=$("img-leagueSearch")?$("img-leagueSearch").value.trim():"";
   var lg=$("img-leagueFilter").value;
   return state.matches.filter(function(m){
     if(lg&&m.league!==lg)return false;
+    if(lq&&!KKB_LEAGUE.matches(m.league,lq))return false;
     if(!q)return true;
-    return (m.home+" "+m.away+" "+m.league).toLowerCase().indexOf(q)>-1;
+    var hay=KKB_LEAGUE.norm(m.home+" "+m.away)+" "+KKB_LEAGUE.haystack(m.league);
+    return KKB_LEAGUE.norm(q).split(" ").every(function(w){return hay.indexOf(w)>-1});
   }).sort(compareNearest);
 }
 
@@ -8902,7 +9278,7 @@ function renderMatches(){
       +'<button type="button" class="img-match-main" aria-pressed="'+(!!sel)+'" data-main="'+idx+'">'
       +'<span class="img-when"><b>'+(p?pad(p.hh)+":"+pad(p.mm):"--:--")+'</b><span>WIB</span></span>'
       +'<span class="img-match-logos">'+logoBadgeHTML(m.home,m.homeLogo,"img-logo-sm")+logoBadgeHTML(m.away,m.awayLogo,"img-logo-sm")+"</span>"
-      +'<span class="img-teams"><b>'+esc(m.home)+" vs "+esc(m.away)+"</b><span>"+esc(m.league)+(p?" • "+DAYS_ID[p.wd]+", "+p.d+" "+MON_ID[p.m-1]:"")+"</span></span>"
+      +'<span class="img-teams"><b>'+esc(m.home)+" vs "+esc(m.away)+"</b><span>"+esc(m.league?KKB_LEAGUE.label(m.league):"")+(p?" • "+DAYS_ID[p.wd]+", "+p.d+" "+MON_ID[p.m-1]:"")+"</span></span>"
       +statusBadge(m)+"</button></div>";
   }).join("");
   attachLogoImgs(box);
@@ -8937,7 +9313,7 @@ function updateSticky(){
   if(!info)return;
   var sizeTxt=SIZES[state.size].label+" "+SIZES[state.size].w+"×"+SIZES[state.size].h;
   if(state.type==="standings"){
-    info.textContent="Klasemen • "+standLeagueName()+" • "+sizeTxt;
+    info.textContent="Klasemen • "+KKB_LEAGUE.label(standLeagueName())+" • "+sizeTxt;
   }else if(state.selected){
     info.textContent=TYPE_NAMES_ID[state.type]+" • "+state.selected.home+" vs "+state.selected.away+" • "+sizeTxt;
   }else info.textContent=TYPE_NAMES_ID[state.type]+" • Pilih pertandingan untuk mulai.";
@@ -9095,8 +9471,9 @@ function standLeagueOptions(){
       if(state.matches[i].leagueId===o.leagueId){o.name=state.matches[i].league;o.label=o.name;break}
     }
   });
-  /* Pilihan liga klasemen + hasil pencarian liga urut abjad A-Z (v28-15). */
-  opts.sort(function(a,b){return a.label.localeCompare(b.label,"id",{numeric:true,sensitivity:"base"})});
+  /* v28-31: pilihan klasemen urut abjad A-Z berdasarkan negara lalu liga,
+     label bendera + negara + liga (dirender di populateStandControls). */
+  opts.sort(function(a,b){return KKB_LEAGUE.compare(a.name,b.name)});
   return opts;
 }
 function standOption(){
@@ -9112,14 +9489,22 @@ function populateStandControls(){
   var sel=$("img-standLeague");
   var opts=standLeagueOptions();
   if(!opts.some(function(o){return o.key===state.standKey}))state.standKey=opts[0].key;
-  var q=$("img-standSearch").value.trim().toLowerCase();
+  var q=$("img-standSearch").value.trim();
   var shown=q?opts.filter(function(o){
-    var hay=(o.name+" "+(STAND_ALIAS[o.leagueId]||"")).toLowerCase();
-    return q.split(/\s+/).every(function(w){return hay.indexOf(w)>-1});
+    return KKB_LEAGUE.matches(o.name,q)
+      ||KKB_LEAGUE.norm(q).split(" ").every(function(w){
+        return (KKB_LEAGUE.haystack(o.name)+" "+(STAND_ALIAS[o.leagueId]||"")).indexOf(w)>-1;
+      });
   }):opts;
   if(!shown.length)shown=[standOption()];
-  sel.innerHTML=shown.map(function(o){
-    return '<option value="'+esc(o.key)+'"'+(o.key===state.standKey?" selected":"")+">"+esc(o.label)+(o.source==="api"?" — API klasemen":"")+"</option>";
+  /* Pilihan sekarang tetap ditampilkan (bertanda) walau tersaring keluar
+     oleh pencarian, supaya dropdown tidak kosong/membingungkan; hasil
+     cari di bawahnya tetap urut A-Z negara. */
+  var curOpt=standOption(),pinned=shown.indexOf(curOpt)<0;
+  var list=pinned?[curOpt].concat(shown):shown;
+  sel.innerHTML=list.map(function(o){
+    return '<option value="'+esc(o.key)+'"'+(o.key===state.standKey?" selected":"")+">"+esc(KKB_LEAGUE.label(o.name))
+      +(pinned&&o.key===state.standKey?" — terpilih sekarang":(o.source==="api"?" — API klasemen":""))+"</option>";
   }).join("");
   sel.value=state.standKey;
 }
@@ -10646,8 +11031,9 @@ function init(){
     var first=filteredMatches()[0];
     if(first)selectMatch(first,true);
     else{state.selected=null;updateSelectedUI();refreshPreview()}
-    toast("Kompetisi gambar: "+lg);
+    toast("Kompetisi gambar: "+KKB_LEAGUE.label(lg));
   });
+  $("img-leagueSearch").addEventListener("input",function(){populateLeagueFilter();renderMatches()});
   var searchTimer=0;
   $("img-matchSearch").addEventListener("input",function(){
     clearTimeout(searchTimer);
