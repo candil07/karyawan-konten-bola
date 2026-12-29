@@ -735,6 +735,148 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
 #pageGambar .done-tools .done-search input{padding-left:47px}
 #pageGambar .done-tools .img-field input:focus,#pageGambar .done-tools .img-field select:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 4px rgba(22,99,255,.16);background:#fff}
 
+
+/* ===== v28-28: Video Jadi & Gambar Jadi ringkas rapi + status unduh jelas ===== */
+.done-head{margin-top:14px;border-radius:18px;padding:16px 20px}
+.done-head h1,.done-head h2{font-size:25px;margin:0 0 3px}
+.done-head p{font-size:13.5px;line-height:1.45}
+.done-count{margin-top:9px;padding:5px 12px;font-size:12.5px}
+.done-cta{min-height:44px;padding:10px 18px;font-size:14.5px;border-radius:12px}
+.done-guide{gap:9px;margin-top:10px}
+.done-guide-item{gap:9px;align-items:center;border-radius:13px;padding:9px 12px;box-shadow:none}
+.done-guide-item .n{width:27px;height:27px;flex-basis:27px;font-size:13.5px}
+.done-guide-item b{font-size:13px;display:inline}
+.done-guide-item span{display:inline;font-size:12px;margin:0 0 0 5px}
+@media(max-width:640px){.done-guide{grid-template-columns:1fr;gap:7px}.done-guide-item{flex-direction:row;padding:8px 11px}.done-guide-item .n{width:25px;height:25px;flex-basis:25px;font-size:12.5px}.done-head{padding:15px 16px}.done-cta{width:auto}}
+.done-tools-card{margin-top:12px;padding:16px}
+.done-tools-card h2{font-size:17px}
+.done-tools-card .sub{font-size:12.5px;margin-bottom:11px}
+.done-tools{gap:10px}
+.done-tools .field label,#pageGambar .done-tools .img-field label{font-size:12px;margin-bottom:5px}
+.done-tools input,.done-tools select,#pageGambar .done-tools .img-field input,#pageGambar .done-tools .img-field select{min-height:44px;font-size:14.5px;border-width:1.5px;border-radius:11px;padding:10px 12px}
+.done-search svg{left:12px;bottom:13px;width:18px;height:18px}
+.done-search input,#pageGambar .done-tools .done-search input{padding-left:38px}
+.done-chips{gap:8px;margin-top:12px}
+.done-chip{min-height:42px;padding:8px 15px;font-size:13.5px;border-width:1.5px;display:inline-flex;align-items:center;gap:7px}
+.done-chip .cnt{background:rgba(10,42,94,.10);border-radius:999px;padding:0 8px;font-size:12px;font-weight:800;line-height:1.6}
+.done-chip[aria-pressed="true"] .cnt{background:rgba(255,255,255,.25)}
+.done-chip.dl-belum[aria-pressed="true"]{background:#f5a623;border-color:#f5a623;color:#3d2c00}
+.done-chip.dl-belum[aria-pressed="true"] .cnt{background:rgba(61,44,0,.18)}
+.done-chip.dl-sudah[aria-pressed="true"]{background:var(--green,#0e9f6e);border-color:var(--green,#0e9f6e);color:#fff}
+.done-status-row{margin-top:11px}
+.done-status{padding:8px 12px;font-size:13px;border-radius:11px}
+.done-reset{min-height:42px;padding:8px 15px;font-size:13.5px;border-radius:11px}
+/* status unduh per kartu */
+.dl-status{display:flex;align-items:center;gap:7px;margin-top:8px;padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:800;line-height:1.35;border:1.5px solid}
+.dl-status .dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%}
+.dl-status.belum{background:#fff3d6;color:#8a5a00;border-color:#ffd97a}
+.dl-status.belum .dot{background:#f5a623}
+.dl-status.sudah{background:#e2f6ec;color:#067647;border-color:#a7e8c5}
+.dl-status.sudah .dot{background:var(--green,#0e9f6e)}
+/* kartu video ringkas, grid padat */
+.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(min(252px,100%),1fr));gap:14px;margin-top:14px}
+.gallery-item{border-radius:16px}
+.gallery-item:hover{transform:none;box-shadow:0 14px 32px rgba(10,42,94,.14)}
+.gallery-item.is-downloaded{border-color:#a7e8c5}
+.gallery-item .thumb{aspect-ratio:16/9}
+.gallery-item.is-vertical .thumb img{object-fit:contain}
+.gallery-item .play-ico i{width:42px;height:42px;font-size:16px;border-width:2px}
+.g-badge{top:8px;padding:3px 9px;font-size:10px}
+.g-badge-fmt{left:8px}.g-badge-dur{right:8px}
+.g-badge-new{left:8px;bottom:8px;top:auto}
+.gallery-item .ginfo{padding:11px 12px 0}
+.g-top{margin-bottom:5px;gap:6px;flex-wrap:nowrap}
+.g-league{font-size:10.5px;padding:3px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
+.g-date{font-size:11px;white-space:nowrap}
+.gallery-item .g-title{font-size:14.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.g-meta{display:block;margin-top:7px;font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-meta span{display:inline;background:none;border:0;padding:0;font-size:11.5px;color:var(--muted)}
+.g-file{margin-top:7px;font-size:10.5px;padding:5px 8px;border-radius:8px}
+.g-actions{display:flex;gap:7px;margin-top:auto;padding:11px 12px 12px}
+.g-actions .btn{flex:1;min-height:42px;padding:8px 6px;font-size:13px;border-radius:11px;white-space:nowrap}
+.g-actions .btn.g-pkg{flex:1.15;grid-column:auto;min-height:42px;font-size:13px;border-radius:11px}
+.g-actions .g-del{flex:0 0 42px;width:42px;min-height:42px;padding:8px 0;border-radius:11px;font-size:15px}
+.g-actions .g-del.confirm{flex:1.5;width:auto;font-size:12.5px}
+.gallery-item.pkg-open .thumb{width:min(560px,calc(100% - 24px));margin:12px auto 0;aspect-ratio:16/9}
+.gallery-item.is-vertical.pkg-open .thumb{width:min(280px,calc(100% - 24px));aspect-ratio:9/16}
+.gallery-item.pkg-open .ginfo,.gallery-item.pkg-open .g-actions{width:100%;max-width:880px;margin-left:auto;margin-right:auto}
+.gallery-item.pkg-open details.gpkg{margin:0 12px 12px}
+.gallery-empty-state{padding:30px 20px;border-radius:18px;margin-top:14px}
+.gallery-empty-state .empty-ico{width:56px;height:56px;font-size:23px;margin-bottom:10px}
+.gallery-empty-state b{font-size:17px}
+.gallery-empty-state p{font-size:13.5px}
+.gallery-empty-state .btn{min-height:46px;padding:11px 20px;font-size:14.5px;border-radius:12px}
+.done-danger-zone{margin-top:18px;padding-top:13px}
+.done-danger-zone .btn{min-height:44px}
+@media(max-width:640px){
+  .gallery-grid{grid-template-columns:1fr;gap:11px}
+  .gallery-item{display:grid;grid-template-columns:122px minmax(0,1fr);grid-template-areas:"thumb info" "actions actions" "pkg pkg"}
+  .gallery-item .thumb{grid-area:thumb;aspect-ratio:auto;height:100%;min-height:104px}
+  .gallery-item .thumb img{object-fit:cover}
+  .gallery-item.is-vertical .thumb img{object-fit:contain}
+  .gallery-item .ginfo{grid-area:info;padding:10px 11px 9px}
+  .gallery-item .g-actions{grid-area:actions;padding:0 11px 11px}
+  .gallery-item details.gpkg{grid-area:pkg}
+  .g-badge-fmt{display:none}
+  .gallery-item .play-ico i{width:34px;height:34px;font-size:13px}
+  .gallery-item .g-title{min-height:0}
+  .g-file{display:none}
+  .gallery-item.pkg-open{display:block}
+  .gallery-item.pkg-open .thumb{width:calc(100% - 22px);height:auto;aspect-ratio:16/9;min-height:0;margin-top:11px}
+  .gallery-item.is-vertical.pkg-open .thumb{width:min(260px,calc(100% - 22px));aspect-ratio:9/16}
+  .gallery-item.pkg-open .g-actions{padding:11px 12px 12px}
+}
+/* kartu gambar ringkas, thumbnail rasio utuh dalam kotak seragam */
+#pageGambar .done-tools-card{padding:16px;border-radius:16px}
+#pageGambar .done-zip-row{margin-top:11px}
+#pageGambar .done-zip-row .img-btn{min-height:46px;font-size:14.5px;border-radius:12px;padding:11px 18px}
+#pageGambar .img-gallery-grid{grid-template-columns:repeat(auto-fill,minmax(min(232px,100%),1fr));gap:14px;margin-top:14px}
+#pageGambar .img-gcard{border-radius:16px;border:1.5px solid var(--line)}
+#pageGambar .img-gcard:hover{transform:none;box-shadow:0 14px 32px rgba(10,31,68,.14)}
+#pageGambar .img-gcard.is-downloaded{border-color:#a7e8c5}
+#pageGambar .img-thumbwrap{height:auto;aspect-ratio:4/3}
+#pageGambar .img-thumbwrap img{object-fit:contain}
+#pageGambar .img-tbadge{top:8px;padding:3px 9px;font-size:10px}
+#pageGambar .img-tbadge.left{left:8px}#pageGambar .img-tbadge.right{right:8px}
+#pageGambar .img-tbadge.new{left:8px;bottom:8px;top:auto}
+#pageGambar .img-zoom{right:8px;bottom:8px;width:34px;height:34px;font-size:15px;border-width:2px}
+#pageGambar .img-gcard .img-gbody{padding:11px 12px 0;gap:0}
+#pageGambar .img-gtop{margin-bottom:5px;gap:6px;flex-wrap:nowrap}
+#pageGambar .img-gleague{font-size:10.5px;padding:3px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
+#pageGambar .img-gdate{font-size:11px;white-space:nowrap}
+#pageGambar .img-gtitle{font-size:14.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+#pageGambar .img-gmeta{display:block;margin-top:7px;font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pageGambar .img-gfile{margin-top:7px;font-size:10.5px;padding:5px 8px;border-radius:8px}
+#pageGambar .img-gcard .img-gactions{display:flex;gap:7px;margin-top:auto;padding:11px 12px 12px}
+#pageGambar .img-gactions .img-btn{flex:1;min-height:42px;padding:8px 6px;font-size:13px;border-radius:11px;white-space:nowrap}
+#pageGambar .img-gactions .img-pkgbtn{flex:1.15;grid-column:auto;min-height:42px;font-size:13px;border-radius:11px}
+#pageGambar .img-gactions .img-del{flex:0 0 42px;width:42px;padding:8px 0;font-size:15px}
+#pageGambar .img-gactions .img-del.confirm{flex:1.5;width:auto;font-size:12.5px;background:var(--red);border-color:var(--red);color:#fff}
+#pageGambar .img-gcard.pkg-open .img-thumbwrap{height:auto;aspect-ratio:auto;max-height:520px}
+#pageGambar .img-gcard.pkg-open .img-thumbwrap img{max-height:520px}
+#pageGambar .img-gcard details.img-pkg{margin:0 12px 12px}
+#pageGambar .img-empty{padding:30px 20px;border-radius:18px;margin-top:14px}
+#pageGambar .img-empty .empty-ico{width:56px;height:56px;font-size:23px;margin-bottom:10px}
+#pageGambar .img-empty b{font-size:17px}
+#pageGambar .img-empty p{font-size:13.5px}
+#pageGambar .img-empty .img-btn{min-height:46px;padding:11px 20px;font-size:14.5px;border-radius:12px;margin-top:14px}
+@media(max-width:640px){
+  #pageGambar .img-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  #pageGambar .img-gcard .img-gbody{padding:10px 10px 0}
+  #pageGambar .img-gcard .img-gactions{flex-wrap:wrap;padding:10px}
+  #pageGambar .img-gactions .img-btn{flex:1 1 40%;font-size:12.5px;padding:8px 4px}
+  #pageGambar .img-gactions .img-del{flex:0 0 40px;width:40px}
+  #pageGambar .img-gfile{display:none}
+  #pageGambar .img-gtitle{min-height:0}
+  #pageGambar .img-tbadge.right{display:none}
+  #pageGambar .img-gcard.pkg-open{grid-column:1/-1}
+}
+
+@media(max-width:640px){
+  .done-tools,.done-tools.four{grid-template-columns:1fr 1fr}
+  .done-tools .done-search{grid-column:1/-1}
+  .done-chips .done-chip{flex:1;justify-content:center;padding:8px 8px;font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -745,7 +887,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-27</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-28</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -1171,16 +1313,16 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
     <div class="done-head-in">
       <div class="done-head-text">
         <h1>Video <span class="hl">Jadi</span></h1>
-        <p>Semua video selesai ada di sini. Tinggal putar, unduh, lalu salin Paket Upload-nya untuk posting.</p>
+        <p>Badge kuning = belum diunduh, hijau ✓ = sudah diunduh. Tinggal putar, unduh, lalu salin Paket Upload.</p>
         <span class="done-count" id="galleryHeroCount">Memuat galeri…</span>
       </div>
       <button class="btn yellow done-cta" id="btnGoBuatHero" type="button">+ Buat Video Baru</button>
     </div>
   </section>
   <div class="done-guide" aria-label="Cara memakai Video Jadi">
-    <div class="done-guide-item"><span class="n">1</span><div><b>Putar</b><span>Tekan thumbnail atau tombol Putar untuk menonton besar.</span></div></div>
-    <div class="done-guide-item"><span class="n">2</span><div><b>Unduh</b><span>Simpan file videonya ke HP atau komputer Anda.</span></div></div>
-    <div class="done-guide-item"><span class="n">3</span><div><b>Paket Upload</b><span>Tombol kuning besar di kartu: judul, deskripsi, tags, caption &amp; jam upload siap salin berurutan.</span></div></div>
+    <div class="done-guide-item"><span class="n">1</span><div><b>Putar</b><span>cek videonya</span></div></div>
+    <div class="done-guide-item"><span class="n">2</span><div><b>Unduh</b><span>badge berubah hijau ✓</span></div></div>
+    <div class="done-guide-item"><span class="n">3</span><div><b>Paket</b><span>salin judul–caption–jam 1–6</span></div></div>
   </div>
 
   <div class="card" id="galleryPlayerCard" hidden style="margin-top:18px">
@@ -1193,12 +1335,12 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
       <a class="btn blue big grow" id="galleryPlayerDownload" href="#" download>Unduh video ini</a>
       <button class="btn" id="btnCloseGalleryPlayer" type="button">Tutup pemutar</button>
     </div>
-    <p class="hint">Paket Upload video ini ada di kartunya di bawah — tekan tombol kuning besar “Paket Upload” pada kartu tersebut, lalu salin berurutan dari langkah 1.</p>
+    <p class="hint">Paket Upload video ini ada di kartunya di bawah — tekan tombol kuning “Paket” pada kartu tersebut, lalu salin berurutan dari langkah 1.</p>
   </div>
 
   <div class="card done-tools-card">
     <h2>Semua video</h2>
-    <p class="sub">Terbaru tampil duluan. Cari nama tim atau liga, atau saring menurut formatnya.</p>
+    <p class="sub">Terbaru duluan. Saring yang belum / sudah diunduh, cari tim atau liga, atau pilih format.</p>
     <div class="done-tools">
       <div class="field done-search"><label for="gallerySearch">Cari judul / liga</label>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
@@ -1219,11 +1361,10 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
         </select>
       </div>
     </div>
-    <div class="done-chips" role="group" aria-label="Saring cepat format video">
-      <button type="button" class="done-chip" data-gfmt="all" aria-pressed="true">Semua</button>
-      <button type="button" class="done-chip" data-gfmt="horizontal" aria-pressed="false">Horizontal 16:9</button>
-      <button type="button" class="done-chip" data-gfmt="vertical" aria-pressed="false">Vertikal 9:16</button>
-      <button type="button" class="done-chip" data-gfmt="long" aria-pressed="false">Long Video</button>
+    <div class="done-chips" role="group" aria-label="Saring menurut status unduh video">
+      <button type="button" class="done-chip" data-gdlfilter="all" aria-pressed="true">Semua<span class="cnt" id="gCntAll">0</span></button>
+      <button type="button" class="done-chip dl-belum" data-gdlfilter="belum" aria-pressed="false">● Belum diunduh<span class="cnt" id="gCntBelum">0</span></button>
+      <button type="button" class="done-chip dl-sudah" data-gdlfilter="sudah" aria-pressed="false">✓ Sudah diunduh<span class="cnt" id="gCntSudah">0</span></button>
     </div>
     <div class="done-status-row">
       <p class="done-status" id="galleryStatus" aria-live="polite">Memuat galeri…</p>
@@ -1233,7 +1374,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
     <div class="gallery-empty-state" id="galleryEmpty" hidden>
       <div class="empty-ico" aria-hidden="true">▶</div>
       <b id="galleryEmptyText">Belum ada video jadi.</b>
-      <p id="galleryEmptySub">Video yang selesai dibuat akan tampil di sini sebagai kartu besar, lengkap dengan Paket Upload-nya.</p>
+      <p id="galleryEmptySub">Video yang selesai dibuat akan tampil di sini sebagai kartu ringkas, lengkap dengan status unduh dan Paket Upload-nya.</p>
       <div class="btn-row" style="justify-content:center">
         <button class="btn blue" id="btnGoBuatEmpty" type="button">+ Buat Video Pertama</button>
         <button class="btn js-gallery-reset" id="btnGalleryResetEmpty" type="button" hidden>Tampilkan semua video</button>
@@ -1423,20 +1564,20 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
       <div class="done-head-in">
         <div class="done-head-text">
           <h2>Gambar <span class="hl">Jadi</span></h2>
-          <p>Semua gambar selesai ada di sini. Tinggal lihat besar, unduh, lalu salin Paket Caption-nya untuk posting.</p>
+          <p>Badge kuning = belum diunduh, hijau ✓ = sudah diunduh. Tinggal lihat, unduh, lalu salin Paket Caption.</p>
           <span class="done-count" id="img-galleryHeroCount">Belum ada gambar</span>
         </div>
         <button type="button" class="done-cta" id="img-btnBuatBaru">+ Buat Gambar Baru</button>
       </div>
     </section>
     <div class="done-guide" aria-label="Cara memakai Gambar Jadi">
-      <div class="done-guide-item"><span class="n">1</span><div><b>Lihat</b><span>Tekan gambar atau tombol Lihat untuk membuka ukuran besar.</span></div></div>
-      <div class="done-guide-item"><span class="n">2</span><div><b>Unduh PNG</b><span>Simpan gambarnya, atau unduh semua sekaligus dalam satu ZIP.</span></div></div>
-      <div class="done-guide-item"><span class="n">3</span><div><b>Paket Caption</b><span>Tombol kuning besar di kartu: caption Facebook sampai YouTube siap salin berurutan.</span></div></div>
+      <div class="done-guide-item"><span class="n">1</span><div><b>Lihat</b><span>cek gambarnya</span></div></div>
+      <div class="done-guide-item"><span class="n">2</span><div><b>Unduh</b><span>badge berubah hijau ✓</span></div></div>
+      <div class="done-guide-item"><span class="n">3</span><div><b>Paket</b><span>salin caption 1–5</span></div></div>
     </div>
     <div class="done-tools-card">
       <h2 style="font-family:Sora,Archivo,sans-serif;font-size:20px;margin:0 0 4px">Semua gambar</h2>
-      <p class="img-sub">Terbaru tampil duluan. Cari nama tim atau liga, atau saring menurut jenis dan ukurannya.</p>
+      <p class="img-sub">Terbaru duluan. Saring yang belum / sudah diunduh, cari tim atau liga, atau pilih jenis dan ukuran.</p>
       <div class="done-tools four">
         <div class="img-field done-search"><label for="img-gallerySearch">Cari tim / liga</label>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
@@ -1467,12 +1608,10 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
           </select>
         </div>
       </div>
-      <div class="done-chips" role="group" aria-label="Saring cepat jenis gambar">
-        <button type="button" class="done-chip" data-imgtype-filter="all" aria-pressed="true">Semua</button>
-        <button type="button" class="done-chip" data-imgtype-filter="preview" aria-pressed="false">Jadwal / Preview</button>
-        <button type="button" class="done-chip" data-imgtype-filter="result" aria-pressed="false">Hasil</button>
-        <button type="button" class="done-chip" data-imgtype-filter="standings" aria-pressed="false">Klasemen</button>
-        <button type="button" class="done-chip" data-imgtype-filter="tvlive" aria-pressed="false">TV Live</button>
+      <div class="done-chips" role="group" aria-label="Saring menurut status unduh gambar">
+        <button type="button" class="done-chip" data-imgdlfilter="all" aria-pressed="true">Semua<span class="cnt" id="imgCntAll">0</span></button>
+        <button type="button" class="done-chip dl-belum" data-imgdlfilter="belum" aria-pressed="false">● Belum diunduh<span class="cnt" id="imgCntBelum">0</span></button>
+        <button type="button" class="done-chip dl-sudah" data-imgdlfilter="sudah" aria-pressed="false">✓ Sudah diunduh<span class="cnt" id="imgCntSudah">0</span></button>
       </div>
       <div class="done-status-row">
         <p class="done-status" id="img-galleryInfo" aria-live="polite">Belum ada gambar.</p>
@@ -1485,7 +1624,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
       <div class="img-empty" id="img-galleryEmpty">
         <div class="empty-ico" aria-hidden="true">▦</div>
         <b id="img-galleryEmptyText">Belum ada gambar jadi.</b>
-        <p id="img-galleryEmptySub">Gambar yang selesai dibuat akan tampil di sini sebagai kartu besar, lengkap dengan Paket Caption-nya.</p>
+        <p id="img-galleryEmptySub">Gambar yang selesai dibuat akan tampil di sini sebagai kartu ringkas, lengkap dengan status unduh dan Paket Caption-nya.</p>
         <button type="button" class="img-btn" id="img-btnBuatEmpty">+ Buat Gambar Pertama</button>
         <button type="button" class="img-btn img-ghost js-img-gallery-reset" id="img-btnResetEmpty" hidden>Tampilkan semua gambar</button>
       </div>
@@ -1520,7 +1659,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
 <div class="img-toast" id="img-toast" role="status" aria-live="polite"></div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-27</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-28</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -2026,7 +2165,7 @@ function selectMatch(m,silent){
   if(+m.state===-1){$("homeScore").value=m.homeScore||0;$("awayScore").value=m.awayScore||0;setType("hasil")}
   else{$("homeScore").value="";$("awayScore").value="";if(state.type==="hasil")setType("preview")}
   state.scriptKey="";
-  if(state.vformat==="long")ensureMatchAnalysis();
+  ensureMatchAnalysis(); /* data H2H/performa untuk deskripsi SEO paket, tanpa menunggu */
   loadVideoLogos();
   renderMatches();updateSelected();updateUploadTime();updateFileNamePreview();
   if(!silent)toast("Terpilih: "+m.homeName+" vs "+m.awayName);
@@ -2545,7 +2684,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-27";
+var APP_VERSION="v28-28";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Suara utama pria English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Suara utama wanita English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."}
@@ -3415,6 +3554,198 @@ function cleanPackage(pkg){
   return pkg;
 }
 function hashtagify(name){return "#"+String(name).replace(/[^A-Za-z0-9 ]/g,"").split(/\s+/).filter(Boolean).map(function(w){return w.charAt(0).toUpperCase()+w.slice(1)}).join("")}
+/* ---------- SEO Paket Upload (v28-28): deskripsi + tags YouTube ----------
+   Deskripsi: hook keyword 2 baris pertama, info laga, H2H/performa/
+   klasemen tervalidasi bila datanya ada, CTA subscribe, hashtag relevan.
+   Tags urut prioritas, dedupe, total di bawah batas YouTube 500 karakter.
+   Paket lama di galeri di-upgrade otomatis saat galeri dibuka
+   (upgradePackageSeo) lalu disimpan kembali ke IndexedDB. */
+function seoTagsList(meta){
+  var home=meta.home,away=meta.away,league=meta.league,vs=home+" vs "+away;
+  var hasil=meta.type==="hasil"&&meta.hasScore;
+  var list;
+  if(meta.lang==="en"){
+    list=hasil
+      ?[vs+" result",home+" "+meta.hs+"-"+meta.as+" "+away,vs,home,away,league,league+" results",
+        "football results","full time score","match result","live score","livescore","football","soccer"]
+      :[vs,vs+" fixture",home,away,league,league+" fixtures","football fixtures","match preview",
+        vs+" preview","score prediction",vs+" prediction","live score","livescore","football","soccer"];
+    if(meta.ana&&meta.ana.h2h)list.push(vs+" head to head","head to head");
+    if(meta.ana&&(meta.ana.formHome||meta.ana.formAway))list.push("recent form",home+" form",away+" form");
+    if(meta.ana&&meta.ana.standings)list.push(league+" table","league standings");
+    if(meta.format==="vertical")list.push("football shorts","shorts");
+    if(meta.format==="long")list.push("full match preview","long video");
+    list.push("tigoals","tigoals candil","candil sports");
+    if(meta.brandKey==="score808")list.push("score808");
+  }else{
+    list=hasil
+      ?["hasil "+vs,home+" "+meta.hs+"-"+meta.as+" "+away,vs,home,away,league,"hasil "+league,
+        "hasil bola","skor akhir","hasil pertandingan","skor langsung","live score","livescore","sepak bola"]
+      :[vs,"jadwal "+vs,home,away,league,"jadwal "+league,"jadwal bola","jadwal pertandingan",
+        "preview "+vs,"prediksi skor "+vs,"prediksi skor","live score","skor langsung","livescore","sepak bola"];
+    if(meta.ana&&meta.ana.h2h)list.push("head to head "+vs,"head to head");
+    if(meta.ana&&(meta.ana.formHome||meta.ana.formAway))list.push("performa terakhir",home+" performa",away+" performa");
+    if(meta.ana&&meta.ana.standings)list.push("klasemen "+league,"klasemen");
+    if(meta.format==="vertical")list.push("shorts bola","shorts");
+    if(meta.format==="long")list.push("preview lengkap","video panjang");
+    list.push("football","tigoals","tigoals candil","candil","candil sports");
+    if(meta.brandKey==="score808")list.push("score808");
+  }
+  var seen={},out=[],total=0;
+  list.forEach(function(t){
+    t=String(t||"").replace(/\s+/g," ").trim();
+    var k=t.toLowerCase();
+    if(!t||seen[k])return;
+    if(total+t.length+2>480)return;
+    seen[k]=1;out.push(t);total+=t.length+2;
+  });
+  return out.join(", ");
+}
+function seoHashtags(meta){
+  var hasil=meta.type==="hasil"&&meta.hasScore;
+  var list=[hashtagify(meta.league),hashtagify(meta.home),hashtagify(meta.away)];
+  if(meta.lang==="en")list.push(hasil?"#FootballResults":"#MatchPreview","#ScorePrediction","#Football","#TigoalsCandil");
+  else list.push(hasil?"#HasilBola":"#JadwalBola","#PrediksiSkor","#SepakBola","#TigoalsCandil");
+  var seen={},out=[];
+  list.forEach(function(t){if(t&&t.length>1&&!seen[t.toLowerCase()]){seen[t.toLowerCase()]=1;out.push(t)}});
+  return out.slice(0,7).join(" ");
+}
+function seoDataLines(meta){
+  /* H2H/performa/klasemen hanya bila data tervalidasi benar-benar ada */
+  var ana=meta.ana,lines=[];
+  if(!ana)return lines;
+  var id=meta.lang!=="en";
+  if(ana.standings&&ana.standings.home&&ana.standings.away){
+    var sh=ana.standings.home,sa=ana.standings.away;
+    lines.push(id
+      ?"Di klasemen sementara "+meta.league+", "+meta.home+" berada di peringkat "+sh.rank+" dengan "+sh.pts+" poin, sedangkan "+meta.away+" di peringkat "+sa.rank+" dengan "+sa.pts+" poin."
+      :"In the "+meta.league+" table, "+meta.home+" sit in position "+sh.rank+" with "+sh.pts+" points, while "+meta.away+" are in position "+sa.rank+" with "+sa.pts+" points.");
+  }
+  if(ana.h2h&&ana.h2h.meetings){
+    var h=ana.h2h;
+    lines.push(id
+      ?"Catatan head to head: dari "+h.meetings+" pertemuan terakhir, "+meta.home+" menang "+h.homeWins+" kali, "+meta.away+" menang "+h.awayWins+" kali, dan "+h.draws+" laga berakhir imbang"+(h.lastHomeScore!==null?", pertemuan terakhir selesai "+h.lastHomeScore+"-"+h.lastAwayScore:"")+"."
+      :"Head to head: in the last "+h.meetings+" meetings, "+meta.home+" won "+h.homeWins+", "+meta.away+" won "+h.awayWins+", with "+h.draws+" draws"+(h.lastHomeScore!==null?"; the most recent meeting finished "+h.lastHomeScore+"-"+h.lastAwayScore:"")+".");
+  }
+  function formText(name,f){
+    if(!f)return "";
+    return id
+      ?name+" meraih "+f.w+" kemenangan, "+f.d+" imbang, dan "+f.l+" kekalahan dari "+f.played+" laga terakhir (mencetak "+f.gf+" gol, kebobolan "+f.ga+")"
+      :name+" have "+f.w+" wins, "+f.d+" draws and "+f.l+" defeats from their last "+f.played+" matches ("+f.gf+" scored, "+f.ga+" conceded)";
+  }
+  var fh=formText(meta.home,ana.formHome),fa=formText(meta.away,ana.formAway);
+  if(fh||fa)lines.push((id?"Performa terakhir: ":"Recent form: ")+[fh,fa].filter(Boolean).join(id?"; sedangkan ":"; while ")+".");
+  return lines;
+}
+function buildSeoDescTags(meta){
+  var home=meta.home,away=meta.away,league=meta.league,vs=home+" vs "+away;
+  var hasil=meta.type==="hasil"&&meta.hasScore;
+  var hashtags=seoHashtags(meta),data=seoDataLines(meta);
+  var whenLine=meta.when||((meta.ds?meta.ds:"")+(meta.tw?" • "+meta.tw:""));
+  var desc;
+  if(meta.lang==="en"){
+    var hook=hasil
+      ?vs+" result: it finished "+home+" "+meta.hs+"-"+meta.as+" "+away+" in the "+league+(meta.ds?" on "+meta.ds:"")+". Was that scoreline fair? Tell us in the comments.\n"+
+       "This "+vs+" recap covers the full-time score, the key moments, and what the result means in the "+league+"."
+      :vs+" fixture in the "+league+": kick-off "+(meta.ds?meta.ds+", ":"")+meta.tw+". Who wins? My score prediction is saved until the very end of this video.\n"+
+       "This "+vs+" match preview covers the fixture details"+(data.length?", the head-to-head record and recent form":"")+", the key battles, and a score prediction — watch until the end before dropping your prediction in the comments.";
+    var info=["Match: "+vs,"Competition: "+league];
+    if(hasil)info.push("Full-time score: "+home+" "+meta.hs+"-"+meta.as+" "+away);
+    if(whenLine)info.push((hasil?"Played: ":"Kick-off: ")+whenLine);
+    var body=hasil
+      ?home+" and "+away+" produced a "+meta.hs+"-"+meta.as+" scoreline in the "+league+", and the story behind those numbers is worth a closer look. Every point matters in this competition, so this result could shape both teams' next matches."
+      :home+" host "+away+" in one of the "+league+" fixtures you do not want to miss. The home crowd can be a twelfth player, but a disciplined away side often steals the moment — that is exactly what makes "+vs+" so interesting.";
+    var bullets=hasil
+      ?["- The "+vs+" full-time score and match recap","- Key moments and turning points","- What this "+league+" result means for both teams"]
+      :["- "+vs+" fixture details and kick-off time"].concat(
+          data.length?["- Head to head and recent form of both teams"]:["- The key battles that could decide the match"],
+          ["- Score prediction saved until the very end"]);
+    desc=hook+"\n\nMatch info:\n"+info.join("\n")+"\n\n"+body+
+      (data.length?"\n\n"+data.join("\n"):"")+
+      "\n\nIn this video:\n"+bullets.join("\n")+
+      "\n\nWhat is your score prediction for "+vs+"? Write it in the comments. Subscribe and turn on the bell so you never miss the next fixtures, live scores, results, and match previews.\n"+
+      meta.ctaDesc+"\n\n"+hashtags+
+      "\n\nFootball preview and discussion content, not a match broadcast.";
+  }else{
+    var hookId=hasil
+      ?"Hasil "+vs+": skor akhir "+home+" "+meta.hs+"-"+meta.as+" "+away+" di "+league+(meta.ds?", "+meta.ds:"")+". Menurut Anda, apakah skor ini adil? Tulis pendapat Anda di komentar.\n"+
+       "Video hasil "+vs+" ini merangkum skor akhir, momen-momen penting, dan arti hasil ini bagi kedua tim di "+league+"."
+      :"Jadwal "+vs+" di "+league+": kick-off "+(meta.ds?meta.ds+", pukul ":"pukul ")+meta.tw.replace(" WIB","")+" WIB. Siapa yang menang? Prediksi skor saya simpan sampai akhir video.\n"+
+       "Preview "+vs+" ini membahas jadwal pertandingan"+(data.length?", head to head, dan performa terakhir kedua tim":"")+", kunci laga, dan prediksi skor — tonton sampai habis sebelum menulis prediksi Anda di komentar.";
+    var infoId=["Pertandingan: "+vs,"Kompetisi: "+league];
+    if(hasil)infoId.push("Skor akhir: "+home+" "+meta.hs+"-"+meta.as+" "+away);
+    if(whenLine)infoId.push((hasil?"Dimainkan: ":"Jadwal: ")+whenLine);
+    var bodyId=hasil
+      ?home+" dan "+away+" menutup laga "+league+" dengan skor "+meta.hs+"-"+meta.as+", dan cerita di balik angka itu layak dibahas lebih dalam. Setiap poin sangat berarti di kompetisi ini, jadi hasil "+vs+" bisa memengaruhi laga kedua tim berikutnya."
+      :home+" menjamu "+away+" dalam salah satu jadwal "+league+" yang sayang dilewatkan. Dukungan suporter tuan rumah bisa menjadi pemain kedua belas, tetapi tim tamu yang disiplin sering mencuri momen — itulah yang membuat pertandingan "+vs+" menarik ditunggu.";
+    var bulletsId=hasil
+      ?["- Skor akhir dan ringkasan hasil "+vs,"- Momen penting dan titik balik pertandingan","- Arti hasil "+league+" ini bagi kedua tim"]
+      :["- Jadwal "+vs+" dan jam kick-off"].concat(
+          data.length?["- Head to head dan performa terakhir kedua tim"]:["- Kunci pertandingan yang bisa jadi pembeda"],
+          ["- Prediksi skor yang disimpan sampai akhir"]);
+    desc=hookId+"\n\nInfo pertandingan:\n"+infoId.join("\n")+"\n\n"+bodyId+
+      (data.length?"\n\n"+data.join("\n"):"")+
+      "\n\nDi video ini:\n"+bulletsId.join("\n")+
+      "\n\nPrediksi skor "+vs+" versi Anda berapa? Tulis di kolom komentar. Subscribe channel ini dan nyalakan loncengnya supaya tidak ketinggalan jadwal bola, skor langsung, hasil, dan preview pertandingan berikutnya.\n"+
+      meta.ctaDesc+"\n\n"+hashtags+
+      "\n\nKonten preview dan diskusi sepak bola, bukan siaran pertandingan.";
+  }
+  return{desc:desc,tags:seoTagsList(meta),hashtag:hashtags};
+}
+function upgradePackageSeo(pkg,item){
+  /* Paket lama (sebelum SEO v28-28) di-upgrade dari judul/nama file/kartu
+     galeri saat dibuka, tanpa mengarang data H2H/performa. */
+  if(!pkg||pkg.seoV>=2)return pkg;
+  item=item||{};
+  var lang=pkg.lang||item.lang||"id";
+  var title=String(pkg.title||"");
+  var home="",away="",m;
+  var pats=[
+    /^(?:Hasil|Result|Preview|Jadwal|Preview Panjang|Preview Lengkap)?\s*(.+?)\s+vs\s+(.+?)(?:\s*\||\s+di\s+|\s+in\s+the\s+|\s+\d+\s*-\s*\d+|\s*,|$)/i,
+    /^(.+?)\s+\d+\s*-\s*\d+\s+(.+?)(?:\s*,|\s*\||$)/,
+    /^(.+?)\s+(?:Ditantang|Face)\s+(.+?)(?:\s+di\s+|\s+in\s+the\s+|\s*,|$)/i
+  ];
+  for(var i=0;i<pats.length&&!home;i++){
+    m=title.match(pats[i]);
+    if(m&&m[1]&&m[2]){home=m[1].trim();away=m[2].trim()}
+  }
+  home=home.replace(/^(?:Skor Akhir|Full-Time Score|Hasil|Result)\s+/i,"").trim();
+  away=away.replace(/\s+(?:Result|Hasil|Preview|Fixture)$/i,"").trim();
+  var league=String(item.league||"").trim();
+  if(!league){
+    m=title.match(/\|\s*(?:Jadwal\s+|Preview\s+(?:Lengkap\s+)?|Hasil\s+)?(.+?)(?:\s+\d{1,2}\s+\w+\s+\d{4}|\s*,|$)/);
+    if(m)league=m[1].trim();
+  }
+  if(!league)league=lang==="en"?"football":"sepak bola";
+  var score=title.match(/(\d+)\s*-\s*(\d+)/);
+  var hasil=/hasil|result|skor akhir|full-time/i.test(title+" "+(item.fileName||""))&&!!score;
+  var ds="",fn=String(item.fileName||"");
+  m=fn.match(/(\d{1,2})-(January|February|March|April|May|June|July|August|September|October|November|December|Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember)-(\d{4})/);
+  if(m)ds=m[1]+" "+m[2]+" "+m[3];
+  if(!ds){m=title.match(/(\d{1,2}\s+(?:Jan|Feb|Mar|Apr|Mei|May|Jun|Jul|Agu|Aug|Sep|Okt|Oct|Nov|Des|Dec)\w*\s+\d{4})/);if(m)ds=m[1]}
+  var tw=pkg.kickoff||"";
+  if(!tw){m=String(pkg.uploadDate||"").match(/kick-off\s+([\d:.]+\s*WIB)/i);if(m)tw=m[1]}
+  var brandKey=/score808/i.test(String(pkg.tags||"")+" "+String(pkg.hashtag||""))?"score808"
+    :/candil sports/i.test(String(pkg.tags||""))&&!/tigoals/i.test(String(pkg.tags||""))?"candil":"tigoals";
+  var ctaDesc=brandKey==="score808"
+    ?(lang==="en"?"Follow fixtures, live scores, and results on Score808: https://idn28.score808.eu.org/"
+                 :"Pantau jadwal, skor langsung, dan hasil pertandingan lainnya di Score808: https://idn28.score808.eu.org/")
+    :brandKey==="candil"
+    ?(lang==="en"?"Follow fixtures, live scores, and results on Candil Sports: https://www.youtube.com/channel/UC9ys_plQC5pZYPDDQJgYRDg"
+                 :"Pantau jadwal, skor langsung, dan hasil pertandingan lainnya di Candil Sports: https://www.youtube.com/channel/UC9ys_plQC5pZYPDDQJgYRDg")
+    :(lang==="en"?"Search Tigoals Candil for fixtures, live scores, and results."
+                 :"Cari Tigoals Candil untuk jadwal, skor langsung, dan hasil pertandingan lainnya.");
+  if(!home||!away)return pkg; /* tidak yakin: biarkan paket lama apa adanya */
+  var meta={lang:lang,home:home,away:away,league:league,
+    type:hasil?"hasil":"preview",hasScore:hasil,
+    hs:hasil?+score[1]:null,as:hasil?+score[2]:null,
+    ds:ds,tw:tw||"--:-- WIB",when:ds?(lang==="en"?ds+(tw?", kick-off "+tw:""):ds+(tw?", pukul "+tw.replace(" WIB","")+" WIB":"")):"",
+    brandKey:brandKey,format:item.format||"",ana:null,ctaDesc:ctaDesc};
+  var seo=buildSeoDescTags(meta);
+  pkg.desc=seo.desc;pkg.tags=seo.tags;pkg.hashtag=seo.hashtag;
+  pkg.seoV=2;pkg.seo=meta;
+  return pkg;
+}
 function buildPackageData(){
   var d=matchData();
   if(!d.home||!d.away)return null;
@@ -3423,7 +3754,7 @@ function buildPackageData(){
   var when=whenText(d.parts,lang),ds=dateShort(d.parts,lang),tw=timeWib(d.parts);
   var hasScore=d.hs!==null&&d.as!==null;
   var longFmt=state.vformat==="long";
-  var anaPkg=longFmt?analysisForSelected():null;
+  var anaPkg=analysisForSelected();
   var euroPkg=isEuropeanLeague(d.league,state.selected&&state.selected.leagueId);
   var hasStandingsPkg=!!(euroPkg&&anaPkg&&anaPkg.standings);
   var hasDataPkg=!!(anaPkg&&((euroPkg&&anaPkg.standings)||anaPkg.h2h||anaPkg.formHome||anaPkg.formAway));
@@ -3457,17 +3788,13 @@ function buildPackageData(){
       home+" vs "+away+" Long Preview: Fixture, "+(hasStandingsPkg?"Table, ":"")+"Head to Head, Form and Prediction",
       home+" Face "+away+" in the "+league+", Who Wins? Full Breakdown, Prediction at the End"];
   }
-  var script=$("scriptText").value.replace(/===.*?===/g," ").replace(/\s+/g," ").trim();
-  var intro=script?(script.match(/[^.!?]+[.!?]+/g)||[]).slice(0,2).join(" ").trim():"";
-  var tags=lang==="en"
-    ?[home+" vs "+away,home,away,league,"football fixtures","live score","score prediction",brand.short,
-      "football","soccer","match preview",home+" "+away].join(", ")
-    :[home+" vs "+away,home,away,league,"jadwal bola","skor langsung","prediksi skor",brand.short,
-      "sepak bola","football","livescore",home+" "+away].join(", ");
-  var hashtags=lang==="en"
-    ?[hashtagify(league),hashtagify(home),hashtagify(away),brand.tag,"#Football","#MatchPreview"].join(" ")
-    :[hashtagify(league),hashtagify(home),hashtagify(away),brand.tag,"#SepakBola","#JadwalBola"].join(" ");
-  var desc,fb,ig,x,yt;
+  var seoMeta={lang:lang,home:home,away:away,league:league,
+    type:state.type,hasScore:hasScore,hs:d.hs,as:d.as,
+    ds:ds,tw:tw,when:when,brandKey:brandKey,format:state.vformat,
+    ana:anaPkg?{h2h:anaPkg.h2h||null,formHome:anaPkg.formHome||null,
+      formAway:anaPkg.formAway||null,standings:hasStandingsPkg?anaPkg.standings:null}:null,
+    ctaDesc:""};
+  var fb,ig,x,yt;
   var ctaDesc,ctaFb,ctaYt;
   if(brandKey==="tigoals"||!brand.url){
     if(lang==="id"){
@@ -3488,42 +3815,21 @@ function buildPackageData(){
     ctaFb="Fixtures and live scores: "+brand.url;
     ctaYt="Fixtures and live scores on "+brand.name+": "+brand.url;
   }
+  seoMeta.ctaDesc=ctaDesc;
+  var seoOut=buildSeoDescTags(seoMeta);
+  var desc=seoOut.desc,tags=seoOut.tags,hashtags=seoOut.hashtag;
   if(lang==="id"){
-    desc=(intro?intro+"\n\n":"")+
-      "Pertandingan "+home+" melawan "+away+" di "+league+" digelar "+when+".\n\n"+
-      "Di video ini kita bahas jadwal, kunci pertandingan, dan prediksi skor yang sengaja disimpan sampai akhir. Tulis prediksi Anda di kolom komentar.\n\n"+
-      ctaDesc+"\n\n"+
-      hashtags+"\n\nKonten preview dan diskusi sepak bola, bukan siaran pertandingan.";
     fb=home+" vs "+away+" di "+league+", "+when+".\n\nSiapa yang Anda jagokan? Prediksi saya ada di akhir video, tulis skor versi Anda di komentar ya.\n\n"+ctaFb+"\n"+hashtags;
-    ig=home+" vs "+away+"\n"+league+" • "+ds+" • "+tw+"\n\nPrediksi skor saya simpan sampai akhir video. Anda jagokan siapa?\n\n"+hashtags;
+    ig=home+" vs "+away+"\n"+league+" \u2022 "+ds+" \u2022 "+tw+"\n\nPrediksi skor saya simpan sampai akhir video. Anda jagokan siapa?\n\n"+hashtags;
     x=(home+" vs "+away+" | "+league+", "+ds+" "+tw+". Siapa yang menang? Prediksi saya di akhir video. "+brand.tag+" "+hashtagify(home)).slice(0,280);
     yt="Prediksi skor Anda untuk "+home+" vs "+away+" berapa? Tulis di komentar, prediksi saya ada di akhir video. "+ctaYt;
   }else{
-    desc=(intro?intro+"\n\n":"")+
-      home+" take on "+away+" in the "+league+" "+when+".\n\n"+
-      "In this video we look at the fixture, the key battles, and a score prediction saved until the very end. Share your prediction in the comments.\n\n"+
-      ctaDesc+"\n\n"+
-      hashtags+"\n\nFootball preview and discussion content, not a match broadcast.";
     fb=home+" vs "+away+" in the "+league+", "+when+".\n\nWho are you backing? My prediction is at the end of the video, drop your score in the comments.\n\n"+ctaFb+"\n"+hashtags;
-    ig=home+" vs "+away+"\n"+league+" • "+ds+" • "+tw+"\n\nMy score prediction is saved until the end. Who are you backing?\n\n"+hashtags;
+    ig=home+" vs "+away+"\n"+league+" \u2022 "+ds+" \u2022 "+tw+"\n\nMy score prediction is saved until the end. Who are you backing?\n\n"+hashtags;
     x=(home+" vs "+away+" | "+league+", "+ds+" "+tw+". Who wins? My prediction is at the end of the video. "+brand.tag+" "+hashtagify(home)).slice(0,280);
     yt="What is your score prediction for "+home+" vs "+away+"? Tell us in the comments, mine is at the end of the video. "+ctaYt;
   }
   if(longFmt){
-    tags+=lang==="en"?", long video, full match preview, head to head, recent form"+(hasStandingsPkg?", league table":"")
-                     :", video panjang, preview lengkap, head to head, performa terakhir"+(hasStandingsPkg?", klasemen":"");
-    var longPara=lang==="id"
-      ?(hasStandingsPkg
-        ?"Ini versi Long Video di atas 3 menit: kita bahas jadwal lengkap, posisi klasemen kedua tim, catatan head to head, performa terakhir, kunci pertandingan, skenario jalannya laga, dan prediksi skor yang sengaja disimpan sampai akhir."
-        :hasDataPkg
-        ?"Ini versi Long Video di atas 3 menit: kita bahas jadwal lengkap, catatan head to head, performa terakhir kedua tim, kunci pertandingan, skenario jalannya laga, dan prediksi skor yang sengaja disimpan sampai akhir."
-        :"Ini versi Long Video di atas 3 menit: kita bahas jadwal lengkap, konteks persaingan, kunci pertandingan, skenario jalannya laga, dan prediksi skor yang sengaja disimpan sampai akhir.")
-      :(hasStandingsPkg
-        ?"This is the long-form version, over 3 minutes: the full fixture details, both teams' league positions, the head-to-head record, recent form, the key battles, how the match could unfold, and a score prediction saved until the very end."
-        :hasDataPkg
-        ?"This is the long-form version, over 3 minutes: the full fixture details, the head-to-head record, both teams' recent form, the key battles, how the match could unfold, and a score prediction saved until the very end."
-        :"This is the long-form version, over 3 minutes: the full fixture details, the context of the race, the key battles, how the match could unfold, and a score prediction saved until the very end.");
-    desc=desc.replace("\n\n"+ctaDesc,"\n\n"+longPara+"\n\n"+ctaDesc);
     fb=fb.replace("\n\n"+ctaFb,"\n\n"+(lang==="id"?"Versi Long Video di atas 3 menit, bahasan lengkapnya ada di video ini.":"Long-form version over 3 minutes, the full breakdown is in this video.")+"\n\n"+ctaFb);
     ig=ig.replace("\n\n"+hashtags,"\n\n"+(lang==="id"?"Long Video di atas 3 menit: bahasan lengkap + prediksi di akhir.":"Long video over 3 minutes: full breakdown + prediction at the end.")+"\n\n"+hashtags);
   }
@@ -3535,7 +3841,7 @@ function buildPackageData(){
     uploadDate:up?(lang==="en"
       ?DAYS_EN[up.wd]+", "+dateShort(up,"en")+" WIB (kick-off "+tw+")"
       :DAYS_ID[up.wd]+", "+dateShort(up,"id")+" WIB (kick-off "+tw+")"):"",
-    kickoff:tw
+    kickoff:tw,seoV:2,seo:seoMeta
   };
 }
 function packageAllText(pkg){
@@ -7035,7 +7341,8 @@ function galleryTx(mode,fn){
   });
 }
 function saveToGallery(item){
-  return galleryTx("readwrite",function(store){return store.add(item)}).then(function(){
+  return galleryTx("readwrite",function(store){return store.add(item)}).then(function(id){
+    state.lastGalleryId=id;state.lastGalleryFile=item.fileName;
     renderGallery();
   }).catch(function(e){
     $("galleryStatus").textContent="Video tidak bisa disimpan ke galeri ("+(e&&e.message?e.message:e)+
@@ -7104,10 +7411,55 @@ function galleryPkgHTML(it){
     '<span><b>Salin Semua Paket</b><small>Judul, deskripsi, tags, hashtag &amp; semua caption sekaligus</small></span></button>'+
     "</div></details>";
 }
+/* ---------- status unduh video (v28-28, persisten di IndexedDB) ---------- */
+var galleryDlFilter="all";
+function dlWhenText(ts){
+  var d=new Date(ts),now=new Date();
+  var jam=d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}).replace(":",".");
+  if(d.toDateString()===now.toDateString())return "hari ini "+jam;
+  var km=new Date(now.getTime()-864e5);
+  if(d.toDateString()===km.toDateString())return "kemarin "+jam;
+  return d.toLocaleDateString("id-ID",{day:"numeric",month:"short"})+" "+jam;
+}
+function dlStatusHTML(ts){
+  return ts
+    ?'<div class="dl-status sudah"><span class="dot" aria-hidden="true"></span>Sudah diunduh \u2713 \u2022 '+dlWhenText(ts)+"</div>"
+    :'<div class="dl-status belum"><span class="dot" aria-hidden="true"></span>Belum diunduh</div>';
+}
+function markVideoDownloaded(it){
+  if(!it)return;
+  it.downloadedAt=Date.now();
+  galleryTx("readwrite",function(store){return store.put(it)}).catch(function(){});
+  var card=document.querySelector('.gallery-item[data-gcard="'+it.id+'"]');
+  if(card){
+    card.classList.add("is-downloaded");
+    var st=card.querySelector(".dl-status");
+    if(st)st.outerHTML=dlStatusHTML(it.downloadedAt);
+    var dl=card.querySelector("[data-gdl]");
+    if(dl)dl.textContent="\u2B07 Unduh Lagi";
+  }
+  updateGalleryCounts((state.galleryAll||[]).length);
+  toast("Sudah diunduh \u2713 — status kartu berubah hijau.");
+}
+function markVideoDownloadedById(id){
+  var it=(state.galleryAll||[]).filter(function(x){return String(x.id)===String(id)})[0];
+  if(it){markVideoDownloaded(it);return}
+  galleryTx("readonly",function(store){return store.get(+id)}).then(function(item){
+    if(item)markVideoDownloaded(item);
+  }).catch(function(){});
+}
 function updateGalleryCounts(total){
   var badge=$("galleryCountBadge");if(badge)badge.textContent=total;
+  var all=state.galleryAll||[];
+  var sudah=all.filter(function(x){return !!x.downloadedAt}).length;
+  var belum=total-sudah;
   var hero=$("galleryHeroCount");
-  if(hero)hero.textContent=total?total+" video tersimpan":"Belum ada video tersimpan";
+  if(hero)hero.textContent=total
+    ?total+" video \u2022 "+belum+" belum diunduh \u2022 "+sudah+" sudah \u2713"
+    :"Belum ada video tersimpan";
+  [["gCntAll",total],["gCntBelum",belum],["gCntSudah",sudah]].forEach(function(pair){
+    var el=$(pair[0]);if(el)el.textContent=pair[1];
+  });
   var teaser=$("galleryTeaserText");
   if(teaser)teaser.textContent=total
     ?total+" video tersimpan di browser ini. Buka halaman Video Jadi untuk memutar, mengunduh, dan menyalin paket upload tiap video."
@@ -7122,8 +7474,9 @@ function playGalleryItem(it){
   $("galleryPlayerTitle").textContent=galleryTitle(it);
   $("galleryPlayerMeta").textContent=it.fileName+" \u2022 "+fmtSize(it.blob.size)+" \u2022 "+fmtDur(it.duration)+
     " \u2022 suara: "+(it.voice||"-")+(it.league?" \u2022 "+it.league:"");
+  state.galleryPlayId=it.id;
   var dl=$("galleryPlayerDownload");dl.href=state.galleryPlayUrl;dl.download=it.fileName;
-  dl.textContent=it.voice==="tanpa suara"?"Unduh video (tanpa suara)":"Unduh video bersuara";
+  dl.textContent=it.downloadedAt?"\u2B07 Unduh Lagi":"\u2B07 Unduh video ini";
   $("galleryPlayerCard").hidden=false;
   $("galleryPlayerCard").scrollIntoView({behavior:"smooth",block:"start"});
   v.play().catch(function(){});
@@ -7134,6 +7487,8 @@ function renderGalleryList(keepStatus){
   var fmt=($("galleryFormat")&&$("galleryFormat").value)||"all";
   var sort=($("gallerySort")&&$("gallerySort").value)||"newest";
   var items=all.filter(function(it){
+    if(galleryDlFilter==="belum"&&it.downloadedAt)return false;
+    if(galleryDlFilter==="sudah"&&!it.downloadedAt)return false;
     if(fmt!=="all"&&it.format!==fmt)return false;
     if(q&&((it.title||"")+" "+(it.league||"")+" "+(it.fileName||"")).toLowerCase().indexOf(q)===-1)return false;
     return true;
@@ -7145,13 +7500,19 @@ function renderGalleryList(keepStatus){
   });
   state.galleryUrls.forEach(function(u){URL.revokeObjectURL(u)});
   state.galleryUrls=[];
-  var filtered=!!q||fmt!=="all";
+  var filtered=!!q||fmt!=="all"||galleryDlFilter!=="all";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-gdlfilter]"),function(el){
+    el.setAttribute("aria-pressed",el.dataset.gdlfilter===galleryDlFilter?"true":"false");
+  });
   Array.prototype.forEach.call(document.querySelectorAll("[data-gfmt]"),function(el){
     el.setAttribute("aria-pressed",el.dataset.gfmt===fmt?"true":"false");
   });
   Array.prototype.forEach.call(document.querySelectorAll(".js-gallery-reset"),function(el){el.hidden=!filtered});
+  var nSudah=all.filter(function(x){return !!x.downloadedAt}).length;
   if(!keepStatus)$("galleryStatus").textContent=all.length
-    ?(filtered?"Menampilkan "+items.length+" dari "+all.length+" video yang cocok.":"Ada "+all.length+" video jadi"+(sort==="newest"?" — terbaru tampil duluan.":".")+" Tekan tombol kuning Paket Upload di kartu untuk menyalin judul & caption.")
+    ?(filtered
+      ?"Menampilkan "+items.length+" dari "+all.length+" video."
+      :all.length+" video \u2022 "+(all.length-nSudah)+" belum diunduh \u2022 "+nSudah+" sudah diunduh \u2713")
     :"Belum ada video jadi. Buat video dulu, hasilnya terkumpul di sini beserta Paket Upload-nya.";
   var empty=$("galleryEmpty");
   if(empty){
@@ -7160,7 +7521,7 @@ function renderGalleryList(keepStatus){
       $("galleryEmptyText").textContent=all.length?"Tidak ada video yang cocok":"Belum ada video jadi";
       $("galleryEmptySub").textContent=all.length
         ?"Pencarian atau filter ini tidak menemukan video. Coba kata lain, atau tampilkan semua video lagi."
-        :"Video yang selesai dibuat akan tampil di sini sebagai kartu besar, lengkap dengan Paket Upload-nya.";
+        :"Video yang selesai dibuat akan tampil di sini sebagai kartu ringkas, lengkap dengan status unduh dan Paket Upload-nya.";
       $("btnGoBuatEmpty").hidden=!!all.length;
       $("btnGalleryResetEmpty").hidden=!all.length;
     }
@@ -7171,28 +7532,25 @@ function renderGalleryList(keepStatus){
     var ext=(it.fileName.split(".").pop()||"").toUpperCase();
     var gTitle=galleryTitle(it);
     var isNew=Date.now()-it.createdAt<864e5;
-    return '<div class="gallery-item'+(it.format==="vertical"?" is-vertical":"")+'"><button class="thumb" type="button" data-gplay="'+it.id+'" aria-label="Putar '+esc(gTitle)+'">'+
+    return '<div class="gallery-item'+(it.format==="vertical"?" is-vertical":"")+(it.downloadedAt?" is-downloaded":"")+'" data-gcard="'+it.id+'"><button class="thumb" type="button" data-gplay="'+it.id+'" aria-label="Putar '+esc(gTitle)+'">'+
       (it.thumb?'<img alt="Thumbnail '+esc(gTitle)+'" src="'+it.thumb+'">':'<span class="thumb-fallback">'+esc(gTitle)+"</span>")+
       '<span class="thumb-shade" aria-hidden="true"></span>'+
-      '<span class="g-badge g-badge-fmt">'+(it.format==="vertical"?"VERTIKAL 1080 × 1920":it.format==="long"?"LONG VIDEO 1920 × 1080":"HORIZONTAL 1920 × 1080")+"</span>"+
+      '<span class="g-badge g-badge-fmt">'+(it.format==="vertical"?"9:16":it.format==="long"?"LONG 16:9":"16:9")+"</span>"+
       '<span class="g-badge g-badge-dur">'+fmtDur(it.duration)+"</span>"+
-      (isNew?'<span class="g-badge g-badge-new">BARU</span>':"")+
+      (isNew&&!it.downloadedAt?'<span class="g-badge g-badge-new">BARU</span>':"")+
       '<span class="play-ico" aria-hidden="true"><i>\u25B6</i></span></button>'+
       '<div class="ginfo"><div class="g-top"><span class="g-league">'+esc(it.league||"Pertandingan")+'</span><span class="g-date">'+tgl+"</span></div>"+
-      '<b class="g-title">'+esc(gTitle)+"</b>"+
-      '<div class="g-meta"><span>'+ext+" \u2022 "+fmtSize(it.blob.size)+"</span>"+
-      "<span>Durasi "+fmtDur(it.duration)+"</span>"+
-      "<span>Suara: "+esc(it.voice||"-")+(it.lang?" ("+(it.lang==="en"?"English":"Indonesia")+")":"")+"</span>"+
-      "</div>"+
-      '<div class="g-file" title="'+esc(it.fileName)+'">'+esc(it.fileName)+"</div>"+
+      '<b class="g-title" title="'+esc(gTitle)+'">'+esc(gTitle)+"</b>"+
+      dlStatusHTML(it.downloadedAt)+
+      '<div class="g-meta">'+ext+" \u2022 "+fmtSize(it.blob.size)+" \u2022 "+fmtDur(it.duration)+" \u2022 "+esc(it.voice||"-")+(it.lang?" ("+(it.lang==="en"?"EN":"ID")+")":"")+"</div>"+
+      '<div class="g-file" title="'+esc(it.fileName)+'">'+esc(it.fileName)+"</div></div>"+
       '<div class="g-actions">'+
       '<button class="btn navy" type="button" data-gplay="'+it.id+'">\u25B6 Putar</button>'+
-      '<a class="btn blue" href="'+url+'" download="'+esc(it.fileName)+'">\u2B07 Unduh Video</a>'+
-      '<button class="btn yellow g-pkg" type="button" data-gpkgbtn="'+it.id+'" aria-expanded="false">Paket Upload</button>'+
-      '<p class="g-pkg-hint">Judul, deskripsi, tags, caption &amp; jam upload — salin berurutan 1–6</p>'+
+      '<a class="btn blue" href="'+url+'" download="'+esc(it.fileName)+'" data-gdl="'+it.id+'">'+(it.downloadedAt?"\u2B07 Unduh Lagi":"\u2B07 Unduh")+"</a>"+
+      '<button class="btn yellow g-pkg" type="button" data-gpkgbtn="'+it.id+'" aria-expanded="false">Paket</button>'+
+      '<button class="g-del" type="button" data-gdel="'+it.id+'" aria-label="Hapus video ini" title="Hapus video ini">\uD83D\uDDD1</button>'+
       "</div>"+
-      '<div class="g-danger-row"><button class="g-del" type="button" data-gdel="'+it.id+'">Hapus video ini</button></div>'+
-      galleryPkgHTML(it)+"</div></div>";
+      galleryPkgHTML(it)+"</div>";
   }).join("");
   function galleryItem(id){return items.filter(function(x){return String(x.id)===String(id)})[0]}
   Array.prototype.forEach.call($("galleryList").querySelectorAll("[data-gplay]"),function(el){
@@ -7201,13 +7559,19 @@ function renderGalleryList(keepStatus){
       if(it)playGalleryItem(it);
     });
   });
+  Array.prototype.forEach.call($("galleryList").querySelectorAll("[data-gdl]"),function(el){
+    el.addEventListener("click",function(){
+      var it=galleryItem(el.dataset.gdl);
+      if(it)markVideoDownloaded(it);
+    });
+  });
   Array.prototype.forEach.call($("galleryList").querySelectorAll("[data-gpkgbtn]"),function(el){
     el.addEventListener("click",function(){
       var card=el.closest(".gallery-item"),det=card?card.querySelector("details.gpkg"):null;
       if(!det)return;
       det.open=!det.open;
       card.classList.toggle("pkg-open",det.open);
-      el.textContent=det.open?"Tutup Paket Upload":"Paket Upload";
+      el.textContent=det.open?"Tutup Paket":"Paket";
       el.setAttribute("aria-expanded",det.open?"true":"false");
       if(det.open)card.scrollIntoView({behavior:"smooth",block:"start"});
     });
@@ -7216,7 +7580,7 @@ function renderGalleryList(keepStatus){
     det.addEventListener("toggle",function(){
       var card=det.closest(".gallery-item"),btn=card?card.querySelector("[data-gpkgbtn]"):null;
       if(card)card.classList.toggle("pkg-open",det.open);
-      if(btn){btn.textContent=det.open?"Tutup Paket Upload":"Paket Upload";btn.setAttribute("aria-expanded",det.open?"true":"false")}
+      if(btn){btn.textContent=det.open?"Tutup Paket":"Paket";btn.setAttribute("aria-expanded",det.open?"true":"false")}
     });
   });
   Array.prototype.forEach.call($("galleryList").querySelectorAll("[data-gcopy]"),function(el){
@@ -7240,8 +7604,8 @@ function renderGalleryList(keepStatus){
   Array.prototype.forEach.call($("galleryList").querySelectorAll("[data-gdel]"),function(el){
     el.addEventListener("click",function(){
       if(!el.classList.contains("confirm")){
-        el.classList.add("confirm");el.textContent="Yakin? Tekan lagi untuk hapus";
-        setTimeout(function(){el.classList.remove("confirm");el.textContent="Hapus video ini"},3500);
+        el.classList.add("confirm");el.textContent="Yakin hapus?";
+        setTimeout(function(){el.classList.remove("confirm");el.textContent="\uD83D\uDDD1"},3500);
         return;
       }
       galleryTx("readwrite",function(store){return store.delete(+el.dataset.gdel)}).then(function(){
@@ -7252,7 +7616,14 @@ function renderGalleryList(keepStatus){
 }
 function renderGallery(keepStatus){
   galleryTx("readonly",function(store){return store.getAll()}).then(function(items){
-    state.galleryAll=(items||[]).map(function(it){if(it&&it.pkg)it.pkg=cleanPackage(it.pkg);return it}).sort(function(a,b){return b.createdAt-a.createdAt});
+    state.galleryAll=(items||[]).map(function(it){
+      if(it&&it.pkg){
+        var before=it.pkg.seoV;
+        it.pkg=upgradePackageSeo(cleanPackage(it.pkg),it);
+        if(it.pkg.seoV!==before)galleryTx("readwrite",function(store){return store.put(it)}).catch(function(){});
+      }
+      return it;
+    }).sort(function(a,b){return b.createdAt-a.createdAt});
     updateGalleryCounts(state.galleryAll.length);
     renderGalleryList(keepStatus);
   }).catch(function(e){
@@ -7630,12 +8001,22 @@ document.addEventListener("DOMContentLoaded",function(){
   $("gallerySearch").addEventListener("input",function(){renderGalleryList()});
   $("galleryFormat").addEventListener("change",function(){renderGalleryList()});
   $("gallerySort").addEventListener("change",function(){renderGalleryList()});
-  Array.prototype.forEach.call(document.querySelectorAll("[data-gfmt]"),function(el){
-    el.addEventListener("click",function(){$("galleryFormat").value=el.dataset.gfmt;renderGalleryList()});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-gdlfilter]"),function(el){
+    el.addEventListener("click",function(){galleryDlFilter=el.dataset.gdlfilter;renderGalleryList()});
+  });
+  if($("galleryPlayerDownload"))$("galleryPlayerDownload").addEventListener("click",function(){
+    if(state.galleryPlayId!=null){
+      markVideoDownloadedById(state.galleryPlayId);
+      this.textContent="\u2B07 Unduh Lagi";
+    }
+  });
+  if($("btnDownloadVideo"))$("btnDownloadVideo").addEventListener("click",function(){
+    if(state.lastGalleryId!=null&&state.lastGalleryFile===state.vFileName)
+      markVideoDownloadedById(state.lastGalleryId);
   });
   Array.prototype.forEach.call(document.querySelectorAll(".js-gallery-reset"),function(el){
     el.addEventListener("click",function(){
-      $("gallerySearch").value="";$("galleryFormat").value="all";$("gallerySort").value="newest";renderGalleryList();
+      $("gallerySearch").value="";$("galleryFormat").value="all";$("gallerySort").value="newest";galleryDlFilter="all";renderGalleryList();
     });
   });
   $("btnCloseGalleryPlayer").addEventListener("click",function(){
@@ -9549,7 +9930,7 @@ function makeOneImage(m,type,opts){
         type:type,typeLabel:TYPE_LABELS[type][opts.lang],
         sizeKey:opts.size,sizeLabel:SIZES[opts.size].label,w:SIZES[opts.size].w,h:SIZES[opts.size].h,
         themeLabel:THEMES[opts.theme].label,brandLabel:BRANDS[opts.brand].title,
-        createdAt:Date.now()
+        createdAt:Date.now(),downloadedAt:imgDownloadedMap()[imageFileName(m,type,opts.size)]||0
       };
       state.gallery.unshift(item);
       renderGallery();
@@ -9615,12 +9996,58 @@ function imgFmtSize(n){
   if(n<1048576)return (n/1024).toFixed(0)+" KB";
   return (n/1048576).toFixed(1).replace(".",",")+" MB";
 }
+/* ---------- status unduh gambar (v28-28, persisten per nama file) ---------- */
+var imgDlFilter="all";
+function imgDownloadedMap(){
+  try{return JSON.parse(localStorage.getItem("kcb-img-downloaded-v1")||"{}")}catch(e){return{}}
+}
+function imgDlWhenText(ts){
+  var d=new Date(ts),now=new Date();
+  var jam=d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}).replace(":",".");
+  if(d.toDateString()===now.toDateString())return "hari ini "+jam;
+  var km=new Date(now.getTime()-864e5);
+  if(d.toDateString()===km.toDateString())return "kemarin "+jam;
+  return d.toLocaleDateString("id-ID",{day:"numeric",month:"short"})+" "+jam;
+}
+function imgDlStatusHTML(ts){
+  return ts
+    ?'<div class="dl-status sudah"><span class="dot" aria-hidden="true"></span>Sudah diunduh \u2713 \u2022 '+imgDlWhenText(ts)+"</div>"
+    :'<div class="dl-status belum"><span class="dot" aria-hidden="true"></span>Belum diunduh</div>';
+}
+function markImageDownloaded(item,silent){
+  if(!item)return;
+  item.downloadedAt=Date.now();
+  try{
+    var map=imgDownloadedMap();map[item.name]=item.downloadedAt;
+    localStorage.setItem("kcb-img-downloaded-v1",JSON.stringify(map));
+  }catch(e){}
+  var card=document.querySelector('.img-gcard[data-cardid="'+item.id+'"]');
+  if(card){
+    card.classList.add("is-downloaded");
+    var st=card.querySelector(".dl-status");
+    if(st)st.outerHTML=imgDlStatusHTML(item.downloadedAt);
+    var dl=card.querySelector("[data-download]");
+    if(dl)dl.textContent="\u2B07 Unduh Lagi";
+  }
+  imgUpdateDlCounts();
+  if(!silent)toast("Sudah diunduh \u2713 — status kartu berubah hijau");
+}
+function imgUpdateDlCounts(){
+  var total=state.gallery.length;
+  var sudah=state.gallery.filter(function(x){return !!x.downloadedAt}).length;
+  var heroCount=$("img-galleryHeroCount");
+  if(heroCount)heroCount.textContent=total
+    ?total+" gambar \u2022 "+(total-sudah)+" belum diunduh \u2022 "+sudah+" sudah \u2713"
+    :"Belum ada gambar";
+  [["imgCntAll",total],["imgCntBelum",total-sudah],["imgCntSudah",sudah]].forEach(function(pair){
+    var el=$(pair[0]);if(el)el.textContent=pair[1];
+  });
+}
 function renderGallery(){
   var grid=$("img-galleryGrid");
   var total=state.gallery.length;
   $("img-galleryCount").textContent=total;
-  var heroCount=$("img-galleryHeroCount");
-  if(heroCount)heroCount.textContent=total?total+" gambar tersimpan":"Belum ada gambar";
+  imgUpdateDlCounts();
   $("img-btnDownloadAll").disabled=!total;
   $("img-btnDeleteAll").disabled=!total;
   var dz=$("img-galleryDangerZone");if(dz)dz.hidden=!total;
@@ -9629,6 +10056,8 @@ function renderGallery(){
   var fSize=($("img-gallerySize")&&$("img-gallerySize").value)||"all";
   var sort=($("img-gallerySort")&&$("img-gallerySort").value)||"newest";
   var items=state.gallery.filter(function(item){
+    if(imgDlFilter==="belum"&&item.downloadedAt)return false;
+    if(imgDlFilter==="sudah"&&!item.downloadedAt)return false;
     if(fType!=="all"&&item.type!==fType)return false;
     if(fSize!=="all"&&item.sizeKey!==fSize)return false;
     if(q&&((item.title||"")+" "+(item.league||"")+" "+(item.name||"")+" "+(item.meta||"")).toLowerCase().indexOf(q)===-1)return false;
@@ -9639,13 +10068,19 @@ function renderGallery(){
     if(sort==="title")return String(a.title||a.name).localeCompare(String(b.title||b.name));
     return b.createdAt-a.createdAt;
   });
-  var filtered=!!q||fType!=="all"||fSize!=="all";
+  var filtered=!!q||fType!=="all"||fSize!=="all"||imgDlFilter!=="all";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-imgdlfilter]"),function(el){
+    el.setAttribute("aria-pressed",el.dataset.imgdlfilter===imgDlFilter?"true":"false");
+  });
   Array.prototype.forEach.call(document.querySelectorAll("[data-imgtype-filter]"),function(el){
     el.setAttribute("aria-pressed",el.dataset.imgtypeFilter===fType?"true":"false");
   });
   Array.prototype.forEach.call(document.querySelectorAll(".js-img-gallery-reset"),function(el){el.hidden=!filtered});
+  var nSudah=state.gallery.filter(function(x){return !!x.downloadedAt}).length;
   $("img-galleryInfo").textContent=total
-    ?(filtered?"Menampilkan "+items.length+" dari "+total+" gambar yang cocok.":"Ada "+total+" gambar jadi"+(sort==="newest"?" — terbaru tampil duluan.":".")+" Tekan tombol kuning Paket Caption di kartu untuk menyalin caption.")
+    ?(filtered
+      ?"Menampilkan "+items.length+" dari "+total+" gambar."
+      :total+" gambar \u2022 "+(total-nSudah)+" belum diunduh \u2022 "+nSudah+" sudah diunduh \u2713")
     :"Belum ada gambar jadi. Buat gambar dulu, hasilnya terkumpul di sini beserta Paket Caption-nya.";
   var emptyBox=$("img-galleryEmpty");
   emptyBox.style.display=items.length?"none":"block";
@@ -9653,7 +10088,7 @@ function renderGallery(){
     $("img-galleryEmptyText").textContent=total?"Tidak ada gambar yang cocok":"Belum ada gambar jadi";
     $("img-galleryEmptySub").textContent=total
       ?"Pencarian atau filter ini tidak menemukan gambar. Coba kata lain, atau tampilkan semua gambar lagi."
-      :"Gambar yang selesai dibuat akan tampil di sini sebagai kartu besar, lengkap dengan Paket Caption-nya.";
+      :"Gambar yang selesai dibuat akan tampil di sini sebagai kartu ringkas, lengkap dengan status unduh dan Paket Caption-nya.";
     $("img-btnBuatEmpty").hidden=!!total;
     $("img-btnResetEmpty").hidden=!total;
   }
@@ -9672,31 +10107,27 @@ function renderGallery(){
     var tgl=new Date(item.createdAt).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
     var isNew=Date.now()-item.createdAt<864e5;
     var title=item.title||item.meta||item.name;
-    return '<article class="img-gcard" data-cardid="'+item.id+'">'
+    return '<article class="img-gcard'+(item.downloadedAt?" is-downloaded":"")+'" data-cardid="'+item.id+'">'
       +'<button type="button" class="img-thumbwrap" data-viewimg="'+item.id+'" aria-label="Lihat besar '+esc(title)+'">'
       +'<img src="'+item.url+'" alt="'+esc(title)+'">'
       +'<span class="img-tbadge left">'+esc(item.typeLabel||"GAMBAR")+'</span>'
-      +'<span class="img-tbadge right">'+esc((item.sizeLabel||"")+" "+(item.w||"")+" × "+(item.h||""))+'</span>'
-      +(isNew?'<span class="img-tbadge new">BARU</span>':"")
+      +'<span class="img-tbadge right">'+esc((item.w||"")+" × "+(item.h||""))+'</span>'
+      +(isNew&&!item.downloadedAt?'<span class="img-tbadge new">BARU</span>':"")
       +'<span class="img-zoom" aria-hidden="true">⤢</span></button>'
       +'<div class="img-gbody">'
       +'<div class="img-gtop"><span class="img-gleague">'+esc(item.league||item.typeLabel||"Pertandingan")+'</span><span class="img-gdate">'+tgl+'</span></div>'
-      +'<b class="img-gtitle">'+esc(title)+"</b>"
-      +'<div class="img-gchips"><span>PNG • '+imgFmtSize(item.blob?item.blob.size:0)+'</span>'
-      +'<span>'+esc(item.sizeLabel||"")+" "+(item.w||"")+" × "+(item.h||"")+'</span>'
-      +(item.themeLabel?'<span>Template '+esc(item.themeLabel)+'</span>':"")
-      +(item.brandLabel?'<span>'+esc(item.brandLabel)+'</span>':"")
+      +'<b class="img-gtitle" title="'+esc(title)+'">'+esc(title)+"</b>"
+      +imgDlStatusHTML(item.downloadedAt)
+      +'<div class="img-gmeta">PNG \u2022 '+imgFmtSize(item.blob?item.blob.size:0)+" \u2022 "+esc(item.sizeLabel||"")+" "+(item.w||"")+" × "+(item.h||"")
+      +(item.themeLabel?" \u2022 "+esc(item.themeLabel):"")
+      +(item.brandLabel?" \u2022 "+esc(item.brandLabel):"")
       +"</div>"
-      +'<div class="img-gfile" title="'+esc(item.name)+'">'+esc(item.name)+"</div>"
+      +'<div class="img-gfile" title="'+esc(item.name)+'">'+esc(item.name)+"</div></div>"
       +'<div class="img-gactions">'
-      +'<button type="button" class="img-btn img-navy2" data-viewimg="'+item.id+'">⤢ Lihat Besar</button>'
-      +'<button type="button" class="img-btn" data-download="'+item.id+'">⬇ Unduh PNG</button>'
-      +'<button type="button" class="img-btn img-pkgbtn" data-pkgcap="'+item.id+'" aria-expanded="false">Paket Caption</button>'
-      +'<p class="img-pkg-hint">Caption Facebook sampai YouTube — salin berurutan 1–5</p>'
-      +"</div>"
-      +'<div class="img-small-row">'
-      +'<button type="button" class="img-btn img-ghost" data-copyname="'+item.id+'">Copy nama file</button>'
-      +'<button type="button" class="img-btn img-danger" data-delete="'+item.id+'">Hapus gambar ini</button>'
+      +'<button type="button" class="img-btn img-navy2" data-viewimg="'+item.id+'">⤢ Lihat</button>'
+      +'<button type="button" class="img-btn" data-download="'+item.id+'">'+(item.downloadedAt?"⬇ Unduh Lagi":"⬇ Unduh")+'</button>'
+      +'<button type="button" class="img-btn img-pkgbtn" data-pkgcap="'+item.id+'" aria-expanded="false">Paket</button>'
+      +'<button type="button" class="img-btn img-danger img-del" data-delete="'+item.id+'" aria-label="Hapus gambar ini" title="Hapus gambar ini">\uD83D\uDDD1</button>'
       +"</div>"
       +'<details class="img-pkg"><summary class="img-pkg-sum"><span class="img-pkg-ico">'+ICO_PKG+'</span>'
       +'<span class="img-pkg-sum-text"><b>Paket Caption</b><small>Salin berurutan: Facebook, Instagram, TikTok, X, YouTube</small></span>'
@@ -9708,7 +10139,7 @@ function renderGallery(){
       +'<button type="button" class="img-copyall" data-copyallcap="'+item.id+'"><span class="ca-ico">'+ICO_COPY+'</span>'
       +'<span><b>Salin Semua Caption</b><small>Semua platform sekaligus</small></span></button>'
       +"</div></details>"
-      +"</div></article>";
+      +"</article>";
   }).join("");
   function imgFlashCopied(el){
     if(!el)return;
@@ -9727,7 +10158,7 @@ function renderGallery(){
       if(!det)return;
       det.open=!det.open;
       card.classList.toggle("pkg-open",det.open);
-      el.textContent=det.open?"Tutup Paket Caption":"Paket Caption";
+      el.textContent=det.open?"Tutup Paket":"Paket";
       el.setAttribute("aria-expanded",det.open?"true":"false");
       if(det.open)card.scrollIntoView({behavior:"smooth",block:"start"});
     });
@@ -9736,7 +10167,7 @@ function renderGallery(){
     det.addEventListener("toggle",function(){
       var card=det.closest(".img-gcard"),btn=card?card.querySelector("[data-pkgcap]"):null;
       if(card)card.classList.toggle("pkg-open",det.open);
-      if(btn){btn.textContent=det.open?"Tutup Paket Caption":"Paket Caption";btn.setAttribute("aria-expanded",det.open?"true":"false")}
+      if(btn){btn.textContent=det.open?"Tutup Paket":"Paket";btn.setAttribute("aria-expanded",det.open?"true":"false")}
     });
   });
   Array.prototype.forEach.call(grid.querySelectorAll("[data-copyallcap]"),function(el){
@@ -9753,7 +10184,7 @@ function renderGallery(){
   Array.prototype.forEach.call(grid.querySelectorAll("[data-download]"),function(el){
     el.addEventListener("click",function(){
       var item=findGallery(el.dataset.download);
-      if(item)downloadBlob(item.blob,item.name);
+      if(item){downloadBlob(item.blob,item.name);markImageDownloaded(item)}
     });
   });
   Array.prototype.forEach.call(grid.querySelectorAll("[data-viewimg]"),function(el){
@@ -9765,8 +10196,8 @@ function renderGallery(){
   Array.prototype.forEach.call(grid.querySelectorAll("[data-delete]"),function(el){
     el.addEventListener("click",function(){
       if(!el.classList.contains("confirm")){
-        el.classList.add("confirm");el.textContent="Yakin? Tekan lagi untuk hapus";
-        setTimeout(function(){el.classList.remove("confirm");el.textContent="Hapus gambar ini"},3500);
+        el.classList.add("confirm");el.textContent="Yakin hapus?";
+        setTimeout(function(){el.classList.remove("confirm");el.textContent="\uD83D\uDDD1"},3500);
         return;
       }
       var item=findGallery(el.dataset.delete);
@@ -9796,6 +10227,7 @@ function openLightbox(item){
   $("img-lightboxTitle").textContent=item.title||item.name;
   $("img-lightboxMeta").textContent=(item.league?item.league+" • ":"")+(item.typeLabel||"")+" • "+(item.sizeLabel||"")+" "+(item.w||"")+" × "+(item.h||"")+" • PNG "+imgFmtSize(item.blob?item.blob.size:0)+" • "+item.name;
   var im=$("img-lightboxImg");im.src=item.url;im.alt=item.title||item.name;
+  $("img-lightboxDownload").textContent=item.downloadedAt?"⬇ Unduh Lagi":"⬇ Unduh PNG";
   $("img-lightbox").classList.add("open");
 }
 function closeLightbox(){$("img-lightbox").classList.remove("open");lightboxId=""}
@@ -9864,7 +10296,9 @@ function downloadAllZip(){
   Promise.all(jobs).then(function(files){
     var zip=makeZipBlob(files);
     downloadBlob(zip,"Karyawan-Gambar-Bola-"+fileDateText(Date.now())+"-Tigoals-Candil.zip");
-    toast("ZIP terunduh: "+state.gallery.length+" gambar + paket caption");
+    state.gallery.forEach(function(item){markImageDownloaded(item,true)});
+    renderGallery();
+    toast("ZIP terunduh: "+state.gallery.length+" gambar + paket caption — semua ditandai sudah diunduh \u2713");
   }).catch(function(){
     toast("ZIP gagal dibuat, unduh satu per satu ya");
   });
@@ -10090,26 +10524,27 @@ function init(){
   if($("img-galleryType"))$("img-galleryType").addEventListener("change",renderGallery);
   if($("img-gallerySize"))$("img-gallerySize").addEventListener("change",renderGallery);
   if($("img-gallerySort"))$("img-gallerySort").addEventListener("change",renderGallery);
-  Array.prototype.forEach.call(document.querySelectorAll("[data-imgtype-filter]"),function(el){
-    el.addEventListener("click",function(){$("img-galleryType").value=el.dataset.imgtypeFilter;renderGallery()});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-imgdlfilter]"),function(el){
+    el.addEventListener("click",function(){imgDlFilter=el.dataset.imgdlfilter;renderGallery()});
   });
   Array.prototype.forEach.call(document.querySelectorAll(".js-img-gallery-reset"),function(el){
     el.addEventListener("click",function(){
-      $("img-gallerySearch").value="";$("img-galleryType").value="all";$("img-gallerySize").value="all";$("img-gallerySort").value="newest";renderGallery();
+      $("img-gallerySearch").value="";$("img-galleryType").value="all";$("img-gallerySize").value="all";$("img-gallerySort").value="newest";imgDlFilter="all";renderGallery();
     });
   });
   if($("img-lightboxClose"))$("img-lightboxClose").addEventListener("click",closeLightbox);
   if($("img-lightbox"))$("img-lightbox").addEventListener("click",function(e){if(e.target===this)closeLightbox()});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLightbox()});
   if($("img-lightboxDownload"))$("img-lightboxDownload").addEventListener("click",function(){
-    var item=findGallery(lightboxId);if(item)downloadBlob(item.blob,item.name);
+    var item=findGallery(lightboxId);
+    if(item){downloadBlob(item.blob,item.name);markImageDownloaded(item);this.textContent="⬇ Unduh Lagi"}
   });
   if($("img-lightboxPkg"))$("img-lightboxPkg").addEventListener("click",function(){
     var id=lightboxId;closeLightbox();
     var card=document.querySelector('.img-gcard[data-cardid="'+id+'"]');
     if(!card)return;
     var det=card.querySelector("details.img-pkg"),btn=card.querySelector("[data-pkgcap]");
-    if(det&&!det.open){det.open=true;card.classList.add("pkg-open");if(btn){btn.textContent="Tutup Paket Caption";btn.setAttribute("aria-expanded","true")}}
+    if(det&&!det.open){det.open=true;card.classList.add("pkg-open");if(btn){btn.textContent="Tutup Paket";btn.setAttribute("aria-expanded","true")}}
     card.scrollIntoView({behavior:"smooth",block:"start"});
   });
   if(document.fonts&&document.fonts.ready){
