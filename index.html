@@ -564,6 +564,177 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
 #pageGambar .img-gcard .img-gactions .img-btn{flex:1}
 #pageGambar .img-pkgbtn{background:var(--gold);color:#231a00}
 
+/* ===== v28-27: Video Jadi & Gambar Jadi mudah dipakai ===== */
+/* kepala galeri ringkas + panduan 3 langkah */
+.done-head{margin-top:18px;border-radius:26px;padding:26px 28px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(115deg,#061a3d 0%,#0a2a5e 48%,#0b57c9 100%);box-shadow:0 18px 42px rgba(10,42,94,.28)}
+.done-head::after{content:"";position:absolute;right:-80px;top:-90px;width:280px;height:280px;border:36px solid rgba(255,255,255,.09);border-radius:50%;pointer-events:none}
+.done-head-in{position:relative;z-index:1;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.done-head-text{flex:1 1 340px;min-width:0}
+.done-head h1,.done-head h2{font-family:Sora,Archivo,sans-serif;font-size:clamp(28px,4.5vw,40px);line-height:1.12;margin:0 0 8px;color:#fff}
+.done-head h1 .hl,.done-head h2 .hl{color:var(--yellow,#ffc531)}
+.done-head p{margin:0;color:#d6e6ff;font-size:15.5px;line-height:1.6;max-width:640px}
+.done-count{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px}
+.done-cta{flex:0 0 auto;min-height:60px;padding:15px 26px;font-size:16.5px;border-radius:16px;position:relative;z-index:1}
+.done-guide{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 0}
+.done-guide-item{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 8px 22px rgba(10,42,94,.07)}
+.done-guide-item .n{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:var(--navy,#0a2a5e);color:var(--yellow,#ffc531);display:grid;place-items:center;font-family:Sora,sans-serif;font-weight:800;font-size:17px}
+.done-guide-item b{display:block;font-size:15.5px;line-height:1.3}
+.done-guide-item span{display:block;color:var(--muted);font-size:13px;font-weight:600;line-height:1.5;margin-top:3px}
+@media(max-width:820px){.done-head{padding:22px 20px}.done-cta{width:100%;justify-content:center}}
+@media(max-width:640px){.done-guide{gap:8px}.done-guide-item{flex-direction:column;gap:8px;padding:13px 12px;border-radius:16px}.done-guide-item .n{width:34px;height:34px;flex-basis:34px;font-size:15px}.done-guide-item b{font-size:13.5px}.done-guide-item span{font-size:11.5px;line-height:1.45}}
+/* alat cari/filter besar */
+.done-tools-card{margin-top:16px}
+.done-tools{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end}
+.done-tools.four{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+.done-tools .field label,#pageGambar .done-tools .img-field label{font-size:13px;font-weight:800;color:var(--navy,#0a2a5e);display:block;margin-bottom:7px}
+.done-tools input,.done-tools select{width:100%;min-height:56px;font-size:16px;border:2px solid var(--line);border-radius:14px;padding:13px 15px;background:#fbfdff;color:var(--ink)}
+.done-tools input:focus,.done-tools select:focus{border-color:var(--blue,#1677ff);outline:none;box-shadow:0 0 0 4px rgba(22,119,255,.16);background:#fff}
+.done-search{position:relative}
+.done-search svg{position:absolute;left:15px;bottom:17px;width:22px;height:22px;color:var(--muted);pointer-events:none}
+.done-search input{padding-left:47px}
+@media(max-width:900px){.done-tools,.done-tools.four{grid-template-columns:1fr 1fr}.done-tools .done-search{grid-column:1/-1}}
+@media(max-width:460px){.done-tools,.done-tools.four{grid-template-columns:1fr}}
+.done-chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.done-chip{min-height:50px;padding:11px 20px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:14.5px;color:var(--ink)}
+.done-chip:hover{border-color:var(--blue,#1677ff)}
+.done-chip[aria-pressed="true"]{background:var(--navy,#0a2a5e);border-color:var(--navy,#0a2a5e);color:#fff}
+.done-status-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.done-status{flex:1;min-width:200px;margin:0;background:var(--blue-soft,#e8f1ff);border:1px solid #c3dbff;color:var(--navy,#0a2a5e);border-radius:14px;padding:12px 16px;font-size:14px;font-weight:700;line-height:1.55}
+.done-reset{min-height:50px;padding:11px 20px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:14.5px;color:var(--ink)}
+.done-reset:hover{border-color:var(--blue,#1677ff);color:var(--blue-dark,#0b57c9)}
+/* kartu video besar */
+.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(min(385px,100%),1fr));gap:22px;margin-top:20px}
+.gallery-item{border-radius:24px;border:1.5px solid var(--line)}
+.gallery-item .thumb{aspect-ratio:16/9;background:radial-gradient(420px 220px at 50% 0,#1756b8 0,transparent 65%),linear-gradient(140deg,#061a3d,#0a2a5e 60%,#0b57c9)}
+.gallery-item.is-vertical .thumb img{object-fit:contain;object-position:center}
+.gallery-item .play-ico i{width:72px;height:72px;font-size:26px}
+.g-badge{top:14px;padding:6px 13px;font-size:12px}
+.g-badge-fmt{left:14px}.g-badge-dur{right:14px}
+.g-badge-new{left:14px;top:auto;bottom:14px;background:var(--yellow);color:#3d2c00;border-color:#fff}
+.gallery-item .ginfo{padding:20px}
+.gallery-item .g-title{font-size:19px;line-height:1.4}
+.g-league{font-size:12px;padding:5px 12px}
+.g-date{font-size:12.5px}
+.g-meta{gap:7px;margin-top:12px}
+.g-meta span{font-size:12.5px;padding:5px 11px}
+.g-file{margin-top:12px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted);background:#f2f6fd;border:1px dashed var(--line);border-radius:10px;padding:8px 11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-actions{gap:10px;margin-top:16px}
+.g-actions .btn{min-height:56px;font-size:15.5px;border-radius:15px;padding:12px}
+.g-actions .btn.g-pkg{grid-column:1/-1;min-height:64px;font-size:17px;border-radius:16px}
+.g-pkg-hint{grid-column:1/-1;text-align:center;color:var(--muted);font-size:12.5px;font-weight:700;margin:-2px 0 0}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.navy:hover{background:#123a7d;color:#fff}
+.g-danger-row{display:flex;justify-content:flex-end;margin-top:12px}
+.g-del{min-height:46px;padding:9px 18px;border-radius:12px;border:1.5px solid #f3b8ba;background:#fff;color:#c81e1e;font-weight:800;font-size:13.5px}
+.g-del:hover{background:#fff1f1}
+.g-del.confirm{background:var(--red);border-color:var(--red);color:#fff}
+.done-danger-zone{margin-top:26px;border-top:1.5px dashed #f0c4c6;padding-top:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.done-danger-zone p{flex:1;min-width:220px;margin:0;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.55}
+.done-danger-zone .btn{min-height:52px}
+#galleryPlayerCard{border-radius:24px}
+#galleryPlayerCard h3{font-size:19px;line-height:1.4}
+.gallery-empty-state{padding:48px 24px;border-radius:24px;background:linear-gradient(180deg,#f4f8ff,#fff)}
+.gallery-empty-state .empty-ico{width:88px;height:88px;font-size:34px}
+.gallery-empty-state b{font-size:21px}
+.gallery-empty-state p{font-size:15px}
+.gallery-empty-state .btn{min-height:58px;padding:14px 28px;font-size:16px;border-radius:16px}
+/* Paket Upload: langkah salin berurutan, tombol Salin besar */
+.gpkg-guide{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid #ffe1a1;border-radius:16px;padding:15px 17px;margin-bottom:18px}
+.gpkg-guide .n{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:var(--yellow);color:#3d2c00;display:grid;place-items:center;font-weight:800;font-size:17px}
+.gpkg-guide b{display:block;font-size:15.5px;color:var(--navy)}
+.gpkg-guide span{display:block;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.55;margin-top:2px}
+.gpkg-step{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--navy);color:var(--yellow);display:grid;place-items:center;font-family:Sora,sans-serif;font-weight:800;font-size:14px}
+.gpkg-field.copied-field{border-color:#a7e8c5;background:#f2fbf6}
+.gpkg-field.copied-field .gpkg-step{background:var(--green);color:#fff}
+.gpkg-fhead{flex-wrap:wrap}
+.gpkg-fhead label{font-size:13.5px}
+.gpkg-copy{min-height:50px;min-width:128px;justify-content:center;padding:12px 20px;font-size:14.5px;border-width:2px}
+.gpkg-copy svg{width:17px;height:17px}
+.gpkg-copyjam{min-height:56px;padding:14px 26px;font-size:15.5px;border-radius:15px}
+.gpkg-copyall{min-height:72px;border-radius:18px;padding:18px 22px}
+.gpkg-copyall b{font-size:18px}
+@media(max-width:560px){
+  .gpkg-copy{flex:1;min-height:54px}
+  .gpkg-count{display:none}
+  .gpkg-upload .clock{font-size:32px}
+  .gpkg-copyjam{width:100%;justify-content:center}
+  .gpkg-body{padding:14px 12px}
+  .gpkg-field{padding:13px 12px 14px}
+}
+/* Gambar Jadi */
+#pageGambar .img-wrap{max-width:1440px}
+#pageGambar .done-head{margin-top:6px}
+#pageGambar .done-head h2{font-family:Sora,Archivo,sans-serif}
+#pageGambar .done-cta{border:0;background:var(--gold);color:#231a00;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(245,179,1,.4)}
+#pageGambar .done-guide-item .n{background:var(--navy);color:var(--gold)}
+#pageGambar .done-tools-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px;margin-bottom:16px}
+#pageGambar .done-zip-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+#pageGambar .done-zip-row .img-btn{min-height:58px;font-size:16px;border-radius:15px;padding:14px 24px}
+#pageGambar .img-gallery-grid{grid-template-columns:repeat(auto-fill,minmax(min(385px,100%),1fr));gap:22px;margin-top:20px}
+#pageGambar .img-gcard{border-radius:24px;border:1.5px solid var(--line);box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
+#pageGambar .img-gcard:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(10,31,68,.16)}
+@media(prefers-reduced-motion:reduce){#pageGambar .img-gcard{transition:none}#pageGambar .img-gcard:hover{transform:none}}
+#pageGambar .img-thumbwrap{position:relative;display:block;width:100%;height:365px;border:0;padding:0;cursor:pointer;overflow:hidden;background:radial-gradient(420px 240px at 50% 0,#1756b8 0,transparent 65%),linear-gradient(140deg,#061a3d,#0a1f44 60%,#1663ff)}
+#pageGambar .img-thumbwrap img{width:100%;height:100%;object-fit:contain;display:block}
+#pageGambar .img-tbadge{position:absolute;top:14px;z-index:2;background:rgba(6,26,61,.82);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 13px;font-size:12px;font-weight:800;letter-spacing:.04em;backdrop-filter:blur(6px)}
+#pageGambar .img-tbadge.left{left:14px}
+#pageGambar .img-tbadge.right{right:14px}
+#pageGambar .img-tbadge.new{top:auto;bottom:14px;left:14px;background:var(--gold);color:#231a00;border-color:#fff}
+#pageGambar .img-zoom{position:absolute;right:14px;bottom:14px;z-index:2;width:52px;height:52px;border-radius:50%;background:rgba(255,197,49,.96);color:#231a00;display:grid;place-items:center;font-size:21px;font-weight:800;border:3px solid rgba(255,255,255,.95);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+#pageGambar .img-gcard .img-gbody{padding:20px;gap:0}
+#pageGambar .img-gtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+#pageGambar .img-gleague{display:inline-flex;background:#e8f1ff;color:#0b57c9;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+#pageGambar .img-gdate{font-size:12.5px;color:var(--muted);font-weight:700;margin-left:auto}
+#pageGambar .img-gtitle{font-family:Sora,Archivo,sans-serif;font-size:19px;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}
+#pageGambar .img-gchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+#pageGambar .img-gchips span{background:#f2f6fd;border:1px solid var(--line);color:var(--navy);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700}
+#pageGambar .img-gfile{margin-top:12px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted);background:#f2f6fd;border:1px dashed var(--line);border-radius:10px;padding:8px 11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pageGambar .img-gcard .img-gactions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+#pageGambar .img-gcard .img-gactions .img-btn{flex:none;width:auto}
+#pageGambar .img-gactions .img-btn{min-height:56px;font-size:15.5px;border-radius:15px;padding:12px}
+#pageGambar .img-gactions .img-pkgbtn{grid-column:1/-1;min-height:64px;font-size:17px;border-radius:16px;box-shadow:0 10px 24px rgba(245,179,1,.38)}
+#pageGambar .img-pkg-hint{grid-column:1/-1;text-align:center;color:var(--muted);font-size:12.5px;font-weight:700;margin:-2px 0 0}
+#pageGambar .img-btn.img-navy2{background:var(--navy);color:#fff}
+#pageGambar .img-small-row{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap}
+#pageGambar .img-small-row .img-btn{min-height:46px;padding:9px 18px;font-size:13.5px;border-radius:12px}
+#pageGambar .img-small-row .img-btn.confirm{background:var(--red);border-color:var(--red);color:#fff}
+#pageGambar .img-gcard.pkg-open{grid-column:1/-1}
+#pageGambar .img-gcard.pkg-open:hover{transform:none}
+#pageGambar .img-gcard.pkg-open .img-thumbwrap{height:min(560px,78vw)}
+#pageGambar .img-gcard details.img-pkg[open]{margin-top:16px}
+#pageGambar .img-pkg-body{grid-template-columns:1fr 1fr;gap:14px;padding:18px}
+#pageGambar .img-copyall{grid-column:1/-1;min-height:68px}
+#pageGambar .img-copyall b{font-size:17px}
+@media(max-width:820px){#pageGambar .img-pkg-body{grid-template-columns:1fr;padding:14px 12px}}
+#pageGambar .img-capfield.copied-field{border-color:#a7e8c5;background:#f2fbf6}
+#pageGambar .img-capfield.copied-field .gpkg-step{background:var(--green);color:#fff}
+#pageGambar .img-caphead{flex-wrap:wrap}
+#pageGambar .img-caplabel{font-size:13.5px}
+#pageGambar .img-capcopy{min-height:50px;min-width:128px;justify-content:center;padding:12px 20px;font-size:14.5px;border-width:2px}
+#pageGambar .img-capcopy svg{width:17px;height:17px}
+@media(max-width:560px){#pageGambar .img-capcopy{flex:1;min-height:54px}#pageGambar .img-thumbwrap{height:330px}#pageGambar .img-gcard .img-gbody{padding:17px 16px}}
+#pageGambar .img-empty{padding:48px 24px;border-radius:24px;background:linear-gradient(180deg,#f4f8ff,#fff);border:2px dashed #b9cff0;margin-top:20px}
+#pageGambar .img-empty .empty-ico{width:88px;height:88px;margin:0 auto 14px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:34px}
+#pageGambar .img-empty b{font-family:Sora,Archivo,sans-serif;font-size:21px;display:block;color:var(--ink)}
+#pageGambar .img-empty p{color:var(--muted);font-size:15px;line-height:1.6;margin:8px auto 0;max-width:460px}
+#pageGambar .img-empty .img-btn{min-height:58px;padding:14px 28px;font-size:16px;border-radius:16px;margin-top:18px}
+/* lightbox gambar */
+#pageGambar .img-lightbox{position:fixed;inset:0;z-index:90;background:rgba(4,18,40,.88);display:none;align-items:center;justify-content:center;padding:18px}
+#pageGambar .img-lightbox.open{display:flex}
+#pageGambar .img-lightbox-in{width:min(920px,100%);max-height:94vh;overflow:auto;background:#fff;border-radius:24px;padding:20px}
+#pageGambar .img-lightbox-in h3{font-family:Sora,Archivo,sans-serif;font-size:19px;line-height:1.4;margin:0 0 4px}
+#pageGambar .img-lightbox-meta{color:var(--muted);font-size:13px;font-weight:700;margin:0 0 14px;line-height:1.55}
+#pageGambar .img-lightbox-imgwrap{background:linear-gradient(140deg,#061a3d,#0a1f44);border-radius:16px;display:grid;place-items:center;padding:14px}
+#pageGambar .img-lightbox-imgwrap img{max-width:100%;max-height:62vh;width:auto;height:auto;object-fit:contain;border-radius:10px;display:block}
+#pageGambar .img-lightbox-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+#pageGambar .img-lightbox-actions .img-btn{min-height:56px;font-size:15.5px;border-radius:15px}
+#pageGambar .img-lightbox-actions .img-pkgbtn{grid-column:1/-1;min-height:60px;font-size:16.5px}
+@media(max-width:560px){#pageGambar .img-lightbox{padding:10px}#pageGambar .img-lightbox-in{padding:16px 14px}}
+
+#pageGambar .done-tools .img-field input,#pageGambar .done-tools .img-field select{min-height:56px;font-size:16px;border:2px solid var(--line);border-radius:14px;padding:13px 15px;background:#fbfdff}
+#pageGambar .done-tools .done-search input{padding-left:47px}
+#pageGambar .done-tools .img-field input:focus,#pageGambar .done-tools .img-field select:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 4px rgba(22,99,255,.16);background:#fff}
+
 </style>
 </head>
 <body>
@@ -574,7 +745,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-26</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-27</span></b><span>Score808 • Tigoals • Candil Sports</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -996,12 +1167,21 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
 
 <!-- ============ HALAMAN KHUSUS: GALERI VIDEO JADI ============ -->
 <main class="wrap wrap-wide" id="pageGaleri" hidden>
-  <section class="hero">
-    <h1>Galeri <span class="hl">Video Jadi</span></h1>
-    <p>Semua video selesai terkumpul di sini, tersimpan di browser ini. Tiap kartu berisi tombol Putar, Unduh, dan Paket Upload (judul SEO, deskripsi, tags, hashtag, caption, jam upload) yang tinggal disalin.</p>
-    <div class="hero-tags"><span id="galleryHeroCount">Memuat galeri…</span><span>Paket upload ada di kartu tiap video</span><span>Tersimpan di browser ini</span></div>
-    <div class="btn-row" style="position:relative;z-index:1"><button class="btn yellow" id="btnGoBuatHero" type="button">+ Buat Video Baru</button></div>
+  <section class="done-head">
+    <div class="done-head-in">
+      <div class="done-head-text">
+        <h1>Video <span class="hl">Jadi</span></h1>
+        <p>Semua video selesai ada di sini. Tinggal putar, unduh, lalu salin Paket Upload-nya untuk posting.</p>
+        <span class="done-count" id="galleryHeroCount">Memuat galeri…</span>
+      </div>
+      <button class="btn yellow done-cta" id="btnGoBuatHero" type="button">+ Buat Video Baru</button>
+    </div>
   </section>
+  <div class="done-guide" aria-label="Cara memakai Video Jadi">
+    <div class="done-guide-item"><span class="n">1</span><div><b>Putar</b><span>Tekan thumbnail atau tombol Putar untuk menonton besar.</span></div></div>
+    <div class="done-guide-item"><span class="n">2</span><div><b>Unduh</b><span>Simpan file videonya ke HP atau komputer Anda.</span></div></div>
+    <div class="done-guide-item"><span class="n">3</span><div><b>Paket Upload</b><span>Tombol kuning besar di kartu: judul, deskripsi, tags, caption &amp; jam upload siap salin berurutan.</span></div></div>
+  </div>
 
   <div class="card" id="galleryPlayerCard" hidden style="margin-top:18px">
     <h3 style="margin-top:0" id="galleryPlayerTitle">Memutar video</h3>
@@ -1013,20 +1193,22 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
       <a class="btn blue big grow" id="galleryPlayerDownload" href="#" download>Unduh video ini</a>
       <button class="btn" id="btnCloseGalleryPlayer" type="button">Tutup pemutar</button>
     </div>
-    <p class="hint">Paket upload video ini ada di kartunya di bawah — tekan tombol kuning “Paket Upload” pada kartu tersebut.</p>
+    <p class="hint">Paket Upload video ini ada di kartunya di bawah — tekan tombol kuning besar “Paket Upload” pada kartu tersebut, lalu salin berurutan dari langkah 1.</p>
   </div>
 
-  <div class="card" style="margin-top:18px">
+  <div class="card done-tools-card">
     <h2>Semua video</h2>
-    <p class="sub">Terbaru tampil duluan. Tekan thumbnail atau tombol Putar untuk menonton besar, Unduh untuk menyimpan file, Paket Upload untuk menyalin judul dan caption siap pakai.</p>
-    <div class="gallery-tools">
-      <div class="field"><label for="gallerySearch">Cari judul / liga</label><input type="search" id="gallerySearch" placeholder="Contoh: Arema, Premier League…" autocomplete="off"></div>
+    <p class="sub">Terbaru tampil duluan. Cari nama tim atau liga, atau saring menurut formatnya.</p>
+    <div class="done-tools">
+      <div class="field done-search"><label for="gallerySearch">Cari judul / liga</label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input type="search" id="gallerySearch" placeholder="Contoh: Arema, Premier League…" autocomplete="off"></div>
       <div class="field"><label for="galleryFormat">Filter format</label>
         <select id="galleryFormat">
           <option value="all" selected>Semua format</option>
-          <option value="vertical">Vertikal 1080 × 1920</option>
           <option value="horizontal">Horizontal 1920 × 1080</option>
-          <option value="long">Horizontal Long Video (di atas 3 menit)</option>
+          <option value="vertical">Vertikal 1080 × 1920</option>
+          <option value="long">Long Video (di atas 3 menit)</option>
         </select>
       </div>
       <div class="field"><label for="gallerySort">Urutkan</label>
@@ -1036,15 +1218,30 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
           <option value="title">Judul A–Z</option>
         </select>
       </div>
-      <button class="btn danger" id="btnDeleteAllGallery" type="button" hidden>Hapus semua video</button>
     </div>
-    <p class="status-line" id="galleryStatus" aria-live="polite">Memuat galeri…</p>
+    <div class="done-chips" role="group" aria-label="Saring cepat format video">
+      <button type="button" class="done-chip" data-gfmt="all" aria-pressed="true">Semua</button>
+      <button type="button" class="done-chip" data-gfmt="horizontal" aria-pressed="false">Horizontal 16:9</button>
+      <button type="button" class="done-chip" data-gfmt="vertical" aria-pressed="false">Vertikal 9:16</button>
+      <button type="button" class="done-chip" data-gfmt="long" aria-pressed="false">Long Video</button>
+    </div>
+    <div class="done-status-row">
+      <p class="done-status" id="galleryStatus" aria-live="polite">Memuat galeri…</p>
+      <button type="button" class="done-reset js-gallery-reset" hidden>Tampilkan semua</button>
+    </div>
     <div class="gallery-grid" id="galleryList"></div>
     <div class="gallery-empty-state" id="galleryEmpty" hidden>
       <div class="empty-ico" aria-hidden="true">▶</div>
       <b id="galleryEmptyText">Belum ada video jadi.</b>
-      <p>Video yang selesai dibuat akan tampil di sini sebagai kartu besar, lengkap dengan paket uploadnya.</p>
-      <div class="btn-row"><button class="btn blue" id="btnGoBuatEmpty" type="button">Buat Video Pertama →</button></div>
+      <p id="galleryEmptySub">Video yang selesai dibuat akan tampil di sini sebagai kartu besar, lengkap dengan Paket Upload-nya.</p>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn blue" id="btnGoBuatEmpty" type="button">+ Buat Video Pertama</button>
+        <button class="btn js-gallery-reset" id="btnGalleryResetEmpty" type="button" hidden>Tampilkan semua video</button>
+      </div>
+    </div>
+    <div class="done-danger-zone" id="galleryDangerZone" hidden>
+      <p><b>Hapus semua video?</b> Semua video dan Paket Upload di galeri ini akan hilang dari browser ini. Video yang sudah diunduh tetap aman.</p>
+      <button class="btn danger" id="btnDeleteAllGallery" type="button">Hapus semua video</button>
     </div>
   </div>
 </main>
@@ -1052,10 +1249,10 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
 
 <!-- ============ HALAMAN: BUAT GAMBAR + GAMBAR JADI (gabungan v28-14) ============ -->
 <main id="pageGambar" hidden>
-<div class="img-wrap">
+<div class="img-wrap" id="img-wrap">
 
   
-  <section class="hero">
+  <section class="hero" id="img-hero">
     <h1>Pilih jenis gambar, pilih pertandingan, <span class="hl">gambar jadi</span></h1>
     <p>Gambar Jadwal / Preview, Hasil, Klasemen tervalidasi, dan TV Live Realistis dengan badge LIVE + watermark #RealisticSimulation&amp;Recreation. 12 template profesional dengan pratinjau mini, ukuran Portrait / Story / Landscape / Square, brand Score808 / Tigoals / Candil, English atau Indonesia — caption anti-spam siap copy, hasil dan paket captionnya tersimpan di Gambar Jadi.</p>
     <div class="hero-tags"><span>Mulai · Jenis + kompetisi gambar</span><span>1 · Pilih pertandingan</span><span>2 · Template, ukuran, brand — tekan Buat Gambar</span><span>3 · Unduh PNG / ZIP di Gambar Jadi</span></div>
@@ -1088,7 +1285,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
     </div>
   </section>
 
-  <nav class="stepper img-stepper" aria-label="Langkah pembuatan gambar">
+  <nav class="stepper img-stepper" id="img-stepper" aria-label="Langkah pembuatan gambar">
     <button class="step-btn active" type="button" data-imgstep="pick"><span class="num">1</span><span><b>Pilih Pertandingan</b><small>Centang satu atau banyak laga</small></span></button>
     <button class="step-btn" type="button" data-imgstep="make"><span class="num">2</span><span><b>Buat Gambar</b><small>Jenis, template, ukuran, brand</small></span></button>
     <button class="step-btn" type="button" id="btnStepGambarJadi"><span class="num">3</span><span><b>Gambar Jadi</b><small>Unduh PNG / ZIP + paket caption</small></span></button>
@@ -1222,16 +1419,92 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
   </section>
 
   <section class="img-view" id="img-view-gallery">
-    <div class="img-panel">
-      <h2>Gambar Jadi</h2>
-      <p class="img-sub">Semua gambar yang sudah dibuat ada di sini, lengkap dengan paket caption-nya di dalam kartu. Unduh satu per satu, atau unduh semua sekaligus dalam satu ZIP.</p>
-      <div class="img-row" style="margin-bottom:16px">
-        <button type="button" class="img-btn img-gold" id="img-btnDownloadAll" disabled>Unduh semua (ZIP)</button>
-        <button type="button" class="img-btn img-danger" id="img-btnDeleteAll" disabled>Hapus semua</button>
-        <span class="img-status" id="img-galleryInfo" style="margin:0">Belum ada gambar.</span>
+    <section class="done-head">
+      <div class="done-head-in">
+        <div class="done-head-text">
+          <h2>Gambar <span class="hl">Jadi</span></h2>
+          <p>Semua gambar selesai ada di sini. Tinggal lihat besar, unduh, lalu salin Paket Caption-nya untuk posting.</p>
+          <span class="done-count" id="img-galleryHeroCount">Belum ada gambar</span>
+        </div>
+        <button type="button" class="done-cta" id="img-btnBuatBaru">+ Buat Gambar Baru</button>
+      </div>
+    </section>
+    <div class="done-guide" aria-label="Cara memakai Gambar Jadi">
+      <div class="done-guide-item"><span class="n">1</span><div><b>Lihat</b><span>Tekan gambar atau tombol Lihat untuk membuka ukuran besar.</span></div></div>
+      <div class="done-guide-item"><span class="n">2</span><div><b>Unduh PNG</b><span>Simpan gambarnya, atau unduh semua sekaligus dalam satu ZIP.</span></div></div>
+      <div class="done-guide-item"><span class="n">3</span><div><b>Paket Caption</b><span>Tombol kuning besar di kartu: caption Facebook sampai YouTube siap salin berurutan.</span></div></div>
+    </div>
+    <div class="done-tools-card">
+      <h2 style="font-family:Sora,Archivo,sans-serif;font-size:20px;margin:0 0 4px">Semua gambar</h2>
+      <p class="img-sub">Terbaru tampil duluan. Cari nama tim atau liga, atau saring menurut jenis dan ukurannya.</p>
+      <div class="done-tools four">
+        <div class="img-field done-search"><label for="img-gallerySearch">Cari tim / liga</label>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+          <input type="search" id="img-gallerySearch" placeholder="Contoh: Arema, Liga 1…" autocomplete="off"></div>
+        <div class="img-field"><label for="img-galleryType">Filter jenis</label>
+          <select id="img-galleryType">
+            <option value="all" selected>Semua jenis</option>
+            <option value="preview">Jadwal / Preview</option>
+            <option value="result">Hasil</option>
+            <option value="standings">Klasemen</option>
+            <option value="tvlive">TV Live Realistis</option>
+          </select>
+        </div>
+        <div class="img-field"><label for="img-gallerySize">Filter ukuran</label>
+          <select id="img-gallerySize">
+            <option value="all" selected>Semua ukuran</option>
+            <option value="portrait">Portrait 1080 × 1350</option>
+            <option value="story">Story 1080 × 1920</option>
+            <option value="landscape">Landscape 1920 × 1080</option>
+            <option value="square">Square 1080 × 1080</option>
+          </select>
+        </div>
+        <div class="img-field"><label for="img-gallerySort">Urutkan</label>
+          <select id="img-gallerySort">
+            <option value="newest" selected>Terbaru dulu</option>
+            <option value="oldest">Terlama dulu</option>
+            <option value="title">Judul A–Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="done-chips" role="group" aria-label="Saring cepat jenis gambar">
+        <button type="button" class="done-chip" data-imgtype-filter="all" aria-pressed="true">Semua</button>
+        <button type="button" class="done-chip" data-imgtype-filter="preview" aria-pressed="false">Jadwal / Preview</button>
+        <button type="button" class="done-chip" data-imgtype-filter="result" aria-pressed="false">Hasil</button>
+        <button type="button" class="done-chip" data-imgtype-filter="standings" aria-pressed="false">Klasemen</button>
+        <button type="button" class="done-chip" data-imgtype-filter="tvlive" aria-pressed="false">TV Live</button>
+      </div>
+      <div class="done-status-row">
+        <p class="done-status" id="img-galleryInfo" aria-live="polite">Belum ada gambar.</p>
+        <button type="button" class="done-reset js-img-gallery-reset" hidden>Tampilkan semua</button>
+      </div>
+      <div class="done-zip-row">
+        <button type="button" class="img-btn img-gold" id="img-btnDownloadAll" disabled>⬇ Unduh semua (ZIP + caption)</button>
       </div>
       <div id="img-galleryGrid" class="img-gallery-grid"></div>
-      <div class="img-empty" id="img-galleryEmpty">Belum ada gambar jadi.<br>Pilih pertandingan, atur template, lalu tekan <b>Buat Gambar</b>.</div>
+      <div class="img-empty" id="img-galleryEmpty">
+        <div class="empty-ico" aria-hidden="true">▦</div>
+        <b id="img-galleryEmptyText">Belum ada gambar jadi.</b>
+        <p id="img-galleryEmptySub">Gambar yang selesai dibuat akan tampil di sini sebagai kartu besar, lengkap dengan Paket Caption-nya.</p>
+        <button type="button" class="img-btn" id="img-btnBuatEmpty">+ Buat Gambar Pertama</button>
+        <button type="button" class="img-btn img-ghost js-img-gallery-reset" id="img-btnResetEmpty" hidden>Tampilkan semua gambar</button>
+      </div>
+      <div class="done-danger-zone" id="img-galleryDangerZone" hidden>
+        <p><b>Hapus semua gambar?</b> Semua gambar dan Paket Caption di galeri ini akan hilang. Gambar yang sudah diunduh tetap aman.</p>
+        <button type="button" class="img-btn img-danger" id="img-btnDeleteAll" disabled>Hapus semua gambar</button>
+      </div>
+    </div>
+    <div class="img-lightbox" id="img-lightbox" role="dialog" aria-modal="true" aria-label="Lihat gambar besar">
+      <div class="img-lightbox-in">
+        <h3 id="img-lightboxTitle">Gambar</h3>
+        <p class="img-lightbox-meta" id="img-lightboxMeta"></p>
+        <div class="img-lightbox-imgwrap"><img id="img-lightboxImg" alt=""></div>
+        <div class="img-lightbox-actions">
+          <button type="button" class="img-btn" id="img-lightboxDownload">⬇ Unduh PNG</button>
+          <button type="button" class="img-btn img-ghost" id="img-lightboxClose">Tutup</button>
+          <button type="button" class="img-btn img-pkgbtn" id="img-lightboxPkg">Paket Caption</button>
+        </div>
+      </div>
     </div>
   </section>
 </div>
@@ -1247,7 +1520,7 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
 <div class="img-toast" id="img-toast" role="status" aria-live="polite"></div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-26</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-27</span> — video dan gambar preview, jadwal, hasil, klasemen, dan diskusi sepak bola.<br>Bukan siaran pertandingan dan tidak menyediakan tautan streaming.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -2272,7 +2545,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-26";
+var APP_VERSION="v28-27";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Suara utama pria English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Suara utama wanita English, langsung dipakai tanpa menunggu layanan lain. Cocok untuk target global."}
@@ -6782,6 +7055,7 @@ function flashCopied(el){
   if(!el.dataset.origHtml)el.dataset.origHtml=el.innerHTML;
   clearTimeout(el._flashH);
   el.classList.add("copied");
+  var fld=el.closest?el.closest(".gpkg-field"):null;if(fld)fld.classList.add("copied-field");
   el.innerHTML=el.classList.contains("gpkg-copyall")
     ?'<span class="ca-ico">'+ICON_CHECK+'</span><span><b>Tersalin!</b><small>Semua paket sudah di clipboard, tinggal paste</small></span>'
     :ICON_CHECK+" Tersalin";
@@ -6796,33 +7070,36 @@ function galleryPkgHTML(it){
   var pkg=it.pkg;
   if(!pkg)return '<details class="gpkg">'+gpkgSummary("Judul, deskripsi, tags &amp; caption siap posting")+
     '<div class="gpkg-body"><p class="gpkg-empty">Paket upload belum tersimpan untuk video lama ini. Video baru otomatis menyimpan paketnya di sini.</p></div></details>';
-  function field(label,key,rows,wide,cls){
+  function field(step,label,key,rows,wide,cls){
     var val=pkg[key]||"";
-    return '<div class="gpkg-field'+(wide?" wide":"")+'"><div class="gpkg-fhead"><label>'+esc(label)+'</label>'+
+    return '<div class="gpkg-field'+(wide?" wide":"")+'"><div class="gpkg-fhead"><span class="gpkg-step" aria-hidden="true">'+step+'</span><label>Langkah '+step+' · '+esc(label)+'</label>'+
       '<span class="gpkg-count">'+val.length+' karakter</span>'+
       '<button class="gpkg-copy" type="button" data-gcopy="'+it.id+"|"+key+'" aria-label="Salin '+esc(label)+'">'+ICON_COPY+'Salin</button></div>'+
       '<textarea class="gpkg-text'+(cls?" "+cls:"")+'" readonly rows="'+rows+'" aria-label="'+esc(label)+'" placeholder="Belum ada teks untuk field ini">'+esc(val)+"</textarea></div>";
   }
-  return '<details class="gpkg">'+gpkgSummary("Judul, deskripsi, tags &amp; caption siap posting")+
+  return '<details class="gpkg">'+gpkgSummary("Salin berurutan: judul, deskripsi, tags, hashtag, caption, jam")+
     '<div class="gpkg-body">'+
-    '<div class="gpkg-upload"><span class="clock-ico">'+ICON_CLOCK+'</span>'+
+    '<div class="gpkg-guide"><span class="n" aria-hidden="true">✓</span><div><b>Salin berurutan dari langkah 1 sampai 6</b>'+
+    '<span>Tekan tombol Salin besar di tiap langkah, lalu paste ke YouTube / media sosial. Langkah yang sudah disalin berubah hijau. Mau cepat? Tekan Salin Semua Paket di paling bawah.</span></div></div>'+
+    '<div class="gpkg-sec"><span>YouTube</span></div>'+
+    '<div class="gpkg-grid">'+
+    field("1","Judul SEO","title",2,true,"is-title")+
+    field("2","Deskripsi YouTube","desc",7,true)+
+    field("3","Tags","tags",3)+
+    field("4","Hashtag","hashtag",3)+
+    "</div>"+
+    '<div class="gpkg-sec"><span>Langkah 5 · Caption media sosial</span></div>'+
+    '<div class="gpkg-grid">'+
+    field("5a","Caption Facebook","fb",5)+
+    field("5b","Caption Instagram","ig",5)+
+    field("5c","Caption X","x",4)+
+    field("5d","Caption / komentar YouTube","yt",4)+
+    "</div>"+
+    '<div class="gpkg-sec"><span>Langkah 6 · Jam upload</span></div>'+
+    '<div class="gpkg-upload"><span class="gpkg-step" aria-hidden="true">6</span><span class="clock-ico">'+ICON_CLOCK+'</span>'+
     '<div class="up-text"><small>JADWAL UPLOAD — 20 MENIT SEBELUM KICK-OFF</small><span>'+esc(pkg.uploadDate||"Jadwalkan 20 menit sebelum kick-off")+'</span></div>'+
     '<span class="clock">'+esc(pkg.uploadClock||"--:--")+'</span>'+
     '<button class="gpkg-copyjam" type="button" data-gcopyjam="'+it.id+'">'+ICON_COPY+'Copy Jam</button></div>'+
-    '<div class="gpkg-sec"><span>YouTube</span></div>'+
-    '<div class="gpkg-grid">'+
-    field("Judul SEO","title",2,true,"is-title")+
-    field("Deskripsi YouTube","desc",7,true)+
-    field("Tags","tags",3)+
-    field("Hashtag","hashtag",3)+
-    "</div>"+
-    '<div class="gpkg-sec"><span>Caption media sosial</span></div>'+
-    '<div class="gpkg-grid">'+
-    field("Caption Facebook","fb",5)+
-    field("Caption Instagram","ig",5)+
-    field("Caption X","x",4)+
-    field("Caption / komentar YouTube","yt",4)+
-    "</div>"+
     '<button class="gpkg-copyall" type="button" data-gcopyall="'+it.id+'"><span class="ca-ico">'+ICON_COPY+'</span>'+
     '<span><b>Salin Semua Paket</b><small>Judul, deskripsi, tags, hashtag &amp; semua caption sekaligus</small></span></button>'+
     "</div></details>";
@@ -6835,7 +7112,7 @@ function updateGalleryCounts(total){
   if(teaser)teaser.textContent=total
     ?total+" video tersimpan di browser ini. Buka halaman Video Jadi untuk memutar, mengunduh, dan menyalin paket upload tiap video."
     :"Belum ada video jadi. Buat video di langkah 2 dan hasilnya terkumpul di halaman Video Jadi beserta paket uploadnya.";
-  var del=$("btnDeleteAllGallery");if(del)del.hidden=!total;
+  var dz=$("galleryDangerZone");if(dz)dz.hidden=!total;
 }
 function playGalleryItem(it){
   if(state.galleryPlayUrl)URL.revokeObjectURL(state.galleryPlayUrl);
@@ -6868,40 +7145,54 @@ function renderGalleryList(keepStatus){
   });
   state.galleryUrls.forEach(function(u){URL.revokeObjectURL(u)});
   state.galleryUrls=[];
+  var filtered=!!q||fmt!=="all";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-gfmt]"),function(el){
+    el.setAttribute("aria-pressed",el.dataset.gfmt===fmt?"true":"false");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".js-gallery-reset"),function(el){el.hidden=!filtered});
   if(!keepStatus)$("galleryStatus").textContent=all.length
-    ?"Menampilkan "+items.length+" dari "+all.length+" video tersimpan di browser ini"+(sort==="newest"?" (terbaru dulu)":"")+", lengkap dengan paket upload di kartu tiap video."
-    :"Belum ada video jadi. Buat video dulu, hasilnya terkumpul di sini beserta paket uploadnya.";
+    ?(filtered?"Menampilkan "+items.length+" dari "+all.length+" video yang cocok.":"Ada "+all.length+" video jadi"+(sort==="newest"?" — terbaru tampil duluan.":".")+" Tekan tombol kuning Paket Upload di kartu untuk menyalin judul & caption.")
+    :"Belum ada video jadi. Buat video dulu, hasilnya terkumpul di sini beserta Paket Upload-nya.";
   var empty=$("galleryEmpty");
   if(empty){
     empty.hidden=!!items.length;
-    if(!items.length)$("galleryEmptyText").textContent=all.length
-      ?"Tidak ada video yang cocok dengan pencarian / filter ini. Coba kata lain atau tampilkan semua format."
-      :"Belum ada video jadi. Tekan Buat Semua Video atau Buat Video Bersuara dan hasilnya terkumpul di sini.";
+    if(!items.length){
+      $("galleryEmptyText").textContent=all.length?"Tidak ada video yang cocok":"Belum ada video jadi";
+      $("galleryEmptySub").textContent=all.length
+        ?"Pencarian atau filter ini tidak menemukan video. Coba kata lain, atau tampilkan semua video lagi."
+        :"Video yang selesai dibuat akan tampil di sini sebagai kartu besar, lengkap dengan Paket Upload-nya.";
+      $("btnGoBuatEmpty").hidden=!!all.length;
+      $("btnGalleryResetEmpty").hidden=!all.length;
+    }
   }
   $("galleryList").innerHTML=items.map(function(it){
     var url=URL.createObjectURL(it.blob);state.galleryUrls.push(url);
     var tgl=new Date(it.createdAt).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
     var ext=(it.fileName.split(".").pop()||"").toUpperCase();
     var gTitle=galleryTitle(it);
+    var isNew=Date.now()-it.createdAt<864e5;
     return '<div class="gallery-item'+(it.format==="vertical"?" is-vertical":"")+'"><button class="thumb" type="button" data-gplay="'+it.id+'" aria-label="Putar '+esc(gTitle)+'">'+
       (it.thumb?'<img alt="Thumbnail '+esc(gTitle)+'" src="'+it.thumb+'">':'<span class="thumb-fallback">'+esc(gTitle)+"</span>")+
       '<span class="thumb-shade" aria-hidden="true"></span>'+
-      '<span class="g-badge g-badge-fmt">'+(it.format==="vertical"?"VERTIKAL 9:16":it.format==="long"?"LONG VIDEO 16:9":"HORIZONTAL 16:9")+"</span>"+
+      '<span class="g-badge g-badge-fmt">'+(it.format==="vertical"?"VERTIKAL 1080 × 1920":it.format==="long"?"LONG VIDEO 1920 × 1080":"HORIZONTAL 1920 × 1080")+"</span>"+
       '<span class="g-badge g-badge-dur">'+fmtDur(it.duration)+"</span>"+
+      (isNew?'<span class="g-badge g-badge-new">BARU</span>':"")+
       '<span class="play-ico" aria-hidden="true"><i>\u25B6</i></span></button>'+
       '<div class="ginfo"><div class="g-top"><span class="g-league">'+esc(it.league||"Pertandingan")+'</span><span class="g-date">'+tgl+"</span></div>"+
       '<b class="g-title">'+esc(gTitle)+"</b>"+
       '<div class="g-meta"><span>'+ext+" \u2022 "+fmtSize(it.blob.size)+"</span>"+
-      "<span>Suara: "+esc(it.voice||"-")+"</span>"+
-      (it.lang?"<span>"+(it.lang==="en"?"English":"Indonesia")+"</span>":"")+
-      (it.styleName?"<span>"+esc(it.styleName)+"</span><span>Subtitle "+(it.subtitle?"nyala":"mati")+"</span><span>Musik: "+esc(it.musicName||"Tanpa musik")+"</span>"+(it.outro===true?"<span>Outro Tigoals Candil</span>":""):"")+
+      "<span>Durasi "+fmtDur(it.duration)+"</span>"+
+      "<span>Suara: "+esc(it.voice||"-")+(it.lang?" ("+(it.lang==="en"?"English":"Indonesia")+")":"")+"</span>"+
       "</div>"+
+      '<div class="g-file" title="'+esc(it.fileName)+'">'+esc(it.fileName)+"</div>"+
       '<div class="g-actions">'+
-      '<button class="btn" type="button" data-gplay="'+it.id+'">\u25B6 Putar</button>'+
-      '<a class="btn blue" href="'+url+'" download="'+esc(it.fileName)+'">\u2B07 Unduh</a>'+
-      '<button class="btn yellow" type="button" data-gpkgbtn="'+it.id+'">Paket Upload</button>'+
-      '<button class="btn danger" type="button" data-gdel="'+it.id+'">Hapus</button>'+
-      "</div>"+galleryPkgHTML(it)+"</div></div>";
+      '<button class="btn navy" type="button" data-gplay="'+it.id+'">\u25B6 Putar</button>'+
+      '<a class="btn blue" href="'+url+'" download="'+esc(it.fileName)+'">\u2B07 Unduh Video</a>'+
+      '<button class="btn yellow g-pkg" type="button" data-gpkgbtn="'+it.id+'" aria-expanded="false">Paket Upload</button>'+
+      '<p class="g-pkg-hint">Judul, deskripsi, tags, caption &amp; jam upload — salin berurutan 1–6</p>'+
+      "</div>"+
+      '<div class="g-danger-row"><button class="g-del" type="button" data-gdel="'+it.id+'">Hapus video ini</button></div>'+
+      galleryPkgHTML(it)+"</div></div>";
   }).join("");
   function galleryItem(id){return items.filter(function(x){return String(x.id)===String(id)})[0]}
   Array.prototype.forEach.call($("galleryList").querySelectorAll("[data-gplay]"),function(el){
@@ -6916,7 +7207,8 @@ function renderGalleryList(keepStatus){
       if(!det)return;
       det.open=!det.open;
       card.classList.toggle("pkg-open",det.open);
-      el.textContent=det.open?"Tutup Paket":"Paket Upload";
+      el.textContent=det.open?"Tutup Paket Upload":"Paket Upload";
+      el.setAttribute("aria-expanded",det.open?"true":"false");
       if(det.open)card.scrollIntoView({behavior:"smooth",block:"start"});
     });
   });
@@ -6924,7 +7216,7 @@ function renderGalleryList(keepStatus){
     det.addEventListener("toggle",function(){
       var card=det.closest(".gallery-item"),btn=card?card.querySelector("[data-gpkgbtn]"):null;
       if(card)card.classList.toggle("pkg-open",det.open);
-      if(btn)btn.textContent=det.open?"Tutup Paket":"Paket Upload";
+      if(btn){btn.textContent=det.open?"Tutup Paket Upload":"Paket Upload";btn.setAttribute("aria-expanded",det.open?"true":"false")}
     });
   });
   Array.prototype.forEach.call($("galleryList").querySelectorAll("[data-gcopy]"),function(el){
@@ -6948,8 +7240,8 @@ function renderGalleryList(keepStatus){
   Array.prototype.forEach.call($("galleryList").querySelectorAll("[data-gdel]"),function(el){
     el.addEventListener("click",function(){
       if(!el.classList.contains("confirm")){
-        el.classList.add("confirm");el.textContent="Yakin? Hapus";
-        setTimeout(function(){el.classList.remove("confirm");el.textContent="Hapus"},3500);
+        el.classList.add("confirm");el.textContent="Yakin? Tekan lagi untuk hapus";
+        setTimeout(function(){el.classList.remove("confirm");el.textContent="Hapus video ini"},3500);
         return;
       }
       galleryTx("readwrite",function(store){return store.delete(+el.dataset.gdel)}).then(function(){
@@ -7338,6 +7630,14 @@ document.addEventListener("DOMContentLoaded",function(){
   $("gallerySearch").addEventListener("input",function(){renderGalleryList()});
   $("galleryFormat").addEventListener("change",function(){renderGalleryList()});
   $("gallerySort").addEventListener("change",function(){renderGalleryList()});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-gfmt]"),function(el){
+    el.addEventListener("click",function(){$("galleryFormat").value=el.dataset.gfmt;renderGalleryList()});
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".js-gallery-reset"),function(el){
+    el.addEventListener("click",function(){
+      $("gallerySearch").value="";$("galleryFormat").value="all";$("gallerySort").value="newest";renderGalleryList();
+    });
+  });
   $("btnCloseGalleryPlayer").addEventListener("click",function(){
     var v=$("galleryPlayer");v.pause();v.removeAttribute("src");v.load();
     $("galleryPlayerCard").hidden=true;
@@ -9244,6 +9544,11 @@ function makeOneImage(m,type,opts){
           +" • "+TYPE_LABELS[type][opts.lang]+" • "+SIZES[opts.size].label+" "+SIZES[opts.size].w+"×"+SIZES[opts.size].h
           +" • "+THEMES[opts.theme].label,
         captions:buildCaptions(m,type,BRANDS[opts.brand],opts.lang,goals),
+        title:(type==="standings"?cleanLeague(standLeagueName(),opts.lang):m.home+" vs "+m.away),
+        league:(type==="standings"?cleanLeague(standLeagueName(),opts.lang):cleanLeague(m.league||"",opts.lang)),
+        type:type,typeLabel:TYPE_LABELS[type][opts.lang],
+        sizeKey:opts.size,sizeLabel:SIZES[opts.size].label,w:SIZES[opts.size].w,h:SIZES[opts.size].h,
+        themeLabel:THEMES[opts.theme].label,brandLabel:BRANDS[opts.brand].title,
         createdAt:Date.now()
       };
       state.gallery.unshift(item);
@@ -9304,42 +9609,102 @@ function makeAllChecked(){
 }
 
 /* ---------- galeri ---------- */
+function imgFmtSize(n){
+  if(!n&&n!==0)return"";
+  if(n<1024)return n+" B";
+  if(n<1048576)return (n/1024).toFixed(0)+" KB";
+  return (n/1048576).toFixed(1).replace(".",",")+" MB";
+}
 function renderGallery(){
   var grid=$("img-galleryGrid");
-  $("img-galleryCount").textContent=state.gallery.length;
-  $("img-galleryEmpty").style.display=state.gallery.length?"none":"block";
-  $("img-btnDownloadAll").disabled=!state.gallery.length;
-  $("img-btnDeleteAll").disabled=!state.gallery.length;
-  $("img-galleryInfo").textContent=state.gallery.length
-    ?state.gallery.length+" gambar jadi. Paket caption ada di dalam tiap kartu."
-    :"Belum ada gambar.";
+  var total=state.gallery.length;
+  $("img-galleryCount").textContent=total;
+  var heroCount=$("img-galleryHeroCount");
+  if(heroCount)heroCount.textContent=total?total+" gambar tersimpan":"Belum ada gambar";
+  $("img-btnDownloadAll").disabled=!total;
+  $("img-btnDeleteAll").disabled=!total;
+  var dz=$("img-galleryDangerZone");if(dz)dz.hidden=!total;
+  var q=(($("img-gallerySearch")&&$("img-gallerySearch").value)||"").trim().toLowerCase();
+  var fType=($("img-galleryType")&&$("img-galleryType").value)||"all";
+  var fSize=($("img-gallerySize")&&$("img-gallerySize").value)||"all";
+  var sort=($("img-gallerySort")&&$("img-gallerySort").value)||"newest";
+  var items=state.gallery.filter(function(item){
+    if(fType!=="all"&&item.type!==fType)return false;
+    if(fSize!=="all"&&item.sizeKey!==fSize)return false;
+    if(q&&((item.title||"")+" "+(item.league||"")+" "+(item.name||"")+" "+(item.meta||"")).toLowerCase().indexOf(q)===-1)return false;
+    return true;
+  });
+  items.sort(function(a,b){
+    if(sort==="oldest")return a.createdAt-b.createdAt;
+    if(sort==="title")return String(a.title||a.name).localeCompare(String(b.title||b.name));
+    return b.createdAt-a.createdAt;
+  });
+  var filtered=!!q||fType!=="all"||fSize!=="all";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-imgtype-filter]"),function(el){
+    el.setAttribute("aria-pressed",el.dataset.imgtypeFilter===fType?"true":"false");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".js-img-gallery-reset"),function(el){el.hidden=!filtered});
+  $("img-galleryInfo").textContent=total
+    ?(filtered?"Menampilkan "+items.length+" dari "+total+" gambar yang cocok.":"Ada "+total+" gambar jadi"+(sort==="newest"?" — terbaru tampil duluan.":".")+" Tekan tombol kuning Paket Caption di kartu untuk menyalin caption.")
+    :"Belum ada gambar jadi. Buat gambar dulu, hasilnya terkumpul di sini beserta Paket Caption-nya.";
+  var emptyBox=$("img-galleryEmpty");
+  emptyBox.style.display=items.length?"none":"block";
+  if(!items.length){
+    $("img-galleryEmptyText").textContent=total?"Tidak ada gambar yang cocok":"Belum ada gambar jadi";
+    $("img-galleryEmptySub").textContent=total
+      ?"Pencarian atau filter ini tidak menemukan gambar. Coba kata lain, atau tampilkan semua gambar lagi."
+      :"Gambar yang selesai dibuat akan tampil di sini sebagai kartu besar, lengkap dengan Paket Caption-nya.";
+    $("img-btnBuatEmpty").hidden=!!total;
+    $("img-btnResetEmpty").hidden=!total;
+  }
   var CAP_LABELS={facebook:"Facebook",instagram:"Instagram",tiktok:"TikTok",x:"X",youtube:"YouTube"};
   var ICO_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
   var ICO_PKG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 11h6M9 15h4"/></svg>';
   var ICO_CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
-  grid.innerHTML=state.gallery.map(function(item){
-    var caps=["facebook","instagram","tiktok","x","youtube"].map(function(p){
+  grid.innerHTML=items.map(function(item){
+    var caps=["facebook","instagram","tiktok","x","youtube"].map(function(p,i){
       var val=item.captions[p]||"";
-      return '<div class="img-capfield"><div class="img-caphead"><span class="img-caplabel">'+CAP_LABELS[p]+'</span>'
+      return '<div class="img-capfield"><div class="img-caphead"><span class="gpkg-step" aria-hidden="true">'+(i+1)+'</span><span class="img-caplabel">Langkah '+(i+1)+' · Caption '+CAP_LABELS[p]+'</span>'
         +'<span class="img-capcount">'+val.length+' karakter</span>'
         +'<button type="button" class="img-capcopy" data-copycap="'+item.id+"|"+p+'" aria-label="Salin caption '+CAP_LABELS[p]+'">'+ICO_COPY+'Salin</button></div>'
         +'<div class="img-captext">'+esc(val)+"</div></div>";
     }).join("");
-    return '<article class="img-gcard">'
-      +'<img class="img-thumb" src="'+item.url+'" alt="'+esc(item.name)+'">'
+    var tgl=new Date(item.createdAt).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+    var isNew=Date.now()-item.createdAt<864e5;
+    var title=item.title||item.meta||item.name;
+    return '<article class="img-gcard" data-cardid="'+item.id+'">'
+      +'<button type="button" class="img-thumbwrap" data-viewimg="'+item.id+'" aria-label="Lihat besar '+esc(title)+'">'
+      +'<img src="'+item.url+'" alt="'+esc(title)+'">'
+      +'<span class="img-tbadge left">'+esc(item.typeLabel||"GAMBAR")+'</span>'
+      +'<span class="img-tbadge right">'+esc((item.sizeLabel||"")+" "+(item.w||"")+" × "+(item.h||""))+'</span>'
+      +(isNew?'<span class="img-tbadge new">BARU</span>':"")
+      +'<span class="img-zoom" aria-hidden="true">⤢</span></button>'
       +'<div class="img-gbody">'
-      +'<div class="img-gname">'+esc(item.name)+"</div>"
-      +'<div class="img-gmeta">'+esc(item.meta)+"</div>"
+      +'<div class="img-gtop"><span class="img-gleague">'+esc(item.league||item.typeLabel||"Pertandingan")+'</span><span class="img-gdate">'+tgl+'</span></div>'
+      +'<b class="img-gtitle">'+esc(title)+"</b>"
+      +'<div class="img-gchips"><span>PNG • '+imgFmtSize(item.blob?item.blob.size:0)+'</span>'
+      +'<span>'+esc(item.sizeLabel||"")+" "+(item.w||"")+" × "+(item.h||"")+'</span>'
+      +(item.themeLabel?'<span>Template '+esc(item.themeLabel)+'</span>':"")
+      +(item.brandLabel?'<span>'+esc(item.brandLabel)+'</span>':"")
+      +"</div>"
+      +'<div class="img-gfile" title="'+esc(item.name)+'">'+esc(item.name)+"</div>"
       +'<div class="img-gactions">'
-      +'<button type="button" class="img-btn img-small" data-download="'+item.id+'">Unduh PNG</button>'
-      +'<button type="button" class="img-btn img-small img-pkgbtn" data-pkgcap="'+item.id+'">Paket Caption</button>'
-      +'<button type="button" class="img-btn img-ghost img-small" data-copyname="'+item.id+'">Copy nama file</button>'
-      +'<button type="button" class="img-btn img-danger img-small" data-delete="'+item.id+'">Hapus</button>'
+      +'<button type="button" class="img-btn img-navy2" data-viewimg="'+item.id+'">⤢ Lihat Besar</button>'
+      +'<button type="button" class="img-btn" data-download="'+item.id+'">⬇ Unduh PNG</button>'
+      +'<button type="button" class="img-btn img-pkgbtn" data-pkgcap="'+item.id+'" aria-expanded="false">Paket Caption</button>'
+      +'<p class="img-pkg-hint">Caption Facebook sampai YouTube — salin berurutan 1–5</p>'
+      +"</div>"
+      +'<div class="img-small-row">'
+      +'<button type="button" class="img-btn img-ghost" data-copyname="'+item.id+'">Copy nama file</button>'
+      +'<button type="button" class="img-btn img-danger" data-delete="'+item.id+'">Hapus gambar ini</button>'
       +"</div>"
       +'<details class="img-pkg"><summary class="img-pkg-sum"><span class="img-pkg-ico">'+ICO_PKG+'</span>'
-      +'<span class="img-pkg-sum-text"><b>Paket Caption</b><small>Facebook, Instagram, TikTok, X &amp; YouTube — siap salin</small></span>'
+      +'<span class="img-pkg-sum-text"><b>Paket Caption</b><small>Salin berurutan: Facebook, Instagram, TikTok, X, YouTube</small></span>'
       +'<span class="img-pkg-ready">SIAP SALIN</span></summary>'
-      +'<div class="img-pkg-body">'+caps
+      +'<div class="img-pkg-body">'
+      +'<div class="gpkg-guide" style="grid-column:1/-1;margin-bottom:0"><span class="n" aria-hidden="true">✓</span><div><b>Salin berurutan dari langkah 1 sampai 5</b>'
+      +'<span>Tekan tombol Salin besar di tiap langkah, lalu paste saat posting. Langkah yang sudah disalin berubah hijau. Mau cepat? Tekan Salin Semua Caption di paling bawah.</span></div></div>'
+      +caps
       +'<button type="button" class="img-copyall" data-copyallcap="'+item.id+'"><span class="ca-ico">'+ICO_COPY+'</span>'
       +'<span><b>Salin Semua Caption</b><small>Semua platform sekaligus</small></span></button>'
       +"</div></details>"
@@ -9350,6 +9715,7 @@ function renderGallery(){
     if(!el.dataset.origHtml)el.dataset.origHtml=el.innerHTML;
     clearTimeout(el._flashH);
     el.classList.add("copied");
+    var fld=el.closest?el.closest(".img-capfield"):null;if(fld)fld.classList.add("copied-field");
     el.innerHTML=el.classList.contains("img-copyall")
       ?'<span class="ca-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><b>Tersalin!</b><small>Semua caption sudah di clipboard</small></span>'
       :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg> Tersalin';
@@ -9360,14 +9726,17 @@ function renderGallery(){
       var card=el.closest(".img-gcard"),det=card?card.querySelector("details.img-pkg"):null;
       if(!det)return;
       det.open=!det.open;
-      el.textContent=det.open?"Tutup Paket":"Paket Caption";
+      card.classList.toggle("pkg-open",det.open);
+      el.textContent=det.open?"Tutup Paket Caption":"Paket Caption";
+      el.setAttribute("aria-expanded",det.open?"true":"false");
       if(det.open)card.scrollIntoView({behavior:"smooth",block:"start"});
     });
   });
   Array.prototype.forEach.call(grid.querySelectorAll("details.img-pkg"),function(det){
     det.addEventListener("toggle",function(){
       var card=det.closest(".img-gcard"),btn=card?card.querySelector("[data-pkgcap]"):null;
-      if(btn)btn.textContent=det.open?"Tutup Paket":"Paket Caption";
+      if(card)card.classList.toggle("pkg-open",det.open);
+      if(btn){btn.textContent=det.open?"Tutup Paket Caption":"Paket Caption";btn.setAttribute("aria-expanded",det.open?"true":"false")}
     });
   });
   Array.prototype.forEach.call(grid.querySelectorAll("[data-copyallcap]"),function(el){
@@ -9387,13 +9756,24 @@ function renderGallery(){
       if(item)downloadBlob(item.blob,item.name);
     });
   });
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-viewimg]"),function(el){
+    el.addEventListener("click",function(){
+      var item=findGallery(el.dataset.viewimg);
+      if(item)openLightbox(item);
+    });
+  });
   Array.prototype.forEach.call(grid.querySelectorAll("[data-delete]"),function(el){
     el.addEventListener("click",function(){
+      if(!el.classList.contains("confirm")){
+        el.classList.add("confirm");el.textContent="Yakin? Tekan lagi untuk hapus";
+        setTimeout(function(){el.classList.remove("confirm");el.textContent="Hapus gambar ini"},3500);
+        return;
+      }
       var item=findGallery(el.dataset.delete);
       if(item)URL.revokeObjectURL(item.url);
       state.gallery=state.gallery.filter(function(g){return g.id!==el.dataset.delete});
       renderGallery();
-      toast("Gambar dihapus");
+      toast("Gambar dihapus dari Gambar Jadi");
     });
   });
   Array.prototype.forEach.call(grid.querySelectorAll("[data-copyname]"),function(el){
@@ -9410,6 +9790,15 @@ function renderGallery(){
     });
   });
 }
+var lightboxId="";
+function openLightbox(item){
+  lightboxId=item.id;
+  $("img-lightboxTitle").textContent=item.title||item.name;
+  $("img-lightboxMeta").textContent=(item.league?item.league+" • ":"")+(item.typeLabel||"")+" • "+(item.sizeLabel||"")+" "+(item.w||"")+" × "+(item.h||"")+" • PNG "+imgFmtSize(item.blob?item.blob.size:0)+" • "+item.name;
+  var im=$("img-lightboxImg");im.src=item.url;im.alt=item.title||item.name;
+  $("img-lightbox").classList.add("open");
+}
+function closeLightbox(){$("img-lightbox").classList.remove("open");lightboxId=""}
 function findGallery(id){
   for(var i=0;i<state.gallery.length;i++)if(state.gallery[i].id===id)return state.gallery[i];
   return null;
@@ -9493,6 +9882,9 @@ function gotoView(view){
   $("img-stickyBar").style.display=view==="gallery"?"none":"block";
   var startPanel=$("img-startPanel");
   if(startPanel)startPanel.style.display=view==="gallery"?"none":"";
+  var heroEl=$("img-hero");if(heroEl)heroEl.style.display=view==="gallery"?"none":"";
+  var stepperEl=$("img-stepper");if(stepperEl)stepperEl.style.display=view==="gallery"?"none":"";
+  var wrapEl=$("img-wrap");if(wrapEl)wrapEl.style.paddingBottom=view==="gallery"?"40px":"";
   window.scrollTo({top:0,behavior:"smooth"});
   if(window.__imgSync)window.__imgSync(view);
   updateSticky();
@@ -9680,10 +10072,45 @@ function init(){
   $("img-btnMakeAll").addEventListener("click",makeAllChecked);
   $("img-btnDownloadAll").addEventListener("click",downloadAllZip);
   $("img-btnDeleteAll").addEventListener("click",function(){
+    var btn=this;
+    if(!btn.classList.contains("confirm")){
+      btn.classList.add("confirm");btn.textContent="Yakin? Tekan lagi untuk hapus semua";
+      setTimeout(function(){btn.classList.remove("confirm");btn.textContent="Hapus semua gambar"},3500);
+      return;
+    }
+    btn.classList.remove("confirm");btn.textContent="Hapus semua gambar";
     state.gallery.forEach(function(item){URL.revokeObjectURL(item.url)});
     state.gallery=[];
     renderGallery();
-    toast("Semua gambar dihapus");
+    toast("Semua gambar dihapus dari Gambar Jadi");
+  });
+  if($("img-btnBuatBaru"))$("img-btnBuatBaru").addEventListener("click",function(){gotoView("pick")});
+  if($("img-btnBuatEmpty"))$("img-btnBuatEmpty").addEventListener("click",function(){gotoView("pick")});
+  if($("img-gallerySearch"))$("img-gallerySearch").addEventListener("input",renderGallery);
+  if($("img-galleryType"))$("img-galleryType").addEventListener("change",renderGallery);
+  if($("img-gallerySize"))$("img-gallerySize").addEventListener("change",renderGallery);
+  if($("img-gallerySort"))$("img-gallerySort").addEventListener("change",renderGallery);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-imgtype-filter]"),function(el){
+    el.addEventListener("click",function(){$("img-galleryType").value=el.dataset.imgtypeFilter;renderGallery()});
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".js-img-gallery-reset"),function(el){
+    el.addEventListener("click",function(){
+      $("img-gallerySearch").value="";$("img-galleryType").value="all";$("img-gallerySize").value="all";$("img-gallerySort").value="newest";renderGallery();
+    });
+  });
+  if($("img-lightboxClose"))$("img-lightboxClose").addEventListener("click",closeLightbox);
+  if($("img-lightbox"))$("img-lightbox").addEventListener("click",function(e){if(e.target===this)closeLightbox()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLightbox()});
+  if($("img-lightboxDownload"))$("img-lightboxDownload").addEventListener("click",function(){
+    var item=findGallery(lightboxId);if(item)downloadBlob(item.blob,item.name);
+  });
+  if($("img-lightboxPkg"))$("img-lightboxPkg").addEventListener("click",function(){
+    var id=lightboxId;closeLightbox();
+    var card=document.querySelector('.img-gcard[data-cardid="'+id+'"]');
+    if(!card)return;
+    var det=card.querySelector("details.img-pkg"),btn=card.querySelector("[data-pkgcap]");
+    if(det&&!det.open){det.open=true;card.classList.add("pkg-open");if(btn){btn.textContent="Tutup Paket Caption";btn.setAttribute("aria-expanded","true")}}
+    card.scrollIntoView({behavior:"smooth",block:"start"});
   });
   if(document.fonts&&document.fonts.ready){
     document.fonts.ready.then(function(){refreshPreview()});
