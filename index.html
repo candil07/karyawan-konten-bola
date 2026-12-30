@@ -979,7 +979,7 @@ body.pkg-modal-open{overflow:hidden}
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-37</span></b><span>Candil Pro Studio • Tigoals • Score808</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-38</span></b><span>Candil Pro Studio • Tigoals • Score808</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -1886,7 +1886,7 @@ window.KKB_BRAND=(function(){
 <div class="img-toast" id="img-toast" role="status" aria-live="polite"></div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-37</span> • Bukan siaran pertandingan.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-38</span> • Bukan siaran pertandingan.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -2874,10 +2874,11 @@ function selectMatch(m,silent){
   else{$("homeScore").value="";$("awayScore").value="";if(state.type==="hasil")setType("preview")}
   state.scriptKey="";
   ensureMatchAnalysis().then(function(){
-    /* v28-33: data tiba setelah match dipilih — naskah horizontal
-       panel data ditulis ulang memuat data tervalidasi dan pratinjau
-       disegarkan, selama belum render/preview berjalan */
-    if(proDataMode()&&state.scriptKey&&state.scriptKey!==currentScriptKey()&&
+    /* v28-38: data tiba setelah match dipilih — naskah semua format
+       dan gaya (vertikal, horizontal, Long, TV Live + Info Tengah,
+       TV Live Realistis) ditulis ulang memuat data tervalidasi dan
+       pratinjau disegarkan, selama belum render/preview berjalan */
+    if(state.scriptKey&&state.scriptKey!==currentScriptKey()&&
        !state.vPlaying&&!state.vRendering){
       if(ensureScript()){refreshVideoPanel()}
     }
@@ -3136,263 +3137,562 @@ function ensureMatchAnalysis(){
   return job;
 }
 
-/* ---------- generator naskah ---------- */
+/* ---------- generator naskah (v28-38: narasi human friendly) ----------
+   Satu benang cerita untuk SEMUA format dan gaya: vertikal/Shorts,
+   horizontal, Long Video, antrean multi, TV Live + Info Tengah, dan
+   TV Live Realistis (tampilannya tetap, narasinya ikut direvisi),
+   Bahasa Indonesia maupun English.
+
+   Cara kerjanya seperti komentator manusia, bukan template acak:
+   1. Hook dibuka dari fakta/angka tervalidasi TERKUAT yang tersedia
+      (selisih poin klasemen liga Eropa, dominasi/imbang head to head,
+      rentetan performa, skor hasil), bukan kalimat generik.
+   2. Jadwal selalu hari + tanggal lengkap + jam kick-off WIB, tanpa
+      kata hari ini/besok/lusa/today/tomorrow/tonight, aman dijadwalkan.
+   3. Badan naskah mengalir mengikuti benang hook itu: klasemen ->
+      head to head -> performa -> kunci laga -> skenario, tiap bagian
+      disambung transisi yang merujuk bagian sebelumnya dan ditutup
+      makna angkanya, bukan sekadar membaca data.
+   4. Prediksi dihitung dari data yang sama (performa, klasemen,
+      head to head) dan SELALU ditahan sampai akhir, sekadar hiburan
+      dan bahan diskusi, tanpa odds/bahasa taruhan.
+   5. Data hanya dari analysis tervalidasi yang sama dengan panel
+      data (klasemen khusus liga Eropa lolos validasi); data kosong
+      atau tidak masuk akal tidak disebut, tidak ada angka karangan.
+   Urutan tahap dan kata penanda tiap tahap dipertahankan supaya
+   panel data vertikal/horizontal/TV Live + Info Tengah tetap sinkron
+   persis dengan yang diucapkan voice. */
 function buildScript(){
   var d=matchData();
   if(!d.home||!d.away){toast("Pilih pertandingan atau isi nama kedua tim dulu ya.");gotoStep(1);return null}
   var lang=state.lang,brand=BRANDS[$("brandSel").value];
+  var id=lang==="id";
   var home=spokenTeam(d.home),away=spokenTeam(d.away);
   var league=cleanLeague(d.league,lang);
   var when=whenText(d.parts,lang);
   var seed=hash(home+away+state.type+state.style+lang)+state.variant*7;
   var hasScore=d.hs!==null&&d.as!==null;
+  var isResult=state.type==="hasil";
   var extraLines=d.extra?d.extra.split(/\n+/).map(function(s){return s.trim()}).filter(Boolean):[];
-  var styleOpen={
-    id:{presenter:["Selamat datang di "+brand.name+".","Halo pemirsa, bersama saya di "+brand.name+"."],
-        santai:["Nah, ini dia yang ditunggu-tunggu.","Siap-siap ya, ada laga seru yang sayang kalau kelewatan."],
-        dongeng:["Ada sebuah cerita yang akan ditulis di lapangan hijau.","Di bawah langit pertandingan, dua nama besar akan saling berhadapan."],
-        berita:["Kabar pertandingan untuk Anda.","Informasi jadwal dan preview pertandingan."]},
-    en:{presenter:["Welcome to "+brand.name+".","Hello football fans, you are with "+brand.name+"."],
-        santai:["Alright, this is the one you have been waiting for.","Get ready, because a big match is coming up."],
-        dongeng:["A new story is about to be written on the pitch.","Under the stadium lights, two proud names are set to collide."],
-        berita:["Match news for you.","Fixture and match preview update."]}
-  };
-  var open=pick(styleOpen[lang][state.style],seed);
-  var hook,schedule,context,keys=[],closing,prediction,cta;
-  if(lang==="id"){
-    var hooks={
-      preview:["Satu pertandingan, dua tim, dan sembilan puluh menit yang bisa mengubah segalanya. "+home+" menjamu "+away+" di "+league+", dan pertanyaannya sederhana: siapa yang pulang dengan kepala tegak?",
-               "Dua tim, satu lapangan, dan gengsi yang jadi rebutan selama sembilan puluh menit. "+home+" berhadapan dengan "+away+" di "+league+". Siapa yang lebih siap?"],
-      jadwal:["Catat baik-baik jadwalnya, karena pertandingan ini sayang sekali kalau sampai terlewat. "+home+" menghadapi "+away+" di "+league+".",
-              "Satu jadwal yang wajib masuk daftar tontonan Anda: "+home+" melawan "+away+" di "+league+"."],
-      hasil:[hasScore?("Skor akhir "+d.hs+"-"+d.as+" untuk "+home+" melawan "+away+" di "+league+". Angka itu terlihat sederhana, tetapi ceritanya jauh lebih seru dari sekadar skor.")
-                      :("Pertandingan "+home+" melawan "+away+" di "+league+" sudah selesai, dan ada banyak cerita menarik dari laga ini.")],
-      klasemen:["Peta persaingan "+league+" makin panas, dan pertandingan "+home+" melawan "+away+" bisa mengubah urutan di tabel.",
-                "Setiap poin sekarang terasa seperti emas di "+league+", termasuk saat "+home+" menjamu "+away+"."],
-      fakta:["Ada fakta menarik di balik pertemuan "+home+" dan "+away+" di "+league+" yang mungkin belum Anda ketahui.",
-             "Sebelum "+home+" dan "+away+" bertemu di "+league+", ada beberapa hal unik yang layak Anda dengar."]
-    };
-    hook=open+" "+pick(hooks[state.type],seed+1);
-    schedule="Pertandingan ini digelar "+when+". "+home+" bertindak sebagai tuan rumah, sementara "+away+" datang sebagai tim tamu yang tentu tidak ingin pulang dengan tangan kosong.";
-    context="Di "+league+", setiap pertandingan punya tekanannya sendiri. Dukungan suporter tuan rumah bisa menjadi pemain kedua belas, tetapi tim tamu yang disiplin sering kali justru mencuri momen di saat yang tidak terduga.";
-    keys=[
-      "Kunci pertama ada di lini tengah. Siapa yang berani menguasai bola lebih lama, dialah yang mengatur tempo pertandingan.",
-      "Kunci berikutnya adalah keberanian mengambil keputusan di sepertiga akhir. Satu umpan terobosan atau satu tembakan tepat sasaran bisa menjadi pembeda.",
-      "Lini pertahanan kedua tim juga akan diuji. Kesalahan kecil di area sendiri adalah hadiah terbesar untuk lawan.",
-      "Bola mati bisa menjadi jalan pintas menuju gol, jadi konsentrasi saat sepak pojok dan tendangan bebas sangat menentukan.",
-      "Faktor kebugaran tidak kalah penting. Di menit-menit akhir, tim yang lebih segar biasanya lebih berani menekan.",
-      "Duel di sisi sayap layak diperhatikan, karena dari sanalah peluang-peluang berbahaya sering lahir.",
-      "Mental bertanding juga berbicara. Tim yang tetap tenang setelah kebobolan atau setelah unggul biasanya lebih dekat dengan kemenangan.",
-      "Pergantian pemain dari bangku cadangan bisa mengubah arah laga, terutama bila dilakukan pada waktu yang tepat."
-    ];
-    if(extraLines.length)keys=extraLines.map(function(s){return /[.!?]$/.test(s)?s:s+"."}).concat(keys);
-    closing="Jadi, jangan hanya menunggu hasil akhirnya. Nikmati prosesnya, perhatikan detail-detail kecilnya, dan rasakan sendiri ketegangannya dari menit pertama sampai peluit panjang.";
-    if(state.type==="hasil"){
-      prediction=hasScore?("Hasil akhirnya, "+home+" "+d.hs+", "+away+" "+d.as+". Menurut Anda, apakah skor ini adil untuk jalannya pertandingan? Tulis pendapat Anda di kolom komentar.")
-                          :"Menurut Anda, siapa yang tampil paling meyakinkan di pertandingan ini? Tulis pendapat Anda di kolom komentar.";
-    }else{
-      var hs=1+(seed%2),as2=seed%2;
-      prediction="Dan sekarang prediksi saya, yang sengaja saya simpan sampai akhir: "+home+" menang tipis "+hs+"-"+as2+" atas "+away+", dengan gol penentu yang lahir di babak kedua. Setuju atau punya prediksi lain? Tulis skor versi Anda di kolom komentar.";
-    }
-    cta="Cari di Google: "+GOOGLE_SEARCH_QUERY+" untuk jadwal, skor langsung, dan hasil pertandingan lainnya. Jangan lupa ikuti halaman ini dan bagikan video ini ke teman nonton Anda.";
-  }else{
-    var hooksEn={
-      preview:["One match, two teams, and ninety minutes that can change everything. "+home+" host "+away+" in the "+league+", and the question is simple: who walks away with their heads held high?",
-               "Two teams, one pitch, and pride on the line for ninety minutes. "+home+" take on "+away+" in the "+league+". Who is better prepared?"],
-      jadwal:["Mark this fixture in your calendar, because it is one you do not want to miss. "+home+" face "+away+" in the "+league+".",
-              "Here is a fixture that belongs on your watch list: "+home+" against "+away+" in the "+league+"."],
-      hasil:[hasScore?("It finished "+home+" "+d.hs+", "+away+" "+d.as+" in the "+league+". The scoreline looks simple, but the story behind it is far more interesting.")
-                      :("The match between "+home+" and "+away+" in the "+league+" is over, and there is plenty to talk about.")],
-      klasemen:["The race in the "+league+" is heating up, and "+home+" against "+away+" could shake up the table.",
-                "Every point feels priceless in the "+league+" right now, including when "+home+" host "+away+"."],
-      fakta:["There is an interesting story behind the meeting of "+home+" and "+away+" in the "+league+" that you might not know yet.",
-             "Before "+home+" and "+away+" meet in the "+league+", here are a few things worth hearing."]
-    };
-    hook=open+" "+pick(hooksEn[state.type],seed+1);
-    schedule="This match takes place "+when+". "+home+" play at home, while "+away+" arrive as the visiting side with no intention of leaving empty-handed.";
-    context="In the "+league+", every match carries its own pressure. The home crowd can act as a twelfth player, yet a disciplined away side often steals the moment when nobody expects it.";
-    keys=[
-      "The first key is the midfield battle. Whoever controls possession longer will dictate the tempo of the match.",
-      "The next key is courage in the final third. One through ball or one shot on target can make all the difference.",
-      "Both defences will be tested, because one small mistake in your own box is the greatest gift you can give an opponent.",
-      "Set pieces can be a shortcut to a goal, so concentration at corners and free kicks will matter enormously.",
-      "Fitness plays its part too. In the closing minutes, the fresher team is usually the braver one.",
-      "Keep an eye on the wide areas, where dangerous chances so often begin.",
-      "Mentality speaks as well. The team that stays calm after conceding or after taking the lead is usually closer to victory.",
-      "Substitutions from the bench can change the direction of a match, especially when they come at the right moment."
-    ];
-    if(extraLines.length)keys=extraLines.map(function(s){return /[.!?]$/.test(s)?s:s+"."}).concat(keys);
-    closing="So do not just wait for the final result. Enjoy the process, watch the small details, and feel the tension from the first minute until the final whistle.";
-    if(state.type==="hasil"){
-      prediction=hasScore?("The final score: "+home+" "+d.hs+", "+away+" "+d.as+". Do you think that scoreline was fair? Tell us in the comments.")
-                          :"Who impressed you most in this match? Tell us in the comments.";
-    }else{
-      var hsE=1+(seed%2),asE=seed%2;
-      prediction="And now my prediction, saved until the very end: "+home+" edge it "+hsE+"-"+asE+" against "+away+", with the decisive goal arriving in the second half. Agree, or do you see it differently? Drop your score prediction in the comments.";
-    }
-    cta="Google Search: "+GOOGLE_SEARCH_QUERY+" for fixtures, live scores, and results. Follow this page and share this video with your matchday friends.";
+  var ana=analysisForSelected();
+  var st=ana&&ana.standings?ana.standings:null;
+  var hh=ana&&ana.h2h?ana.h2h:null;
+  var fh=ana&&ana.formHome?ana.formHome:null;
+  var fa=ana&&ana.formAway?ana.formAway:null;
+  function T(idText,enText){return id?idText:enText}
+  function V(arr,salt){return arr[(seed+(salt||0))%arr.length]}
+  function wc(a){return a.join(" ").split(/\s+/).filter(Boolean).length}
+  function sent(s){return /[.!?]$/.test(s)?s:s+"."}
+  var gap=st?Math.abs(st.home.pts-st.away.pts):null;
+
+  /* --- benang cerita: fakta terkuat jadi hook --- */
+  var angle={kind:"default",score:10};
+  function consider(kind,score){if(score>angle.score)angle={kind:kind,score:score}}
+  if(isResult&&hasScore){
+    var totalGoals=d.hs+d.as,margin=Math.abs(d.hs-d.as);
+    if(totalGoals>=4)consider("resultGoals",92);
+    else if(margin>=3)consider("resultMargin",88);
+    else if(d.hs===d.as)consider("resultDraw",80);
+    else if(d.hs===0||d.as===0)consider("resultClean",76);
+    else consider("result",70);
   }
-  function wordCount(a){return a.join(" ").split(/\s+/).filter(Boolean).length}
+  if(st){
+    if(gap===0)consider("tableLevel",95);
+    else if(gap<=3)consider("tableClose",90-gap);
+    else if(st.home.rank===1||st.away.rank===1)consider("tableLeader",82);
+    else if(gap>=10)consider("tableGap",64);
+    else consider("table",58);
+  }
+  if(hh&&hh.meetings>=3){
+    var domDiff=Math.abs(hh.homeWins-hh.awayWins);
+    if(hh.draws>=Math.ceil(hh.meetings/2)&&hh.meetings>=4)consider("h2hDraws",84);
+    else if(domDiff>=3)consider("h2hDom",83);
+    else if(hh.meetings>=8)consider("h2hMany",66);
+    else consider("h2h",55);
+  }
+  [[fh,home,away],[fa,away,home]].forEach(function(pair){
+    var f=pair[0];if(!f)return;
+    if(f.l===0&&f.w>=3)consider(pair[1]===home?"formHomeHot":"formAwayHot",86);
+    else if(f.w===0&&f.l>=2)consider(pair[1]===home?"formHomeCold":"formAwayCold",78);
+    else if(f.gf>=10&&fh&&fa)consider("formGoals",72);
+    else if(f.ga>=10)consider("formLeaky",68);
+  });
+  if(fh&&fa&&fh.gf>=8&&fa.gf>=8)consider("bothScoring",79);
+  if(state.type==="klasemen"&&st)angle={kind:gap===0?"tableLevel":gap<=3?"tableClose":"table",score:99};
+  if(state.type==="fakta"&&extraLines.length)angle={kind:"fact",score:99};
+
+  /* --- hook: fakta dulu, sapaan brand menyusul seperlunya --- */
+  var hookCore="";
+  switch(angle.kind){
+    case "tableLevel":
+      hookCore=T(
+        "Poinnya sama persis, "+st.home.pts+" berbanding "+st.away.pts+". "+home+" di peringkat "+st.home.rank+", "+away+" di peringkat "+st.away.rank+", jadi pemenang laga "+league+" ini langsung melompat ke depan. Siapa yang berani mengambilnya?",
+        "They are level on points, "+st.home.pts+" apiece. "+home+" sit in position "+st.home.rank+", "+away+" in position "+st.away.rank+", so whoever wins this "+league+" match jumps straight in front. Who is brave enough to take it?");
+      break;
+    case "tableClose":
+      hookCore=V([
+        T("Selisihnya cuma "+gap+" poin. "+home+" di peringkat "+st.home.rank+" dengan "+st.home.pts+" poin, "+away+" di peringkat "+st.away.rank+" dengan "+st.away.pts+" poin, jadi satu hasil di "+league+" ini bisa langsung membalik urutan mereka. Pertanyaannya, siapa yang lebih siap?",
+          "Only "+gap+" points separate them. "+home+" are in position "+st.home.rank+" with "+st.home.pts+" points, "+away+" in position "+st.away.rank+" with "+st.away.pts+" points, so one result in the "+league+" can flip their order completely. The question is, who is better prepared?"),
+        T(home+" peringkat "+st.home.rank+", "+away+" peringkat "+st.away.rank+", dan jarak mereka di klasemen "+league+" hanya "+gap+" poin. Laga seperti ini tidak memberi ruang untuk bermain aman, karena satu kesalahan bisa mengubah urutan.",
+          home+" are in position "+st.home.rank+", "+away+" in position "+st.away.rank+", and only "+gap+" points separate them in the "+league+" table. A match like this leaves no room to play safe, because one mistake can change the order.")
+      ],5);
+      break;
+    case "tableLeader":
+      var leader=st.home.rank===1?home:away,leaderPts=st.home.rank===1?st.home.pts:st.away.pts;
+      hookCore=T(
+        leader+" datang sebagai pemuncak klasemen "+league+" dengan "+leaderPts+" poin, dan status itu selalu membawa tekanan tersendiri. "+home+" melawan "+away+" bukan sekadar soal tiga poin, melainkan soal siapa yang sanggup menjaga wibawanya.",
+        leader+" arrive as league leaders in the "+league+" with "+leaderPts+" points, and that status always brings its own pressure. "+home+" against "+away+" is not just about three points, it is about who can protect their standing.");
+      break;
+    case "tableGap":case "table":
+      hookCore=T(
+        "Di klasemen "+league+", "+home+" berada di peringkat "+st.home.rank+" dengan "+st.home.pts+" poin, sementara "+away+" di peringkat "+st.away.rank+" dengan "+st.away.pts+" poin. Selisih "+gap+" poin itu yang membuat pertemuan ini terasa seperti ujian untuk kedua tim.",
+        "In the "+league+" table, "+home+" sit in position "+st.home.rank+" with "+st.home.pts+" points, while "+away+" are in position "+st.away.rank+" with "+st.away.pts+" points. That "+gap+"-point gap is what makes this meeting feel like a test for both sides.");
+      break;
+    case "h2hDraws":
+      hookCore=V([
+        T(hh.draws+" dari "+hh.meetings+" pertemuan terakhir "+home+" dan "+away+" berakhir imbang. Jadi jangan heran kalau laga "+league+" ini lagi-lagi terasa seperti tarik tambang, dan gol pertama bisa jadi sangat mahal.",
+          hh.draws+" of the last "+hh.meetings+" meetings between "+home+" and "+away+" finished level. So do not be surprised if this "+league+" match turns into another tug of war, where the first goal could be priceless."),
+        T("Kalau "+home+" bertemu "+away+", skor imbang seperti sudah jadi kebiasaan: "+hh.draws+" kali dari "+hh.meetings+" pertemuan terakhir. Di "+league+", siapa yang akhirnya berani mematahkan pola itu?",
+          "When "+home+" meet "+away+", a draw almost feels like a habit: "+hh.draws+" times in their last "+hh.meetings+" meetings. In the "+league+", who finally dares to break that pattern?")
+      ],5);
+      break;
+    case "h2hDom":
+      var domTeam=hh.homeWins>hh.awayWins?home:away;
+      var domWins=Math.max(hh.homeWins,hh.awayWins),domLoss=Math.min(hh.homeWins,hh.awayWins);
+      hookCore=T(
+        "Dari "+hh.meetings+" pertemuan yang tercatat, "+domTeam+" menang "+domWins+" kali dan lawannya cuma "+domLoss+" kali. Angka itu yang membuat "+home+" melawan "+away+" di "+league+" terasa seperti ujian, bukan sekadar jadwal biasa.",
+        "From "+hh.meetings+" recorded meetings, "+domTeam+" have won "+domWins+" and their opponents only "+domLoss+". That is what makes "+home+" against "+away+" in the "+league+" feel like an examination, not just another fixture.");
+      break;
+    case "h2hMany":case "h2h":
+      hookCore=T(
+        home+" dan "+away+" sudah bertemu "+hh.meetings+" kali pada data terakhir yang tercatat, dan pertemuan terakhir mereka berakhir "+hh.lastHomeScore+"-"+hh.lastAwayScore+". Di "+league+", rivalitas seperti ini jarang berjalan membosankan.",
+        home+" and "+away+" have met "+hh.meetings+" times in the latest recorded data, and their most recent meeting ended "+hh.lastHomeScore+"-"+hh.lastAwayScore+". In the "+league+", a rivalry like this rarely turns dull.");
+      break;
+    case "formHomeHot":case "formAwayHot":
+      var hotTeam=angle.kind==="formHomeHot"?home:away,hotForm=angle.kind==="formHomeHot"?fh:fa;
+      var hotOpp=angle.kind==="formHomeHot"?away:home;
+      hookCore=T(
+        hotTeam+" belum kalah dalam "+hotForm.played+" laga terakhir, menang "+hotForm.w+" kali dan seri "+hotForm.d+" kali. Sekarang rentetan itu diuji "+hotOpp+" di "+league+", dan di situlah ceritanya jadi menarik.",
+        hotTeam+" are unbeaten in their last "+hotForm.played+" matches, with "+hotForm.w+" wins and "+hotForm.d+" draws. Now "+hotOpp+" get to test that run in the "+league+", and that is where the story gets interesting.");
+      break;
+    case "formHomeCold":case "formAwayCold":
+      var coldTeam=angle.kind==="formHomeCold"?home:away,coldForm=angle.kind==="formHomeCold"?fh:fa;
+      hookCore=T(
+        coldTeam+" belum menang dalam "+coldForm.played+" laga terakhir, seri "+coldForm.d+" kali dan kalah "+coldForm.l+" kali. Melawan "+(angle.kind==="formHomeCold"?away:home)+" di "+league+", mereka butuh jawaban, bukan sekadar harapan.",
+        coldTeam+" have not won in their last "+coldForm.played+" matches, drawing "+coldForm.d+" and losing "+coldForm.l+". Against "+(angle.kind==="formHomeCold"?away:home)+" in the "+league+", they need answers, not just hope.");
+      break;
+    case "bothScoring":case "formGoals":
+      hookCore=T(
+        "Dua tim ini sama-sama rajin mencetak gol: "+home+" membuat "+fh.gf+" gol dan "+away+" membuat "+fa.gf+" gol dalam "+fh.played+" laga terakhir masing-masing. Kalau pola itu berlanjut, laga "+league+" ini akan terbuka sejak awal.",
+        "Both of these teams know where the goal is: "+home+" have scored "+fh.gf+" and "+away+" have scored "+fa.gf+" in their last "+fh.played+" matches each. If that pattern holds, this "+league+" game will open up early.");
+      break;
+    case "formLeaky":
+      var leakyTeam=fh&&fh.ga>=10?home:away,leakyForm=fh&&fh.ga>=10?fh:fa;
+      hookCore=T(
+        leakyTeam+" kebobolan "+leakyForm.ga+" gol dalam "+leakyForm.played+" laga terakhir, dan angka itu sulit disembunyikan. Melawan "+(leakyTeam===home?away:home)+" di "+league+", lini belakang mereka akan jadi sorotan utama.",
+        leakyTeam+" have conceded "+leakyForm.ga+" goals in their last "+leakyForm.played+" matches, and that number is hard to hide. Against "+(leakyTeam===home?away:home)+" in the "+league+", their defence will be under the spotlight.");
+      break;
+    case "resultGoals":
+      hookCore=T(
+        "Skor akhirnya "+home+" "+d.hs+", "+away+" "+d.as+", dan total "+(d.hs+d.as)+" gol jarang lahir dari pertandingan yang biasa-biasa saja. Laga "+league+" ini memberi tontonan yang jauh lebih seru daripada sekadar angka di papan skor.",
+        "It finished "+home+" "+d.hs+", "+away+" "+d.as+", and "+(d.hs+d.as)+" goals rarely come from an ordinary match. This "+league+" game gave us far more than just numbers on a scoreboard.");
+      break;
+    case "resultMargin":
+      var marginWinner=d.hs>d.as?home:away;
+      hookCore=T(
+        "Skor akhirnya "+home+" "+d.hs+", "+away+" "+d.as+". "+marginWinner+" menutup laga "+league+" ini dengan cara yang tegas, dan selisih sebesar itu biasanya bercerita banyak tentang perbedaan kedua tim.",
+        "It finished "+home+" "+d.hs+", "+away+" "+d.as+". "+marginWinner+" closed out this "+league+" match in emphatic fashion, and a margin like that usually says plenty about the gap between the sides.");
+      break;
+    case "resultDraw":
+      hookCore=T(
+        "Skor akhirnya "+home+" "+d.hs+", "+away+" "+d.as+". Kedengarannya seimbang, tetapi hasil imbang seperti ini sering menyimpan ketegangan yang lebih besar daripada kemenangan telak.",
+        "It finished "+home+" "+d.hs+", "+away+" "+d.as+". That sounds balanced, but a draw like this often hides more tension than a comfortable win.");
+      break;
+    case "resultClean":case "result":
+      var resWinner=d.hs>d.as?home:away;
+      hookCore=T(
+        "Skor akhirnya "+home+" "+d.hs+", "+away+" "+d.as+" untuk "+resWinner+". Angka itu terlihat sederhana, tetapi cara kemenangan itu diraih di "+league+" layak dibahas lebih jauh.",
+        "It finished "+home+" "+d.hs+", "+away+" "+d.as+" in favour of "+resWinner+". The scoreline looks simple, but how that win was earned in the "+league+" deserves a closer look.");
+      break;
+    case "fact":
+      hookCore=T(
+        "Ada satu hal tentang "+home+" melawan "+away+" di "+league+" yang membuat laga ini berbeda dari jadwal biasa, dan itu yang akan kita bedah.",
+        "There is one thing about "+home+" against "+away+" in the "+league+" that sets this match apart from an ordinary fixture, and that is what we are about to unpack.");
+      break;
+    default:
+      if(isResult){
+        hookCore=T(
+          "Pertandingan "+home+" melawan "+away+" di "+league+" sudah selesai, dan ada cerita menarik di balik hasilnya yang layak kita bahas.",
+          "The match between "+home+" and "+away+" in the "+league+" is over, and there is an interesting story behind the result that is worth talking through.");
+      }else if(state.type==="jadwal"){
+        hookCore=V([
+          T("Catat baik-baik jadwal yang satu ini: "+home+" menjamu "+away+" di "+league+", dan laga seperti ini sayang sekali kalau sampai terlewat.",
+            "Mark this fixture down: "+home+" host "+away+" in the "+league+", and a match like this is one you do not want to miss."),
+          T("Satu jadwal yang wajib masuk daftar tontonan Anda: "+home+" melawan "+away+" di "+league+".",
+            "Here is a fixture that belongs on your watch list: "+home+" against "+away+" in the "+league+".")
+        ],1);
+      }else if(state.type==="klasemen"){
+        hookCore=T(
+          "Setiap poin terasa makin berharga di "+league+", termasuk saat "+home+" menjamu "+away+". Hasil laga ini bisa terasa langsung di papan klasemen.",
+          "Every point feels more valuable in the "+league+" right now, including when "+home+" host "+away+". This result could be felt directly in the table.");
+      }else{
+        hookCore=V([
+          T(home+" menjamu "+away+" di "+league+", dan yang membuat laga ini layak ditunggu adalah pertanyaan sederhana: siapa yang lebih siap mengambil momennya?",
+            home+" host "+away+" in the "+league+", and what makes this match worth waiting for is a simple question: who is readier to seize their moment?"),
+          T("Dua tim, satu lapangan, dan gengsi yang jadi rebutan selama sembilan puluh menit. "+home+" berhadapan dengan "+away+" di "+league+", siapa yang pulang dengan kepala tegak?",
+            "Two teams, one pitch, and pride on the line for ninety minutes. "+home+" take on "+away+" in the "+league+", so who walks away with their heads held high?")
+        ],1);
+      }
+  }
+  var styleOpen="";
+  if(state.style==="presenter"){
+    styleOpen=V([
+      T("Selamat datang di "+brand.name+", kita bahas laga ini sampai tuntas.",
+        "Welcome to "+brand.name+", let us talk this match through properly."),
+      T("Halo pemirsa, bersama "+brand.name+" kita kupas pertandingan ini.",
+        "Hello football fans, you are with "+brand.name+" as we break this match down.")
+    ],2);
+  }else if(state.style==="santai"){
+    styleOpen=V([
+      T("Nah, ini dia laga yang ditunggu-tunggu.","Alright, this is the one we have been waiting for."),
+      T("Siap-siap ya, yang satu ini seru.","Get ready, because this one has plenty about it.")
+    ],2);
+  }else if(state.style==="dongeng"){
+    styleOpen=V([
+      T("Ada cerita baru yang akan ditulis di lapangan hijau.","A new story is about to be written on the pitch."),
+      T("Di bawah lampu stadion, dua nama akan saling berhadapan.","Under the stadium lights, two proud names are set to collide.")
+    ],2);
+  }else{
+    styleOpen=T("Kabar pertandingan untuk Anda.","Match news for you.");
+  }
+  /* hook fakta selalu di depan; sapaan menyusul supaya penonton
+     langsung tahu kenapa laga ini penting */
+  var hook=(state.style==="berita"?styleOpen+" ":"")+hookCore+
+    (state.style==="berita"?"":" "+styleOpen);
+
+  /* --- jadwal: hari + tanggal lengkap + jam kick-off --- */
+  var schedule=isResult
+    ?T("Pertandingan itu digelar "+when+", dengan "+home+" sebagai tuan rumah dan "+away+" sebagai tim tamu.",
+       "This match took place "+when+", with "+home+" at home and "+away+" as the visitors.")
+    :T("Catat jadwalnya: laga ini digelar "+when+". "+home+" bertindak sebagai tuan rumah, sementara "+away+" datang sebagai tim tamu yang tentu tidak ingin pulang dengan tangan kosong.",
+       "Mark the date: this match takes place "+when+". "+home+" play at home, while "+away+" arrive as the visitors with no intention of leaving empty-handed.");
+
+  /* --- badan cerita: data tervalidasi dengan makna angkanya --- */
+  function tablePara(){
+    if(!st)return "";
+    var meaning=gap===0
+      ?T("Artinya sederhana: yang menang langsung melompat ke depan, yang kalah tertinggal di belakang rivalnya sendiri.",
+         "The meaning is simple: the winner jumps straight in front, and the loser falls behind their own rival.")
+      :gap<=3
+      ?T("Selisih sekecil itu artinya satu kemenangan bisa membalik urutan, dan kekalahan akan terasa dua kali lebih sakit.",
+         "A gap that small means one win can flip the order, and a defeat will hurt twice as much.")
+      :T("Selisih itu membuat yang berada di bawah butuh hasil besar untuk memangkas jarak, sedangkan yang di atas ingin menjauh selagi bisa.",
+         "That gap means the side below needs a big result to close in, while the side above wants to pull away while it can.");
+    return T(
+      (isResult?"Kita lihat tabelnya, karena hasil ini terasa langsung di sana. ":"Kita mulai dari tabelnya, karena di situlah tekanan laga ini terasa. ")+"Di klasemen "+league+", "+home+" berada di peringkat "+st.home.rank+" dengan "+st.home.pts+" poin dari "+st.home.played+" pertandingan, sedangkan "+away+" di peringkat "+st.away.rank+" dengan "+st.away.pts+" poin dari "+st.away.played+" pertandingan. "+meaning,
+      (isResult?"Look at the table, because this result is felt directly there. ":"Let us start with the table, because that is where the pressure of this match lives. ")+"In the "+league+" table, "+home+" sit in position "+st.home.rank+" with "+st.home.pts+" points from "+st.home.played+" matches, while "+away+" are in position "+st.away.rank+" with "+st.away.pts+" points from "+st.away.played+" matches. "+meaning);
+  }
+  function h2hPara(){
+    if(!hh)return "";
+    var meaning;
+    if(hh.draws>=Math.ceil(hh.meetings/2)&&hh.meetings>=4){
+      meaning=T("Pola imbang itu membuat gol pertama terasa makin mahal, karena kedua tim tahu betapa sulitnya memisahkan diri.",
+                "That pattern of draws makes the first goal even more valuable, because both sides know how hard it is to pull away.");
+    }else if(Math.abs(hh.homeWins-hh.awayWins)>=3){
+      var domT=hh.homeWins>hh.awayWins?home:away,subT=hh.homeWins>hh.awayWins?away:home;
+      meaning=T("Jadi ada pola yang harus dipatahkan "+subT+", sementara "+domT+" datang dengan rasa percaya diri dari riwayat itu.",
+                "So there is a pattern for "+subT+" to break, while "+domT+" arrive with confidence from that history.");
+    }else{
+      meaning=T("Angka-angka itu tidak menjamin apa pun, tetapi memberi gambaran betapa tipisnya jarak kedua tim.",
+                "Those numbers guarantee nothing, but they show how fine the margins are between these teams.");
+    }
+    return T(
+      "Riwayat pertemuannya juga ikut berbicara. Dari "+hh.meetings+" pertemuan yang tercatat, "+home+" menang "+hh.homeWins+" kali, "+away+" menang "+hh.awayWins+" kali, dan "+hh.draws+" pertemuan berakhir imbang, dengan pertemuan terakhir selesai "+hh.lastHomeScore+"-"+hh.lastAwayScore+". "+meaning,
+      "The history between them speaks as well. From "+hh.meetings+" recorded meetings, "+home+" won "+hh.homeWins+", "+away+" won "+hh.awayWins+", and "+hh.draws+" finished level, with the most recent meeting ending "+hh.lastHomeScore+"-"+hh.lastAwayScore+". "+meaning);
+  }
+  function formMeaning(f){
+    if(f.l===0&&f.w>=3)return T("Itu tanda tim yang sedang percaya diri dan sulit dikalahkan.",
+                                 "That is the sign of a confident side that is hard to beat.");
+    if(f.w===0)return T("Itu tanda tim yang sedang mencari-cari bentuk terbaiknya.",
+                        "That is the sign of a side still searching for its best form.");
+    if(f.gf>f.ga+3)return T("Lini serang mereka sedang produktif, dan itu modal yang nyata.",
+                             "Their attack is producing, and that is a real asset.");
+    if(f.ga>f.gf+3)return T("Lini belakang mereka masih perlu dibenahi, dan lawan pasti melihat celah itu.",
+                             "Their defence still needs work, and opponents will surely see that opening.");
+    return T("Cerminan tim yang seimbang antara menyerang dan bertahan.",
+             "The mark of a side balanced between attack and defence.");
+  }
+  function formPara(team,f,lead){
+    if(!f)return "";
+    return T(
+      lead+" performa terakhir "+team+" memberi gambaran yang cukup jujur: menang "+f.w+" kali, seri "+f.d+" kali, dan kalah "+f.l+" kali dari "+f.played+" laga, mencetak "+f.gf+" gol dan kebobolan "+f.ga+" gol. "+formMeaning(f),
+      lead+" recent form for "+team+" tells an honest story: "+f.w+(f.w===1?" win, ":" wins, ")+f.d+(f.d===1?" draw, and ":" draws, and ")+f.l+(f.l===1?" loss":" losses")+" from "+f.played+" matches, scoring "+f.gf+" goals and conceding "+f.ga+". "+formMeaning(f));
+  }
+  var dataParas=[];
+  if(st)dataParas.push({kind:"klasemen",text:tablePara(),short:T(
+    "Di klasemen "+league+", "+home+" di peringkat "+st.home.rank+" dengan "+st.home.pts+" poin, sedangkan "+away+" di peringkat "+st.away.rank+" dengan "+st.away.pts+" poin.",
+    "In the "+league+" table, "+home+" are in position "+st.home.rank+" with "+st.home.pts+" points, while "+away+" are in position "+st.away.rank+" with "+st.away.pts+" points.")});
+  if(hh)dataParas.push({kind:"h2h",text:h2hPara(),short:T(
+    "Dari "+hh.meetings+" pertemuan yang tercatat, "+home+" menang "+hh.homeWins+" kali, "+away+" menang "+hh.awayWins+" kali, dan "+hh.draws+" berakhir imbang.",
+    "From "+hh.meetings+" recorded meetings, "+home+" won "+hh.homeWins+", "+away+" won "+hh.awayWins+", and "+hh.draws+" finished level.")});
+  if(fh)dataParas.push({kind:"performa",text:formPara(home,fh,T("Lalu","Then")),short:T(
+    "Performa terakhir "+home+": menang "+fh.w+", seri "+fh.d+", kalah "+fh.l+", mencetak "+fh.gf+" gol dan kebobolan "+fh.ga+" gol.",
+    "Recent form for "+home+": "+fh.w+(fh.w===1?" win, ":" wins, ")+fh.d+(fh.d===1?" draw, ":" draws, ")+fh.l+(fh.l===1?" loss":" losses")+", scoring "+fh.gf+" and conceding "+fh.ga+".")});
+  if(fa)dataParas.push({kind:"performa",text:formPara(away,fa,T("Di sisi lain,","On the other side,")),short:T(
+    "Performa terakhir "+away+": menang "+fa.w+", seri "+fa.d+", kalah "+fa.l+", mencetak "+fa.gf+" gol dan kebobolan "+fa.ga+" gol.",
+    "Recent form for "+away+": "+fa.w+(fa.w===1?" win, ":" wins, ")+fa.d+(fa.d===1?" draw, ":" draws, ")+fa.l+(fa.l===1?" loss":" losses")+", scoring "+fa.gf+" and conceding "+fa.ga+".")});
+  /* fakta dari pengguna: prioritas tinggi, disambung sebagai catatan */
+  var extraParas=extraLines.map(function(s,i){
+    var lead=i===0?T("Satu catatan penting sebelum kita lanjut: ","One important note before we go further: "):"";
+    return {kind:"konteks",text:lead+sent(s),short:sent(s)};
+  });
+  if(state.type==="fakta")dataParas=extraParas.concat(dataParas);
+  else dataParas=dataParas.concat(extraParas);
+
+  /* --- konteks bila data kosong: tetap konkret, tanpa angka karangan --- */
+  var context=T(
+    "Yang membuat laga ini menarik bukan hanya nama kedua tim, tetapi momentum yang mereka bawa masuk ke pertandingan. "+home+" bermain di hadapan pendukungnya sendiri dan ingin menjadikan laga kandang ini sebagai pernyataan, sementara "+away+" datang dengan target mencuri hasil dan membuktikan mereka berani tampil di kandang lawan. Di "+league+", satu hasil bisa mengubah suasana ruang ganti dan kepercayaan diri untuk laga berikutnya.",
+    "What makes this match interesting is not only the names of the two teams, but the momentum they carry into it. "+home+" play in front of their own supporters and want to make this home fixture a statement, while "+away+" arrive aiming to take a result and prove they can be brave away from home. In the "+league+", one result can change the mood in the dressing room and the confidence for what comes next.");
+
+  /* --- kunci laga: diturunkan dari data bila ada --- */
+  var keyBattle="";
+  if(isResult&&hasScore){
+    if(d.hs===d.as){
+      keyBattle=T(
+        "Yang terasa dari skor imbang ini adalah betapa sulitnya kedua tim memisahkan diri. "+home+" dan "+away+" sama-sama punya momen, tetapi tidak ada yang cukup tajam untuk menutup pertandingan.",
+        "What this draw tells us is how hard it was for either side to pull away. "+home+" and "+away+" both had their moments, but neither was sharp enough to close the game out.");
+    }else{
+      var winT=d.hs>d.as?home:away,loseT=d.hs>d.as?away:home;
+      var clean=(d.hs===0||d.as===0);
+      keyBattle=T(
+        "Yang membedakan kedua tim pada akhirnya adalah ketajaman di momen penting. "+winT+" memanfaatkan peluangnya"+(clean?" dan menjaga gawangnya tetap bersih":"")+", sementara "+loseT+" harus menelan hasil yang terasa pahit.",
+        "What separated the teams in the end was sharpness in the big moments. "+winT+" took their chances"+(clean?" and kept a clean sheet":"")+", while "+loseT+" are left with a result that stings.");
+    }
+  }else if(fh&&fa){
+    var homeEdge=fh.gf/fh.played+fa.ga/fa.played;
+    var awayEdge=fa.gf/fa.played+fh.ga/fh.played;
+    if(homeEdge>=awayEdge){
+      keyBattle=T(
+        "Kunci laganya menurut saya ada pada duel lini serang "+home+" melawan pertahanan "+away+". Tuan rumah mencetak "+fh.gf+" gol dalam "+fh.played+" laga terakhir, sementara tamu kebobolan "+fa.ga+" gol pada rentang yang sama, jadi gol cepat tuan rumah bisa mengubah seluruh rencana tamu.",
+        "The key battle, for me, is "+home+"'s attack against "+away+"'s defence. The hosts have scored "+fh.gf+" goals in their last "+fh.played+" matches, while the visitors have conceded "+fa.ga+" in the same run, so an early home goal could change the visitors' entire plan.");
+    }else{
+      keyBattle=T(
+        "Kunci laganya menurut saya ada pada keberanian "+away+" menyerang di kandang lawan. Tamu mencetak "+fa.gf+" gol dalam "+fa.played+" laga terakhir, sementara "+home+" kebobolan "+fh.ga+" gol pada rentang yang sama, jadi tuan rumah tidak bisa lengah sedetik pun.",
+        "The key battle, for me, is how brave "+away+" are willing to be away from home. The visitors have scored "+fa.gf+" goals in their last "+fa.played+" matches, while "+home+" have conceded "+fh.ga+" in the same run, so the hosts cannot switch off for a second.");
+    }
+  }else if(st&&gap<=3){
+    keyBattle=T(
+      "Kunci laganya ada pada keberanian mengambil risiko. Dengan selisih hanya "+gap+" poin, tim yang terlalu menunggu bisa dihukum, tetapi tim yang terlalu terbuka juga memberi ruang untuk serangan balik.",
+      "The key battle is about who dares to take a risk. With only "+gap+" points between them, the side that waits too long can be punished, but the side that opens up too much leaves room for the counter-attack.");
+  }else{
+    keyBattle=V([
+      T("Kunci laganya ada di lini tengah. Siapa yang berani menguasai bola lebih lama akan mengatur tempo, dan dari sanalah peluang-peluang berbahaya biasanya lahir untuk "+home+" maupun "+away+".",
+        "The key battle is in midfield. Whoever controls possession longer will set the tempo, and that is where the dangerous chances usually come from for both "+home+" and "+away+"."),
+      T("Kunci laganya ada pada transisi. Begitu bola berpindah tangan, tim yang paling cepat bereaksi, entah "+home+" atau "+away+", akan mendapat ruang yang paling berbahaya.",
+        "The key battle is in transition. The moment possession changes hands, the side that reacts fastest, whether "+home+" or "+away+", will find the most dangerous space.")
+    ],3);
+  }
+
+  /* --- skenario: bagaimana cerita bisa berubah --- */
+  var scenario=isResult
+    ?T("Untuk laga berikutnya, hasil ini jadi bahan evaluasi yang jelas. Yang menang membawa kepercayaan diri, yang kalah atau tertahan harus segera membenahi detail kecil yang terasa di pertandingan ini.",
+       "For the next match, this result gives both sides something clear to work on. The winner carries confidence, while the side that lost or was held back must fix the small details that showed up here.")
+    :T("Skenarionya bisa berubah hanya karena satu gol. Kalau "+home+" unggul lebih dulu, mereka bisa menurunkan tempo dan memancing "+away+" keluar dari posisinya. Kalau tamu yang membuka skor, tuan rumah terpaksa mengambil risiko lebih besar dan ruang di belakang mereka terbuka. Dan kalau skor masih imbang memasuki setengah jam terakhir, keberanian pelatih dari bangku cadangan biasanya yang membedakan.",
+       "The scenario can change with a single goal. If "+home+" score first, they can slow the tempo and draw "+away+" out of position. If the visitors open the scoring, the hosts are forced to take bigger risks and space opens up behind them. And if the score is still level heading into the final half hour, the coaches' courage from the bench usually makes the difference.");
+
+  /* --- penutup: kembali ke pertanyaan hook --- */
+  var closing="";
+  if(angle.kind.indexOf("table")===0&&st){
+    closing=T("Jadi kembali ke pertanyaan awal: dengan selisih "+gap+" poin di tabel, siapa yang pulang membawa keuntungan?",
+              "So back to the opening question: with "+gap+" points between them in the table, who walks away with the advantage?");
+  }else if(angle.kind==="formHomeHot"||angle.kind==="formAwayHot"){
+    var hotT2=angle.kind==="formHomeHot"?home:away;
+    closing=T("Jadi pertanyaannya tetap sama: rentetan tak terkalahkan "+hotT2+" berlanjut, atau justru berhenti di laga ini?",
+              "So the question remains: does "+hotT2+"'s unbeaten run continue, or does it end in this match?");
+  }else if(angle.kind.indexOf("h2h")===0){
+    closing=T("Pola pertemuan mereka akan berlanjut, atau justru patah di laga ini? Sebentar lagi kita tahu jawabannya di lapangan.",
+              "Will the pattern of their meetings continue, or will it break in this match? We will find out on the pitch soon enough.");
+  }else if(isResult){
+    closing=T("Satu pertandingan selesai, tetapi ceritanya masih layak dibicarakan.",
+              "One match is done, but its story is still worth talking about.");
+  }else{
+    closing=V([
+      T("Jadi, jangan hanya menunggu hasil akhirnya. Nikmati prosesnya, perhatikan detail kecilnya, dan rasakan sendiri ketegangannya dari menit pertama.",
+        "So do not just wait for the final result. Enjoy the process, watch the small details, and feel the tension from the first minute."),
+      T("Siapa yang mengambil momennya? Jawabannya akan ditulis sendiri di lapangan, menit demi menit.",
+        "Who seizes their moment? The answer will be written on the pitch, minute by minute.")
+    ],4);
+  }
+
+  /* --- prediksi dari data, ditahan sampai akhir --- */
+  function predictionText(){
+    if(isResult){
+      if(hasScore)return T(
+        "Hasil akhirnya tetap "+home+" "+d.hs+", "+away+" "+d.as+". Menurut Anda, skor itu adil untuk jalannya pertandingan, atau ada tim yang sebenarnya layak mendapat lebih? Tulis pendapat Anda di kolom komentar.",
+        "The final score stands at "+home+" "+d.hs+", "+away+" "+d.as+". Do you think that was fair, or did one side deserve more? Tell us in the comments.");
+      return T(
+        "Menurut Anda, siapa yang tampil paling meyakinkan di pertandingan ini? Tulis pendapat Anda di kolom komentar.",
+        "Who impressed you most in this match? Tell us in the comments.");
+    }
+    var homeExp=1.35,awayExp=1.05,reason="";
+    if(fh&&fa){
+      homeExp=(fh.gf/fh.played+fa.ga/fa.played)/2+0.25;
+      awayExp=(fa.gf/fa.played+fh.ga/fh.played)/2;
+      reason=T("Saya membaca performa terakhir kedua tim, dan dari situlah angka ini lahir.",
+               "I am reading both teams' recent form, and that is where these numbers come from.");
+    }
+    if(st){
+      var ppgDiff=st.home.pts/st.home.played-st.away.pts/st.away.played;
+      homeExp+=Math.max(-0.5,Math.min(0.5,ppgDiff*0.35));
+      if(!reason)reason=T("Posisi dan poin kedua tim di tabel ikut saya timbang.",
+                          "I have weighed up both teams' positions and points in the table as well.");
+    }
+    if(hh&&hh.meetings>=3){
+      homeExp+=(hh.homeWins-hh.awayWins)/hh.meetings*0.25;
+      awayExp+=(hh.awayWins-hh.homeWins)/hh.meetings*0.25;
+      if(!reason)reason=T("Riwayat pertemuan mereka ikut saya jadikan bahan pertimbangan.",
+                          "Their head-to-head history is part of my thinking too.");
+    }
+    if(!reason)reason=T("Ini feeling saya setelah menimbang kekuatan tuan rumah dan keberanian tim tamu.",
+                        "This is my feeling after weighing the hosts' strength against the visitors' courage.");
+    function roundGoals(x){
+      var r=Math.floor(x),frac=x-r;
+      if(frac>0.55)return r+1;
+      if(frac<0.45)return r;
+      return (seed%2===0)?r+1:r;
+    }
+    var ph=Math.max(0,Math.min(3,roundGoals(homeExp)));
+    var pa=Math.max(0,Math.min(3,roundGoals(awayExp)));
+    if(ph===0&&pa===0&&homeExp>0.8&&awayExp>0.8){ph=1;pa=1}
+    var lean=ph>pa
+      ?T("Saya condong ke tuan rumah, tetapi kemenangannya tidak akan mudah.",
+         "I lean towards the hosts, but it will not come easily.")
+      :pa>ph
+      ?T("Saya berani condong ke tim tamu, meski bermain di kandang lawan tidak pernah sederhana.",
+         "I am brave enough to lean towards the visitors, even though playing away is never simple.")
+      :T("Saya rasa kedua tim terlalu seimbang untuk dipisahkan kali ini.",
+         "I feel these two sides are too evenly matched to separate this time.");
+    return T(
+      "Terakhir, prediksi saya yang sengaja saya simpan sampai akhir: "+home+" "+ph+"-"+pa+" "+away+". "+lean+" "+reason+" Ini sekadar prediksi hiburan untuk bahan diskusi, jadi tulis juga skor versi Anda di kolom komentar.",
+      "Finally, my prediction, saved until the very end: "+home+" "+ph+"-"+pa+" "+away+". "+lean+" "+reason+" This is just an entertainment prediction for discussion, so drop your own score in the comments too.");
+  }
+  var prediction=predictionText();
+  var predictionShort=prediction;
+  if(!isResult){
+    var scoreM=prediction.match(new RegExp(home.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+" (\\d+)-(\\d+) "+away.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")));
+    if(scoreM)predictionShort=T(
+      "Terakhir, prediksi hiburan saya: "+home+" "+scoreM[1]+"-"+scoreM[2]+" "+away+". Tulis juga skor versi Anda di kolom komentar.",
+      "Finally, my entertainment prediction: "+home+" "+scoreM[1]+"-"+scoreM[2]+" "+away+". Drop your own score in the comments too.");
+  }else if(hasScore){
+    predictionShort=T(
+      "Hasil akhirnya tetap "+home+" "+d.hs+", "+away+" "+d.as+". Menurut Anda skor itu adil? Tulis pendapat Anda di kolom komentar.",
+      "The final score stands at "+home+" "+d.hs+", "+away+" "+d.as+". Was that fair? Tell us in the comments.");
+  }
+  var ctaShort=T(
+    "Ikuti halaman ini dan bagikan video ini ke teman nonton Anda.",
+    "Follow this page and share this video with your matchday friends.");
+  var cta=T(
+    "Untuk jadwal dan skor langsung pertandingan lainnya, jangan sampai ketinggalan: ikuti halaman ini dan bagikan video ini ke teman nonton Anda.",
+    "For fixtures and live scores from other matches, do not miss out: follow this page and share this video with your matchday friends.");
+
+  /* --- rakitan per format --- */
   if(state.vformat==="long"){
-    /* Long Video di atas 3 menit: satu benang dari hook, jadwal,
-       klasemen tervalidasi khusus liga Eropa (liga non-Eropa diganti
-       konteks persaingan + head to head/performa/kunci laga), head to
-       head, performa terakhir, kunci laga, skenario, lalu prediksi
-       tetap ditahan sampai akhir. Target kata dibuat aman di atas
-       3 menit suara natural, dengan atau tanpa segmen klasemen. */
-    var ana=analysisForSelected();
-    var longTarget=lang==="id"?525:585;
-    var baseKeys=keys.slice(extraLines.length);
-    var extraSent=extraLines.map(function(s){return /[.!?]$/.test(s)?s:s+"."});
-    var longExtra=lang==="id"?[
-      "Tempo permainan akan sangat menentukan. Tim yang berani menaikkan tempo sejak awal biasanya memaksa lawan bermain di luar zona nyamannya.",
-      "Transisi dari bertahan ke menyerang adalah momen paling berbahaya di sepak bola modern, dan kedua tim punya pemain yang bisa menghukum ruang kosong.",
-      "Disiplin posisi tanpa bola sama pentingnya dengan keberanian saat menguasai bola, karena satu pemain yang terlambat turun bisa membuka celah besar.",
-      "Duel satu lawan satu di area sayap dan di depan kotak penalti layak jadi perhatian khusus sepanjang pertandingan.",
-      "Keberanian menembak dari luar kotak penalti bisa mengubah rencana lawan, karena pertahanan yang terlalu dalam akhirnya memberi ruang tembak.",
-      "Komunikasi antar pemain belakang dan penjaga gawang akan diuji setiap kali bola silang datang ke area berbahaya.",
-      "Bila gol pertama lahir cepat, pertandingan bisa terbuka lebar. Bila gol pertama lama ditunggu, kesabaran dan detail kecil yang berbicara.",
-      "Tekanan suporter tuan rumah memberi energi tambahan, tetapi juga bisa menjadi beban bila tuan rumah terlalu terburu-buru mengejar gol.",
-      "Konsentrasi di lima menit pertama dan lima menit terakhir setiap babak sering menjadi pembeda antara pulang dengan poin atau pulang dengan penyesalan.",
-      "Pelatih kedua tim menyimpan opsi dari bangku cadangan, dan waktu pergantian pemain bisa sama pentingnya dengan siapa yang dimasukkan."
-    ]:[
-      "The tempo of the game will matter enormously. The side brave enough to raise the tempo early usually forces the opponent out of its comfort zone.",
-      "Transitions from defence to attack are the most dangerous moments in modern football, and both teams have players who can punish open space.",
-      "Positional discipline without the ball matters as much as courage with it, because one player caught too high can open a huge gap.",
-      "One against one duels out wide and in front of the penalty area deserve special attention throughout the match.",
-      "Willingness to shoot from distance can change an opponent's plan, because a defence that drops too deep eventually offers shooting room.",
-      "Communication between the back line and the goalkeeper will be tested every time a cross comes into the danger area.",
-      "If the first goal arrives early, this match could open right up. If it takes long to come, patience and small details will decide it.",
-      "The home crowd brings extra energy, but it can also become a burden if the hosts rush their search for a goal.",
-      "Concentration in the first and last five minutes of each half often separates leaving with points from leaving with regrets.",
-      "Both coaches hold options on the bench, and the timing of a substitution can matter as much as the player coming on."
+    /* Long Video di atas 3 menit: benang yang sama, dibedah lebih
+       dalam per babak cerita, bukan diisi kalimat acak. */
+    var longPool=[
+      context,
+      T("Ada satu hal yang tidak terlihat di angka: suasana kandang. Dukungan suporter "+home+" bisa menjadi pemain kedua belas yang menaikkan tempo, tetapi juga bisa menjadi beban bila tuan rumah terlalu terburu-buru mengejar gol. "+away+" yang disiplin justru sering mencuri momen di saat stadion mulai gelisah.",
+        "There is one thing the numbers cannot show: the home atmosphere. The "+home+" crowd can act as a twelfth player and lift the tempo, but it can also become a burden if the hosts rush their search for a goal. A disciplined "+away+" side often steals its moment just as the stadium grows restless."),
+      T("Tempo permainan akan sangat menentukan. Tim yang berani menaikkan tempo sejak awal biasanya memaksa lawan bermain di luar zona nyamannya, sedangkan tim yang terlalu lama menunggu akan kehilangan keberanian untuk keluar menyerang.",
+        "The tempo will matter enormously. The side brave enough to raise it early usually forces the opponent out of its comfort zone, while the side that waits too long loses the courage to come out and attack."),
+      T("Transisi dari bertahan ke menyerang adalah momen paling berbahaya di sepak bola modern. Satu operan pertama yang bersih setelah merebut bola bisa mengubah pertahanan lawan yang belum rapi menjadi peluang emas.",
+        "Transitions from defence to attack are the most dangerous moments in modern football. One clean first pass after winning the ball can turn an unsettled defence into a golden chance."),
+      T("Bola mati juga tidak boleh diremehkan. Sepak pojok dan tendangan bebas adalah jalan pintas menuju gol, apalagi bila duel udara di kotak penalti dimenangkan tim yang lebih berani menyambut bola.",
+        "Set pieces must not be underestimated either. Corners and free kicks are a shortcut to a goal, especially when the aerial duels in the box are won by the side braver in attacking the ball."),
+      T("Duel di sisi sayap layak diperhatikan sepanjang laga. Dari sanalah umpan silang dan peluang berbahaya sering lahir, dan bek sayap yang terlambat turun satu langkah saja bisa membuka celah besar.",
+        "The wide duels deserve attention throughout. That is where crosses and dangerous chances so often begin, and a full-back caught one step too high can open a huge gap."),
+      T("Lima belas menit pertama biasanya memberi petunjuk arah pertandingan. Bila gol pertama lahir cepat, laga bisa terbuka lebar. Bila gol pertama lama ditunggu, kesabaran dan detail kecil yang akan berbicara.",
+        "The first fifteen minutes usually hint at where the match is heading. If the first goal arrives early, the game can open right up. If it takes long to come, patience and small details will do the talking."),
+      T("Memasuki babak kedua, penyesuaian pelatih mulai terasa. Pergantian pemain dari bangku cadangan bisa mengubah arah laga, dan waktu pergantian itu kadang sama pentingnya dengan siapa yang dimasukkan.",
+        "Into the second half, the coaches' adjustments begin to show. Substitutions from the bench can change the direction of a match, and the timing of a change can matter as much as the player coming on."),
+      T("Konsentrasi di menit-menit akhir sering menjadi pembeda antara pulang dengan poin atau pulang dengan penyesalan. Tim yang tetap tenang setelah unggul, atau setelah kebobolan, biasanya lebih dekat dengan hasil yang mereka inginkan.",
+        "Concentration in the closing minutes often separates leaving with points from leaving with regrets. The side that stays calm after taking the lead, or after conceding, is usually closer to the result it wants."),
+      T("Keberanian menembak dari luar kotak penalti juga bisa mengubah rencana lawan. Pertahanan yang terlalu dalam akhirnya memberi ruang tembak, dan satu tembakan bersih bisa memecah kebuntuan yang sudah dibangun berpuluh menit.",
+        "Willingness to shoot from distance can also change an opponent's plan. A defence that drops too deep eventually offers shooting room, and one clean strike can break a deadlock built over many minutes."),
+      T("Komunikasi antara lini belakang dan penjaga gawang akan diuji setiap kali bola silang datang ke area berbahaya. Satu keraguan kecil di kotak penalti sendiri adalah hadiah terbesar untuk lawan.",
+        "Communication between the back line and the goalkeeper will be tested every time a cross comes into the danger area. One small hesitation inside your own box is the greatest gift you can give an opponent.")
     ];
-    var scenarios=lang==="id"?[
-      "Skenarionya begini: bila "+home+" unggul lebih dulu, mereka bisa bermain lebih sabar dan menunggu ruang untuk serangan balik. Bila "+away+" yang membuka skor, tuan rumah dipaksa mengambil risiko lebih besar dan pertandingan menjadi jauh lebih terbuka.",
-      "Bila skor masih imbang memasuki setengah jam terakhir, keberanian pelatih mengambil keputusan akan terasa. Satu pergantian ofensif bisa mengubah tekanan menjadi peluang, tetapi juga membuka ruang di belakang.",
-      "Apa pun skenarionya, detail kecil seperti arah tendangan bebas, keberanian duel udara, dan ketenangan di kotak penalti sendiri akan ikut menentukan cerita akhir pertandingan ini."
-    ]:[
-      "Here is the scenario: if "+home+" score first, they can play with patience and wait for counter-attacking space. If "+away+" open the scoring, the hosts are forced to take bigger risks and the match becomes far more open.",
-      "If the score is still level heading into the final half hour, the coaches' courage will show. One attacking substitution can turn pressure into chances, but it also leaves space behind.",
-      "Whatever the scenario, small details like free-kick delivery, aerial duels, and calmness inside your own box will help write the final story of this match."
-    ];
-    var dataParas=[];
-    var euroLeague=isEuropeanLeague(d.league,state.selected&&state.selected.leagueId);
-    if(euroLeague&&ana&&ana.standings){
-      var sh=ana.standings.home,sa=ana.standings.away;
-      var gap=Math.abs(sh.pts-sa.pts);
-      dataParas.push(lang==="id"
-        ?"Lihat posisi kedua tim di klasemen "+league+". "+home+" berada di peringkat "+sh.rank+" dengan "+sh.pts+" poin dari "+sh.played+" pertandingan, sementara "+away+" di peringkat "+sa.rank+" dengan "+sa.pts+" poin dari "+sa.played+" pertandingan. Selisihnya "+gap+" poin, jadi hasil pertandingan ini terasa langsung di tabel, bukan sekadar soal gengsi."
-        :"Look at where these teams stand in the "+league+" table. "+home+" sit in position "+sh.rank+" with "+sh.pts+" points from "+sh.played+" matches, while "+away+" are in position "+sa.rank+" with "+sa.pts+" points from "+sa.played+" matches. The gap is "+gap+" points, so this result will be felt directly in the table, not just in pride.");
-    }
-    if(!dataParas.length){
-      /* tanpa segmen klasemen (non-Eropa, atau data Eropa tidak valid):
-         ganti konteks persaingan yang valid tanpa angka karangan,
-         lalu head to head/performa/kunci laga mengisi durasinya */
-      dataParas.push(lang==="id"
-        ?"Yang membuat laga ini menarik bukan hanya nama besar kedua tim, tetapi juga momentum yang mereka bawa masuk ke pertandingan. "+home+" bermain di hadapan pendukungnya sendiri dan tentu ingin menjadikan laga kandang ini sebagai pernyataan, sementara "+away+" datang dengan target mencuri hasil dan membuktikan mereka bisa tampil berani di kandang lawan. Di "+league+", satu hasil bisa mengubah suasana ruang ganti, kepercayaan diri pemain, dan cara kedua pelatih menyusun rencana untuk pertandingan berikutnya."
-        :"What makes this match interesting is not only the names of the two teams, but also the momentum they carry into it. "+home+" play in front of their own supporters and will want to make this home fixture a statement, while "+away+" arrive aiming to take a result and prove they can play with courage away from home. In the "+league+", one result can change the mood in the dressing room, the confidence of the players, and how both coaches plan for the matches that follow.");
-    }
-    if(ana&&ana.h2h){
-      var hh=ana.h2h;
-      dataParas.push(lang==="id"
-        ?"Dari catatan pertemuan kedua tim, "+home+" dan "+away+" sudah bertemu "+hh.meetings+" kali pada data terakhir yang tercatat: "+home+" menang "+hh.homeWins+" kali, "+away+" menang "+hh.awayWins+" kali, dan "+hh.draws+" pertemuan berakhir imbang. Pertemuan terakhir mereka berakhir "+hh.lastHomeScore+"-"+hh.lastAwayScore+". Angka-angka itu tidak menjamin apa pun, tetapi memberi gambaran betapa tipisnya jarak kedua tim."
-        :"In the recorded meetings between these sides, "+home+" and "+away+" have met "+hh.meetings+" times in the latest data: "+home+" won "+hh.homeWins+", "+away+" won "+hh.awayWins+", and "+hh.draws+" finished level. Their most recent meeting ended "+hh.lastHomeScore+"-"+hh.lastAwayScore+". Those numbers guarantee nothing, but they show how fine the margins are between these teams.");
-    }
-    function formPara(team,f,isHome){
-      if(!f)return "";
-      var seq=f.seq.map(function(x){
-        return lang==="id"?(x==="W"?"menang":x==="D"?"seri":"kalah"):(x==="W"?"win":x==="D"?"draw":"loss");
-      }).join(", ");
-      return lang==="id"
-        ?"Performa terakhir "+team+": dari "+f.played+" pertandingan terakhir mereka menang "+f.w+" kali, seri "+f.d+" kali, dan kalah "+f.l+" kali, dengan urutan hasil "+seq+". Mereka mencetak "+f.gf+" gol dan kebobolan "+f.ga+" gol pada rentang itu, "+(f.gf>f.ga?"tanda lini serang mereka sedang produktif":f.gf<f.ga?"tanda lini belakang mereka masih perlu dibenahi":"cerminan tim yang seimbang antara menyerang dan bertahan")+"."
-        :"Recent form for "+team+": from their last "+f.played+" matches they won "+f.w+", drew "+f.d+", and lost "+f.l+", in the sequence "+seq+". They scored "+f.gf+" goals and conceded "+f.ga+" in that run, "+(f.gf>f.ga?"a sign their attack is producing":f.gf<f.ga?"a sign their defence still needs work":"the mark of a side balanced between attack and defence")+".";
-    }
-    var formHome=formPara(home,ana&&ana.formHome,true);
-    var formAway=formPara(away,ana&&ana.formAway,false);
+    var longTarget=id?525:585;
     var longSent=[hook,schedule];
-    if(dataParas.length)longSent.push(dataParas[0]);
-    longSent.push(context);
-    dataParas.slice(1).forEach(function(p){longSent.push(p)});
-    if(formHome)longSent.push(formHome);
-    if(formAway)longSent.push(formAway);
-    extraSent.forEach(function(p){longSent.push(p)});
-    var fillPool=baseKeys.concat(longExtra);
-    var fi=seed%fillPool.length,fGuard=0;
-    while(wordCount(longSent)+wordCount(scenarios)+wordCount([closing,prediction,cta])<longTarget&&fGuard<fillPool.length){
-      longSent.push(fillPool[fi%fillPool.length]);fi++;fGuard++;
+    dataParas.forEach(function(p){longSent.push(p.text)});
+    if(!dataParas.length)longSent.push(context);
+    longSent.push(keyBattle);
+    var li=0;
+    while(wc(longSent)+wc([scenario,closing,prediction,cta])<longTarget&&li<longPool.length){
+      if(!(longPool[li]===context&&!dataParas.length))longSent.push(longPool[li]);
+      li++;
     }
-    scenarios.forEach(function(p){longSent.push(p)});
-    longSent.push(closing,prediction,cta);
+    longSent.push(scenario,closing,prediction,cta);
     return longSent.join(" ");
   }
+
   var dur=+$("durationSel").value;
   var parts=state.mode==="series"?+$("partsCount").value:1;
-  var targetWords=Math.round(dur*parts*(lang==="id"?2.15:2.5));
-  var sentences=null;
-  if(proDataMode()){
-    /* v28-33/v28-34 horizontal biasa gaya non-TV dan TV Live + Info
-       Tengah: naskah memuat data tervalidasi ringkas (klasemen khusus
-       liga Eropa, head to head, performa terakhir) supaya panel data
-       animasi / panel tengah di layar persis mengikuti yang
-       diucapkan. Tanpa data valid, naskah seperti biasa di bawah —
-       tidak ada angka karangan. Vertikal dan TV Live Realistis tidak
-       berubah. */
-    var anaP=analysisForSelected(),dataSent=[];
-    if(anaP&&anaP.standings){
-      var shP=anaP.standings.home,saP=anaP.standings.away;
-      dataSent.push(lang==="id"
-        ?"Di klasemen "+league+", "+home+" berada di peringkat "+shP.rank+" dengan "+shP.pts+" poin, sementara "+away+" di peringkat "+saP.rank+" dengan "+saP.pts+" poin."
-        :"In the "+league+" table, "+home+" sit in position "+shP.rank+" with "+shP.pts+" points, while "+away+" are in position "+saP.rank+" with "+saP.pts+" points.");
-    }
-    if(anaP&&anaP.h2h){
-      var hhP=anaP.h2h;
-      dataSent.push(lang==="id"
-        ?"Catatan pertemuan kedua tim: "+hhP.meetings+" pertemuan, "+home+" menang "+hhP.homeWins+", "+away+" menang "+hhP.awayWins+", imbang "+hhP.draws+", dan pertemuan terakhir berakhir "+hhP.lastHomeScore+"-"+hhP.lastAwayScore+"."
-        :"The recorded meetings between these sides: "+hhP.meetings+" meetings, "+home+" won "+hhP.homeWins+", "+away+" won "+hhP.awayWins+", "+hhP.draws+" draws, and the most recent meeting ended "+hhP.lastHomeScore+"-"+hhP.lastAwayScore+".");
-    }
-    [[home,anaP&&anaP.formHome],[away,anaP&&anaP.formAway]].forEach(function(pair){
-      var fP=pair[1];if(!fP)return;
-      dataSent.push(lang==="id"
-        ?"Performa terakhir "+pair[0]+": menang "+fP.w+", seri "+fP.d+", kalah "+fP.l+", mencetak "+fP.gf+" gol dan kebobolan "+fP.ga+" gol."
-        :"Recent form for "+pair[0]+": "+fP.w+" wins, "+fP.d+" draws, "+fP.l+" losses, scoring "+fP.gf+" goals and conceding "+fP.ga+".");
-    });
-    if(dataSent.length){
-      var baseKeysP=keys.slice(extraLines.length);
-      var extraSentP=extraLines.map(function(x){return /[.!?]$/.test(x)?x:x+"."});
-      var scenarioP=lang==="id"
-        ?"Skenarionya: bila "+home+" unggul lebih dulu, mereka bisa bermain lebih sabar; bila "+away+" membuka skor, tuan rumah dipaksa mengambil risiko lebih besar."
-        :"The scenario: if "+home+" score first, they can play with patience; if "+away+" open the scoring, the hosts are forced to take bigger risks.";
-      var scheduleP=lang==="id"
-        ?"Pertandingan ini digelar "+when+"."
-        :"This match takes place "+when+".";
-      var keySentP=baseKeysP[seed%baseKeysP.length];
-      if(!/kunci|key/i.test(keySentP)){
-        keySentP=(lang==="id"?"Kunci laganya: ":"The key battle: ")+
-          keySentP.charAt(0).toLowerCase()+keySentP.slice(1);
-      }
-      sentences=[hook,scheduleP].concat(dataSent,extraSentP,
-        [keySentP,scenarioP,prediction,cta]);
-    }
+  var targetWords=Math.round(dur*parts*(id?2.15:2.5));
+  var sentences;
+  var shortSchedule=isResult
+    ?T("Laga itu digelar "+when+".","This match took place "+when+".")
+    :T("Laga ini digelar "+when+", "+home+" sebagai tuan rumah dan "+away+" sebagai tim tamu.",
+       "This match takes place "+when+", with "+home+" at home and "+away+" as the visitors.");
+  function firstSentence(text){
+    var m=String(text).replace(/(\d)\.(\d)/g,"$1\u0001$2").match(/[^.!?]+[.!?]/);
+    return m?m[0].replace(/\u0001/g,"."):text;
   }
-  if(!sentences){
-    sentences=[hook,schedule,context];
-    var ki=seed%keys.length,guard=0;
-    while(wordCount(sentences)+wordCount([closing,prediction,cta])<targetWords&&guard<keys.length*2){
-      sentences.push(keys[ki%keys.length]);ki++;guard++;
+  if(targetWords<170&&parts===1){
+    /* Durasi pendek (Shorts/vertikal): benang yang sama versi
+       ringkas — hook fakta, jadwal, data ringkas, kunci laga,
+       prediksi di akhir — supaya durasi suara jujur mendekati
+       pilihan pengguna, bukan membengkak diam-diam. */
+    sentences=[(state.style!=="presenter"&&targetWords>=85?styleOpen+" ":"")+hookCore,shortSchedule];
+    var queueS=dataParas.map(function(p){return p.short||p.text});
+    if(!queueS.length)queueS.push(firstSentence(context));
+    queueS.push(firstSentence(keyBattle));
+    var tailS=[predictionShort,ctaShort];
+    var qsi=0;
+    while(qsi<queueS.length&&
+          wc(sentences)+wc([queueS[qsi]])+wc(tailS)<=targetWords*1.15){
+      sentences.push(queueS[qsi]);qsi++;
     }
-    sentences.push(closing,prediction,cta);
+    if(sentences.length===2&&queueS.length&&targetWords>=85)sentences.push(queueS[0]);
+    sentences=sentences.concat(tailS);
+  }else{
+    sentences=[hook,schedule];
+    var queue=dataParas.map(function(p){return p.text});
+    if(!queue.length)queue.push(context);
+    queue.push(keyBattle,scenario);
+    var qi=0;
+    while(qi<queue.length&&
+          wc(sentences)+wc([queue[qi]])+wc([closing,prediction,cta])<=targetWords*1.12){
+      sentences.push(queue[qi]);qi++;
+    }
+    /* minimal satu bagian badan cerita selalu masuk */
+    if(sentences.length===2&&queue.length)sentences.push(queue[0]);
+    if(wc(sentences)+wc([closing,prediction,cta])<=targetWords*1.06)sentences.push(closing);
+    sentences.push(prediction,cta);
   }
   var full=sentences.join(" ");
   if(parts===1)return full;
-  var all=full.match(/[^.!?]+[.!?]+/g)||[full];
+  var all=(full.replace(/(\d)\.(\d)/g,"$1\u0001$2").match(/[^.!?]+[.!?]+/g)||[full])
+    .map(function(x){return x.replace(/\u0001/g,".")});
   var per=Math.ceil(all.length/parts),out=[];
   for(var i=0;i<parts;i++){
     var chunk=all.slice(i*per,(i+1)*per).join(" ").trim();
     if(!chunk)continue;
-    var head=lang==="id"?"=== BAGIAN "+(i+1)+" DARI "+parts+" ===":"=== PART "+(i+1)+" OF "+parts+" ===";
+    var head=id?"=== BAGIAN "+(i+1)+" DARI "+parts+" ===":"=== PART "+(i+1)+" OF "+parts+" ===";
     var tail="";
-    if(i<parts-1)tail=lang==="id"?" Bersambung ke bagian berikutnya, jangan ke mana-mana.":" To be continued in the next part, stay with us.";
+    if(i<parts-1)tail=id
+      ?" Ceritanya belum selesai, kita lanjutkan di bagian berikutnya."
+      :" The story is not finished yet, we continue in the next part.";
     out.push(head+"\n"+chunk+tail);
   }
   return out.join("\n\n");
@@ -3408,7 +3708,7 @@ function scriptStats(){
     {ok:words>0,label:words+" kata"},
     {ok:words>0,label:"≈ "+durTxt+" narasi"},
     {ok:/prediksi|prediction|hasil akhir|final score/.test(lower),label:"Prediksi/penutup di akhir"},
-    {ok:lower.indexOf("hari ini")<0&&lower.indexOf("besok")<0&&lower.indexOf("today")<0&&lower.indexOf("tomorrow")<0,label:"Aman dijadwalkan"},
+    {ok:!/(hari ini|besok|lusa|malam ini|today|tomorrow|tonight)/.test(lower),label:"Aman dijadwalkan"},
     {ok:lower.indexOf("streaming")<0&&lower.indexOf("full match")<0&&lower.indexOf("highlights")<0,label:"Tanpa janji siaran"},
     {ok:state.outro,label:state.outro?"Outro "+GOOGLE_SEARCH_QUERY:"Outro mati"}
   ];
@@ -3417,9 +3717,8 @@ function scriptStats(){
 }
 function currentScriptKey(){
   var d=matchData();
-  var anaKey=(state.vformat==="long"||proDataMode())
-    ?(state.vformat==="long"?"long":"pro")+"|"+(state.selected?state.selected.matchId:"")+"|"+(analysisForSelected()?"data":"nodata")
-    :"std";
+  var anaKey=(state.vformat==="long"?"long":"std")+"|"+
+    (state.selected?state.selected.matchId:"")+"|"+(analysisForSelected()?"data":"nodata");
   return [d.home,d.away,d.league,state.type,state.lang,state.style,state.mode,anaKey,$("brandSel").value].join("|");
 }
 function ensureScript(){
@@ -3442,7 +3741,7 @@ function writeScript(){
       ?"Naskah Long selesai."
       :"Naskah selesai.");
   }
-  if((state.vformat==="long"||proDataMode())&&state.selected&&!analysisForSelected()){
+  if(state.selected&&!analysisForSelected()){
     toast("Mengambil data laga…");
     ensureMatchAnalysis().then(done);
     return;
@@ -3451,7 +3750,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-37";
+var APP_VERSION="v28-38";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Utama • English • global"},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Utama • English • global"}
@@ -4110,12 +4409,12 @@ function sampleText(lang,cfg){
   var name=cfg?cfg.label.split(" — ")[0]:"";
   if(lang==="en"){
     return d.home&&d.away
-      ?"Hello, I am "+name+". This is my voice sample. "+spokenTeam(d.home)+" versus "+spokenTeam(d.away)+", kick-off at 19:00 WIB. My score prediction comes at the end of the video."
-      :"Hello, I am "+name+". This is my voice sample. A big match kicks off at 19:00 WIB, and my score prediction comes at the end of the video.";
+      ?"Hello, I am "+name+", and this is how I sound. I will talk you through "+spokenTeam(d.home)+" against "+spokenTeam(d.away)+", kick-off at 19:00 WIB, and my score prediction stays saved for the end of the video."
+      :"Hello, I am "+name+", and this is how I sound. A big match kicks off at 19:00 WIB, and my score prediction stays saved for the end of the video.";
   }
   return d.home&&d.away
-    ?"Halo, saya "+name+". Ini contoh suara saya. "+spokenTeam(d.home)+" vs "+spokenTeam(d.away)+", kick-off pukul 19.00 WIB. Prediksi skornya saya simpan untuk akhir video."
-    :"Halo, saya "+name+". Ini contoh suara saya. Pertandingan seru dimulai pukul 19.00 WIB, dan prediksi skornya saya simpan untuk akhir video.";
+    ?"Halo, saya "+name+", begini suara saya. Nanti saya temani Anda membahas "+spokenTeam(d.home)+" melawan "+spokenTeam(d.away)+", kick-off pukul 19.00 WIB, dan prediksi skornya tetap saya simpan untuk akhir video."
+    :"Halo, saya "+name+", begini suara saya. Pertandingan seru dimulai pukul 19.00 WIB, dan prediksi skornya tetap saya simpan untuk akhir video.";
 }
 function testVoice(){
   var cfg=currentVoiceCfg(),lang=cfg.provider==="backup"?"en":cfg.lang.slice(0,2);
@@ -5480,9 +5779,9 @@ function setVideoStyle(id){
   if(state.vformat!=="long"&&state.scriptKey&&
      state.scriptKey!==currentScriptKey()&&matchData().home&&matchData().away&&
      !state.vPlaying&&!state.vRendering){
-    if(proDataMode()&&state.selected&&!analysisForSelected()){
+    if(state.selected&&!analysisForSelected()){
       ensureMatchAnalysis().then(function(){
-        if(proDataMode()&&!state.vPlaying&&!state.vRendering&&ensureScript()){
+        if(!state.vPlaying&&!state.vRendering&&ensureScript()){
           drawVideoFrame(1.4);refreshVideoMeta();
         }
       });
@@ -6425,7 +6724,8 @@ function tvStageSentences(){
   var el=$("scriptText");
   var t=el?el.value.replace(/===.*?===/g," ").replace(/\s+/g," ").trim():"";
   if(tvStageCache.key===t)return tvStageCache.sentences;
-  var raw=t?(t.match(/[^.!?]+[.!?]+/g)||[t]):[];
+  var raw=t?((t.replace(/(\d)\.(\d)/g,"$1\u0001$2").match(/[^.!?]+[.!?]+/g)||[t])
+    .map(function(x){return x.replace(/\u0001/g,".")})):[];
   var at=0;
   var sentences=raw.map(function(x){
     var txt=x.trim(),n=txt.split(/\s+/).filter(Boolean).length;
@@ -6458,7 +6758,7 @@ function tvStageInfo(o,dateTxt){
   var lower=text.toLowerCase();
   var ana=null;
   try{ana=analysisForSelected()}catch(e){ana=null}
-  var kind=proKindOf(lower,sentIdx);
+  var kind=proEffectiveKinds(sentences)[sentIdx]||proKindOf(lower,sentIdx);
   var labels={
     pembuka:id?"PEMBUKA":"OPENING",
     jadwal:id?"JADWAL":"FIXTURE",
@@ -7458,15 +7758,19 @@ function drawTvLiveFrame(ctx,o){
    dan multi video memakai fungsi yang sama persis. TV Live
    Realistis tidak diubah sama sekali. */
 function proKindOf(lower,sentIdx){
-  if(/prediksi saya|my prediction|prediksi skor|score prediction|hasil akhir|final score|hasil akhirnya/.test(lower))return"prediksi";
-  if(/klasemen|league table|peringkat\s+\d|position\s+\d|poin dari|points from|peta persaingan|race in the/.test(lower))return"klasemen";
-  if(/catatan pertemuan|head.to.head|sudah bertemu|have met|pertemuan terakhir|most recent meeting|recorded meetings/.test(lower))return"h2h";
-  if(/performa terakhir|recent form/.test(lower))return"performa";
-  if(/skenario|scenario|skor masih imbang|score is still level/.test(lower))return"skenario";
-  if(/pantau jadwal|follow fixtures|follow this page|bagikan video|share this video|jangan hanya menunggu|do not just wait/.test(lower))return"penutup";
-  if(/digelar|takes place|tuan rumah|play at home|bertindak sebagai|catat baik-baik jadwal|mark this fixture|jadwal yang wajib|fixture that belongs/.test(lower))return"jadwal";
-  if(sentIdx<=2||/selamat datang|welcome to|halo pemirsa|hello football|nah, ini dia|alright, this is|ada sebuah cerita|a new story|kabar pertandingan|match news/.test(lower))return"pembuka";
-  if(/momentum|setiap pertandingan punya tekanannya|every match carries its own pressure|yang membuat laga ini menarik|what makes this match interesting/.test(lower))return"konteks";
+  /* v28-38: penanda tahap narasi human friendly — hook fakta bisa
+     langsung membuka tahap datanya (klasemen/head to head/performa),
+     lalu jadwal, badan cerita, kunci laga, skenario, prediksi di
+     akhir, penutup. Panel data mengikuti persis urutan ini. */
+  if(/prediksi saya|prediksi hiburan|my prediction|entertainment prediction|prediksi skor|score prediction|hasil akhir|final score|hasil akhirnya|hasil akhirnya tetap|final score stands/.test(lower))return"prediksi";
+  if(/klasemen|league table|di tabel|in the table|dari tabel|with the table|tabelnya|peringkat\s+\d|position\s+\d|poin\b|points\b|peta persaingan|pemuncak klasemen|league leaders/.test(lower))return"klasemen";
+  if(/catatan pertemuan|head.to.head|sudah bertemu|have met|pertemuan terakhir|most recent meeting|recorded meetings|riwayat pertemuan|pertemuan|history between them|pola pertemuan|pattern of their meetings/.test(lower))return"h2h";
+  if(/performa terakhir|recent form|belum kalah dalam|unbeaten in|belum menang dalam|have not won in|kebobolan \d+ gol dalam|conceded \d+ goals in|rajin mencetak gol|know where the goal is/.test(lower))return"performa";
+  if(/skenario|scenario|skor masih imbang|score is still level|gol pertama lahir|first goal arrives/.test(lower))return"skenario";
+  if(/cari di google|google search|ikuti halaman|follow this page|bagikan video|share this video|jangan hanya menunggu|do not just wait/.test(lower))return"penutup";
+  if(/digelar|takes place|took place|catat jadwal|mark the date|bertindak sebagai|play at home|tuan rumah|catat baik-baik jadwal|mark this fixture|jadwal yang wajib|fixture that belongs/.test(lower))return"jadwal";
+  if(sentIdx<=2||/selamat datang|welcome to|halo pemirsa|hello football|nah, ini dia|alright, this is|ada cerita baru|a new story|kabar pertandingan|match news/.test(lower))return"pembuka";
+  if(/momentum|yang membuat laga ini menarik|what makes this match interesting|suasana kandang|home atmosphere|catatan penting|important note/.test(lower))return"konteks";
   return"kunci";
 }
 function proDataMode(){
@@ -7504,6 +7808,16 @@ function proEffectiveKinds(sentences){
        /^(mereka|selisihnya|angka-angka|tulis|setuju|satu pergantian|detail kecil|apa pun|they|the gap|those numbers|drop|agree|one attacking|whatever)\b/.test(lower)){
       kinds[i]=prev;continue;
     }
+    /* v28-38: badan cerita per tahap terdiri dari beberapa kalimat
+       natural; kalimat lanjutan tanpa penanda tahap baru tetap
+       menampilkan panel tahap yang sedang diucapkan, sampai kalimat
+       "kunci laganya/the key battle", skenario, prediksi, atau
+       penutup yang eksplisit */
+    if(i>0&&(kinds[i]==="kunci"||kinds[i]==="konteks")&&
+       ["klasemen","h2h","performa"].indexOf(prev)>-1&&
+       !/kunci laganya|the key battle|yang membedakan|what separated|yang terasa dari skor|what this draw tells/.test(lower)){
+      kinds[i]=prev;continue;
+    }
     if(kinds[i]==="jadwal"&&prev&&prev!=="pembuka"&&prev!=="jadwal"&&
        !/digelar|takes place|jadwal|fixture|kick-off|pukul|wib|\d{1,2}[.:]\d{2}/.test(lower)){
       kinds[i]=prev;continue;
@@ -7526,9 +7840,10 @@ function proEffectiveKinds(sentences){
     if(kinds[j]==="kunci"&&kinds[j-1]==="konteks"&&
        (kinds[j+1]==="prediksi"||kinds[j+1]==="penutup"))kinds[j]="konteks";
   }
-  /* kalimat ajakan komentar setelah prediksi tetap panel prediksi */
+  /* kalimat alasan + ajakan komentar setelah prediksi tetap panel
+     prediksi sampai penutup eksplisit */
   for(var k=1;k<sentences.length;k++){
-    if(kinds[k]==="kunci"&&kinds[k-1]==="prediksi")kinds[k]="prediksi";
+    if(kinds[k-1]==="prediksi"&&kinds[k]!=="penutup")kinds[k]="prediksi";
   }
   return kinds;
 }
@@ -9660,12 +9975,13 @@ function queueStage(text){
 function makeVoicedVideo(opts){
   opts=opts||{};
   if(state.vRendering)return Promise.reject(new Error("render lain sedang berjalan"));
-  if((state.vformat==="long"||proDataMode())&&state.selected&&!opts.analysisTried&&!analysisForSelected()){
-    /* Long Video & horizontal panel data: ambil data H2H/performa/
-       klasemen Eropa dulu (maks 12 detik, gagal pun naskah tetap
-       dibuat tanpa angka karangan). */
-    $("videoStatus").textContent="Mengambil data head to head, performa terakhir, dan klasemen liga Eropa bila valid untuk panel data…";
-    queueStage("mengambil data pertandingan untuk panel data…");
+  if(state.selected&&!opts.analysisTried&&!analysisForSelected()){
+    /* Semua format/gaya termasuk antrean multi dan TV Live Realistis:
+       ambil data H2H/performa/klasemen Eropa tervalidasi dulu supaya
+       narasi berbenang dari fakta terkuat (maks 12 detik, gagal pun
+       naskah tetap dibuat tanpa angka karangan). */
+    $("videoStatus").textContent="Mengambil data head to head, performa terakhir, dan klasemen liga Eropa bila valid untuk narasi dan panel data…";
+    queueStage("mengambil data pertandingan untuk narasi…");
     opts.analysisTried=true;
     return ensureMatchAnalysis().then(function(){return makeVoicedVideo(opts)});
   }
@@ -10993,9 +11309,9 @@ document.addEventListener("DOMContentLoaded",function(){
       /* v28-33: horizontal panel data naskahnya berdata; ensureScript
          menulis ulang hanya bila mode berubah (kunci naskah berubah),
          dan data diambil dulu bila belum ada */
-      if(proDataMode()&&state.selected&&!analysisForSelected()){
+      if(state.selected&&!analysisForSelected()){
         ensureMatchAnalysis().then(function(){
-          if(proDataMode()&&!state.vPlaying&&!state.vRendering&&ensureScript()){
+          if(!state.vPlaying&&!state.vRendering&&ensureScript()){
             refreshVideoPanel();
           }
         });
