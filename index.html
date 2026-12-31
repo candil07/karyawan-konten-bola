@@ -969,7 +969,7 @@ body.pkg-modal-open{overflow:hidden}
 .pkg-modal .img-copyall b{display:block;font-family:Sora,sans-serif;font-size:17px;line-height:1.3}
 .pkg-modal .img-copyall small{display:block;color:#bcd7ff;font-size:12px;font-weight:600;margin-top:1px}
 .pkg-modal .gpkg-body{padding:0}
-/* Auto Generate jam 09.00 (v28-39) */
+/* Auto Generate jam 09.00 (v28-40) */
 .auto-card{margin-top:16px;border:2px solid #bcd7ff;background:linear-gradient(180deg,#f4f9ff,#fff)}
 .auto-head{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
 .auto-head h2{margin:0;font-size:20px}
@@ -981,6 +981,9 @@ body.pkg-modal-open{overflow:hidden}
 .auto-card .queue-list{margin-top:8px}
 .auto-card .queue-list:empty{margin-top:0}
 .g-badge-auto{left:8px;bottom:38px;top:auto;background:var(--green);color:#fff;border-color:#fff}
+#pageGambar .img-tbadge.auto{top:auto;bottom:14px;left:14px;background:#0e9f6e;color:#fff;border-color:#fff}
+@media(max-width:820px){#pageGambar .img-tbadge.auto{bottom:8px;left:8px}}
+.auto-card .queue-list span.skip{border-color:#a7e8c5;background:#e6f6ee;color:#065f46}
 @media(max-width:560px){.auto-switch{width:100%;justify-content:center}}
 </style>
 </head>
@@ -992,7 +995,7 @@ body.pkg-modal-open{overflow:hidden}
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-39</span></b><span>Candil Pro Studio • Tigoals • Score808</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-40</span></b><span>Candil Pro Studio • Tigoals • Score808</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -1150,25 +1153,26 @@ window.KKB_BRAND=(function(){
     <div class="hero-tags"><span>1 · Pilih laga</span><span>2 · Buat video</span><span>3 · Video Jadi</span></div>
   </section>
 
-  <!-- Auto Generate jam 09.00 WIB (v28-39): horizontal TV Live + Info Tengah -->
+  <!-- Auto Generate jam 09.00 WIB (v28-40): horizontal TV Live + Info Tengah -->
   <section class="card auto-card" id="autoCard" aria-label="Auto Generate jam 09.00 WIB">
     <div class="auto-head">
       <div>
         <h2>Auto Generate Jam 09.00 WIB</h2>
-        <p class="auto-sub">Horizontal saja • TV Live + Info Tengah (bar TV + panel tengah animasi ikut suara) • bahasan lengkap, bukan Long &gt;3 menit • English • Candil Pro Studio • outro Google Search: Tigoals Candil</p>
+        <p class="auto-sub">Gambar jadwal/preview dulu (cepat) → Gambar Jadi + caption/paket, lalu video Horizontal TV Live + Info Tengah (bar TV + panel tengah animasi ikut suara) • bahasan lengkap, bukan Long &gt;3 menit • English • Candil Pro Studio • outro Google Search: Tigoals Candil</p>
       </div>
       <button type="button" id="autoToggle" class="auto-switch" role="switch" aria-checked="false" aria-label="Nyalakan Auto Generate jam 09.00 WIB">
         <span class="auto-knob" aria-hidden="true"></span><span id="autoToggleTxt">MATI</span>
       </button>
     </div>
-    <p class="status-line" id="autoStatus" aria-live="polite">Auto Generate mati. Nyalakan sekali, lalu tiap jam 09.00 WIB video hari itu dibuat otomatis.</p>
+    <p class="status-line" id="autoStatus" aria-live="polite">Auto Generate mati. Nyalakan sekali, lalu tiap jam 09.00 WIB gambar + video hari itu dibuat otomatis.</p>
     <div class="queue-list" id="autoList"></div>
     <div class="btn-row">
       <button class="btn blue big grow" id="btnAutoNow" type="button">▶ Generate Sekarang</button>
       <button class="btn danger" id="btnAutoStop" type="button" hidden>Berhenti</button>
+      <button class="btn" id="btnAutoImgGallery" type="button">Lihat Gambar Jadi →</button>
       <button class="btn" id="btnAutoGallery" type="button">Lihat Video Jadi →</button>
     </div>
-    <p class="hint">Data hanya dari API merge: jadwal mendatang hari ini, urut kick-off. Hasil masuk <b>Video Jadi</b> lengkap dengan Paket Upload — tinggal download. Hasil auto-generate otomatis terhapus jam <b>05.00 pagi</b> berikutnya. <b>Halaman ini harus terbuka</b> (tab boleh di latar) agar render jam 09.00 jalan; bila halaman baru dibuka setelah jam 09.00, generate langsung menyusul di hari yang sama. Sekali sehari, tidak dobel.</p>
+    <p class="hint">Data hanya dari API merge: jadwal mendatang hari ini, urut kick-off, laga yang sama untuk gambar dan video. Gambar jadwal/preview dibuat dulu (cepat) masuk <b>Gambar Jadi</b> lengkap dengan caption/paket, lalu video antrean masuk <b>Video Jadi</b> lengkap dengan Paket Upload — tinggal download. Gambar yang sudah ada tidak dibuat ulang (tidak dobel). Hasil auto-generate (gambar + video) otomatis terhapus jam <b>05.00 pagi</b> berikutnya. <b>Halaman ini harus terbuka</b> (tab boleh di latar) agar render jam 09.00 jalan; bila halaman baru dibuka setelah jam 09.00, generate langsung menyusul di hari yang sama. Sekali sehari, tidak dobel.</p>
   </section>
 
   <nav class="stepper" aria-label="Langkah pembuatan video">
@@ -1920,7 +1924,7 @@ window.KKB_BRAND=(function(){
 <div class="img-toast" id="img-toast" role="status" aria-live="polite"></div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-39</span> • Bukan siaran pertandingan.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-40</span> • Bukan siaran pertandingan.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -3784,7 +3788,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-39";
+var APP_VERSION="v28-40";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Utama • English • global"},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Utama • English • global"}
@@ -10162,19 +10166,22 @@ function stopQueue(){
   if(state.vRendering)state.vCancel=true;
 }
 
-/* ---------- Auto Generate jam 09.00 WIB (v28-39) ----------
+/* ---------- Auto Generate jam 09.00 WIB (v28-40) ----------
    Sekali sehari jam 09.00 WIB (atau menyusul saat halaman dibuka
    setelah jam 09.00 di hari yang sama): ambil jadwal HANYA dari API
    merge, saring field video/server/stream/channel keluar (whitelist
    field aman saja), hanya laga mendatang hari itu urut kick-off,
-   lalu antrean Horizontal TV Live + Info Tengah bahasan lengkap
-   normal (bukan Long >3 menit), English, brand Candil Pro Studio,
-   suara cadangan pria, outro Google Search: Tigoals Candil.
-   Hasil masuk Video Jadi + Paket Upload, ditandai autoGen dan
-   otomatis dihapus jam 05.00 pagi berikutnya. Render berjalan di
-   browser ini: halaman harus terbuka (tab boleh di latar). */
+   lalu untuk laga yang SAMA: tahap 1 gambar jadwal/preview dulu
+   (cepat) masuk Gambar Jadi + caption/paket, tahap 2 antrean video
+   Horizontal TV Live + Info Tengah bahasan lengkap normal (bukan
+   Long >3 menit), English, brand Candil Pro Studio, suara cadangan
+   pria, outro Google Search: Tigoals Candil. Gambar yang sudah ada
+   untuk hari itu dilewati (tidak dobel). Hasil gambar + video
+   ditandai autoGen dan otomatis dihapus jam 05.00 pagi berikutnya.
+   Render berjalan di browser ini: halaman harus terbuka (tab boleh
+   di latar). */
 var AUTO_KEY="kcb-auto-v1";
-var autoState={enabled:false,lastRun:"",running:false,fetching:false,cleaning:false,nextRetry:0,list:[],notice:"",noticeDay:""};
+var autoState={enabled:false,lastRun:"",running:false,fetching:false,cleaning:false,nextRetry:0,list:[],notice:"",noticeDay:"",phase:"",stop:false,imgResults:{},imgSummary:null};
 function autoLoad(){
   try{
     var o=JSON.parse(localStorage.getItem(AUTO_KEY)||"{}");
@@ -10254,10 +10261,34 @@ function autoNotice(t){autoState.notice=t;autoState.noticeDay=jakartaDateStr();a
 function autoRenderList(){
   var box=$("autoList");if(!box)return;
   box.innerHTML=autoState.list.map(function(m,i){
-    var p=partsFromInstant(+m.matchTime_t);
-    var st=state.queueResults&&state.queueResults[matchKey(m)];
-    return '<span class="'+(st?st:"")+'">'+(i+1)+". "+pad(p.hh)+"."+pad(p.mm)+" "+esc(m.homeName)+" vs "+esc(m.awayName)+(st==="done"?" ✓":st==="fail"?" ✗":st==="now"?" …":"")+"</span>";
+    var p=partsFromInstant(+m.matchTime_t),k=matchKey(m);
+    var im=autoState.imgResults[k];
+    var vd=state.queueResults&&state.queueResults[k];
+    var cls=(im==="fail"||vd==="fail")?"fail":vd==="done"?"done":(im==="now"||vd==="now")?"now":(im==="done"||im==="skip")?"skip":"";
+    var imTxt=im==="done"?"gambar ✓":im==="skip"?"gambar sudah ada":im==="fail"?"gambar ✗":im==="now"?"gambar …":"gambar menunggu";
+    var vdTxt=vd==="done"?"video ✓":vd==="fail"?"video ✗":vd==="now"?"video …":"video menunggu";
+    return '<span class="'+cls+'">'+(i+1)+". "+pad(p.hh)+"."+pad(p.mm)+" "+esc(m.homeName)+" vs "+esc(m.awayName)+" — "+imTxt+" • "+vdTxt+"</span>";
   }).join("");
+}
+function autoImgSummaryText(r){
+  if(!r)return"";
+  return r.done+" gambar jadi di Gambar Jadi"+(r.skipped?", "+r.skipped+" sudah ada (tidak dobel)":"")+(r.failed?", "+r.failed+" gambar gagal":"");
+}
+function autoMakeImages(list,today){
+  /* tahap 1: gambar jadwal/preview laga yang sama, cepat, satu per satu */
+  if(!window.__imgApp||!window.__imgApp.autoGenerate){
+    return Promise.resolve({done:0,failed:list.length,skipped:0,stopped:false});
+  }
+  return window.__imgApp.autoGenerate(list,{
+    day:today,deleteAt:autoDeleteAtFor(today),
+    shouldStop:function(){return autoState.stop},
+    onProgress:function(i,total,m,st){
+      var raw=list[i]||m; /* m ternormalisasi sisi gambar; raw = data merge */
+      autoState.imgResults[matchKey(raw)]=st;
+      autoRenderList();
+      if(st==="now")autoSetStatus("Tahap 1/2 — gambar "+(i+1)+" dari "+total+": "+raw.homeName+" vs "+raw.awayName+"… Gambar masuk Gambar Jadi + caption/paket, sesudahnya video antrean. Jangan tutup halaman ini.");
+    }
+  });
 }
 function autoUi(){
   var tgl=$("autoToggle");if(!tgl)return;
@@ -10271,9 +10302,9 @@ function autoUi(){
   var p=partsFromInstant(Date.now()),today=jakartaDateStr();
   if(autoState.notice&&autoState.noticeDay===today){autoSetStatus(autoState.notice);return}
   if(autoState.lastRun===today){
-    autoSetStatus("Sudah generate hari ini ("+dateLabelId(today)+"). Hasil ada di Video Jadi, otomatis terhapus besok jam 05.00 pagi. Generate berikutnya besok jam 09.00 WIB"+(autoState.enabled?".":" — nyalakan toggle agar otomatis."));
+    autoSetStatus("Sudah generate hari ini ("+dateLabelId(today)+"). Gambar ada di Gambar Jadi, video di Video Jadi, otomatis terhapus besok jam 05.00 pagi. Generate berikutnya besok jam 09.00 WIB"+(autoState.enabled?".":" — nyalakan toggle agar otomatis."));
   }else if(!autoState.enabled){
-    autoSetStatus("Auto Generate mati. Nyalakan sekali, lalu tiap jam 09.00 WIB video hari itu dibuat otomatis — atau tekan Generate Sekarang.");
+    autoSetStatus("Auto Generate mati. Nyalakan sekali, lalu tiap jam 09.00 WIB gambar + video hari itu dibuat otomatis — atau tekan Generate Sekarang.");
   }else if(p.hh*60+p.mm<9*60){
     autoSetStatus("Auto Generate NYALA. Hari ini generate jam 09.00 WIB (sekarang "+pad(p.hh)+"."+pad(p.mm)+" WIB). Biarkan halaman ini terbuka.");
   }else{
@@ -10282,8 +10313,8 @@ function autoUi(){
 }
 function autoStart(manual){
   if(autoState.running||autoState.fetching)return;
-  if(state.queueRunning||state.vRendering){
-    if(manual)toast("Antrean/render lain sedang berjalan, tunggu selesai dulu.");
+  if(state.queueRunning||state.vRendering||(window.__imgApp&&window.__imgApp.isGenerating&&window.__imgApp.isGenerating())){
+    if(manual)toast("Antrean/render/gambar lain sedang berjalan, tunggu selesai dulu.");
     return; /* tick berikutnya mencoba lagi, belum ditandai jalan */
   }
   autoState.fetching=true;autoState.notice="";autoUi();
@@ -10292,32 +10323,44 @@ function autoStart(manual){
     autoState.fetching=false;
     if(!list.length){
       autoState.nextRetry=Date.now()+15*60000;
-      autoNotice("API merge: tidak ada jadwal mendatang tersisa hari ini, tidak ada video dibuat."+(manual?"":" Dicoba lagi 15 menit lagi selama halaman terbuka."));
+      autoNotice("API merge: tidak ada jadwal mendatang tersisa hari ini, tidak ada gambar/video dibuat."+(manual?"":" Dicoba lagi 15 menit lagi selama halaman terbuka."));
       autoUi();return;
     }
     var today=jakartaDateStr();
     autoState.lastRun=today;autoSave(); /* cegah dobel per hari */
     autoState.list=list;
+    autoState.imgResults={};autoState.imgSummary=null;autoState.stop=false;
     autoApplySettings();
-    state.checked={};
+    state.checked={};state.queueResults={};
     list.forEach(function(m){state.checked[matchKey(m)]=m});
     updateCheckedUI();autoRenderList();
-    autoState.running=true;autoUi();
-    autoSetStatus("Auto Generate jalan: "+list.length+" video Horizontal TV Live + Info Tengah dibuat satu per satu. Hasil masuk Video Jadi, tinggal download. Jangan tutup halaman ini.");
-    toast("Auto Generate: "+list.length+" video dibuat.");
+    autoState.running=true;autoState.phase="gambar";autoUi();
+    autoSetStatus("Auto Generate jalan, tahap 1/2: "+list.length+" gambar jadwal/preview dibuat dulu (cepat) masuk Gambar Jadi + caption/paket, lalu video antrean. Jangan tutup halaman ini.");
+    toast("Auto Generate: "+list.length+" gambar lalu "+list.length+" video dibuat.");
     var listTimer=setInterval(function(){
       autoRenderList();
       if(!autoState.running)clearInterval(listTimer);
     },3000);
-    makeAllVideos({autoGen:today,autoDeleteAt:autoDeleteAtFor(today),
-      onFinish:function(done,failed,stopped){
-        autoState.running=false;autoRenderList();
-        autoNotice((stopped?"Auto Generate dihentikan. ":"Auto Generate selesai. ")+
-          done+" dari "+list.length+" video jadi di Video Jadi beserta Paket Upload — tinggal download."+
-          (failed?" "+failed+" gagal.":"")+
-          " Hasil auto ini otomatis terhapus besok jam 05.00 pagi.");
-        autoUi();
-      }});
+    autoMakeImages(list,today).then(function(imgRes){
+      autoState.imgSummary=imgRes;autoRenderList();
+      if(imgRes.stopped||autoState.stop){
+        autoState.running=false;autoState.phase="";
+        autoNotice("Auto Generate dihentikan saat tahap gambar. "+autoImgSummaryText(imgRes)+". Video tidak dilanjutkan. Tekan Generate Sekarang bila ingin mengulang hari ini (gambar yang sudah ada tidak dobel).");
+        autoUi();return;
+      }
+      autoState.phase="video";autoUi();
+      autoSetStatus("Tahap 1/2 selesai: "+autoImgSummaryText(imgRes)+" — tinggal download. Tahap 2/2: "+list.length+" video Horizontal TV Live + Info Tengah dibuat satu per satu masuk Video Jadi. Jangan tutup halaman ini.");
+      makeAllVideos({autoGen:today,autoDeleteAt:autoDeleteAtFor(today),
+        onFinish:function(done,failed,stopped){
+          autoState.running=false;autoState.phase="";autoRenderList();
+          autoNotice((stopped?"Auto Generate dihentikan. ":"Auto Generate selesai. ")+
+            autoImgSummaryText(imgRes)+". "+
+            done+" dari "+list.length+" video jadi di Video Jadi beserta Paket Upload — tinggal download."+
+            (failed?" "+failed+" video gagal.":"")+
+            " Hasil auto ini (gambar + video) otomatis terhapus besok jam 05.00 pagi.");
+          autoUi();
+        }});
+    });
   }).catch(function(e){
     autoState.fetching=false;
     autoState.nextRetry=Date.now()+15*60000;
@@ -10328,18 +10371,25 @@ function autoStart(manual){
 function autoCleanup(){
   if(autoState.cleaning)return;
   autoState.cleaning=true;
+  var imgDead=0;
+  try{if(window.__imgApp&&window.__imgApp.cleanupAuto)imgDead=window.__imgApp.cleanupAuto()||0}catch(e){}
   galleryTx("readonly",function(store){return store.getAll()}).then(function(items){
     var now=Date.now();
     var dead=(items||[]).filter(function(it){return it.autoGen&&it.autoDeleteAt&&it.autoDeleteAt<=now});
-    if(!dead.length)return null;
+    if(!dead.length){
+      if(imgDead)toast(imgDead+" gambar auto-generate dihapus (jadwal 05.00 pagi).");
+      return null;
+    }
     return galleryTx("readwrite",function(store){
       dead.forEach(function(it){store.delete(it.id)});
       return null;
     }).then(function(){
-      toast(dead.length+" video auto-generate dihapus (jadwal 05.00 pagi).");
+      toast((imgDead?imgDead+" gambar + ":"")+dead.length+" video auto-generate dihapus (jadwal 05.00 pagi).");
       renderGallery();
     });
-  }).catch(function(){}).then(function(){autoState.cleaning=false});
+  }).catch(function(){
+    if(imgDead)toast(imgDead+" gambar auto-generate dihapus (jadwal 05.00 pagi).");
+  }).then(function(){autoState.cleaning=false});
 }
 function autoTick(){
   autoCleanup();
@@ -10363,10 +10413,14 @@ function initAutoGen(){
   });
   $("btnAutoNow").addEventListener("click",function(){autoStart(true)});
   $("btnAutoStop").addEventListener("click",function(){
-    stopQueue();
-    autoNotice("Menghentikan Auto Generate… video yang sedang dibuat dibatalkan, sisanya tidak dilanjutkan. Tekan Generate Sekarang bila ingin mengulang hari ini.");
+    autoState.stop=true;
+    if(autoState.phase==="video")stopQueue();
+    autoNotice(autoState.phase==="gambar"
+      ?"Menghentikan Auto Generate… gambar yang sedang dibuat diselesaikan, sisanya dan video tidak dilanjutkan. Tekan Generate Sekarang bila ingin mengulang hari ini (gambar yang sudah ada tidak dobel)."
+      :"Menghentikan Auto Generate… video yang sedang dibuat dibatalkan, sisanya tidak dilanjutkan. Gambar yang sudah jadi tetap ada di Gambar Jadi. Tekan Generate Sekarang bila ingin mengulang hari ini.");
   });
   $("btnAutoGallery").addEventListener("click",function(){showPage("galeri")});
+  $("btnAutoImgGallery").addEventListener("click",function(){showPage("gambar-jadi")});
   autoUi();
   autoCleanup(); /* hasil auto kemarin yang lewat jam 05.00 langsung dibersihkan */
   setInterval(autoTick,30000);
@@ -13600,7 +13654,7 @@ function makeOneImage(m,type,opts){
     var canvas=document.createElement("canvas");
     renderToCanvas(canvas,m,type,fullOpts,logos);
     return canvasToBlob(canvas).then(function(blob){
-      var goals=(m&&state.selected&&matchKey(m)===matchKey(state.selected))
+      var goals=(!opts.autoGen&&m&&state.selected&&matchKey(m)===matchKey(state.selected))
         ?{home:goalLines("img-goalsHome"),away:goalLines("img-goalsAway")}:{home:[],away:[]};
       var item={
         id:Date.now()+"-"+Math.random().toString(36).slice(2,8),
@@ -13615,7 +13669,8 @@ function makeOneImage(m,type,opts){
         type:type,typeLabel:TYPE_LABELS[type][opts.lang],
         sizeKey:opts.size,sizeLabel:SIZES[opts.size].label,w:SIZES[opts.size].w,h:SIZES[opts.size].h,
         themeLabel:THEMES[opts.theme].label,brandLabel:BRANDS[opts.brand].title,
-        createdAt:Date.now(),downloadedAt:imgDownloadedMap()[imageFileName(m,type,opts.size,opts.brand)]||0
+        createdAt:Date.now(),downloadedAt:imgDownloadedMap()[imageFileName(m,type,opts.size,opts.brand)]||0,
+        autoGen:opts.autoGen||"",autoDeleteAt:opts.autoDeleteAt||0,autoKey:opts.autoKey||""
       };
       state.gallery.unshift(item);
       renderGallery();
@@ -13672,6 +13727,59 @@ function makeAllChecked(){
     toast(done+" gambar jadi");
     gotoView("gallery");
   });
+}
+
+/* ---------- Auto Generate jam 09.00: gambar jadwal/preview (v28-40) ----------
+   Dipanggil dari kartu Auto Generate untuk laga yang sama dengan video
+   (data hanya dari API merge, sudah disaring di sisi pemanggil).
+   Gambar dibuat cepat satu per satu, masuk Gambar Jadi + caption/paket,
+   ditandai autoGen dan dihapus jam 05.00 pagi berikutnya. Gambar untuk
+   laga+hari yang sama tidak dibuat ulang (tidak dobel). */
+function autoGenerateImages(rawList,opts){
+  opts=opts||{};
+  var list=(rawList||[]).map(normalizeMatch).filter(Boolean);
+  var done=0,failed=0,skipped=0,stopped=false;
+  var imgOpts={size:"portrait",theme:"broadcast",brand:"candil",lang:"en",
+    autoGen:opts.day||"",autoDeleteAt:opts.deleteAt||0};
+  setGenerating(true,"Auto Generate: membuat "+list.length+" gambar jadwal/preview…",2);
+  var chain=Promise.resolve();
+  list.forEach(function(m,i){
+    chain=chain.then(function(){
+      if(stopped)return;
+      if(opts.shouldStop&&opts.shouldStop()){stopped=true;return}
+      var key=matchKey(m);
+      var exists=state.gallery.some(function(g){return g.autoGen&&g.autoGen===imgOpts.autoGen&&g.autoKey===key});
+      if(exists){
+        skipped++;
+        if(opts.onProgress)opts.onProgress(i,list.length,m,"skip");
+        return;
+      }
+      if(opts.onProgress)opts.onProgress(i,list.length,m,"now");
+      setGenerating(true,"Auto Generate gambar "+(i+1)+" dari "+list.length+": "+m.home+" vs "+m.away+"…",Math.round(i/list.length*100));
+      var o={size:imgOpts.size,theme:imgOpts.theme,brand:imgOpts.brand,lang:imgOpts.lang,
+        autoGen:imgOpts.autoGen,autoDeleteAt:imgOpts.autoDeleteAt,autoKey:key};
+      return makeOneImage(m,"preview",o).then(function(){
+        done++;
+        if(opts.onProgress)opts.onProgress(i,list.length,m,"done");
+      },function(){
+        failed++;
+        if(opts.onProgress)opts.onProgress(i,list.length,m,"fail");
+      });
+    });
+  });
+  return chain.then(function(){
+    setGenerating(false,done+" gambar auto jadi di Gambar Jadi"+(skipped?", "+skipped+" sudah ada (tidak dobel)":"")+(failed?", "+failed+" gagal":"")+".",100);
+    return{done:done,failed:failed,skipped:skipped,stopped:stopped};
+  });
+}
+function cleanupAutoImages(){
+  var now=Date.now();
+  var dead=state.gallery.filter(function(g){return g.autoGen&&g.autoDeleteAt&&g.autoDeleteAt<=now});
+  if(!dead.length)return 0;
+  dead.forEach(function(g){try{URL.revokeObjectURL(g.url)}catch(e){}});
+  state.gallery=state.gallery.filter(function(g){return dead.indexOf(g)<0});
+  renderGallery();
+  return dead.length;
 }
 
 /* ---------- galeri ---------- */
@@ -13853,7 +13961,7 @@ function renderGallery(){
       +'<img src="'+item.url+'" alt="'+esc(title)+'">'
       +'<span class="img-tbadge left">'+esc(item.typeLabel||"GAMBAR")+'</span>'
       +'<span class="img-tbadge right">'+esc((item.w||"")+" × "+(item.h||""))+'</span>'
-      +(isNew&&!item.downloadedAt?'<span class="img-tbadge new">BARU</span>':"")
+      +(item.autoGen?'<span class="img-tbadge auto">AUTO 09.00 \u2022 HAPUS 05.00</span>':(isNew&&!item.downloadedAt?'<span class="img-tbadge new">BARU</span>':""))
       +'<span class="img-zoom" aria-hidden="true">⤢</span></button>'
       +'<div class="img-gbody">'
       +'<div class="img-gtop"><span class="img-gleague">'+esc(item.league||item.typeLabel||"Pertandingan")+'</span><span class="img-gdate">'+tgl+'</span></div>'
@@ -14256,7 +14364,7 @@ function init(){
 }
 var __imgInited=false;
 function __imgEnsure(){if(__imgInited)return;__imgInited=true;init();}
-window.__imgApp={ensure:__imgEnsure,goto:function(v){__imgEnsure();gotoView(v);},view:function(){return state.view;}};
+window.__imgApp={ensure:__imgEnsure,goto:function(v){__imgEnsure();gotoView(v);},view:function(){return state.view;},autoGenerate:autoGenerateImages,cleanupAuto:cleanupAutoImages,isGenerating:function(){return state.generating;}};
 document.addEventListener("kkb-brand",function(e){
   if(e.detail&&e.detail.source==="img")return;
   state.brand=(e.detail&&e.detail.key)||"candil";
