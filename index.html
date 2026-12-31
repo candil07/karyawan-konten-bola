@@ -773,6 +773,18 @@ details.gpkg summary.gpkg-sum::-webkit-details-marker{display:none}
 .dl-status.belum .dot{background:#f5a623}
 .dl-status.sudah{background:#e2f6ec;color:#067647;border-color:#a7e8c5}
 .dl-status.sudah .dot{background:var(--green,#0e9f6e)}
+/* jam kick-off di kartu Video Jadi & Gambar Jadi (v28-41): penentu urutan,
+   kick-off terdekat paling atas agar tidak bingung saat upload */
+.g-kickoff{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:8px;padding:7px 11px;border-radius:11px;background:var(--navy,#0a2a5e);color:#fff;font-size:12px;font-weight:700;line-height:1.35}
+.g-kickoff .ko-label{font-size:10.5px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:#bcd7ff}
+.g-kickoff .ko-date{white-space:nowrap}
+.g-kickoff .ko-time{margin-left:auto;font-family:Sora,Archivo,sans-serif;font-size:15.5px;font-weight:800;color:var(--yellow,#ffc531);white-space:nowrap}
+.g-kickoff.past{background:#eef2f8;color:var(--muted)}
+.g-kickoff.past .ko-label{color:var(--muted)}
+.g-kickoff.past .ko-time{color:var(--navy,#0a2a5e)}
+.g-kickoff .ko-past{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.g-kickoff.none{background:#f7faff;border:1.5px dashed #b9cff0;color:var(--muted)}
+.g-kickoff.none .ko-label{color:var(--muted)}
 /* kartu video ringkas, grid padat */
 .gallery-grid{grid-template-columns:repeat(auto-fill,minmax(min(252px,100%),1fr));gap:14px;margin-top:14px}
 .gallery-item{border-radius:16px}
@@ -995,7 +1007,7 @@ body.pkg-modal-open{overflow:hidden}
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-40</span></b><span>Candil Pro Studio • Tigoals • Score808</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-41</span></b><span>Candil Pro Studio • Tigoals • Score808</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -1602,7 +1614,7 @@ window.KKB_BRAND=(function(){
 
   <div class="card done-tools-card">
     <h2>Semua video</h2>
-    <p class="sub">Terbaru dulu</p>
+    <p class="sub">Urut kick-off terdekat dulu &bull; jam kick-off tampil di tiap kartu</p>
     <div class="done-tools">
       <div class="field done-search"><label for="gallerySearch">Cari judul / liga</label>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
@@ -1617,7 +1629,8 @@ window.KKB_BRAND=(function(){
       </div>
       <div class="field"><label for="gallerySort">Urutkan</label>
         <select id="gallerySort">
-          <option value="newest" selected>Terbaru dulu</option>
+          <option value="kickoff" selected>Kick-off terdekat dulu</option>
+          <option value="newest">Terbaru dibuat dulu</option>
           <option value="oldest">Terlama dulu</option>
           <option value="title">Judul A–Z</option>
         </select>
@@ -1842,7 +1855,7 @@ window.KKB_BRAND=(function(){
     </div>
     <div class="done-tools-card">
       <h2 style="font-family:Sora,Archivo,sans-serif;font-size:20px;margin:0 0 4px">Semua gambar</h2>
-      <p class="img-sub">Terbaru dulu</p>
+      <p class="img-sub">Urut kick-off terdekat dulu &bull; jam kick-off tampil di tiap kartu</p>
       <div class="done-tools four">
         <div class="img-field done-search"><label for="img-gallerySearch">Cari tim / liga</label>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
@@ -1867,7 +1880,8 @@ window.KKB_BRAND=(function(){
         </div>
         <div class="img-field"><label for="img-gallerySort">Urutkan</label>
           <select id="img-gallerySort">
-            <option value="newest" selected>Terbaru dulu</option>
+            <option value="kickoff" selected>Kick-off terdekat dulu</option>
+            <option value="newest">Terbaru dibuat dulu</option>
             <option value="oldest">Terlama dulu</option>
             <option value="title">Judul A–Z</option>
           </select>
@@ -1924,7 +1938,7 @@ window.KKB_BRAND=(function(){
 <div class="img-toast" id="img-toast" role="status" aria-live="polite"></div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-40</span> • Bukan siaran pertandingan.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-41</span> • Bukan siaran pertandingan.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -2396,6 +2410,116 @@ function matches(raw,query){
 }
 function haystack(raw){return parse(raw).haystack}
 return{parse:parse,label:label,optionLabel:optionLabel,flagHTML:flagHTML,labelHTML:labelHTML,renderSelected:renderSelected,flagUrl:flagUrl,compare:compare,matches:matches,haystack:haystack,norm:norm};
+})();
+</script>
+<script>
+/* ===== v28-41: urutan kick-off terdekat untuk Video Jadi & Gambar Jadi =====
+   Hasil diurutkan dari kick-off terdekat agar tidak bingung saat upload:
+   1) kick-off mendatang paling dekat di atas (naik), 2) yang sudah lewat
+   di bawahnya (paling baru lewat dulu), 3) hasil lama tanpa data kick-off
+   paling bawah, urut terbaru dibuat. Jam kick-off tampil jelas di tiap
+   kartu. Hasil baru menyimpan kickoffAt (epoch ms); hasil lama dibaca dari
+   paket/nama file/caption bila tanggal + jamnya masih tersimpan di sana. */
+window.KKB_KICKOFF=(function(){
+"use strict";
+var DAYS=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+var MONS=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+var MONTHS={january:0,januari:0,jan:0,february:1,februari:1,feb:1,march:2,maret:2,mar:2,
+  april:3,apr:3,may:4,mei:4,june:5,juni:5,jun:5,july:6,juli:6,jul:6,
+  august:7,agustus:7,aug:7,agu:7,september:8,sep:8,october:9,oktober:9,oct:9,okt:9,
+  november:10,nov:10,december:11,desember:11,dec:11,des:11};
+function pad(n){return (n<10?"0":"")+n}
+function epochWib(y,mo,d,hh,mm){
+  if(!(y>=2020&&y<=2100&&mo>=0&&mo<=11&&d>=1&&d<=31&&hh>=0&&hh<=23&&mm>=0&&mm<=59))return 0;
+  return Date.UTC(y,mo,d,hh-7,mm);
+}
+function parts(ms){
+  var d=new Date(ms+7*3600000);
+  return{y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),
+    wd:d.getUTCDay(),hh:d.getUTCHours(),mm:d.getUTCMinutes()};
+}
+function parseDateText(s){
+  s=String(s||"");
+  var m=s.match(/(\d{4})-(\d{2})-(\d{2})/);
+  if(m)return{y:+m[1],mo:+m[2]-1,d:+m[3]};
+  m=s.match(/(\d{1,2})[-\s]+([A-Za-z]+)[-\s,]+(\d{4})/);
+  if(m&&MONTHS[m[2].toLowerCase()]!==undefined)
+    return{y:+m[3],mo:MONTHS[m[2].toLowerCase()],d:+m[1]};
+  m=s.match(/([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})/);
+  if(m&&MONTHS[m[1].toLowerCase()]!==undefined)
+    return{y:+m[3],mo:MONTHS[m[1].toLowerCase()],d:+m[2]};
+  return null;
+}
+function parseTimeText(s){
+  var m=String(s||"").match(/(\d{1,2})[:.](\d{2})\s*WIB/i)||
+        String(s||"").match(/kick-off\s+(\d{1,2})[:.](\d{2})/i);
+  if(!m)return null;
+  var hh=+m[1],mm=+m[2];
+  return(hh<=23&&mm<=59)?{hh:hh,mm:mm}:null;
+}
+function fromTexts(dateText,timeText){
+  var dt=parseDateText(dateText),tm=parseTimeText(timeText)||parseTimeText(dateText);
+  return(dt&&tm)?epochWib(dt.y,dt.mo,dt.d,tm.hh,tm.mm):0;
+}
+function ofItem(it){
+  if(!it)return 0;
+  var direct=+it.kickoffAt||+it.kickOffAt||+it.matchTime_t||+it.timeMs||0;
+  if(direct>0)return direct<1e11?direct*1000:direct;
+  var pkg=it.pkg||{};
+  if(+pkg.kickoffAt>0)return +pkg.kickoffAt;
+  if(it.type==="standings")return 0; /* klasemen tidak punya kick-off */
+  var time=pkg.kickoff||(pkg.seo&&pkg.seo.tw)||"";
+  var sources=[pkg.seo&&pkg.seo.ds,it.fileName,it.name,pkg.title];
+  for(var i=0;i<sources.length;i++){
+    var t=fromTexts(sources[i],time);
+    if(t)return t;
+  }
+  if(pkg.uploadDate){
+    /* tanggal upload = 20 menit sebelum kick-off; bila jam kick-off lebih
+       kecil dari jam upload, kick-off-nya lewat tengah malam (besoknya) */
+    var up=fromTexts(pkg.uploadDate,time);
+    if(up){
+      var kt=parseTimeText(time),ut=parseTimeText((pkg.uploadClock||"")+" WIB");
+      if(kt&&ut&&(kt.hh*60+kt.mm)<(ut.hh*60+ut.mm))up+=86400000;
+      return up;
+    }
+  }
+  if(it.captions){
+    for(var k in it.captions){
+      var c=fromTexts(it.captions[k],it.captions[k]);
+      if(c)return c;
+    }
+  }
+  return 0;
+}
+function rank(ms,now){return !ms?2:(ms>=now?0:1)}
+function compare(a,b,now){
+  now=now||Date.now();
+  var ka=ofItem(a),kb=ofItem(b),ra=rank(ka,now),rb=rank(kb,now);
+  if(ra!==rb)return ra-rb;
+  if(ra===0&&ka!==kb)return ka-kb;
+  if(ra===1&&ka!==kb)return kb-ka;
+  return(+b.createdAt||0)-(+a.createdAt||0);
+}
+function label(ms){
+  var p=parts(ms);
+  return DAYS[p.wd]+", "+p.d+" "+MONS[p.m-1]+" "+p.y;
+}
+function clock(ms){
+  var p=parts(ms);
+  return pad(p.hh)+"."+pad(p.mm)+" WIB";
+}
+function html(it){
+  var ms=ofItem(it);
+  if(!ms)return '<div class="g-kickoff none"><span class="ko-label">Kick-off</span>'+
+    '<span class="ko-none">tidak tersimpan</span></div>';
+  var past=ms<Date.now();
+  return '<div class="g-kickoff'+(past?" past":"")+'"><span class="ko-label">Kick-off</span>'+
+    '<span class="ko-date">'+label(ms)+'</span>'+
+    '<span class="ko-time">'+clock(ms)+'</span>'+
+    (past?'<span class="ko-past">sudah lewat</span>':"")+"</div>";
+}
+return{ofItem:ofItem,compare:compare,html:html,label:label,clock:clock,epochWib:epochWib};
 })();
 </script>
 <script>
@@ -3788,7 +3912,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-40";
+var APP_VERSION="v28-41";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Utama • English • global"},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Utama • English • global"}
@@ -4932,7 +5056,7 @@ function buildPackageData(){
     uploadDate:up?(lang==="en"
       ?DAYS_EN[up.wd]+", "+dateShort(up,"en")+" WIB (kick-off "+tw+")"
       :DAYS_ID[up.wd]+", "+dateShort(up,"id")+" WIB (kick-off "+tw+")"):"",
-    kickoff:tw,seoV:3,seo:seoMeta
+    kickoff:tw,kickoffAt:d.parts?window.KKB_KICKOFF.epochWib(d.parts.y,d.parts.m-1,d.parts.d,d.parts.hh,d.parts.mm):0,seoV:3,seo:seoMeta
   });
 }
 function packageAllText(pkg,item){
@@ -10710,6 +10834,7 @@ function renderWithAudio(buffer,voiceLabel,retryMime,onDone,opts){
     saveToGallery({blob:blob,fileName:fileName,mime:blob.type,thumb:thumb,
       title:galleryTitle({fileName:fileName}),league:cleanLeague(d.league,state.lang),
       format:state.vformat,duration:dur,voice:voiceLabel,createdAt:Date.now(),lang:state.lang,
+      kickoffAt:d.parts?window.KKB_KICKOFF.epochWib(d.parts.y,d.parts.m-1,d.parts.d,d.parts.hh,d.parts.mm):0,
       autoGen:opts.autoGen||"",autoDeleteAt:opts.autoDeleteAt||0,
       pkg:pkg,
       styleName:styleCfg().name,bgName:bgCfg().name,musicName:musicCfg().name,subtitle:state.subtitle,outro:state.outro})
@@ -11161,7 +11286,7 @@ function renderGalleryList(keepStatus){
   var all=state.galleryAll||[];
   var q=(($("gallerySearch")&&$("gallerySearch").value)||"").trim().toLowerCase();
   var fmt=($("galleryFormat")&&$("galleryFormat").value)||"all";
-  var sort=($("gallerySort")&&$("gallerySort").value)||"newest";
+  var sort=($("gallerySort")&&$("gallerySort").value)||"kickoff";
   var items=all.filter(function(it){
     if(galleryDlFilter==="belum"&&it.downloadedAt)return false;
     if(galleryDlFilter==="sudah"&&!it.downloadedAt)return false;
@@ -11172,7 +11297,8 @@ function renderGalleryList(keepStatus){
   items.sort(function(a,b){
     if(sort==="oldest")return a.createdAt-b.createdAt;
     if(sort==="title")return galleryTitle(a).localeCompare(galleryTitle(b));
-    return b.createdAt-a.createdAt;
+    if(sort==="newest")return b.createdAt-a.createdAt;
+    return window.KKB_KICKOFF.compare(a,b); /* kick-off terdekat dulu */
   });
   state.galleryUrls.forEach(function(u){URL.revokeObjectURL(u)});
   state.galleryUrls=[];
@@ -11218,6 +11344,7 @@ function renderGalleryList(keepStatus){
       '<span class="play-ico" aria-hidden="true"><i>\u25B6</i></span></button>'+
       '<div class="ginfo"><div class="g-top"><span class="g-league">'+esc(it.league||"Pertandingan")+'</span><span class="g-date">'+tgl+"</span></div>"+
       '<b class="g-title" title="'+esc(gTitle)+'">'+esc(gTitle)+"</b>"+
+      window.KKB_KICKOFF.html(it)+
       dlStatusHTML(it.downloadedAt)+
       '<div class="g-meta">'+ext+" \u2022 "+fmtSize(it.blob.size)+" \u2022 "+fmtDur(it.duration)+" \u2022 "+esc(it.voice||"-")+(it.lang?" ("+(it.lang==="en"?"EN":"ID")+")":"")+"</div>"+
       '<div class="g-file" title="'+esc(it.fileName)+'">'+esc(it.fileName)+"</div></div>"+
@@ -11711,7 +11838,7 @@ document.addEventListener("DOMContentLoaded",function(){
   });
   Array.prototype.forEach.call(document.querySelectorAll(".js-gallery-reset"),function(el){
     el.addEventListener("click",function(){
-      $("gallerySearch").value="";$("galleryFormat").value="all";$("gallerySort").value="newest";galleryDlFilter="all";renderGalleryList();
+      $("gallerySearch").value="";$("galleryFormat").value="all";$("gallerySort").value="kickoff";galleryDlFilter="all";renderGalleryList();
     });
   });
   $("btnCloseGalleryPlayer").addEventListener("click",function(){
@@ -13670,6 +13797,7 @@ function makeOneImage(m,type,opts){
         sizeKey:opts.size,sizeLabel:SIZES[opts.size].label,w:SIZES[opts.size].w,h:SIZES[opts.size].h,
         themeLabel:THEMES[opts.theme].label,brandLabel:BRANDS[opts.brand].title,
         createdAt:Date.now(),downloadedAt:imgDownloadedMap()[imageFileName(m,type,opts.size,opts.brand)]||0,
+        kickoffAt:(type!=="standings"&&m&&m.timeMs)?+m.timeMs:0,
         autoGen:opts.autoGen||"",autoDeleteAt:opts.autoDeleteAt||0,autoKey:opts.autoKey||""
       };
       state.gallery.unshift(item);
@@ -13903,7 +14031,7 @@ function renderGallery(){
   var q=(($("img-gallerySearch")&&$("img-gallerySearch").value)||"").trim().toLowerCase();
   var fType=($("img-galleryType")&&$("img-galleryType").value)||"all";
   var fSize=($("img-gallerySize")&&$("img-gallerySize").value)||"all";
-  var sort=($("img-gallerySort")&&$("img-gallerySort").value)||"newest";
+  var sort=($("img-gallerySort")&&$("img-gallerySort").value)||"kickoff";
   var items=state.gallery.filter(function(item){
     if(imgDlFilter==="belum"&&item.downloadedAt)return false;
     if(imgDlFilter==="sudah"&&!item.downloadedAt)return false;
@@ -13915,7 +14043,8 @@ function renderGallery(){
   items.sort(function(a,b){
     if(sort==="oldest")return a.createdAt-b.createdAt;
     if(sort==="title")return String(a.title||a.name).localeCompare(String(b.title||b.name));
-    return b.createdAt-a.createdAt;
+    if(sort==="newest")return b.createdAt-a.createdAt;
+    return window.KKB_KICKOFF.compare(a,b); /* kick-off terdekat dulu */
   });
   var filtered=!!q||fType!=="all"||fSize!=="all"||imgDlFilter!=="all";
   Array.prototype.forEach.call(document.querySelectorAll("[data-imgdlfilter]"),function(el){
@@ -13966,6 +14095,7 @@ function renderGallery(){
       +'<div class="img-gbody">'
       +'<div class="img-gtop"><span class="img-gleague">'+esc(item.league||item.typeLabel||"Pertandingan")+'</span><span class="img-gdate">'+tgl+'</span></div>'
       +'<b class="img-gtitle" title="'+esc(title)+'">'+esc(title)+"</b>"
+      +window.KKB_KICKOFF.html(item)
       +imgDlStatusHTML(item.downloadedAt)
       +'<div class="img-gmeta">PNG \u2022 '+imgFmtSize(item.blob?item.blob.size:0)+" \u2022 "+esc(item.sizeLabel||"")+" "+(item.w||"")+" × "+(item.h||"")
       +(item.themeLabel?" \u2022 "+esc(item.themeLabel):"")
@@ -14089,13 +14219,13 @@ function makeZipBlob(files){
 function downloadAllZip(){
   if(!state.gallery.length)return;
   toast("Menyiapkan ZIP "+state.gallery.length+" gambar…");
-  var jobs=state.gallery.slice().reverse().map(function(item){
+  var jobs=state.gallery.slice().sort(function(a,b){return window.KKB_KICKOFF.compare(a,b)}).map(function(item){
     return item.blob.arrayBuffer().then(function(buf){
       return{name:item.name,bytes:new Uint8Array(buf)};
     });
   });
   /* sertakan paket caption sebagai teks */
-  var captionText=state.gallery.slice().reverse().map(function(item){
+  var captionText=state.gallery.slice().sort(function(a,b){return window.KKB_KICKOFF.compare(a,b)}).map(function(item){
     cleanImageCaptions(item);
     return "=== "+item.name+" ===\n\n[Facebook / Instagram]\n"+item.captions.facebook
       +"\n\n[TikTok]\n"+item.captions.tiktok+"\n\n[X]\n"+item.captions.x
@@ -14341,7 +14471,7 @@ function init(){
   });
   Array.prototype.forEach.call(document.querySelectorAll(".js-img-gallery-reset"),function(el){
     el.addEventListener("click",function(){
-      $("img-gallerySearch").value="";$("img-galleryType").value="all";$("img-gallerySize").value="all";$("img-gallerySort").value="newest";imgDlFilter="all";renderGallery();
+      $("img-gallerySearch").value="";$("img-galleryType").value="all";$("img-gallerySize").value="all";$("img-gallerySort").value="kickoff";imgDlFilter="all";renderGallery();
     });
   });
   if($("img-lightboxClose"))$("img-lightboxClose").addEventListener("click",closeLightbox);
