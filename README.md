@@ -1,5 +1,5 @@
 # Karyawan Konten Bola
 
-Website pembuat konten video dan gambar pertandingan sepak bola.
+Website generator video dan gambar konten bola Candil Pro Studio.
 
 Live: https://karyawan.score808.eu.org/
