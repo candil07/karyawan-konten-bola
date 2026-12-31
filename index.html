@@ -289,7 +289,7 @@ details.gpkg summary{font-weight:800;cursor:pointer;color:var(--navy);min-height
 .hist-item .info{flex:1;min-width:0}
 .hist-item b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hist-item span{font-size:12px;color:var(--muted);font-weight:600}
-.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--navy);color:#fff;font-weight:700;font-size:14px;padding:13px 20px;border-radius:999px;box-shadow:0 14px 34px rgba(10,32,66,.35);z-index:100;transition:transform .3s ease;max-width:92vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--navy);color:#fff;font-weight:700;font-size:14px;padding:13px 20px;border-radius:999px;box-shadow:0 14px 34px rgba(10,32,66,.35);z-index:100;transition:transform .3s ease;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}
 /* output video */
 .video-stage{background:#071a38;border-radius:18px;padding:14px;display:grid;place-items:center;overflow:hidden}
@@ -997,6 +997,24 @@ body.pkg-modal-open{overflow:hidden}
 @media(max-width:820px){#pageGambar .img-tbadge.auto{bottom:8px;left:8px}}
 .auto-card .queue-list span.skip{border-color:#a7e8c5;background:#e6f6ee;color:#065f46}
 @media(max-width:560px){.auto-switch{width:100%;justify-content:center}}
+/* Tombol Mute/Unmute besar selalu terlihat (v28-43): melayang di kanan
+   bawah di semua halaman/scroll, jadi bisa ditekan kapan pun saat
+   generate manual, multi, maupun Auto Generate jam 09.00. Hanya
+   membisukan suara yang terdengar di browser; audio file hasil tetap
+   utuh. Status tersimpan di localStorage. */
+.mute-fab{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;display:inline-flex;align-items:center;gap:10px;min-height:60px;max-width:calc(100vw - 24px);padding:14px 22px;border-radius:999px;border:3px solid #fff;background:var(--navy);color:#fff;font-weight:800;font-size:16.5px;line-height:1.2;box-shadow:0 16px 38px rgba(6,26,61,.45);cursor:pointer}
+.mute-fab:hover{background:var(--blue-dark)}
+.mute-fab .mute-ico{display:grid;place-items:center;flex:0 0 auto}
+.mute-fab .mute-ico svg{width:26px;height:26px;display:block}
+.mute-fab[aria-pressed="true"]{background:#c81e1e;border-color:#ffe3e3}
+.mute-fab[aria-pressed="true"]:hover{background:#a30f24}
+body.page-gambar .mute-fab{bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.page-gambar .toast{bottom:calc(180px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#pageGambar .img-toast{bottom:calc(180px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.btn.mute-inline[aria-pressed="true"]{background:#c81e1e;border-color:#c81e1e;color:#fff}
+.btn.mute-inline .mute-ico{display:grid;place-items:center}
+.btn.mute-inline .mute-ico svg{width:20px;height:20px;display:block}
+@media(max-width:560px){.mute-fab{right:12px;min-height:58px;padding:13px 18px;font-size:15.5px}}
 </style>
 </head>
 <body>
@@ -1007,7 +1025,7 @@ body.pkg-modal-open{overflow:hidden}
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-42</span></b><span>Candil Pro Studio • Tigoals • Score808</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-43</span></b><span>Candil Pro Studio • Tigoals • Score808</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -1032,6 +1050,11 @@ body.pkg-modal-open{overflow:hidden}
     </button>
   </div>
 </header>
+
+<!-- Tombol Mute/Unmute besar selalu terlihat (v28-43) -->
+<button type="button" class="mute-fab" id="btnMuteFab" data-mute-toggle aria-pressed="false" aria-label="Mute suara generate di browser. File video hasil tetap bersuara." title="Mute suara generate di browser — file hasil tetap bersuara">
+  <span class="mute-ico" aria-hidden="true"></span><span class="mute-label">Mute suara generate</span>
+</button>
 
 <!-- Brand di atas, selalu terlihat: Candil Pro Studio utama/default (v28-36) -->
 <div class="brand-bar" role="group" aria-label="Pilih brand">
@@ -1180,6 +1203,7 @@ window.KKB_BRAND=(function(){
     <div class="queue-list" id="autoList"></div>
     <div class="btn-row">
       <button class="btn blue big grow" id="btnAutoNow" type="button">▶ Generate Sekarang</button>
+      <button class="btn mute-inline" type="button" data-mute-toggle aria-pressed="false" aria-label="Mute suara generate di browser. File video hasil tetap bersuara." title="Mute suara generate di browser — file hasil tetap bersuara"><span class="mute-ico" aria-hidden="true"></span><span class="mute-label">Mute suara generate</span></button>
       <button class="btn danger" id="btnAutoStop" type="button" hidden>Berhenti</button>
       <button class="btn" id="btnAutoImgGallery" type="button">Lihat Gambar Jadi →</button>
       <button class="btn" id="btnAutoGallery" type="button">Lihat Video Jadi →</button>
@@ -1500,6 +1524,7 @@ window.KKB_BRAND=(function(){
           </div>
           <div class="btn-row">
             <button class="btn yellow big big-make grow" id="btnMakeVideo" type="button">▶ Buat Video Bersuara (1 pertandingan)</button>
+            <button class="btn mute-inline" type="button" data-mute-toggle aria-pressed="false" aria-label="Mute suara generate di browser. File video hasil tetap bersuara." title="Mute suara generate di browser — file hasil tetap bersuara"><span class="mute-ico" aria-hidden="true"></span><span class="mute-label">Mute suara generate</span></button>
             <button class="btn" id="btnCancelRender" type="button" hidden>Batalkan</button>
           </div>
           <div class="render-progress" aria-hidden="true"><i id="renderBar"></i></div>
@@ -1938,7 +1963,7 @@ window.KKB_BRAND=(function(){
 <div class="img-toast" id="img-toast" role="status" aria-live="polite"></div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-42</span> • Bukan siaran pertandingan.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-43</span> • Bukan siaran pertandingan.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -2532,7 +2557,7 @@ var state={step:1,page:"buat",galleryAll:[],galleryPlayUrl:"",type:"preview",lan
   voiceMode:"edge",deviceVoices:[],deviceVoiceKey:"",deviceVoiceByLang:{},pendingDeviceVoice:null,
   speechToken:0,speechPaused:false,ttsCache:null,scriptKey:"",
   uploadedLogos:{home:null,away:null,comp:null},uploadedVoice:null,uploadedMusic:null,
-  audioCtx:null,renderDur:0,renderSources:[],galleryUrls:[],
+  audioCtx:null,monitorGain:null,muted:false,speechMutedPause:false,renderDur:0,renderSources:[],galleryUrls:[],
   matches:[],selected:null,variant:0,history:[],pkgTitles:[],analysisCache:{},analysisInflight:{},
   vformat:"vertical",vstyle:"broadcast",bg:"auto",music:"none",subtitle:true,outro:true,centerInfo:true,bgMedia:null,musicPreview:null,vImages:{home:null,away:null,comp:null},vImageKey:"",
   vPlaying:false,vRaf:0,vRendering:false,vLogoPromise:null,vCancel:false,vBlobUrl:"",vFileName:""};
@@ -3912,7 +3937,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-42";
+var APP_VERSION="v28-43";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Utama • English • global"},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Utama • English • global"}
@@ -4552,13 +4577,14 @@ function decodeVoiceParts(cache){
 var narrationAudio=new Audio();
 narrationAudio.preload="auto";
 function stopNarration(){
-  state.speechToken++;state.speechPaused=false;
+  state.speechToken++;state.speechPaused=false;state.speechMutedPause=false;
   try{narrationAudio.pause();narrationAudio.removeAttribute("src");narrationAudio.load()}catch(e){}
   if("speechSynthesis" in window)speechSynthesis.cancel();
 }
 function playEdgeAudio(url,label,cfg,onDone,displayLabel){
   stopNarration();
   var token=state.speechToken;
+  narrationAudio.muted=state.muted;
   narrationAudio.src=url;
   narrationAudio.onended=function(){if(token===state.speechToken){$("voiceStatus").textContent=label+" selesai diputar dengan suara "+(displayLabel||voiceLabel(cfg))+".";if(onDone)onDone()}};
   narrationAudio.onerror=function(){if(token===state.speechToken)$("voiceStatus").textContent=label+" gagal diputar di browser ini."};
@@ -4731,7 +4757,7 @@ function speakDevice(text,label,notice){
     var sn=sentences[i++];
     var u=new SpeechSynthesisUtterance(sn.text);
     if(voice){u.voice=voice;u.lang=voice.lang}
-    u.rate=parseFloat($("rateRange").value);u.pitch=parseFloat($("pitchRange").value);
+    u.rate=parseFloat($("rateRange").value);u.pitch=parseFloat($("pitchRange").value);u.volume=state.muted?0:1;
     u.onend=function(){if(token===state.speechToken)setTimeout(next,sn.pause)};
     u.onerror=function(e){if(token===state.speechToken&&e.error!=="interrupted"&&e.error!=="canceled")setTimeout(next,150)};
     speechSynthesis.speak(u);
@@ -10107,6 +10133,73 @@ function playPreviewOutro(){
   var dur=videoDuration();
   playPreview(false,Math.max(0,dur-outroSeconds()-0.05));
 }
+/* ---------- Mute/Unmute suara generate (v28-43) ----------
+   Semua suara yang TERDENGAR di browser (narasi + musik saat render
+   manual/multi/Auto Generate, preview + suara, tes suara/musik) lewat
+   satu monitor gain ke speaker. Jalur rekaman ke MediaRecorder
+   (createMediaStreamDestination) TIDAK lewat monitor ini, jadi file
+   hasil download tetap bersuara penuh walau sedang mute. Status
+   tersimpan (localStorage) dan berlaku juga untuk Auto Generate
+   jam 09.00 berikutnya. */
+var MUTE_KEY="kcb-mute-v1";
+var ICON_SOUND='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
+var ICON_MUTED='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9.5 5 5"/><path d="m21 9.5-5 5"/></svg>';
+function monitorDest(ctx){
+  if(!state.monitorGain||state.monitorGain.context!==ctx){
+    state.monitorGain=ctx.createGain();
+    state.monitorGain.gain.value=state.muted?0:1;
+    state.monitorGain.connect(ctx.destination);
+  }
+  return state.monitorGain;
+}
+function applyMute(){
+  if(state.monitorGain&&state.audioCtx){
+    try{
+      var g=state.monitorGain.gain,now=state.audioCtx.currentTime;
+      g.cancelScheduledValues(now);
+      g.setTargetAtTime(state.muted?0:1,now,0.015);
+    }catch(e){state.monitorGain.gain.value=state.muted?0:1}
+  }
+  try{narrationAudio.muted=state.muted}catch(e){}
+  if(state.musicPreview&&state.musicPreview.audio){
+    try{state.musicPreview.audio.muted=state.muted}catch(e){}
+  }
+  if("speechSynthesis" in window){
+    if(state.muted&&speechSynthesis.speaking&&!speechSynthesis.paused&&!state.speechPaused){
+      speechSynthesis.pause();state.speechMutedPause=true;
+    }else if(!state.muted&&state.speechMutedPause){
+      state.speechMutedPause=false;
+      if(!state.speechPaused)speechSynthesis.resume();
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mute-toggle]"),function(b){
+    b.setAttribute("aria-pressed",state.muted?"true":"false");
+    var ico=b.querySelector(".mute-ico");if(ico)ico.innerHTML=state.muted?ICON_MUTED:ICON_SOUND;
+    var lbl=b.querySelector(".mute-label");
+    if(lbl)lbl.textContent=state.muted?"MUTED — ketuk untuk unmute":"Mute suara generate";
+    b.title=state.muted
+      ?"Suara generate sedang dimute di browser — file hasil tetap bersuara. Ketuk untuk unmute."
+      :"Mute suara generate di browser — file hasil tetap bersuara";
+    b.setAttribute("aria-label",state.muted
+      ?"Suara generate sedang dimute. Ketuk untuk unmute. File video hasil tetap bersuara."
+      :"Mute suara generate di browser. File video hasil tetap bersuara.");
+  });
+}
+function setMuted(v,announce){
+  state.muted=!!v;
+  try{localStorage.setItem(MUTE_KEY,state.muted?"1":"0")}catch(e){}
+  applyMute();
+  if(announce)toast(state.muted
+    ?"Suara generate dimute — file hasil tetap bersuara."
+    :"Suara generate nyala lagi.");
+}
+function initMute(){
+  try{state.muted=localStorage.getItem(MUTE_KEY)==="1"}catch(e){state.muted=false}
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mute-toggle]"),function(b){
+    b.addEventListener("click",function(){setMuted(!state.muted,true)});
+  });
+  applyMute();
+}
 /* ---------- buat video bersuara: suara + canvas -> satu file ---------- */
 function getAudioCtx(){
   if(!state.audioCtx){
@@ -10728,7 +10821,7 @@ function renderWithAudio(buffer,voiceLabel,retryMime,onDone,opts){
       if(buffer){
         var src=ctx.createBufferSource();src.buffer=buffer;
         var gain=ctx.createGain();gain.gain.value=1;
-        src.connect(gain);gain.connect(dest);gain.connect(ctx.destination);
+        src.connect(gain);gain.connect(dest);gain.connect(monitorDest(ctx));
         sources.push({node:src,delay:0.12});
       }
       if(state.music==="upload"&&state.uploadedMusic&&state.uploadedMusic.buffer){
@@ -10736,7 +10829,7 @@ function renderWithAudio(buffer,voiceLabel,retryMime,onDone,opts){
         var mgain=ctx.createGain();
         var vol=parseFloat($("musicVol").value);
         mgain.gain.value=vol;
-        msrc.connect(mgain);mgain.connect(dest);mgain.connect(ctx.destination);
+        msrc.connect(mgain);mgain.connect(dest);mgain.connect(monitorDest(ctx));
         sources.push({node:msrc,delay:0.12,gainNode:mgain,vol:vol});
       }
       if(state.music!=="none"&&state.music!=="upload"){
@@ -10860,6 +10953,7 @@ function renderWithAudio(buffer,voiceLabel,retryMime,onDone,opts){
       $("videoStatus").textContent=(buffer?"Merender video bersuara":"Merender video tanpa suara")+": "+
         Math.floor(pct)+"% ("+Math.min(Math.ceil(t),Math.ceil(dur))+" dari "+Math.ceil(dur)+" detik, sisa ~"+
         Math.max(0,Math.ceil(dur-t))+" detik). Gaya "+styleCfg().name+(state.subtitle?", subtitle nyala":"")+(state.outro&&t>=dur-outroSeconds()?", outro "+GOOGLE_SEARCH_QUERY:"")+"."+bgSegShort+
+        (state.muted?" Suara dimute di browser, file hasil tetap bersuara.":"")+
         (document.visibilityState==="hidden"?" Tab tidak aktif, render tetap jalan — jangan tutup tab ini.":" Jangan tutup tab ini.");
       if(state.queueRunning&&state.queueCtx){
         queueStage("merender "+Math.floor(pct)+"% (sisa ~"+Math.max(0,Math.ceil(dur-t))+" detik)"+
@@ -10976,7 +11070,7 @@ function renderWithAudio(buffer,voiceLabel,retryMime,onDone,opts){
         if(s.node)try{s.node.start(audioStartAt+(s.delay-0.12))}catch(e){}
       });
       if(pendingMusicDest){
-        var mhandle=scheduleBuiltInMusic(ctx,[pendingMusicDest,ctx.destination],dur,
+        var mhandle=scheduleBuiltInMusic(ctx,[pendingMusicDest,monitorDest(ctx)],dur,
           parseFloat($("musicVol").value),audioStartAt);
         if(mhandle)sources.push({stopFn:mhandle.stop});
       }
@@ -11131,12 +11225,12 @@ function toggleMusicPreview(){
   if(state.music==="upload"&&state.uploadedMusic){
     var blob=new Blob([state.uploadedMusic.arrayBuffer]);
     var url=URL.createObjectURL(blob);
-    var audio=new Audio(url);audio.loop=true;audio.volume=clamp(vol*2.2,0,1);
+    var audio=new Audio(url);audio.loop=true;audio.volume=clamp(vol*2.2,0,1);audio.muted=state.muted;
     state.musicPreview={audio:audio,url:url,timer:setTimeout(stopMusicPreview,14000)};
     audio.play().catch(function(){stopMusicPreview();toast("Musik sendiri gagal diputar.")});
     return;
   }
-  var handle=scheduleBuiltInMusic(ctx,[ctx.destination],14,vol,ctx.currentTime+0.05);
+  var handle=scheduleBuiltInMusic(ctx,[monitorDest(ctx)],14,vol,ctx.currentTime+0.05);
   state.musicPreview={handle:handle,timer:setTimeout(stopMusicPreview,14200)};
 }
 function startPreviewMusic(dur){
@@ -11147,10 +11241,10 @@ function startPreviewMusic(dur){
   if(state.music==="upload"&&state.uploadedMusic&&state.uploadedMusic.buffer){
     var src=ctx.createBufferSource();src.buffer=state.uploadedMusic.buffer;src.loop=true;
     var g=ctx.createGain();g.gain.value=vol;
-    src.connect(g);g.connect(ctx.destination);src.start();
+    src.connect(g);g.connect(monitorDest(ctx));src.start();
     state.previewMusic={stop:function(){try{src.stop()}catch(e){}}};
   }else{
-    state.previewMusic=scheduleBuiltInMusic(ctx,[ctx.destination],dur+0.5,vol,ctx.currentTime+0.05);
+    state.previewMusic=scheduleBuiltInMusic(ctx,[monitorDest(ctx)],dur+0.5,vol,ctx.currentTime+0.05);
   }
 }
 function stopPreviewMusic(){
@@ -11529,6 +11623,7 @@ window.__imgSync=function(view){
 function showPage(page,scroll){
   state.page=page;
   var isGambar=page==="gambar"||page==="gambar-jadi";
+  document.body.classList.toggle("page-gambar",isGambar);
   $("pageBuat").hidden=page!=="buat";
   $("pageGaleri").hidden=page!=="galeri";
   $("pageGambar").hidden=!isGambar;
@@ -11686,6 +11781,7 @@ function closeModals(){Array.prototype.forEach.call(document.querySelectorAll(".
 
 /* ---------- wiring ---------- */
 document.addEventListener("DOMContentLoaded",function(){
+  initMute();
   $("matchDate").value=jakartaToday();
   Array.prototype.forEach.call(document.querySelectorAll(".step-btn[data-step]"),function(b){
     b.addEventListener("click",function(){gotoStep(+b.dataset.step)});
