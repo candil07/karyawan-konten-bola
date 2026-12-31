@@ -997,6 +997,13 @@ body.pkg-modal-open{overflow:hidden}
 @media(max-width:820px){#pageGambar .img-tbadge.auto{bottom:8px;left:8px}}
 .auto-card .queue-list span.skip{border-color:#a7e8c5;background:#e6f6ee;color:#065f46}
 @media(max-width:560px){.auto-switch{width:100%;justify-content:center}}
+.embedded-box{margin-top:14px;border:2px solid #a7e8c5;background:#f2fbf6;border-radius:16px;padding:14px}
+.embedded-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.embedded-head h3{margin:0}
+.embedded-head .hint{margin:4px 0 0}
+.embedded-box .hint{margin:8px 0 0;line-height:1.55}
+.embedded-box .status-line{margin-top:10px;font-weight:700}
+@media(max-width:560px){.embedded-head .auto-switch{width:100%;justify-content:center}}
 /* Tombol Mute/Unmute besar selalu terlihat (v28-43): melayang di kanan
    bawah di semua halaman/scroll, jadi bisa ditekan kapan pun saat
    generate manual, multi, maupun Auto Generate jam 09.00. Hanya
@@ -1025,7 +1032,7 @@ body.page-gambar .toast{bottom:calc(180px + max(env(safe-area-inset-bottom,0px),
       <div class="ball" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" fill="currentColor" stroke="none"/><path d="M12 3v4M20.5 9.5L15 9.2M17 19.5l-3.1-6.7M7 19.5l3.1-6.7M3.5 9.5L9 9.2"/></svg>
       </div>
-      <div><b>Karyawan Konten Bola <span class="version-badge">v28-43</span></b><span>Candil Pro Studio • Tigoals • Score808</span></div>
+      <div><b>Karyawan Konten Bola <span class="version-badge">v28-44</span></b><span>Candil Pro Studio • Tigoals • Score808</span></div>
     </div>
     <nav class="main-nav" aria-label="Halaman utama">
       <button type="button" id="navBuat" class="active" aria-current="page">Buat Video</button>
@@ -1188,18 +1195,19 @@ window.KKB_BRAND=(function(){
     <div class="hero-tags"><span>1 · Pilih laga</span><span>2 · Buat video</span><span>3 · Video Jadi</span></div>
   </section>
 
-  <!-- Auto Generate jam 09.00 WIB (v28-40): horizontal TV Live + Info Tengah -->
+  <!-- Auto Generate jam 09.00 WIB (v28-44): SEMUA laga mendatang dari
+       API merge (tanpa batas jam/hari), horizontal TV Live + Info Tengah -->
   <section class="card auto-card" id="autoCard" aria-label="Auto Generate jam 09.00 WIB">
     <div class="auto-head">
       <div>
         <h2>Auto Generate Jam 09.00 WIB</h2>
-        <p class="auto-sub">Gambar jadwal/preview dulu (cepat) → Gambar Jadi + caption/paket, lalu video Horizontal TV Live + Info Tengah (bar TV + panel tengah animasi ikut suara) • bahasan lengkap, bukan Long &gt;3 menit • English • Candil Pro Studio • outro Google Search: Tigoals Candil</p>
+        <p class="auto-sub">Semua laga mendatang dari API merge — tanpa batas jam/hari, termasuk lewat tengah malam sampai besok pagi dan seterusnya selama ada di API — urut kick-off terdekat. Gambar jadwal/preview dulu (cepat) → Gambar Jadi + caption/paket, lalu video Horizontal TV Live + Info Tengah (bar TV + panel tengah animasi ikut suara) • bahasan lengkap, bukan Long &gt;3 menit • English • Candil Pro Studio • outro Google Search: Tigoals Candil</p>
       </div>
       <button type="button" id="autoToggle" class="auto-switch" role="switch" aria-checked="false" aria-label="Nyalakan Auto Generate jam 09.00 WIB">
         <span class="auto-knob" aria-hidden="true"></span><span id="autoToggleTxt">MATI</span>
       </button>
     </div>
-    <p class="status-line" id="autoStatus" aria-live="polite">Auto Generate mati. Nyalakan sekali, lalu tiap jam 09.00 WIB gambar + video hari itu dibuat otomatis.</p>
+    <p class="status-line" id="autoStatus" aria-live="polite">Auto Generate mati. Nyalakan sekali, lalu tiap jam 09.00 WIB semua laga mendatang dari API merge dibuat otomatis — atau tekan Generate Sekarang.</p>
     <div class="queue-list" id="autoList"></div>
     <div class="btn-row">
       <button class="btn blue big grow" id="btnAutoNow" type="button">▶ Generate Sekarang</button>
@@ -1208,7 +1216,7 @@ window.KKB_BRAND=(function(){
       <button class="btn" id="btnAutoImgGallery" type="button">Lihat Gambar Jadi →</button>
       <button class="btn" id="btnAutoGallery" type="button">Lihat Video Jadi →</button>
     </div>
-    <p class="hint">Data hanya dari API merge: jadwal mendatang hari ini, urut kick-off, laga yang sama untuk gambar dan video. Gambar jadwal/preview dibuat dulu (cepat) masuk <b>Gambar Jadi</b> lengkap dengan caption/paket, lalu video antrean masuk <b>Video Jadi</b> lengkap dengan Paket Upload — tinggal download. Gambar yang sudah ada tidak dibuat ulang (tidak dobel). Hasil auto-generate (gambar + video) otomatis terhapus jam <b>05.00 pagi</b> berikutnya. <b>Halaman ini harus terbuka</b> (tab boleh di latar) agar render jam 09.00 jalan; bila halaman baru dibuka setelah jam 09.00, generate langsung menyusul di hari yang sama. Sekali sehari, tidak dobel. Tanda &ldquo;sudah generate&rdquo; hanya dipasang setelah minimal 1 gambar/video benar-benar tersimpan; bila status bilang sudah generate tetapi Gambar Jadi &amp; Video Jadi kosong, tanda direset dan generate diulang otomatis. Tombol <b>Generate Sekarang</b> selalu ada untuk mencoba lagi kapan pun.</p>
+    <p class="hint">Sumber hanya API merge <b>merge/schedules?d=idn.score808pro.st</b> (field stream/video/server disaring keluar): <b>semua laga mendatang yang belum mulai</b> dari API itu, tanpa batas jam/hari — jadi laga jam 00.00, 02.00, 03.00 dini hari sampai besok pagi ikut dibuat, tidak berhenti jam 12 malam. Urut kick-off terdekat, jumlah total + progresnya tampil di status dan daftar di atas, proses satu-satu dengan jeda antar render agar tidak macet, tombol <b>Berhenti</b> selalu bisa dipakai. Laga yang sama untuk gambar dan video: gambar jadwal/preview dibuat dulu (cepat) masuk <b>Gambar Jadi</b> lengkap dengan caption/paket, lalu video antrean masuk <b>Video Jadi</b> lengkap dengan Paket Upload — tinggal download. Gambar yang sudah ada tidak dibuat ulang (tidak dobel). Hasil auto-generate (gambar + video) <b>tidak dihapus sebelum kick-off</b>: otomatis terhapus jam <b>05.00 pagi setelah tanggal kick-off laga itu</b> (mis. laga jam 02.00 besok dihapus jam 05.00 lusa). <b>Halaman ini harus terbuka</b> (tab boleh di latar) agar render jam 09.00 jalan; bila halaman baru dibuka setelah jam 09.00, generate langsung menyusul di hari yang sama. Sekali sehari, tidak dobel. Tanda &ldquo;sudah generate&rdquo; hanya dipasang setelah minimal 1 gambar/video benar-benar tersimpan; bila status bilang sudah generate tetapi Gambar Jadi &amp; Video Jadi kosong, tanda direset dan generate diulang otomatis. Tombol <b>Generate Sekarang</b> selalu ada untuk mencoba lagi kapan pun.</p>
   </section>
 
   <nav class="stepper" aria-label="Langkah pembuatan video">
@@ -1366,6 +1374,16 @@ window.KKB_BRAND=(function(){
         <div class="voice-grid" id="edgeVoiceGrid" style="margin-top:10px"></div>
       </details>
       <p class="status-line" id="voiceNow">Suara terpilih: Pria — English (suara utama).</p>
+      <div class="embedded-box">
+        <div class="embedded-head">
+          <div><h3>Voice Pria Tertanam — Liga Indonesia</h3>
+          <p class="hint">Opsional • tanpa API voice • narasi bawaan sinkron otomatis</p></div>
+          <button type="button" class="auto-switch embedded-toggle" role="switch" aria-checked="false" aria-label="Nyalakan Voice Pria Tertanam Liga Indonesia"><span class="auto-knob" aria-hidden="true"></span><span class="embedded-toggle-txt">MATI</span></button>
+        </div>
+        <p class="hint">Khusus match Liga Indonesia yang voice-nya sudah tertanam. Naskah diedit / format lain / file tidak ada = otomatis voice lama + pesan jujur, tidak diklaim sinkron. Detail + daftar match tertanam ada di langkah Buat Video.</p>
+        <div class="btn-row"><button class="btn btn-embedded-setup" type="button">Atur format tertanam</button></div>
+        <p class="status-line embedded-status" aria-live="polite">Voice Pria Tertanam mati.</p>
+      </div>
       <h3>Kecepatan suara</h3>
       <div class="range-row">
         <span style="font-weight:700;font-size:13px">Lambat</span>
@@ -1422,6 +1440,18 @@ window.KKB_BRAND=(function(){
           </div>
           <h3>Suara utama</h3>
           <div class="voice-main-grid" id="mainVoiceGrid2"></div>
+          <div class="embedded-box" id="embeddedBox">
+            <div class="embedded-head">
+              <div><h3>Voice Pria Tertanam — Liga Indonesia</h3>
+              <p class="hint">Opsional • tanpa API voice • narasi bawaan sinkron otomatis</p></div>
+              <button type="button" class="auto-switch embedded-toggle" role="switch" aria-checked="false" aria-label="Nyalakan Voice Pria Tertanam Liga Indonesia"><span class="auto-knob" aria-hidden="true"></span><span class="embedded-toggle-txt">MATI</span></button>
+            </div>
+            <p class="hint">Bila nyala dan match terpilih Liga Indonesia yang voice-nya sudah tertanam, dengan bahasa Indonesia, Horizontal TV Live + Info Tengah, dan naskah = narasi bawaan persis (dicek hash-nya), Putar/Render memakai MP3 pria tertanam — subtitle dan panel info mengikuti durasi file, tanpa API voice. Naskah diedit / format lain / file tidak ada = otomatis kembali ke voice lama dengan pesan jujur, tidak diklaim sinkron.</p>
+            <p class="hint"><b>Sudah tertanam:</b> Arema FC vs Persita — Senin, 28 Des 2026, 15.30 WIB (hasil 1-0, ±105 detik) • Borneo vs Madura United — Senin, 28 Des 2026, 19.00 WIB (hasil 2-0, ±105 detik). Formatnya: Indonesia, Horizontal TV Live + Info Tengah, Candil Pro Studio, durasi naskah 2 menit, outro nyala.</p>
+            <p class="hint">Match Liga 1 baru perlu voice tertanam dibuatkan lagi — tidak otomatis untuk semua match.</p>
+            <div class="btn-row"><button class="btn btn-embedded-setup" type="button">Atur format tertanam</button></div>
+            <p class="status-line embedded-status" aria-live="polite">Voice Pria Tertanam mati.</p>
+          </div>
           <h3>Format video</h3>
           <div class="type-grid" id="videoFormatGrid">
             <button class="type-card" type="button" data-vformat="vertical" aria-pressed="true"><b>Vertikal 1080 × 1920</b><span>Shorts • panel data ikut suara</span></button>
@@ -1963,7 +1993,7 @@ window.KKB_BRAND=(function(){
 <div class="img-toast" id="img-toast" role="status" aria-live="polite"></div>
 </main>
 
-<footer>Karyawan Konten Bola <span class="version-badge">v28-43</span> • Bukan siaran pertandingan.</footer>
+<footer>Karyawan Konten Bola <span class="version-badge">v28-44</span> • Bukan siaran pertandingan.</footer>
 
 <!-- modal riwayat -->
 <div class="modal-back" id="historyModal" role="dialog" aria-modal="true" aria-label="Riwayat proyek">
@@ -3072,6 +3102,7 @@ function selectMatch(m,silent){
   }); /* data H2H/performa untuk panel data + deskripsi SEO paket */
   loadVideoLogos();
   renderMatches();updateSelected();updateUploadTime();updateFileNamePreview();
+  if(typeof updateEmbeddedStatus==="function"){embeddedState.statusKey="";updateEmbeddedStatus()}
   if(!silent)toast("Terpilih: "+m.homeName+" vs "+m.awayName);
 }
 function updateSelected(){
@@ -3937,7 +3968,7 @@ function writeScript(){
 }
 
 /* ---------- suara: utama pria/wanita (terbukti jalan) + tambahan Edge TTS ---------- */
-var APP_VERSION="v28-43";
+var APP_VERSION="v28-44";
 var MAIN_VOICES=[
   {id:"backup-en_us_006",label:"Pria — English",lang:"en-US",gender:"pria",backupVoice:"en_us_006",provider:"backup",desc:"Utama • English • global"},
   {id:"backup-en_us_001",label:"Wanita — English",lang:"en-US",gender:"wanita",backupVoice:"en_us_001",provider:"backup",desc:"Utama • English • global"}
@@ -4497,6 +4528,233 @@ function scriptWithOutro(text){
   if(t.indexOf(outroText())>-1)return t;
   return t?t+" "+outroText():outroText();
 }
+
+/* ---------- Voice Pria Tertanam Liga Indonesia (v28-44) ----------
+   Opsional, default MATI, tersimpan. MP3 pria Indonesia sudah
+   tertanam per Match ID (assets/voice/liga1-<matchId>.mp3 di Space,
+   voice/liga1-<matchId>.mp3 di domain karyawan — kedua path dicoba)
+   membaca narasi bawaan PERSIS (Indonesia, Horizontal TV Live +
+   Info Tengah, Candil Pro Studio, durasi naskah 2 menit, variant
+   default, outro nyala) termasuk kalimat outro Google Search.
+   Voice tertanam hanya dipakai bila toggle nyala + match terpilih
+   Liga Indonesia (leagueId 1122) + semua format cocok + hash
+   SHA-256 naskah & teks yang diucapkan sama persis dengan manifest.
+   Subtitle/panel mengikuti durasi file karena render memakai
+   durasi buffer audio apa adanya. Naskah diedit, format lain, data
+   laga berubah, atau file tidak ada -> fallback voice lama dengan
+   pesan jujur; tidak pernah diklaim sinkron. Match Liga 1 baru
+   perlu voice dibuatkan lagi, tidak otomatis untuk semua match. */
+var EMBEDDED_KEY="kcb-embedded-voice-v1";
+var EMBEDDED_VOICE={
+  "3062971":{file:"liga1-3062971.mp3",home:"Arema FC",away:"Persita",
+    kickoff:"Senin, 28 Des 2026, 15.30 WIB",type:"hasil",durationSel:120,durationSec:105.18,
+    scriptHash:"59913edeb379b1f723acdc9902c1b744ca2aeedab31999b116bcac5cca1cfe53",
+    spokenHash:"f27f8d272e832bea538e3e877b17eceaeb1d8ab8011676cfbfde2b7044116da7"},
+  "3062972":{file:"liga1-3062972.mp3",home:"Borneo",away:"Madura United",
+    kickoff:"Senin, 28 Des 2026, 19.00 WIB",type:"hasil",durationSel:120,durationSec:105.13,
+    scriptHash:"3de2ae3ac09f8474ed1559687bed6725e056ea676800979a3669e097318f4144",
+    spokenHash:"09e1ec83bc63dd57ecdb649a170b9700f638a2579ff00f72725e117ac820be99"}
+};
+var embeddedState={enabled:false,blobs:{},notice:"",noticeKey:"",statusKey:"",statusToken:0};
+try{embeddedState.enabled=localStorage.getItem(EMBEDDED_KEY)==="1"}catch(e){}
+function embeddedEntry(){
+  var m=state.selected;
+  return m&&m.matchId?EMBEDDED_VOICE[String(m.matchId)]||null:null;
+}
+function embeddedKeyNow(){
+  var m=state.selected;
+  return [embeddedState.enabled?1:0,m?m.matchId:"",state.lang,state.vformat,state.vstyle,
+    state.centerInfo?1:0,state.type,state.style,state.mode,state.variant,state.outro?1:0,
+    $("brandSel")?$("brandSel").value:"",$("durationSel")?$("durationSel").value:"",
+    hash($("scriptText")?$("scriptText").value:"")].join("|");
+}
+function sha256Hex(text){
+  if(!(window.crypto&&crypto.subtle&&window.TextEncoder))return Promise.resolve("");
+  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(text)).then(function(buf){
+    return Array.prototype.map.call(new Uint8Array(buf),function(b){
+      return ("0"+b.toString(16)).slice(-2);
+    }).join("");
+  }).catch(function(){return ""});
+}
+function embeddedCheck(forUse){
+  /* {ok:true,entry} hanya bila benar-benar sinkron; selain itu
+     {ok:false,reason} dengan alasan jujur untuk ditampilkan. */
+  if(!embeddedState.enabled)
+    return Promise.resolve({ok:false,reason:"Voice Pria Tertanam mati. Nyalakan toggle-nya bila mau memakai voice Liga Indonesia tanpa API."});
+  var m=state.selected;
+  if(!m||!m.matchId)
+    return Promise.resolve({ok:false,reason:"Voice tertanam NYALA, tapi belum ada pertandingan terpilih. Pilih laga Liga Indonesia yang sudah tertanam dulu (daftarnya di kotak Voice Pria Tertanam), voice lama yang dipakai."});
+  if(!(String(m.leagueId)==="1122"||isIndonesiaLiga1(m)))
+    return Promise.resolve({ok:false,reason:"Voice tertanam hanya untuk Liga Indonesia; laga terpilih ("+m.homeName+" vs "+m.awayName+") bukan Liga Indonesia, jadi voice lama yang dipakai."});
+  var entry=embeddedEntry();
+  if(!entry)
+    return Promise.resolve({ok:false,reason:"Voice tertanam belum ada untuk match ini ("+m.homeName+" vs "+m.awayName+", Match ID "+m.matchId+"). Match Liga 1 baru perlu voice dibuatkan lagi; sekarang voice lama yang dipakai."});
+  var beda=[];
+  if(state.lang!=="id")beda.push("bahasa naskah harus Indonesia");
+  if(state.vformat!=="horizontal")beda.push("format harus Horizontal");
+  if(state.vstyle!=="tvliveinfo"||!state.centerInfo)beda.push("gaya harus TV Live + Info Tengah (info tengah nyala)");
+  if(($("brandSel")?$("brandSel").value:"")!=="candil")beda.push("brand harus Candil Pro Studio");
+  if(state.type!==entry.type)beda.push("jenis video harus "+(entry.type==="hasil"?"Hasil":"Preview"));
+  if(+($("durationSel")?$("durationSel").value:0)!==entry.durationSel)beda.push("durasi naskah harus 2 menit");
+  if(state.style!=="presenter")beda.push("gaya penyampaian harus Presenter profesional");
+  if(state.mode!=="single")beda.push("mode harus Satu video");
+  if(state.variant!==0)beda.push("naskah harus variasi bawaan (bukan variasi lain)");
+  if(!state.outro)beda.push("outro harus nyala");
+  if(beda.length)
+    return Promise.resolve({ok:false,entry:entry,reason:"Voice tertanam belum bisa dipakai untuk "+entry.home+" vs "+entry.away+": "+beda.join(", ")+". Tekan Atur format tertanam, atau voice lama yang dipakai."});
+  var script=($("scriptText")?$("scriptText").value:"").trim();
+  if(!script){
+    if(forUse)return Promise.resolve({ok:false,entry:entry,reason:"Naskah belum ditulis, jadi voice tertanam belum bisa dicek sinkronnya; voice lama yang dipakai. Tekan Atur format tertanam dulu."});
+    return Promise.resolve({ok:true,entry:entry,pending:true});
+  }
+  var spoken=scriptWithOutro(script);
+  return Promise.all([sha256Hex(script),sha256Hex(spoken)]).then(function(h){
+    if(!h[0]||!h[1])
+      return{ok:false,entry:entry,reason:"Browser ini tidak bisa mengecek hash naskah, jadi sinkron voice tertanam tidak bisa dipastikan; voice lama yang dipakai."};
+    if(h[0]!==entry.scriptHash||h[1]!==entry.spokenHash)
+      return{ok:false,entry:entry,reason:"Naskah sekarang BEDA dari narasi bawaan tertanam "+entry.home+" vs "+entry.away+" (mungkin diedit, variasi lain, atau data laga berubah), jadi TIDAK diklaim sinkron — voice lama yang dipakai. Tekan Atur format tertanam untuk menulis ulang narasi bawaan persis."};
+    return{ok:true,entry:entry};
+  });
+}
+function embeddedSetStatus(text){
+  Array.prototype.forEach.call(document.querySelectorAll(".embedded-status"),function(el){
+    el.textContent=text;
+  });
+}
+function embeddedNotice(text){
+  embeddedState.notice=text;
+  embeddedState.noticeKey=embeddedKeyNow();
+  embeddedState.statusKey=embeddedState.noticeKey;
+  embeddedSetStatus(text);
+  if(!state.queueRunning)toast(text);
+}
+function updateEmbeddedStatus(){
+  Array.prototype.forEach.call(document.querySelectorAll(".embedded-toggle"),function(el){
+    el.setAttribute("aria-checked",embeddedState.enabled?"true":"false");
+    var t=el.querySelector(".embedded-toggle-txt");
+    if(t)t.textContent=embeddedState.enabled?"NYALA":"MATI";
+  });
+  var key=embeddedKeyNow();
+  if(embeddedState.notice&&embeddedState.noticeKey===key){
+    embeddedSetStatus(embeddedState.notice);return;
+  }
+  if(embeddedState.statusKey===key)return;
+  embeddedState.statusKey=key;
+  var token=++embeddedState.statusToken;
+  embeddedCheck(false).then(function(chk){
+    if(token!==embeddedState.statusToken||embeddedKeyNow()!==key)return;
+    if(chk.ok){
+      embeddedSetStatus("Siap sinkron otomatis: "+chk.entry.home+" vs "+chk.entry.away+" ("+chk.entry.kickoff+") memakai Voice Pria Tertanam ±"+Math.round(chk.entry.durationSec)+" detik tanpa API — subtitle & panel mengikuti durasi file. Tekan Putar narasi / Buat Video.");
+    }else{
+      embeddedSetStatus(chk.reason);
+    }
+  });
+}
+function embeddedFetch(entry){
+  if(embeddedState.blobs[entry.file])return embeddedState.blobs[entry.file];
+  var paths=["assets/voice/"+entry.file,"voice/"+entry.file];
+  function coba(i){
+    if(i>=paths.length)return Promise.reject(new Error("file tidak ditemukan"));
+    return fetch(paths[i]).then(function(r){
+      if(!r.ok)throw new Error("HTTP "+r.status);
+      return r.blob();
+    }).then(function(blob){
+      if(!blob||blob.size<50000)throw new Error("file terlalu kecil");
+      return blob.slice(0,3).arrayBuffer().then(function(buf){
+        var b=new Uint8Array(buf);
+        var mp3=(b[0]===0x49&&b[1]===0x44&&b[2]===0x33)||(b[0]===0xff&&(b[1]&0xe0)===0xe0);
+        if(!mp3)throw new Error("bukan MP3");
+        return blob;
+      });
+    }).catch(function(){return coba(i+1)});
+  }
+  var job=coba(0);
+  embeddedState.blobs[entry.file]=job;
+  job.catch(function(){delete embeddedState.blobs[entry.file]});
+  return job;
+}
+function embeddedNarration(onProgress){
+  /* null = pakai voice lama (alasan sudah ditampilkan jujur);
+     cache = MP3 tertanam siap putar/render. */
+  if(!embeddedState.enabled)return Promise.resolve(null);
+  return embeddedCheck(true).then(function(chk){
+    if(!chk.ok){embeddedNotice(chk.reason);return null}
+    if(onProgress)onProgress(1,1,0,"embedded");
+    return embeddedFetch(chk.entry).then(function(blob){
+      var cache={key:"embedded|"+state.selected.matchId+"|"+chk.entry.spokenHash,
+        voiceId:"embedded-liga1",blob:blob,parts:[blob],source:"embedded",
+        label:"Voice Pria Tertanam Liga Indonesia (tanpa API)",edgeError:"",
+        url:URL.createObjectURL(blob)};
+      state.ttsCache=cache;
+      embeddedNotice("Voice Pria Tertanam dipakai untuk "+chk.entry.home+" vs "+chk.entry.away+" — narasi bawaan sinkron otomatis tanpa API, subtitle & panel mengikuti durasi file ±"+Math.round(chk.entry.durationSec)+" detik.");
+      return cache;
+    }).catch(function(e){
+      embeddedNotice("File voice tertanam "+chk.entry.file+" tidak ditemukan (dicoba assets/voice/ dan voice/), jadi voice lama yang dipakai. Detail: "+((e&&e.message)||e)+".");
+      return null;
+    });
+  });
+}
+function setupEmbeddedFormat(){
+  var m=state.selected,entry=embeddedEntry();
+  if(!m||!entry){
+    toast("Pilih dulu laga Liga Indonesia yang sudah tertanam: Arema FC vs Persita atau Borneo vs Madura United (28 Des 2026).");
+    embeddedNotice("Belum ada match tertanam terpilih. Pilih Arema FC vs Persita atau Borneo vs Madura United (Senin, 28 Des 2026) di langkah Pilih Pertandingan, lalu tekan Atur format tertanam.");
+    return;
+  }
+  if(!embeddedState.enabled){
+    embeddedState.enabled=true;
+    try{localStorage.setItem(EMBEDDED_KEY,"1")}catch(e){}
+  }
+  if(window.KKB_BRAND)window.KKB_BRAND.set("candil","embedded");
+  if($("brandSel"))$("brandSel").value="candil";
+  setLang("id");
+  setType(entry.type);
+  setStyle("presenter");
+  setMode("single");
+  state.variant=0;
+  $("durationSel").value=String(entry.durationSel);
+  totalDur();
+  if(entry.type==="hasil"){
+    $("homeScore").value=m.homeScore==null?"":m.homeScore;
+    $("awayScore").value=m.awayScore==null?"":m.awayScore;
+  }else{
+    $("homeScore").value="";$("awayScore").value="";
+  }
+  state.vformat="horizontal";
+  pressGroup("#videoFormatGrid .type-card","vformat","horizontal");
+  renderStyleCards();
+  setVideoStyle("tvliveinfo");
+  setCenterInfo(true);
+  setOutro(true);
+  embeddedSetStatus("Menyiapkan format tertanam "+entry.home+" vs "+entry.away+": mengambil data laga lalu menulis ulang narasi bawaan…");
+  ensureMatchAnalysis().then(function(){
+    $("scriptText").value="";
+    state.scriptKey="";
+    ensureScript();
+    refreshVideoPanel();
+    embeddedState.statusKey="";
+    updateEmbeddedStatus();
+    toast("Format tertanam siap: Indonesia • Horizontal • TV Live + Info Tengah.");
+  });
+}
+function initEmbeddedVoice(){
+  Array.prototype.forEach.call(document.querySelectorAll(".embedded-toggle"),function(el){
+    el.addEventListener("click",function(){
+      embeddedState.enabled=!embeddedState.enabled;
+      try{localStorage.setItem(EMBEDDED_KEY,embeddedState.enabled?"1":"0")}catch(e){}
+      embeddedState.notice="";embeddedState.statusKey="";
+      updateEmbeddedStatus();
+      toast(embeddedState.enabled
+        ?"Voice Pria Tertanam Liga Indonesia NYALA (tanpa API, khusus match tertanam)."
+        :"Voice Pria Tertanam mati, kembali ke voice lama.");
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".btn-embedded-setup"),function(el){
+    el.addEventListener("click",setupEmbeddedFormat);
+  });
+  updateEmbeddedStatus();
+}
+
 function synthesizeVoice(text,lang,onProgress,voiceId,onFallback){
   var cfg=voiceCfgById(voiceId);
   if(!cfg)return Promise.reject(new Error("voice tidak dikenal: "+voiceId));
@@ -4526,6 +4784,12 @@ function synthesizeVoice(text,lang,onProgress,voiceId,onFallback){
 }
 function narrationBlob(onProgress,voiceId,onFallback){
   if(!ensureScript())return Promise.reject(new Error("naskah belum ada"));
+  return embeddedNarration(onProgress).then(function(emb){
+    if(emb)return emb;
+    return narrationBlobVoiceLama(onProgress,voiceId,onFallback);
+  });
+}
+function narrationBlobVoiceLama(onProgress,voiceId,onFallback){
   var chosenVoiceId=voiceId||currentVoiceId();
   var text=scriptWithOutro($("scriptText").value);
   var key=chosenVoiceId+"|"+state.lang+"|"+$("rateRange").value+"|"+$("pitchRange").value+"|"+hash(text);
@@ -4605,6 +4869,21 @@ function sampleText(lang,cfg){
     :"Halo, saya "+name+", begini suara saya. Pertandingan seru dimulai pukul 19.00 WIB, dan prediksi skornya tetap saya simpan untuk akhir video.";
 }
 function testVoice(){
+  if(embeddedState.enabled){
+    var d0=matchData();
+    if(d0.home&&d0.away)ensureScript();
+    $("voiceStatus").textContent="Mengecek Voice Pria Tertanam Liga Indonesia…";
+    embeddedNarration(function(i,n,retry,phase){
+      if(phase==="embedded")$("voiceStatus").textContent="Memakai Voice Pria Tertanam Liga Indonesia (tanpa API)…";
+    }).then(function(cache){
+      if(cache)return playEdgeAudio(cache.url,"Narasi tertanam",currentVoiceCfg(),null,cache.label);
+      testVoiceLama();
+    });
+    return;
+  }
+  testVoiceLama();
+}
+function testVoiceLama(){
   var cfg=currentVoiceCfg(),lang=cfg.provider==="backup"?"en":cfg.lang.slice(0,2);
   if(state.voiceMode==="device"){
     speakDevice(sampleText(lang,cfg),"Tes suara perangkat cadangan",
@@ -4629,14 +4908,16 @@ function testVoice(){
 function playNarration(){
   if(!ensureScript()){toast("Pilih pertandingan dulu ya.");gotoStep(1);return}
   var cfg=currentVoiceCfg();
-  if(state.voiceMode==="device"){
+  if(state.voiceMode==="device"&&!embeddedState.enabled){
     speakDevice(scriptWithOutro($("scriptText").value),"Narasi suara perangkat cadangan",
       "Mode suara perangkat cadangan aktif, jadi ini bukan suara pilihan "+voiceLabel(cfg)+". Klik kartu "+cfg.label+" untuk kembali ke suara pilihan. ");
     return;
   }
-  $("voiceStatus").textContent="Membuat suara "+voiceLabel(cfg)+"…";
+  $("voiceStatus").textContent=embeddedState.enabled?"Mengecek Voice Pria Tertanam Liga Indonesia…":"Membuat suara "+voiceLabel(cfg)+"…";
   narrationBlob(function(i,n,retry,phase){
-    $("voiceStatus").textContent=phase==="backup"
+    $("voiceStatus").textContent=phase==="embedded"
+      ?"Memakai Voice Pria Tertanam Liga Indonesia (tanpa API)…"
+      :phase==="backup"
       ?(cfg.provider==="backup"?"Membuat suara "+voiceLabel(cfg)+"… (potongan "+i+"/"+n+")":"Suara tambahan gagal, memakai "+backupVoiceLabel(cfg)+"… (potongan "+i+"/"+n+")")+(retry?" — percobaan ulang":"")
       :"Membuat suara "+voiceLabel(cfg)+" (potongan "+i+"/"+n+")"+(retry?" — percobaan ulang "+retry+" dengan token segar":"")+"…";
   },cfg.id,function(detail){
@@ -10084,6 +10365,7 @@ function refreshVideoMeta(){
   if(sn)sn.textContent="Gaya: "+styleCfg().name;
 }
 function refreshVideoPanel(){
+  if(typeof updateEmbeddedStatus==="function")updateEmbeddedStatus();
   loadVideoLogos();
   updateVoiceStatusLine();refreshLogoSlots();
   refreshVideoMeta();updateBgStatus();updateMusicStatus();
@@ -10257,9 +10539,14 @@ function makeVoicedVideo(opts){
       :decodeAudio(state.uploadedVoice.arrayBuffer);
   }else{
     chosenLabel=voiceLabel(cfg);
-    $("videoStatus").textContent="Membuat suara "+chosenLabel+"…";queueStage("membuat suara "+chosenLabel+"…");
+    $("videoStatus").textContent=embeddedState.enabled?"Mengecek Voice Pria Tertanam Liga Indonesia…":"Membuat suara "+chosenLabel+"…";queueStage("membuat suara "+chosenLabel+"…");
     bufferPromise=narrationBlob(function(i,n,retry,phase){
-      if(phase==="backup"){
+      if(phase==="embedded"){
+        chosenLabel="Voice Pria Tertanam Liga Indonesia (tanpa API)";
+        $("videoStatus").textContent="Memakai Voice Pria Tertanam Liga Indonesia — narasi bawaan sinkron otomatis tanpa API, subtitle & panel mengikuti durasi file…";
+        queueStage("memakai voice pria tertanam…");
+        $("renderBar").style.width="30%";
+      }else if(phase==="backup"){
         $("videoStatus").textContent=(cfg.provider==="backup"
           ?"Membuat suara "+voiceLabel(cfg)+"… (potongan "+i+"/"+n+")"
           :"Suara tambahan gagal, memakai "+backupVoiceLabel(cfg)+"… (potongan "+i+"/"+n+")")+(retry?" — percobaan ulang":"")+" Video tetap dibuat bersuara.";
@@ -10359,7 +10646,9 @@ function makeAllVideos(autoOpts){
     ensureScript();refreshVideoPanel();updateCheckedUI();
     $("queueStatus").textContent="Video "+(i+1)+" dari "+list.length+" — "+name+": menulis naskah "+(state.lang==="en"?"English":"Indonesia")+"…";
     $("queueBar").style.width=Math.round(i/list.length*100)+"%";
-    makeVoicedVideo({queue:true,autoGen:autoOpts&&autoOpts.autoGen,autoDeleteAt:autoOpts&&autoOpts.autoDeleteAt}).then(function(info){
+    var delAt=autoOpts&&autoOpts.autoDeleteAt;
+    if(typeof delAt==="function")delAt=delAt(m);
+    makeVoicedVideo({queue:true,autoGen:autoOpts&&autoOpts.autoGen,autoDeleteAt:delAt}).then(function(info){
       done.push((info&&info.fileName)||name);state.queueResults[matchKey(m)]="done";
     }).catch(function(e){
       var msg=(e&&e.message?e.message:String(e));
@@ -10370,7 +10659,13 @@ function makeAllVideos(autoOpts){
       }
     }).then(function(){
       updateCheckedUI();
-      next(i+1);
+      /* jeda antar render (Auto Generate) agar antrean panjang
+         tidak macet/membebani perangkat; Berhenti tetap dihormati */
+      if(autoOpts&&autoOpts.delayMs&&!state.queueStop&&i+1<list.length){
+        setTimeout(function(){next(i+1)},autoOpts.delayMs);
+      }else{
+        next(i+1);
+      }
     });
   }
   next(0);
@@ -10383,18 +10678,26 @@ function stopQueue(){
   if(state.vRendering)state.vCancel=true;
 }
 
-/* ---------- Auto Generate jam 09.00 WIB (v28-40) ----------
+/* ---------- Auto Generate jam 09.00 WIB (v28-44) ----------
    Sekali sehari jam 09.00 WIB (atau menyusul saat halaman dibuka
    setelah jam 09.00 di hari yang sama): ambil jadwal HANYA dari API
-   merge, saring field video/server/stream/channel keluar (whitelist
-   field aman saja), hanya laga mendatang hari itu urut kick-off,
-   lalu untuk laga yang SAMA: tahap 1 gambar jadwal/preview dulu
-   (cepat) masuk Gambar Jadi + caption/paket, tahap 2 antrean video
-   Horizontal TV Live + Info Tengah bahasan lengkap normal (bukan
-   Long >3 menit), English, brand Candil Pro Studio, suara cadangan
-   pria, outro Google Search: Tigoals Candil. Gambar yang sudah ada
-   untuk hari itu dilewati (tidak dobel). Hasil gambar + video
-   ditandai autoGen dan otomatis dihapus jam 05.00 pagi berikutnya.
+   merge persis https://dapiab.aifvfjuf56juh.cfd/api/merge/schedules?d=idn.score808pro.st
+   (jangan ganti sumber, jangan tambah score/schedules untuk Auto),
+   saring field video/server/stream/channel keluar (whitelist field
+   aman saja), SEMUA laga mendatang yang belum mulai dari endpoint
+   itu TANPA batas jam/hari (termasuk lewat tengah malam/dini hari
+   sampai besok pagi dan seterusnya selama ada di API), dedupe
+   Match ID, urut kick-off terdekat. Untuk laga yang SAMA: tahap 1
+   gambar jadwal/preview dulu (cepat) masuk Gambar Jadi +
+   caption/paket, tahap 2 antrean video Horizontal TV Live + Info
+   Tengah bahasan lengkap normal (bukan Long >3 menit), English,
+   brand Candil Pro Studio, suara cadangan pria, outro Google
+   Search: Tigoals Candil. Proses satu-satu dengan jeda antar
+   render, tombol Berhenti selalu bisa, jumlah total + progres
+   tampil. Gambar yang sudah ada dilewati (tidak dobel). Hasil
+   gambar + video ditandai autoGen dan TIDAK dihapus sebelum
+   kick-off: otomatis terhapus jam 05.00 pagi setelah tanggal
+   kick-off laga itu (laga 02.00 besok -> hapus 05.00 lusa).
    Render berjalan di browser ini: halaman harus terbuka (tab boleh
    di latar). */
 var AUTO_KEY="kcb-auto-v1";
@@ -10412,11 +10715,15 @@ function jakartaDateStr(){
   var p=partsFromInstant(Date.now());
   return p.y+"-"+pad(p.m)+"-"+pad(p.d);
 }
-function autoDeleteAtFor(dateStr){
-  /* besok jam 05.00 WIB dari tanggal generate */
-  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr||"");
-  if(!m)return Date.now()+20*3600000;
-  return Date.UTC(+m[1],+m[2]-1,+m[3]+1,5-7,0,0);
+function autoDeleteAtForMatch(m){
+  /* Jam 05.00 WIB pagi SETELAH tanggal kick-off laga itu, jadi hasil
+     laga dini hari tidak terhapus sebelum kick-off: kick-off besok
+     02.00 -> dihapus lusa 05.00; kick-off hari ini 20.00 -> dihapus
+     besok 05.00. */
+  var ms=typeof m==="number"?m:+((m&&m.matchTime_t)||0);
+  if(!ms)return Date.now()+20*3600000;
+  var p=partsFromInstant(ms);
+  return Date.UTC(p.y,p.m-1,p.d+1,5-7,0,0);
 }
 function autoCleanMatch(m){
   /* whitelist: field video/server/stream/channel/teamLink dan
@@ -10429,7 +10736,8 @@ function autoCleanMatch(m){
     homeLogoUrl:m.homeLogoUrl,awayLogoUrl:m.awayLogoUrl,
     leagueLogo:m.leagueLogo,countryCode:m.countryCode};
 }
-function autoFetchToday(){
+function autoFetchUpcoming(){
+  /* Sumber persis merge/schedules d=idn.score808pro.st saja. */
   var url="https://dapiab.aifvfjuf56juh.cfd/api/merge/schedules?d=idn.score808pro.st&_t="+Date.now();
   var opts={};
   try{
@@ -10442,17 +10750,19 @@ function autoFetchToday(){
     if(!r.ok)throw new Error("HTTP "+r.status);
     return r.json();
   }).then(function(data){
-    var today=jakartaDateStr(),now=Date.now(),seen={},out=[];
+    var now=Date.now(),seen={},out=[];
     ((data&&data.matchList)||[]).map(autoCleanMatch).forEach(function(m){
       if(!m.homeName||!m.awayName||!m.matchTime_t)return;
-      if(+m.state!==0)return;               /* hanya yang belum mulai */
-      if(+m.matchTime_t<=now)return;         /* hanya mendatang */
-      var p=partsFromInstant(+m.matchTime_t);
-      if(p.y+"-"+pad(p.m)+"-"+pad(p.d)!==today)return; /* hanya hari itu (WIB) */
-      var k=matchKey(m);if(seen[k])return;seen[k]=1;
+      if(+m.state!==0)return;            /* hanya yang belum mulai */
+      if(+m.matchTime_t<=now)return;      /* hanya mendatang, tanpa batas jam/hari */
+      var k=String(m.matchId||matchKey(m));
+      if(seen[k])return;seen[k]=1;        /* dedupe Match ID */
       out.push(m);
     });
-    out.sort(function(a,b){return a.matchTime_t-b.matchTime_t});
+    out.sort(function(a,b){
+      if(a.matchTime_t!==b.matchTime_t)return a.matchTime_t-b.matchTime_t;
+      return String(a.homeName)<String(b.homeName)?-1:1;
+    });
     return out;
   });
 }
@@ -10505,7 +10815,7 @@ function autoRenderList(){
     var cls=(im==="fail"||vd==="fail")?"fail":vd==="done"?"done":(im==="now"||vd==="now")?"now":(im==="done"||im==="skip")?"skip":"";
     var imTxt=im==="done"?"gambar ✓":im==="skip"?"gambar sudah ada":im==="fail"?"gambar ✗":im==="now"?"gambar …":"gambar menunggu";
     var vdTxt=vd==="done"?"video ✓":vd==="fail"?"video ✗":vd==="now"?"video …":"video menunggu";
-    return '<span class="'+cls+'">'+(i+1)+". "+pad(p.hh)+"."+pad(p.mm)+" "+esc(m.homeName)+" vs "+esc(m.awayName)+" — "+imTxt+" • "+vdTxt+"</span>";
+    return '<span class="'+cls+'">'+(i+1)+"/"+autoState.list.length+" • "+p.d+" "+MON_ID_S[p.m-1]+" "+pad(p.hh)+"."+pad(p.mm)+" WIB "+esc(m.homeName)+" vs "+esc(m.awayName)+" — "+imTxt+" • "+vdTxt+"</span>";
   }).join("");
 }
 function autoImgSummaryText(r){
@@ -10518,13 +10828,13 @@ function autoMakeImages(list,today){
     return Promise.resolve({done:0,failed:list.length,skipped:0,stopped:false});
   }
   return window.__imgApp.autoGenerate(list,{
-    day:today,deleteAt:autoDeleteAtFor(today),
+    day:today, /* hapus per laga: 05.00 pagi setelah kick-off (sisi gambar) */
     shouldStop:function(){return autoState.stop},
     onProgress:function(i,total,m,st){
       var raw=list[i]||m; /* m ternormalisasi sisi gambar; raw = data merge */
       autoState.imgResults[matchKey(raw)]=st;
       autoRenderList();
-      if(st==="now")autoSetStatus("Tahap 1/2 — gambar "+(i+1)+" dari "+total+": "+raw.homeName+" vs "+raw.awayName+"… Gambar masuk Gambar Jadi + caption/paket, sesudahnya video antrean. Jangan tutup halaman ini.");
+      if(st==="now")autoSetStatus("Tahap 1/2 — gambar "+(i+1)+" dari "+total+" laga mendatang: "+raw.homeName+" vs "+raw.awayName+"… Gambar masuk Gambar Jadi + caption/paket, sesudahnya video antrean urut kick-off. Jangan tutup halaman ini.");
     }
   });
 }
@@ -10532,7 +10842,7 @@ function autoUi(){
   var tgl=$("autoToggle");if(!tgl)return;
   tgl.setAttribute("aria-checked",autoState.enabled?"true":"false");
   $("autoToggleTxt").textContent=autoState.enabled?"NYALA":"MATI";
-  $("btnAutoStop").hidden=!autoState.running;
+  $("btnAutoStop").hidden=!(autoState.running||autoState.fetching); /* Berhenti selalu bisa */
   $("btnAutoNow").hidden=false; /* Generate Sekarang selalu terlihat */
   $("btnAutoNow").disabled=autoState.running||autoState.fetching;
   $("btnAutoNow").textContent=autoState.fetching?"Mengambil jadwal…"
@@ -10546,14 +10856,14 @@ function autoUi(){
       autoSetStatus("Memeriksa hasil generate hari ini ("+dateLabelId(today)+") di Gambar Jadi & Video Jadi…");
       autoCheckSaved(false);
     }else if(c.img+c.vid>0){
-      autoSetStatus("Sudah generate hari ini ("+dateLabelId(today)+"): "+c.img+" gambar di Gambar Jadi, "+c.vid+" video di Video Jadi — tinggal download, otomatis terhapus besok jam 05.00 pagi. Generate berikutnya besok jam 09.00 WIB"+(autoState.enabled?".":" — nyalakan toggle agar otomatis.")+" Tekan Generate Sekarang bila ingin membuat ulang hari ini.");
+      autoSetStatus("Sudah generate hari ini ("+dateLabelId(today)+"): "+c.img+" gambar di Gambar Jadi, "+c.vid+" video di Video Jadi — tinggal download, otomatis terhapus jam 05.00 pagi setelah kick-off tiap laga (tidak sebelum kick-off). Generate berikutnya besok jam 09.00 WIB"+(autoState.enabled?".":" — nyalakan toggle agar otomatis.")+" Tekan Generate Sekarang bila ingin membuat ulang.");
     }else{
       autoSetStatus("Belum ada hasil auto hari ini yang tersimpan (Gambar Jadi & Video Jadi kosong). Tekan Generate Sekarang untuk membuat sekarang.");
     }
   }else if(!autoState.enabled){
-    autoSetStatus("Auto Generate mati. Nyalakan sekali, lalu tiap jam 09.00 WIB gambar + video hari itu dibuat otomatis — atau tekan Generate Sekarang.");
+    autoSetStatus("Auto Generate mati. Nyalakan sekali, lalu tiap jam 09.00 WIB semua laga mendatang dari API merge dibuat otomatis (tanpa batas hari, termasuk dini hari besok) — atau tekan Generate Sekarang.");
   }else if(p.hh*60+p.mm<9*60){
-    autoSetStatus("Auto Generate NYALA. Hari ini generate jam 09.00 WIB (sekarang "+pad(p.hh)+"."+pad(p.mm)+" WIB). Biarkan halaman ini terbuka.");
+    autoSetStatus("Auto Generate NYALA. Hari ini generate jam 09.00 WIB (sekarang "+pad(p.hh)+"."+pad(p.mm)+" WIB): semua laga mendatang dari API merge, urut kick-off. Biarkan halaman ini terbuka.");
   }else{
     autoSetStatus("Auto Generate NYALA. Menyiapkan generate hari ini…");
   }
@@ -10564,13 +10874,17 @@ function autoStart(manual){
     if(manual)toast("Antrean/render/gambar lain sedang berjalan, tunggu selesai dulu.");
     return; /* tick berikutnya mencoba lagi, belum ditandai jalan */
   }
-  autoState.fetching=true;autoState.notice="";autoUi();
-  autoSetStatus("Mengambil jadwal mendatang hari ini dari API merge…");
-  autoFetchToday().then(function(list){
+  autoState.fetching=true;autoState.notice="";autoState.stop=false;autoUi();
+  autoSetStatus("Mengambil SEMUA laga mendatang dari API merge (tanpa batas jam/hari)…");
+  autoFetchUpcoming().then(function(list){
     autoState.fetching=false;
+    if(autoState.stop){
+      autoNotice("Auto Generate dihentikan sebelum mulai. Tekan Generate Sekarang bila ingin menjalankan lagi.");
+      autoUi();return;
+    }
     if(!list.length){
       autoState.nextRetry=Date.now()+15*60000;
-      autoNotice("API merge: tidak ada jadwal mendatang tersisa hari ini, tidak ada gambar/video dibuat. Belum ditandai selesai."+(manual?" Tekan Generate Sekarang untuk coba lagi nanti.":" Dicoba lagi 15 menit lagi selama halaman terbuka."));
+      autoNotice("API merge: saat ini tidak ada laga mendatang yang belum mulai, tidak ada gambar/video dibuat. Belum ditandai selesai."+(manual?" Tekan Generate Sekarang untuk coba lagi nanti.":" Dicoba lagi 15 menit lagi selama halaman terbuka."));
       autoUi();return;
     }
     var today=jakartaDateStr();
@@ -10585,8 +10899,9 @@ function autoStart(manual){
     list.forEach(function(m){state.checked[matchKey(m)]=m});
     updateCheckedUI();autoRenderList();
     autoState.running=true;autoState.phase="gambar";autoUi();
-    autoSetStatus("Auto Generate jalan, tahap 1/2: "+list.length+" gambar jadwal/preview dibuat dulu (cepat) masuk Gambar Jadi + caption/paket, lalu video antrean. Jangan tutup halaman ini.");
-    toast("Auto Generate: "+list.length+" gambar lalu "+list.length+" video dibuat.");
+    var firstP=partsFromInstant(+list[0].matchTime_t),lastP=partsFromInstant(+list[list.length-1].matchTime_t);
+    autoSetStatus("Auto Generate jalan: total "+list.length+" laga mendatang dari API merge, urut kick-off ("+firstP.d+" "+MON_ID_S[firstP.m-1]+" "+pad(firstP.hh)+"."+pad(firstP.mm)+" WIB s/d "+lastP.d+" "+MON_ID_S[lastP.m-1]+" "+pad(lastP.hh)+"."+pad(lastP.mm)+" WIB). Tahap 1/2: "+list.length+" gambar jadwal/preview dibuat dulu (cepat) masuk Gambar Jadi + caption/paket, lalu video antrean satu-satu. Jangan tutup halaman ini.");
+    toast("Auto Generate: "+list.length+" laga mendatang — gambar lalu video dibuat urut kick-off.");
     var listTimer=setInterval(function(){
       autoRenderList();
       if(!autoState.running)clearInterval(listTimer);
@@ -10600,7 +10915,7 @@ function autoStart(manual){
             done+" dari "+list.length+" video jadi di Video Jadi beserta Paket Upload — tinggal download."+
             (failed?" "+failed+" video gagal.":"")+
             (stageNote?" "+stageNote:"")+
-            " Tersimpan terverifikasi: "+c.img+" gambar + "+c.vid+" video auto hari ini, otomatis terhapus besok jam 05.00 pagi."+
+            " Tersimpan terverifikasi: "+c.img+" gambar + "+c.vid+" video auto, otomatis terhapus jam 05.00 pagi setelah kick-off tiap laga (tidak sebelum kick-off)."+
             (stopped?" Tekan Generate Sekarang bila ingin mengulang hari ini (gambar yang sudah ada tidak dobel).":""));
         }else{
           if(!stopped)autoState.nextRetry=Date.now()+15*60000;
@@ -10622,8 +10937,9 @@ function autoStart(manual){
         return;
       }
       autoState.phase="video";autoUi();
-      autoSetStatus("Tahap 1/2 selesai: "+autoImgSummaryText(imgRes)+" — tinggal download. Tahap 2/2: "+list.length+" video Horizontal TV Live + Info Tengah dibuat satu per satu masuk Video Jadi. Jangan tutup halaman ini.");
-      makeAllVideos({autoGen:today,autoDeleteAt:autoDeleteAtFor(today),
+      autoSetStatus("Tahap 1/2 selesai: "+autoImgSummaryText(imgRes)+" — tinggal download. Tahap 2/2: "+list.length+" video Horizontal TV Live + Info Tengah dibuat satu per satu urut kick-off (jeda antar render) masuk Video Jadi. Tombol Berhenti selalu bisa dipakai. Jangan tutup halaman ini.");
+      makeAllVideos({autoGen:today,delayMs:900,
+        autoDeleteAt:function(m){return autoDeleteAtForMatch(m)},
         onFinish:function(done,failed,stopped){
           finishHonest(imgRes,done,failed,stopped,"");
         }});
@@ -10652,18 +10968,18 @@ function autoCleanup(){
     var now=Date.now();
     var dead=(items||[]).filter(function(it){return it.autoGen&&it.autoDeleteAt&&it.autoDeleteAt<=now});
     if(!dead.length){
-      if(imgDead)toast(imgDead+" gambar auto-generate dihapus (jadwal 05.00 pagi).");
+      if(imgDead)toast(imgDead+" gambar auto-generate dihapus (05.00 pagi setelah kick-off).");
       return null;
     }
     return galleryTx("readwrite",function(store){
       dead.forEach(function(it){store.delete(it.id)});
       return null;
     }).then(function(){
-      toast((imgDead?imgDead+" gambar + ":"")+dead.length+" video auto-generate dihapus (jadwal 05.00 pagi).");
+      toast((imgDead?imgDead+" gambar + ":"")+dead.length+" video auto-generate dihapus (05.00 pagi setelah kick-off).");
       renderGallery();
     });
   }).catch(function(){
-    if(imgDead)toast(imgDead+" gambar auto-generate dihapus (jadwal 05.00 pagi).");
+    if(imgDead)toast(imgDead+" gambar auto-generate dihapus (05.00 pagi setelah kick-off).");
   }).then(function(){autoState.cleaning=false});
 }
 function autoCheckSaved(force){
@@ -10712,13 +11028,17 @@ function initAutoGen(){
   $("autoToggle").addEventListener("click",function(){
     autoState.enabled=!autoState.enabled;autoState.notice="";autoSave();autoUi();
     toast(autoState.enabled
-      ?"Auto Generate NYALA: tiap jam 09.00 WIB, halaman harus terbuka."
+      ?"Auto Generate NYALA: tiap jam 09.00 WIB semua laga mendatang dari API merge, halaman harus terbuka."
       :"Auto Generate mati.");
     if(autoState.enabled){autoCheckSaved(true);autoTick()}
   });
   $("btnAutoNow").addEventListener("click",function(){autoStart(true)});
   $("btnAutoStop").addEventListener("click",function(){
     autoState.stop=true;
+    if(autoState.fetching){
+      autoNotice("Menghentikan Auto Generate… jadwal yang sedang diambil tidak akan diproses. Tekan Generate Sekarang bila ingin menjalankan lagi.");
+      return;
+    }
     if(autoState.phase==="video")stopQueue();
     autoNotice(autoState.phase==="gambar"
       ?"Menghentikan Auto Generate… gambar yang sedang dibuat diselesaikan, sisanya dan video tidak dilanjutkan. Tekan Generate Sekarang bila ingin mengulang hari ini (gambar yang sudah ada tidak dobel)."
@@ -10727,7 +11047,7 @@ function initAutoGen(){
   $("btnAutoGallery").addEventListener("click",function(){showPage("galeri")});
   $("btnAutoImgGallery").addEventListener("click",function(){showPage("gambar-jadi")});
   autoUi();
-  autoCleanup(); /* hasil auto kemarin yang lewat jam 05.00 langsung dibersihkan */
+  autoCleanup(); /* hasil auto yang lewat 05.00 pagi setelah kick-off langsung dibersihkan */
   autoCheckSaved(true); /* status sudah generate tapi galeri kosong -> reset + ulang */
   setInterval(autoTick,30000);
   setTimeout(autoTick,1500); /* catch-up bila dibuka setelah jam 09.00 */
@@ -11782,6 +12102,7 @@ function closeModals(){Array.prototype.forEach.call(document.querySelectorAll(".
 /* ---------- wiring ---------- */
 document.addEventListener("DOMContentLoaded",function(){
   initMute();
+  initEmbeddedVoice();
   $("matchDate").value=jakartaToday();
   Array.prototype.forEach.call(document.querySelectorAll(".step-btn[data-step]"),function(b){
     b.addEventListener("click",function(){gotoStep(+b.dataset.step)});
@@ -11853,7 +12174,7 @@ document.addEventListener("DOMContentLoaded",function(){
   $("partsCount").addEventListener("change",totalDur);
   $("btnWrite").addEventListener("click",writeScript);
   $("btnRegen").addEventListener("click",function(){state.variant++;writeScript()});
-  $("scriptText").addEventListener("input",function(){scriptStats();scheduleMinis();if(state.step===5)refreshVideoMeta()});
+  $("scriptText").addEventListener("input",function(){scriptStats();scheduleMinis();if(state.step===5)refreshVideoMeta();updateEmbeddedStatus()});
   $("brandSel").addEventListener("change",function(){
     if(window.KKB_BRAND)window.KKB_BRAND.set(this.value,"video");
   });
@@ -14042,18 +14363,27 @@ function makeAllChecked(){
   });
 }
 
-/* ---------- Auto Generate jam 09.00: gambar jadwal/preview (v28-40) ----------
-   Dipanggil dari kartu Auto Generate untuk laga yang sama dengan video
-   (data hanya dari API merge, sudah disaring di sisi pemanggil).
-   Gambar dibuat cepat satu per satu, masuk Gambar Jadi + caption/paket,
-   ditandai autoGen dan dihapus jam 05.00 pagi berikutnya. Gambar untuk
-   laga+hari yang sama tidak dibuat ulang (tidak dobel). */
+/* ---------- Auto Generate jam 09.00: gambar jadwal/preview (v28-44) ----------
+   Dipanggil dari kartu Auto Generate untuk SEMUA laga mendatang yang
+   sama dengan video (data hanya dari API merge, sudah disaring di
+   sisi pemanggil, tanpa batas jam/hari, urut kick-off). Gambar
+   dibuat cepat satu per satu dengan jeda, masuk Gambar Jadi +
+   caption/paket, ditandai autoGen dan dihapus jam 05.00 pagi
+   SETELAH tanggal kick-off laga itu (tidak sebelum kick-off).
+   Gambar untuk laga yang sama tidak dibuat ulang (tidak dobel). */
+function autoDeleteAtKickoff(timeMs){
+  /* 05.00 WIB pagi setelah tanggal kick-off (laga 02.00 besok ->
+     dihapus 05.00 lusa), sama persis dengan sisi video. */
+  if(!timeMs)return 0;
+  var d=new Date(timeMs+7*3600000);
+  return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+1,5-7,0,0);
+}
 function autoGenerateImages(rawList,opts){
   opts=opts||{};
   var list=(rawList||[]).map(normalizeMatch).filter(Boolean);
   var done=0,failed=0,skipped=0,stopped=false;
   var imgOpts={size:"portrait",theme:"broadcast",brand:"candil",lang:"en",
-    autoGen:opts.day||"",autoDeleteAt:opts.deleteAt||0};
+    autoGen:opts.day||""};
   setGenerating(true,"Auto Generate: membuat "+list.length+" gambar jadwal/preview…",2);
   var chain=Promise.resolve();
   list.forEach(function(m,i){
@@ -14070,13 +14400,16 @@ function autoGenerateImages(rawList,opts){
       if(opts.onProgress)opts.onProgress(i,list.length,m,"now");
       setGenerating(true,"Auto Generate gambar "+(i+1)+" dari "+list.length+": "+m.home+" vs "+m.away+"…",Math.round(i/list.length*100));
       var o={size:imgOpts.size,theme:imgOpts.theme,brand:imgOpts.brand,lang:imgOpts.lang,
-        autoGen:imgOpts.autoGen,autoDeleteAt:imgOpts.autoDeleteAt,autoKey:key};
+        autoGen:imgOpts.autoGen,autoDeleteAt:autoDeleteAtKickoff(m.timeMs),autoKey:key};
       return makeOneImage(m,"preview",o).then(function(){
         done++;
         if(opts.onProgress)opts.onProgress(i,list.length,m,"done");
       },function(){
         failed++;
         if(opts.onProgress)opts.onProgress(i,list.length,m,"fail");
+      }).then(function(){
+        /* jeda antar gambar agar daftar panjang tidak macet */
+        return new Promise(function(res){setTimeout(res,200)});
       });
     });
   });
